@@ -14,9 +14,12 @@ Ne lire PASSATION.md ou le README qu'en cas de doute précis (format des colonne
 - Adaptateurs : un fichier par pépinière dans `adapters/` (`NOM` et `PREFIXE` en tête) : arborescence (ARB),
   clorofila (CLO), mapepiniere (MPE), naudet (NAU), planfor (PLF), promessedefleurs (PDF, Claude B),
   rayondeserre (RDS), truffaut (TRU : Truffaut + Arborix + Bloomique en un seul relevé), verdiagarden (VER).
+- Frais de port (23/11/2026) : colonne J d'Offres = port du relevé (offre achetée seule), écrit par le bouton d'import ; J1 = simple en-tête (plus de formule). Règles complètes par pépinière : onglet Livraison de la BDD.
 - Botanic (20/11/2026) : une plante livrée par un fournisseur est notée « Botanic - <fournisseur> » dans Pépinière (frais de port
   à part dans l'onglet Livraison de la BDD) ; le bouton d'import remplace ces lignes avec le relevé Botanic. Nouveau fournisseur :
   lui ajouter une ligne dans les onglets Pépinières et Livraison de la BDD.
+- Truffaut (23/11/2026) : même principe pour la marketplace : « Truffaut - Arborix » et « Truffaut - Bloomique » (port offert,
+  lignes dans Pépinières et Livraison) ; port par offre dans l'adaptateur (7,90 / 4,90 / offert dès 500 € pour Truffaut).
 - Plantes Avenue (20/11/2026) : colonne R « Expédié de » d'Offres (relevés à 18 colonnes), remplie par l'adaptateur avec le lieu
   de la fiche (« Angers (49) », « Orleans (45) »… : `manufacturer_name` de la page) ; le site compte un port par lieu. Vide pour les
   autres pépinières. Le bouton d'import accepte toujours les relevés à 16 ou 17 colonnes. Après changement de
