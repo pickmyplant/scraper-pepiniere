@@ -9,6 +9,10 @@ Chaque fiche candidate est ouverte : le nom latin vient de la première ligne en
 Les formats (« Godet 9x9x10cm », « Lot de 3 godets », « Pot 3 L »), prix, prix barrés et disponibilités
 viennent des cartes de déclinaisons (product-variants__card, « --out » = épuisé) ; une fiche sans déclinaison
 prend le prix et la disponibilité des données produit (data-product).
+
+Frais de port (confirmés au panier le 29/11/2026, France continentale, 69001) : chaque ligne porte le port à domicile le
+moins cher (GLS ou Geodis) d'un panier ne contenant que ce format. La page Livraison (11,76 € de 1 à 3 godets, Geodis
+seul au-delà de 24) n'est plus à jour. Jamais offert (211 € de godets : 8,90). Voir data/frais_port.csv.
 """
 import html
 import json
@@ -30,6 +34,15 @@ BASE = "https://www.le-chatel-des-vivaces.com"
 EXCLUS = re.compile(r"\b(carte cadeau|ch[eè]que cadeau|terreau|engrais|sécateur|secateur|gant|tuteur|paillage|"
                     r"arrosoir|livre)\b", re.I)
 MINIATURE = re.compile(r'<a class="product-miniature__title" href="([^"]+)"[^>]*>(.*?)</a>', re.S)
+# Port à domicile le moins cher (GLS ou Geodis), panier ne contenant que ce format, confirmé au panier le 29/11/2026
+PORT_PETIT = 11.90       # 1 à 3 godets ou pot 1,3 L : Geodis 11,90 (GLS 12,90)
+PORT_4_GODETS = 8.90     # 4 godets et plus (jusqu'à 48 testés) : GLS 8,90 (Geodis 11,30)
+PORT_POT_2_4 = 10.80     # pot de 2 à 4 L (vivace, arbuste, palmier) : GLS 10,80 (Geodis 16,30)
+PORT_POT_18_20 = 17.16   # pot 18-20 L (Elaeagnus) : GLS 17,16 (Geodis 23,16)
+PORT_BAMBOU = {5.0: 18.70, 10.0: 21.10}  # Geodis seulement
+BAMBOUS = {"bambusa", "borinda", "chimonobambusa", "chusquea", "fargesia", "hibanobambusa", "himalayacalamus",
+           "indocalamus", "phyllostachys", "pleioblastus", "pseudosasa", "sasa", "sasaella", "semiarundinaria",
+           "shibataea", "thamnocalamus", "yushania"}
 CARTE = re.compile(r'<div class="product-variants__card([^"]*)">(.*?)</label>', re.S)
 
 
@@ -43,6 +56,27 @@ def _prix(txt):
         return None
     v = m.group(1).replace(" ", "")
     return float(v.replace(".", "").replace(",", ".") if "," in v else v)
+
+
+def _port(cont, nb, bambou):
+    """(port, note) d'un panier ne contenant qu'un exemplaire de ce format."""
+    if not cont:
+        return "", ""  # « Format non reconnu » déjà noté
+    t = taille_contenant(cont)
+    if cont == "Pot 20 L" or t > 20:
+        return "", "Retrait à la pépinière uniquement (pas de livraison)"
+    if bambou:
+        if t in PORT_BAMBOU:
+            return prix_fr(PORT_BAMBOU[t]), ""
+    elif cont == "Godet":
+        return prix_fr(PORT_4_GODETS if (nb or 1) >= 4 else PORT_PETIT), ""
+    elif cont == "Pot 1,3 L":
+        return prix_fr(PORT_PETIT), ""
+    elif 2 <= t <= 4:
+        return prix_fr(PORT_POT_2_4), ""
+    elif cont == "Pot 18 à 20 L":
+        return prix_fr(PORT_POT_18_20), ""
+    return "", f"Port du format « {cont or 'inconnu'} » non vérifié au panier"
 
 
 class Adaptateur:
@@ -165,6 +199,7 @@ class Adaptateur:
             notes_page.append(f"Variété trouvée : {variete} (absente de l'onglet Fiches)")
         nom_latin = f"{plante.nom_latin} '{variete}'" if variete else plante.nom_latin
 
+        bambou = M.norm(plante.genre) in BAMBOUS
         lignes = []
         for v in page["lignes"]:
             notes = list(notes_page)
@@ -177,9 +212,12 @@ class Adaptateur:
                 notes.append(f"Format non reconnu : « {brut} »" if brut else "Format non indiqué")
             if v["barre"] and v["prix"] and v["barre"] > v["prix"]:
                 notes.append(f"Promotion (prix barré {prix_fr(v['barre'])} €)")
+            port, note_port = _port(cont, nb, bambou)
+            if note_port:
+                notes.append(note_port)
             h = hauteur(brut) or forme(brut) or ""
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(v["prix"]),
-                      "EUR", cont, "En stock" if v["dispo"] else "Rupture", "", aujourdhui, "", "À vérifier",
+                      "EUR", cont, "En stock" if v["dispo"] else "Rupture", port, aujourdhui, "", "À vérifier",
                       " ; ".join(notes), nom_latin, h)
             o.tri = taille_contenant(cont) * 1000 + float(v["prix"] or 0)
             lignes.append(o)
