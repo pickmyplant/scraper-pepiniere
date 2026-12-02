@@ -75,6 +75,9 @@ lancer `outils/publier.sh` après le commit. Ainsi chaque nouvelle conversation 
 - Lots (colonne Q « Lot » d'Offres, 19/11/2026) : l'adaptateur note seulement « lot de N » dans Notes avec le prix du lot ;
   `core/lots.py` (appelé à l'export) regroupe : lot doublant une ligne à l'unité → reporté dans ses Notes ; vendu seulement
   par lot → Prix d'un plant, Lot = « N ; prix du lot » (plus petit lot), détail dans Notes. Relevés à 17 colonnes.
+- Garde-fou (02/12/2026, `core/baisses.py`, appelé par `run.py`) : prix à l'unité en baisse de plus de moitié depuis le dernier
+  relevé de la pépinière (releves/<PREFIXE>-*.tsv) -> page relue par un second adaptateur, résultat noté dans Notes (« Baisse de plus de moitié… »).
+  Jardin Tropic : « Par 14/15cm » = circonférence, « N pieds » = même pot, lot seulement si « lot de » ; JDP : option grisée = Rupture.
 - Claude n'intervient que si un adaptateur casse (tâche en échec dans l'onglet Actions de GitHub).
 - Résultat de chaque relevé (01/12/2026, demande d'Ugo) : la fiche `releves/<ID>.json` porte `resultat` (Complet, Partiel :
   des plantes en erreur, Échec : site bloqué) et `erreurs` (« HTTP 500 : P109, P110 ; ReadTimeout : P118 ») ; le bouton
