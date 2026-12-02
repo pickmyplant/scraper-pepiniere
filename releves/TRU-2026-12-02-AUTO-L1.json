@@ -1,0 +1,13 @@
+{
+ "releve": "TRU-2026-12-02-AUTO-L1",
+ "pepiniere": "Truffaut",
+ "date": "02/12/2026",
+ "par": "Automatique",
+ "plantes": [],
+ "nb_lignes": 0,
+ "fichier": "releves/TRU-2026-12-02-AUTO-L1.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "Lot arrêté : le site bloque l'accès.",
+ "resultat": "Échec",
+ "erreurs": "HTTP 405 sur https://www.truffaut.com/robots.txt ; lot arrêté, 100 plante(s) non relevée(s) (P001 à P100)"
+}
