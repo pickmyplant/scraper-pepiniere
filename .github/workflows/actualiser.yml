@@ -1,10 +1,12 @@
 # Actualisation automatique des prix et des stocks, sans Claude.
 # Le 1er et le 15 de chaque mois : un relevé complet par pépinière (en parallèle, une requête à la fois par site),
 # découpé en lots de 100 plantes (un relevé par lot : un bug ne fait perdre que son lot, à relancer à la main).
-#  - la plupart des sites sont relevés par les serveurs de GitHub ;
-#  - les sites qui refusent GitHub (liste MAC ci-dessous) le sont par l'ordinateur de l'utilisatrice (« runner » installé) ;
-#  - les sites trop longs sont découpés en parties (liste PARTIES) pour rester sous la limite de 6 heures.
-# Chaque groupe publie ses relevés sur la branche commune ; la Sheet les importe seule (menu Relevés >
+#  - Les sites sont relevés par les serveurs de GitHub, en étapes successives de moins de 6 heures
+#    (.github/workflows/etape.yml) : un site long continue à l'étape suivante là où il s'était arrêté.
+#  - Les sites trop longs peuvent aussi être découpés en parties parallèles (liste PARTIES).
+#  - Les sites qui refusent GitHub (liste MAC) ne sont pas relevés ici : workflow « Actualiser les offres (Mac) »
+#    (actualiser_mac.yml), lancé à la main dans la journée, Mac allumé.
+# Chaque étape publie ses relevés sur la branche commune ; la Sheet les importe seule (menu Relevés >
 # Activer l'import automatique). Secret nécessaire : BDD_EXPORT_URL (lien CSV de l'onglet Export).
 # Ce fichier doit se trouver sur la branche par défaut. Il ne se déclenche que par l'horaire ou à la main,
 # jamais par une proposition extérieure (important : le dépôt est public et un ordinateur personnel y est relié).
@@ -15,10 +17,11 @@ on:
   workflow_dispatch:
     inputs:
       pepinieres:
-        description: 'Pépinières à relever, séparées par des espaces (vide = toutes)'
+        description: 'Pépinières à relever, séparées par des espaces (vide = toutes sauf celles du Mac)'
         default: ''
 permissions:
   contents: write
+  actions: read
 env:
   BRANCHE: claude/vibrant-keller-jibr76
 jobs:
@@ -26,8 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       github: ${{ steps.l.outputs.github }}
-      mac: ${{ steps.l.outputs.mac }}
-      suite: ${{ steps.l.outputs.suite }}
+      date: ${{ steps.l.outputs.date }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,188 +38,44 @@ jobs:
         env:
           CHOIX: ${{ github.event.inputs.pepinieres }}
         run: |
+          echo "date=$(date +%F)" >> "$GITHUB_OUTPUT"
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import glob, json, os
-          PARTIES = {"truffaut": 3, "botanic": 2, "promessedefleurs": 3, "heijnen": 2, "jardindupicvert": 2}
-          MAC = {"verdiagarden"}
-          SUITE = {"jardindupicvert"}   # parties relevées l'une après l'autre (site qui sature : jamais 2 requêtes à la fois)
+          PARTIES = {"botanic": 2, "promessedefleurs": 3, "heijnen": 2}
+          MAC = {"verdiagarden", "truffaut", "croux"}   # relevés par actualiser_mac.yml
           noms = os.environ.get("CHOIX", "").split() or sorted(
-              os.path.basename(f)[:-3] for f in glob.glob("adapters/*.py") if not os.path.basename(f).startswith("__"))
-          gh, mac, suite = [], [], []
-          for n in noms:
-              total = PARTIES.get(n, 1)
-              for p in range(1, total + 1):
-                  liste = mac if n in MAC else (suite if n in SUITE and p > 1 else gh)
-                  liste.append({"pepiniere": n, "partie": p, "total": total})
+              os.path.basename(f)[:-3] for f in glob.glob("adapters/*.py")
+              if not os.path.basename(f).startswith("__") and os.path.basename(f)[:-3] not in MAC)
+          gh = [{"pepiniere": n, "partie": p, "total": PARTIES.get(n, 1)}
+                for n in noms for p in range(1, PARTIES.get(n, 1) + 1)]
           print("github=" + json.dumps(gh))
-          print("mac=" + json.dumps(mac))
-          print("suite=" + json.dumps(suite))
           PY
-  releve:
+  etape1:
     needs: lister
-    if: needs.lister.outputs.github != '[]'
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJson(needs.lister.outputs.github) }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.BRANCHE }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install requests
-      - env:
-          BDD_EXPORT_URL: ${{ secrets.BDD_EXPORT_URL }}
-        run: outils/actualiser.sh "${{ matrix.pepiniere }}" "${{ matrix.partie }}" "${{ matrix.total }}"
-      - uses: actions/upload-artifact@v4
-        if: always()   # lots réussis envoyés même si un lot suivant échoue ou si le job est coupé
-        with:
-          name: releve-${{ matrix.pepiniere }}-${{ matrix.partie }}
-          path: releves/auto_ok/*
-          if-no-files-found: warn
-  releve_suite:   # 2e partie des sites de SUITE, après la 1re (needs releve)
-    needs: [lister, releve]
-    if: always() && needs.lister.result == 'success' && needs.lister.outputs.suite != '[]'
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJson(needs.lister.outputs.suite) }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.BRANCHE }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install requests
-      - env:
-          BDD_EXPORT_URL: ${{ secrets.BDD_EXPORT_URL }}
-        run: outils/actualiser.sh "${{ matrix.pepiniere }}" "${{ matrix.partie }}" "${{ matrix.total }}"
-      - uses: actions/upload-artifact@v4
-        if: always()   # lots réussis envoyés même si un lot suivant échoue ou si le job est coupé
-        with:
-          name: releve-${{ matrix.pepiniere }}-${{ matrix.partie }}
-          path: releves/auto_ok/*
-          if-no-files-found: warn
-  releve_mac:
-    needs: lister
-    if: needs.lister.outputs.mac != '[]'
-    runs-on: [self-hosted, macOS]
-    timeout-minutes: 900
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        include: ${{ fromJson(needs.lister.outputs.mac) }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.BRANCHE }}
-      - env:
-          BDD_EXPORT_URL: ${{ secrets.BDD_EXPORT_URL }}
-        run: |
-          python3 -m venv .venv-releve && . .venv-releve/bin/activate && pip install -q requests
-          rm -rf releves/auto_ok
-          caffeinate -i outils/actualiser.sh "${{ matrix.pepiniere }}" "${{ matrix.partie }}" "${{ matrix.total }}"
-      - uses: actions/upload-artifact@v4
-        if: always()   # lots réussis envoyés même si un lot suivant échoue ou si le job est coupé
-        with:
-          name: releve-${{ matrix.pepiniere }}-${{ matrix.partie }}
-          path: releves/auto_ok/*
-          if-no-files-found: warn
-  publier:
-    needs: [lister, releve]
-    if: always() && needs.lister.result == 'success' && needs.lister.outputs.github != '[]'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.BRANCHE }}
-      - uses: actions/download-artifact@v4
-        with:
-          path: nouveaux
-          pattern: releve-*
-          merge-multiple: true
-      - run: |
-          ls nouveaux/*.json >/dev/null 2>&1 || { echo "Aucun relevé réussi."; exit 0; }
-          git config user.name "Relevé automatique"
-          git config user.email "actions@users.noreply.github.com"
-          for essai in 1 2 3; do
-            git fetch -q origin "$BRANCHE" && git reset -q --hard "origin/$BRANCHE"
-            cp nouveaux/* releves/
-            # La liste garde les 600 derniers relevés (lots de 100 plantes) : la Sheet n'importe que ceux absents de son registre.
-            { cat releves/a_importer.txt 2>/dev/null; ls nouveaux/*.json | xargs -n1 basename -s .json; } | awk '!vu[$0]++' | tail -600 > liste.tmp
-            mv liste.tmp releves/a_importer.txt
-            git add releves
-            if git diff --cached --quiet; then echo "Rien de nouveau à publier."; break; fi
-            git commit -q -m "Relevé automatique du $(date +%F) : $(ls nouveaux/*.json | wc -l | tr -d ' ') relevé(s)"
-            git push -q origin "HEAD:$BRANCHE" && break
-            sleep 20
-          done
-          { echo "### Relevés publiés"; ls nouveaux/*.json | xargs -n1 basename -s .json | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
-  publier_suite:
-    needs: [lister, releve_suite]
-    if: always() && needs.lister.result == 'success' && needs.lister.outputs.suite != '[]'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.BRANCHE }}
-      - uses: actions/download-artifact@v4
-        with:
-          path: nouveaux
-          pattern: releve-*
-          merge-multiple: true
-      - run: |
-          ls nouveaux/*.json >/dev/null 2>&1 || { echo "Aucun relevé réussi."; exit 0; }
-          git config user.name "Relevé automatique"
-          git config user.email "actions@users.noreply.github.com"
-          for essai in 1 2 3; do
-            git fetch -q origin "$BRANCHE" && git reset -q --hard "origin/$BRANCHE"
-            cp nouveaux/* releves/
-            # La liste garde les 600 derniers relevés (lots de 100 plantes) : la Sheet n'importe que ceux absents de son registre.
-            { cat releves/a_importer.txt 2>/dev/null; ls nouveaux/*.json | xargs -n1 basename -s .json; } | awk '!vu[$0]++' | tail -600 > liste.tmp
-            mv liste.tmp releves/a_importer.txt
-            git add releves
-            if git diff --cached --quiet; then echo "Rien de nouveau à publier."; break; fi
-            git commit -q -m "Relevé automatique du $(date +%F) : $(ls nouveaux/*.json | wc -l | tr -d ' ') relevé(s)"
-            git push -q origin "HEAD:$BRANCHE" && break
-            sleep 20
-          done
-          { echo "### Relevés publiés"; ls nouveaux/*.json | xargs -n1 basename -s .json | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
-  publier_mac:
-    needs: [lister, releve_mac]
-    if: always() && needs.lister.result == 'success' && needs.lister.outputs.mac != '[]'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.BRANCHE }}
-      - uses: actions/download-artifact@v4
-        with:
-          path: nouveaux
-          pattern: releve-*
-          merge-multiple: true
-      - run: |
-          ls nouveaux/*.json >/dev/null 2>&1 || { echo "Aucun relevé réussi."; exit 0; }
-          git config user.name "Relevé automatique"
-          git config user.email "actions@users.noreply.github.com"
-          for essai in 1 2 3; do
-            git fetch -q origin "$BRANCHE" && git reset -q --hard "origin/$BRANCHE"
-            cp nouveaux/* releves/
-            # La liste garde les 600 derniers relevés (lots de 100 plantes) : la Sheet n'importe que ceux absents de son registre.
-            { cat releves/a_importer.txt 2>/dev/null; ls nouveaux/*.json | xargs -n1 basename -s .json; } | awk '!vu[$0]++' | tail -600 > liste.tmp
-            mv liste.tmp releves/a_importer.txt
-            git add releves
-            if git diff --cached --quiet; then echo "Rien de nouveau à publier."; break; fi
-            git commit -q -m "Relevé automatique du $(date +%F) : $(ls nouveaux/*.json | wc -l | tr -d ' ') relevé(s)"
-            git push -q origin "HEAD:$BRANCHE" && break
-            sleep 20
-          done
-          { echo "### Relevés publiés"; ls nouveaux/*.json | xargs -n1 basename -s .json | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
+    uses: ./.github/workflows/etape.yml
+    with: {etape: 1, date: '${{ needs.lister.outputs.date }}', matrice: '${{ needs.lister.outputs.github }}'}
+    secrets: inherit
+  etape2:
+    needs: [lister, etape1]
+    if: always() && needs.lister.result == 'success'
+    uses: ./.github/workflows/etape.yml
+    with: {etape: 2, date: '${{ needs.lister.outputs.date }}'}
+    secrets: inherit
+  etape3:
+    needs: [lister, etape2]
+    if: always() && needs.lister.result == 'success'
+    uses: ./.github/workflows/etape.yml
+    with: {etape: 3, date: '${{ needs.lister.outputs.date }}'}
+    secrets: inherit
+  etape4:
+    needs: [lister, etape3]
+    if: always() && needs.lister.result == 'success'
+    uses: ./.github/workflows/etape.yml
+    with: {etape: 4, date: '${{ needs.lister.outputs.date }}'}
+    secrets: inherit
+  etape5:
+    needs: [lister, etape4]
+    if: always() && needs.lister.result == 'success'
+    uses: ./.github/workflows/etape.yml
+    with: {etape: 5, date: '${{ needs.lister.outputs.date }}'}
+    secrets: inherit

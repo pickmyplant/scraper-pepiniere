@@ -10,13 +10,17 @@
 # (releves/auto_ok/<ID>.json et un TSV vide) : la Sheet les note dans l'onglet Relevés (colonnes Résultat et Erreurs),
 # sans rien remplacer dans Offres, et la page /admin/comparateur/ du site montre que le relevé est incomplet.
 # Les lots ratés sont listés à la fin (relance à la main : outils/lot.sh <ID> data/plantes_<lot>.csv).
+# Reprise (02/12/2026) : un lot déjà présent dans releves/auto_ok (téléchargé d'une étape précédente) est sauté.
+# Temps limité : avec TEMPS_MAX_S (secondes), aucun lot n'est lancé s'il risque de dépasser (durée du plus long lot
+# déjà fait + 20 %) ; les lots restants sont notés dans releves/reste/<pep>-<partie> et l'étape suivante du workflow
+# les reprend (sortie 0 : ce n'est pas une erreur). Sans TEMPS_MAX_S : pas de limite (ordinateur de l'utilisatrice).
 # Ne fait ni commit ni push (.github/workflows/actualiser.yml s'en charge). Code 0 : tous les lots réussis.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 PEP="${1:?pépinière manquante}"; PARTIE="${2:-1}"; TOTAL="${3:-1}"
 TAILLE_LOT="${TAILLE_LOT:-100}"   # modifiable pour un essai
 PREFIXE="$(grep -m1 '^PREFIXE' "adapters/$PEP.py" | cut -d'"' -f2)"
-DATE="$(date +%F)"
+DATE="${DATE_RELEVE:-$(date +%F)}"   # date du début du run (étapes suivantes le lendemain : mêmes identifiants)
 mkdir -p releves/auto_ok
 python outils/extraire_lot.py P001 P999999 > /dev/null || exit 1   # bilan non affiché (liste des numéros libres très longue)
 
@@ -34,7 +38,8 @@ for n, i in enumerate(range(0, len(corps), taille), start=1):
 PY
 )" || exit 1
 
-OK=(); RATES=(); BLOQUE=""
+OK=(); RATES=(); BLOQUE=""; RESTE=(); DEBUT=$SECONDS; PLUS_LONG=0
+TEMPS_MAX_S="${TEMPS_MAX_S:-0}"
 # Relevé « Échec » d'un lot non lancé (site bloqué plus tôt) : fiche sans offre, pour l'onglet Relevés
 echec_non_lance() {
   python - "$1" "$2" "$3" "$PEP" <<'PY'
@@ -58,14 +63,21 @@ PY
 while read -r N PREMIER DERNIER; do
   [ -n "$N" ] || continue
   ID="$PREFIXE-$DATE-AUTO-L$N"; CSV="data/auto_${PEP}_L$N.csv"
+  if [ -f "releves/auto_ok/$ID.json" ]; then echo "=== Lot $N déjà fait ($ID)"; continue; fi
+  if [ "$TEMPS_MAX_S" -gt 0 ] && [ -z "$BLOQUE" ] && { [ "${#RESTE[@]}" -gt 0 ] || \
+       [ $(( SECONDS - DEBUT + PLUS_LONG * 12 / 10 )) -gt "$TEMPS_MAX_S" ]; }; then
+    RESTE+=("$N"); continue
+  fi
   if [ -n "$BLOQUE" ]; then
     RATES+=("$ID ($PREMIER-$DERNIER) : non lancé, site bloqué")
     echec_non_lance "$ID" "$PREMIER" "$DERNIER"
     continue
   fi
   echo "=== Lot $N : $PREMIER à $DERNIER ($ID)"
+  T0=$SECONDS
   python run.py --pepiniere "$PEP" --plantes "$CSV" --releve "$ID" --par "Automatique" --silencieux
   CODE=$?
+  [ $(( SECONDS - T0 )) -gt "$PLUS_LONG" ] && PLUS_LONG=$(( SECONDS - T0 ))
   if [ "$CODE" -eq 0 ] && python outils/corriger_offres.py --releve "releves/$ID.tsv" --actif; then
     python outils/resume.py "releves/$ID.tsv"
     mv "releves/$ID.tsv" "releves/$ID.json" releves/auto_ok/
@@ -86,6 +98,10 @@ done <<< "$LOTS"
 rm -f data/auto_"${PEP}"_L*.csv
 
 BILAN="$PEP : ${#OK[@]} lot(s) réussi(s), ${#RATES[@]} raté(s)"
+if [ "${#RESTE[@]}" -gt 0 ]; then
+  mkdir -p releves/reste && echo "${RESTE[*]}" > "releves/reste/$PEP-$PARTIE"
+  BILAN="$BILAN, ${#RESTE[@]} reporté(s) à l'étape suivante (temps) : lots ${RESTE[*]}"
+fi
 echo "$BILAN"
 for r in "${RATES[@]+"${RATES[@]}"}"; do echo "  raté : $r"; done
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then

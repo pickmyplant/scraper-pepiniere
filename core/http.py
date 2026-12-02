@@ -80,9 +80,12 @@ class ClientPoli:
         try:
             texte = self._get(self.base + "/robots.txt", verifier_robots=False).text
         except requests.HTTPError as e:
-            # Pas de robots.txt (404) : tout est permis
-            if e.response is None or e.response.status_code != 404:
+            # Pas de robots.txt (404) : tout est permis. Autre refus (405 de Truffaut sur les serveurs, 401, 410…) :
+            # robots.txt illisible, donc site traité comme bloqué (arrêt propre, relevé « Échec ») et non plantage.
+            if e.response is None:
                 raise
+            if e.response.status_code != 404:
+                raise Bloque(f"HTTP {e.response.status_code} sur {self.base}/robots.txt")
             texte = ""
         self.robots = Robots(texte)
         if self.robots.crawl_delay > self.delai_min:
@@ -116,7 +119,7 @@ class ClientPoli:
             self._derniere = time.time()
             self.nb_requetes += 1
             log.info("GET %s -> %s (%.1f s, %d o)", url, r.status_code, time.time() - t0, len(r.content))
-            if r.status_code in (403, 429, 503):
+            if r.status_code in (403, 405, 429, 503):   # 405 sur un GET : refus anti-robot (Truffaut)
                 raise Bloque(f"HTTP {r.status_code} sur {url}")
             if r.status_code >= 500 and essai == 1:
                 time.sleep(config.PAUSE_AVANT_NOUVEL_ESSAI_S)

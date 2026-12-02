@@ -68,8 +68,13 @@ lancer `outils/publier.sh` après le commit. Ainsi chaque nouvelle conversation 
   par lots de 100 plantes, un relevé par lot `<PREFIXE>-<date>-AUTO-L<n>`, variétés nettoyées), puis un commit sur la branche commune
   et la liste `releves/a_importer.txt`. Lot raté (listé dans le résumé de la tâche GitHub) : le relancer avec `outils/lot.sh` et le même identifiant (ajouté seul à `releves/a_importer.txt`, donc importé automatiquement).
   Garde-fous : 100 formats par produit, 1000 fiches par plante (`config.py`).
-- Sites relevés par l'ordinateur de l'utilisatrice (liste MAC du fichier) : ceux qui refusent les serveurs de GitHub. Sites découpés
-  en parties (liste PARTIES) : ceux qui dépassent 6 heures ; parties relevées l'une après l'autre pour les sites qui saturent (liste SUITE : Jardin du Pic Vert). Dépôt public : minutes GitHub illimitées.
+- Étapes (02/12/2026) : chaque site est relevé en étapes successives de 5 h 30 au plus (`.github/workflows/etape.yml`,
+  5 étapes) : quand le temps manque, `actualiser.sh` ne lance plus de lot (`TEMPS_MAX_S`) et l'étape suivante reprend les lots
+  restants (mêmes identifiants, date du début du run). Parties parallèles (liste PARTIES) : botanic, promessedefleurs, heijnen.
+- Sites qui refusent les serveurs de GitHub (liste MAC : verdiagarden, truffaut, croux) : hors du run automatique, relevés par le Mac
+  de l'utilisatrice avec le workflow « Actualiser les offres (Mac) » (`actualiser_mac.yml`), lancé à la main dans la journée,
+  un site après l'autre, chacun publié dès qu'il est fini. Robots.txt refusé (405 de Truffaut…) = site bloqué, relevé « Échec ».
+- Les fichiers de workflow doivent être sur `main` pour être pris en compte (les y recopier après changement).
 - La Sheet importe seule les relevés de cette liste (menu Relevés > Activer l'import automatique).
 - `outils/lot.sh` nettoie aussi les variétés de chaque relevé manuel (`corriger_offres.py --releve`).
 - Lots (colonne Q « Lot » d'Offres, 19/11/2026) : l'adaptateur note seulement « lot de N » dans Notes avec le prix du lot ;
