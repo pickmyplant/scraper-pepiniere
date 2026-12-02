@@ -33,7 +33,9 @@ jobs:
           CHOIX: ${{ github.event.inputs.pepinieres }}
           REPRENDRE: ${{ github.event.inputs.reprendre }}
         run: |
-          python3 -m venv .venv-releve && . .venv-releve/bin/activate && pip install -q requests
+          python3 -m venv .venv-releve && . .venv-releve/bin/activate && pip install -q --disable-pip-version-check requests
+          set +e   # erreurs gérées une à une (avec -e, une commande sans importance arrêtait tout sans message)
+          mkdir -p logs
           prefixe() { grep -m1 '^PREFIXE' "adapters/$1.py" | cut -d'"' -f2; }
           # Date du relevé : aujourd'hui, ou celle du dernier relevé Mac publié (moins de 10 jours) pour une reprise
           DATE_RELEVE="$(date +%F)"
@@ -48,8 +50,10 @@ jobs:
           fi
           export DATE_RELEVE
           # Copie de travail séparée pour publier chaque lot sans toucher aux fichiers du relevé en cours
-          git worktree remove --force .publication 2>/dev/null; git worktree prune
-          git fetch -q origin "$BRANCHE" && git worktree add -q --detach .publication "origin/$BRANCHE"
+          [ -d .publication ] && git worktree remove --force .publication
+          rm -rf .publication; git worktree prune
+          git fetch -q origin "$BRANCHE" && git worktree add -q --detach .publication "origin/$BRANCHE" \
+            || { echo "ERREUR : copie de travail de publication impossible"; exit 1; }
           export PUBLIER_CHAQUE_LOT="$PWD/.publication"
           ECHECS=0
           for PEP in $CHOIX; do
@@ -60,9 +64,16 @@ jobs:
               done
               echo "$PEP : $(ls releves/auto_ok/*.json 2>/dev/null | wc -l | tr -d ' ') lot(s) déjà faits"
             fi
-            caffeinate -i outils/actualiser.sh "$PEP" 1 1 || ECHECS=$((ECHECS + 1))
+            caffeinate -i outils/actualiser.sh "$PEP" 1 1 2>&1 | tee "logs/mac_$PEP.txt"
+            CODE=${PIPESTATUS[0]}; [ "$CODE" -ne 0 ] && { ECHECS=$((ECHECS + 1)); echo "::warning::$PEP : code $CODE (voir l'artefact journaux-mac)"; }
             rm -rf /tmp/releve_mac && mkdir -p /tmp/releve_mac && cp releves/auto_ok/* /tmp/releve_mac/ 2>/dev/null
             ( cd .publication && ../outils/publier_releves.sh /tmp/releve_mac )   # fiches « Échec » et lots non encore publiés
           done
           git worktree remove --force .publication
           [ "$ECHECS" -eq 0 ]
+      - uses: actions/upload-artifact@v4   # journaux du Mac (ceux de GitHub sont parfois illisibles pour un runner perso)
+        if: always()
+        with:
+          name: journaux-mac
+          path: logs/
+          if-no-files-found: ignore
