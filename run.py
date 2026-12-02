@@ -11,6 +11,7 @@ import subprocess
 import sys
 
 import config
+from core import baisses
 from core.bdd import lire_plantes
 from core.export import ecrire_tsv
 from core.http import Bloque
@@ -66,11 +67,24 @@ def main():
     module = __import__(ADAPTATEURS[args.pepiniere], fromlist=["Adaptateur"])
     aujourdhui = dt.date.today().strftime("%d/%m/%Y")
     offres, anomalies, en_erreur = [], [], []
+    # Garde-fou (01/12/2026) : baisse de plus de moitié depuis le relevé précédent -> page relue avant d'écrire
+    anciens = baisses.precedents(getattr(module, "PREFIXE", ""), args.releve, ids={p.id for p in plantes})
+    relecteur, nb_baisses = [], 0
+
+    def relire(plante):
+        if not relecteur:  # second adaptateur, sans les pages gardées en mémoire par le premier
+            relecteur.append(module.Adaptateur())
+        if isinstance(getattr(relecteur[0], "pages", None), dict):
+            relecteur[0].pages.clear()
+        return relecteur[0].releve(plante, aujourdhui)[0]
+
     try:
         ad = module.Adaptateur()
         for p in plantes:
             try:
                 o, a = ad.releve(p, aujourdhui)
+                o, n = baisses.verifier(o, anciens, lambda: relire(p))
+                nb_baisses += n
             except Bloque:
                 raise
             except Exception as e:
@@ -102,6 +116,10 @@ def main():
             f.write("\t".join(a) + "\n")
     log.info("%d ligne(s) écrite(s) dans %s ; %d anomalie(s) ; %d requête(s) ; journal : %s",
              len(offres), args.sortie, len(anomalies), ad.http.nb_requetes, fichier_log)
+    if nb_baisses:
+        log.warning("%d offre(s) en baisse de plus de moitié : pages relues (voir Notes)", nb_baisses)
+        args.remarques = (args.remarques + " " if args.remarques else "") + \
+            f"{nb_baisses} offre(s) en baisse de plus de moitié, pages relues (voir Notes)."
     ids_erreur = [pid for pid, _ in en_erreur]
     if en_erreur:
         log.warning("Plantes en erreur, non relevées (anciennes lignes gardées) : %s", ", ".join(ids_erreur))

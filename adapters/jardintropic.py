@@ -16,7 +16,7 @@ from urllib.parse import quote
 
 import config
 from core import matching as M
-from core.formatting import (Offre, contenant, forme, hauteur, lot, prix_fr, repartis,
+from core.formatting import (Offre, contenant, forme, hauteur, prix_fr, repartis,
                              taille_contenant)
 from core.http import ClientPoli, InterditParRobots
 
@@ -58,6 +58,16 @@ def _nettoie_latin(t):
     t = re.sub(r"\s+(?:à|aux?|avec|pour)\s.*$", "", t)
     return re.sub(r"\s+", " ", t).strip()
 
+
+
+def lot_jardintropic(fmt, nom, url):
+    """Vrai lot chez Jardin Tropic : « lot de N » dans le nom de l'option, le nom du produit ou l'adresse
+    (« lot-de-3-plantes »). « Par 14/15cm » (circonférence) et « 2 pieds » (même pot) ne sont pas des lots."""
+    for t in (fmt, nom, url.replace("-", " ")):
+        m = re.search(r"\blots?\s+de\s+(\d+)\b", t or "", re.I)
+        if m and int(m.group(1)) > 1:
+            return int(m.group(1))
+    return None
 
 class Adaptateur:
     def __init__(self):
@@ -245,10 +255,16 @@ class Adaptateur:
             if tronc:
                 notes.append(f"Circonférence du tronc {tronc.group(1).strip()} cm")
                 fmt = fmt.replace(tronc.group(0), "")
-            per = re.search(r"\bPer\.?\s*0*(\d+)\s*/\s*0*(\d+)\s*cm\.?", fmt)  # « Per. 025/030 cm » : tour du tronc
+            # « Per. 025/030 cm » ou « Par 14/15cm » : tour du tronc, jamais un lot (relevé du 23/11/2026 :
+            # « Par 14/15cm » lu comme un lot de 14, hibiscus de 2,5 m à 17,79 € au lieu de 249,05 €)
+            per = re.search(r"\bP[ae]r\.?\s*0*(\d+)\s*/\s*0*(\d+)\s*cm\.?", fmt, re.I)
             if per:
                 notes.append(f"Circonférence du tronc {per.group(1)}/{per.group(2)} cm")
                 fmt = fmt.replace(per.group(0), "")
+            # « 2 pieds », « plusieurs pieds » : plusieurs pieds dans le même pot, une seule plante achetée
+            pieds = re.search(r"\b(\d+|plusieurs)\s*pieds\b", f"{fmt} {nom}", re.I)
+            if pieds:
+                notes.append(f"{pieds.group(1).capitalize()} pieds dans le même pot")
             df = _format(fmt)
             cont = contenant(df)
             h, f = hauteur(df), forme(df)
@@ -256,7 +272,7 @@ class Adaptateur:
                 notes.append(f"Forme : {f}")
             if couleurs:
                 notes.append("Couleur : " + ", ".join(couleurs))
-            n_lot = lot(fmt) or lot(nom)
+            n_lot = lot_jardintropic(fmt, nom, url)
             if n_lot:
                 notes.append(f"lot de {n_lot}")
             prix = x.get("price_amount")

@@ -54,6 +54,26 @@ def _sans_zeros(txt):
     return re.sub(r"\b0+(\d)", r"\1", txt or "")
 
 
+
+def option_grisee(page, d):
+    """Option affichée mais non commandable (PrestaShop : « disabled_combinations » dans la page).
+    Le prix du JSON data-product est alors le prix de base de la page, pas celui de cette taille
+    (26/11/2026, Érable de Montpellier P500 : 250,85 € lu au lieu de 936,16 €) : Disponibilité « Rupture »."""
+    m = re.search(r"disabled_combinations\s*=\s*(\{.*?\})\s*;", page, re.S)
+    try:
+        grisees = json.loads(m.group(1)) if m else {}
+    except ValueError:
+        grisees = {}
+    if not grisees:
+        return False
+    choisis = {str(a.get("id_attribute")) for a in (d.get("attributes") or {}).values()}
+    for c in grisees.values():
+        ids = {str(v) for v in (c.get("idsAttribute") or {}).values()}
+        if ids and ids <= choisis:
+            return True
+    # aucune déclinaison commandable retenue par la page
+    return bool(choisis) and str(d.get("id_product_attribute") or "0") == "0"
+
 class Adaptateur:
     def __init__(self):
         dmin, dmax = config.DELAIS_PAR_SITE.get("lejardindepascal", (None, None))
@@ -133,9 +153,10 @@ class Adaptateur:
                 d = json.loads(html.unescape(d.group(1))) if d else {}
                 if d.get("price_amount"):
                     attr = " ".join(a.get("name", "") for a in (d.get("attributes") or {}).values())
-                    lignes.append({"titre": attr, "prix": d.get("price_amount"),
+                    grisee = option_grisee(t, d)
+                    lignes.append({"titre": attr, "prix": None if grisee else d.get("price_amount"),
                                    "barre": d.get("price_without_reduction") if d.get("has_discount") else None,
-                                   "dispo": d.get("availability") != "unavailable"})
+                                   "dispo": d.get("availability") != "unavailable" and not grisee})
             self.pages[url] = {"nom": nom, "latin": latin, "lignes": lignes}
         return self.pages[url]
 
