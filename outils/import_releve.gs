@@ -262,14 +262,16 @@ function importerUn_(id, brancheForcee, ui) {
 
     plages_(anciennes).forEach(function (p) { offres.deleteRows(p[0], p[1]); });
 
-    // 3. Ajout en un seul bloc
+    // 3. Ajout en un seul bloc (rien à ajouter pour un relevé « Échec » : site bloqué, aucune offre)
     var debut = derniereLigne_(offres) + 1;
+    if (lignes.length) {
     if (debut + lignes.length - 1 > offres.getMaxRows()) {
       offres.insertRowsAfter(offres.getMaxRows(), debut + lignes.length - 1 - offres.getMaxRows());
     }
     // Toutes les colonnes, frais de port (J) compris.
     offres.getRange(debut, 1, lignes.length, COLONNES.length).setValues(lignes);
     offres.getRange(debut, COL_DATE + 1, lignes.length, 1).setNumberFormat('dd/MM/yyyy');
+    }
     var fin = debut + lignes.length - 1;
 
     // 4. Registre
@@ -279,13 +281,18 @@ function importerUn_(id, brancheForcee, ui) {
         ' ancienne(s) ligne(s) ' + fiche.pepiniere + ' supprimée(s).';
     }
     var d = fiche.date.split('/');
+    // Colonnes J « Résultat » (Complet, Partiel, Échec) et K « Erreurs » (01/12/2026), lues par la page
+    // /admin/comparateur/ du site. Fiche d'avant cette date : Partiel si des plantes étaient en erreur, sinon vide.
+    var resultat = fiche.resultat || (/Non relevées \(erreur/.test(fiche.remarques || '') ? 'Partiel' : '');
     registre.appendRow([id, fiche.pepiniere, new Date(Number(d[2]), Number(d[1]) - 1, Number(d[0]), 12),
-      fiche.par, fiche.plantes.join(', '), debut + '-' + fin, lignes.length,
-      fiche.fichier + ' (branche ' + branche + ')', remarques]);
+      fiche.par, fiche.plantes.join(', '), lignes.length ? debut + '-' + fin : '—', lignes.length,
+      fiche.fichier + ' (branche ' + branche + ')', remarques, resultat, fiche.erreurs || '']);
     registre.getRange(registre.getLastRow(), 3).setNumberFormat('dd/MM/yyyy');
 
     var reservation;
-    try {
+    if (!lignes.length) {
+      reservation = '\nRelevé « ' + (resultat || 'Échec') + ' » sans offre : rien de remplacé, Réservations non modifiées.';
+    } else try {
       marquerTermine_(id, fiche, debut, fin);
       reservation = '\nRéservations : ligne « Terminé » ajoutée.';
     } catch (e2) {

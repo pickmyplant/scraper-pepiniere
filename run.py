@@ -77,14 +77,22 @@ def main():
                 # Erreur propre à une plante (page en erreur 500, fiche inattendue...) : le lot continue ;
                 # la plante est retirée du relevé, ses anciennes lignes restent donc dans Offres.
                 log.warning("ERREUR sur %s (%s) : %r ; plante non relevée", p.id, p.nom_latin, e)
-                en_erreur.append(p.id)
+                en_erreur.append((p.id, nature_erreur(e)))
                 anomalies.append((p.id, "", f"Plante non relevée : {e.__class__.__name__} {e}"[:300]))
                 continue
             offres += o
             anomalies += [(p.id, url, raison) for url, raison in a]
     except Bloque as e:
         log.error("ARRÊT : le site bloque l'accès (%s). Aucun contournement tenté.", e)
-        ecrire_tsv(args.sortie, offres)
+        ecrire_tsv(args.sortie, [] if args.releve else offres)
+        if args.releve:
+            # Trace de l'échec pour l'onglet Relevés (01/12/2026) : fiche sans aucune offre (rien n'est remplacé dans
+            # Offres), Résultat « Échec ». Le relevé manuel (outils/lot.sh) ne la commite pas ; le relevé automatique
+            # (outils/actualiser.sh) la transmet à la Sheet avec les lots réussis.
+            args.remarques = (args.remarques + " " if args.remarques else "") + "Lot arrêté : le site bloque l'accès."
+            ecrire_fiche_releve(args, module, [], [], resultat="Échec",
+                                erreurs=f"{e} ; lot arrêté, {len(plantes)} plante(s) non relevée(s)"
+                                        + (f" ({plantes[0].id} à {plantes[-1].id})" if plantes else ""))
         sys.exit(2)
 
     ecrire_tsv(args.sortie, offres)
@@ -94,16 +102,37 @@ def main():
             f.write("\t".join(a) + "\n")
     log.info("%d ligne(s) écrite(s) dans %s ; %d anomalie(s) ; %d requête(s) ; journal : %s",
              len(offres), args.sortie, len(anomalies), ad.http.nb_requetes, fichier_log)
+    ids_erreur = [pid for pid, _ in en_erreur]
     if en_erreur:
-        log.warning("Plantes en erreur, non relevées (anciennes lignes gardées) : %s", ", ".join(en_erreur))
-        plantes = [p for p in plantes if p.id not in en_erreur]
+        log.warning("Plantes en erreur, non relevées (anciennes lignes gardées) : %s", ", ".join(ids_erreur))
+        plantes = [p for p in plantes if p.id not in ids_erreur]
         args.remarques = (args.remarques + " " if args.remarques else "") + \
-            "Non relevées (erreur, à relancer) : " + ", ".join(en_erreur) + "."
+            "Non relevées (erreur, à relancer) : " + ", ".join(ids_erreur) + "."
     if args.releve:
-        ecrire_fiche_releve(args, module, plantes, offres)
+        ecrire_fiche_releve(args, module, plantes, offres, resultat="Partiel" if en_erreur else "Complet",
+                            erreurs=erreurs_texte(en_erreur))
 
 
-def ecrire_fiche_releve(args, module, plantes, offres):
+def nature_erreur(e):
+    """Code court d'une erreur de plante : « HTTP 500 » si la page a répondu en erreur, sinon le type d'erreur."""
+    reponse = getattr(e, "response", None)
+    if getattr(reponse, "status_code", None):
+        return f"HTTP {reponse.status_code}"
+    import re
+    m = re.search(r"\b(4\d\d|5\d\d) (?:Client|Server) Error", str(e))
+    return f"HTTP {m.group(1)}" if m else e.__class__.__name__
+
+
+def erreurs_texte(en_erreur):
+    """[(P109, "HTTP 500"), (P110, "HTTP 500"), (P118, "ReadTimeout")] -> « HTTP 500 : P109, P110 ; ReadTimeout : P118 »
+    (colonne Erreurs de l'onglet Relevés)."""
+    par_code = {}
+    for pid, code in en_erreur:
+        par_code.setdefault(code, []).append(pid)
+    return " ; ".join(f"{code} : {', '.join(ids)}" for code, ids in par_code.items())
+
+
+def ecrire_fiche_releve(args, module, plantes, offres, resultat="", erreurs=""):
     """Fiche lue par le bouton d'import de la Sheet (Apps Script)."""
     try:
         branche = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True,
@@ -120,6 +149,10 @@ def ecrire_fiche_releve(args, module, plantes, offres):
         "fichier": args.sortie.replace(os.sep, "/"),
         "branche": branche,
         "remarques": args.remarques,
+        # Onglet Relevés, colonnes Résultat et Erreurs (01/12/2026, page /admin/comparateur/ du site) :
+        # Complet, Partiel (des plantes en erreur, anciennes lignes gardées) ou Échec (site bloqué, rien d'importé)
+        "resultat": resultat,
+        "erreurs": erreurs,
     }
     with open(os.path.join("releves", f"{args.releve}.json"), "w", encoding="utf-8") as f:
         json.dump(fiche, f, ensure_ascii=False, indent=1)

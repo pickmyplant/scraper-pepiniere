@@ -5,7 +5,10 @@
 #   partie/total : pour les sites trop longs, ce job ne fait qu'un lot sur <total> (lots partie, partie+total, ...)
 # Chaque lot réussi devient un relevé à part : releves/auto_ok/<PREFIXE>-<date>-AUTO-L<n>.tsv et .json
 # (variétés nettoyées, statut Actif), envoyé même si un lot suivant échoue ou si le job est coupé.
-# Lot en erreur : on passe au suivant. Site bloqué (code 2 : 403, 429, captcha) : arrêt des lots restants.
+# Lot en erreur : on passe au suivant. Site bloqué (code 2 : 403, 429, 503, captcha) : arrêt des lots restants.
+# Site bloqué (01/12/2026) : le lot arrêté et les lots non lancés deviennent des relevés « Échec » sans aucune offre
+# (releves/auto_ok/<ID>.json et un TSV vide) : la Sheet les note dans l'onglet Relevés (colonnes Résultat et Erreurs),
+# sans rien remplacer dans Offres, et la page /admin/comparateur/ du site montre que le relevé est incomplet.
 # Les lots ratés sont listés à la fin (relance à la main : outils/lot.sh <ID> data/plantes_<lot>.csv).
 # Ne fait ni commit ni push (.github/workflows/actualiser.yml s'en charge). Code 0 : tous les lots réussis.
 set -uo pipefail
@@ -32,10 +35,34 @@ PY
 )" || exit 1
 
 OK=(); RATES=(); BLOQUE=""
+# Relevé « Échec » d'un lot non lancé (site bloqué plus tôt) : fiche sans offre, pour l'onglet Relevés
+echec_non_lance() {
+  python - "$1" "$2" "$3" "$PEP" <<'PY'
+import csv, datetime as dt, json, sys
+sys.path.insert(0, ".")
+from core.export import COLONNES
+rid, premier, dernier, pep = sys.argv[1:5]
+nom = pep
+for l in open(f"adapters/{pep}.py", encoding="utf-8"):
+    if l.startswith("NOM"):
+        nom = l.split("=", 1)[1].strip().strip('"').strip("'")
+        break
+tsv = f"releves/auto_ok/{rid}.tsv"
+csv.writer(open(tsv, "w", encoding="utf-8", newline=""), delimiter="\t", lineterminator="\n").writerow(COLONNES)
+json.dump({"releve": rid, "pepiniere": nom, "date": dt.date.today().strftime("%d/%m/%Y"), "par": "Automatique",
+           "plantes": [], "nb_lignes": 0, "fichier": tsv.replace("auto_ok/", ""), "branche": "", "remarques": "Lot non lancé : site bloqué.",
+           "resultat": "Échec", "erreurs": f"Non lancé, site bloqué sur un lot précédent : {premier} à {dernier} non relevées"},
+          open(f"releves/auto_ok/{rid}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+PY
+}
 while read -r N PREMIER DERNIER; do
   [ -n "$N" ] || continue
   ID="$PREFIXE-$DATE-AUTO-L$N"; CSV="data/auto_${PEP}_L$N.csv"
-  if [ -n "$BLOQUE" ]; then RATES+=("$ID ($PREMIER-$DERNIER) : non lancé, site bloqué"); continue; fi
+  if [ -n "$BLOQUE" ]; then
+    RATES+=("$ID ($PREMIER-$DERNIER) : non lancé, site bloqué")
+    echec_non_lance "$ID" "$PREMIER" "$DERNIER"
+    continue
+  fi
   echo "=== Lot $N : $PREMIER à $DERNIER ($ID)"
   python run.py --pepiniere "$PEP" --plantes "$CSV" --releve "$ID" --par "Automatique" --silencieux
   CODE=$?
@@ -45,7 +72,13 @@ while read -r N PREMIER DERNIER; do
     rm -f "releves/${ID}_anomalies.tsv"
     OK+=("$ID")
   else
-    rm -f "releves/$ID.tsv" "releves/$ID.json" "releves/${ID}_anomalies.tsv"
+    if [ "$CODE" -eq 2 ] && [ -f "releves/$ID.json" ]; then
+      # Fiche « Échec » écrite par run.py (aucune offre) : transmise à la Sheet comme trace
+      mv "releves/$ID.tsv" "releves/$ID.json" releves/auto_ok/
+      rm -f "releves/${ID}_anomalies.tsv"
+    else
+      rm -f "releves/$ID.tsv" "releves/$ID.json" "releves/${ID}_anomalies.tsv"
+    fi
     RATES+=("$ID ($PREMIER-$DERNIER) : code $CODE")
     [ "$CODE" -eq 2 ] && BLOQUE=1 && echo "ARRÊT : site bloqué (code 2), lots suivants non lancés."
   fi

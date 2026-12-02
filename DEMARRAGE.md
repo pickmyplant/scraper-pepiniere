@@ -76,6 +76,11 @@ lancer `outils/publier.sh` après le commit. Ainsi chaque nouvelle conversation 
   `core/lots.py` (appelé à l'export) regroupe : lot doublant une ligne à l'unité → reporté dans ses Notes ; vendu seulement
   par lot → Prix d'un plant, Lot = « N ; prix du lot » (plus petit lot), détail dans Notes. Relevés à 17 colonnes.
 - Claude n'intervient que si un adaptateur casse (tâche en échec dans l'onglet Actions de GitHub).
+- Résultat de chaque relevé (01/12/2026, demande d'Ugo) : la fiche `releves/<ID>.json` porte `resultat` (Complet, Partiel :
+  des plantes en erreur, Échec : site bloqué) et `erreurs` (« HTTP 500 : P109, P110 ; ReadTimeout : P118 ») ; le bouton
+  d'import les écrit dans les colonnes J et K de l'onglet Relevés de la BDD, lues par la page /admin/comparateur/ du site.
+  Site bloqué : le lot arrêté et les lots non lancés deviennent des relevés « Échec » sans offre (rien de remplacé dans Offres).
+  Après changement de `outils/import_releve.gs`, le recoller dans la Sheet (Extensions > Apps Script).
 
 ## Règles ajoutées le 19/11/2026 (contrôle des offres des 10 plantes les plus vendues)
 - Variété : `core/matching.variete_fiches` retient le nom de Fiches cité le plus tôt dans le texte, puis le plus long
