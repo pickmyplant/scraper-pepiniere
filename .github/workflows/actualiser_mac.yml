@@ -1,12 +1,18 @@
 # Relevé des sites qui refusent les serveurs de GitHub (Verdiagarden, Truffaut, Croux), par le Mac de l'utilisatrice
 # (« runner » installé). Lancé à la main dans la journée, Mac allumé et branché : onglet Actions > « Actualiser les
 # offres (Mac) » > Run workflow. Les sites sont relevés l'un après l'autre (une requête à la fois), sans limite de
-# temps de GitHub ; chaque site est publié dès qu'il est fini (la Sheet l'importe seule). Truffaut est le plus long.
+# temps de GitHub ; chaque lot de 100 plantes est publié dès qu'il est fini (la Sheet l'importe seule).
+# Pause : bouton « Cancel workflow » (ou Mac fermé) ; au retour, relancer en cochant « Reprendre » : les lots déjà
+# publiés de ce relevé sont sautés (mêmes identifiants), seul le lot en cours au moment de l'arrêt est refait.
 # Ce fichier doit se trouver sur la branche par défaut. Il ne se déclenche qu'à la main (dépôt public, ordinateur personnel).
 name: Actualiser les offres (Mac)
 on:
   workflow_dispatch:
     inputs:
+      reprendre:
+        description: 'Reprendre le relevé interrompu (sauter les lots déjà publiés)'
+        type: boolean
+        default: false
       pepinieres:
         description: 'Pépinières à relever, dans l''ordre, séparées par des espaces'
         default: 'croux verdiagarden truffaut'
@@ -25,14 +31,38 @@ jobs:
       - env:
           BDD_EXPORT_URL: ${{ secrets.BDD_EXPORT_URL }}
           CHOIX: ${{ github.event.inputs.pepinieres }}
+          REPRENDRE: ${{ github.event.inputs.reprendre }}
         run: |
           python3 -m venv .venv-releve && . .venv-releve/bin/activate && pip install -q requests
-          export DATE_RELEVE="$(date +%F)"
+          prefixe() { grep -m1 '^PREFIXE' "adapters/$1.py" | cut -d'"' -f2; }
+          # Date du relevé : aujourd'hui, ou celle du dernier relevé Mac publié (moins de 10 jours) pour une reprise
+          DATE_RELEVE="$(date +%F)"
+          if [ "$REPRENDRE" = "true" ]; then
+            PREF="$(for p in $CHOIX; do prefixe "$p"; done | paste -sd'|' -)"
+            D="$(ls releves | grep -E "^($PREF)-[0-9]{4}-[0-9]{2}-[0-9]{2}-AUTO-L[0-9]+\.json$" | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | sort | tail -1)"
+            if [ -n "$D" ] && [ "$(python3 -c "import datetime as d;print((d.date.today()-d.date.fromisoformat('$D')).days)")" -le 10 ]; then
+              DATE_RELEVE="$D"; echo "Reprise du relevé du $D"
+            else
+              echo "Aucun relevé Mac récent à reprendre : nouveau relevé du $DATE_RELEVE"
+            fi
+          fi
+          export DATE_RELEVE
+          # Copie de travail séparée pour publier chaque lot sans toucher aux fichiers du relevé en cours
+          git worktree remove --force .publication 2>/dev/null; git worktree prune
+          git fetch -q origin "$BRANCHE" && git worktree add -q --detach .publication "origin/$BRANCHE"
+          export PUBLIER_CHAQUE_LOT="$PWD/.publication"
           ECHECS=0
           for PEP in $CHOIX; do
-            rm -rf releves/auto_ok releves/reste
+            rm -rf releves/auto_ok releves/reste && mkdir -p releves/auto_ok
+            if [ "$REPRENDRE" = "true" ]; then   # lots déjà publiés (hors « Échec ») : sautés
+              for j in releves/"$(prefixe "$PEP")-$DATE_RELEVE"-AUTO-L*.json; do
+                [ -f "$j" ] && ! grep -q '"resultat": "Échec"' "$j" && cp "$j" "${j%.json}.tsv" releves/auto_ok/
+              done
+              echo "$PEP : $(ls releves/auto_ok/*.json 2>/dev/null | wc -l | tr -d ' ') lot(s) déjà faits"
+            fi
             caffeinate -i outils/actualiser.sh "$PEP" 1 1 || ECHECS=$((ECHECS + 1))
-            mkdir -p /tmp/releve_mac && rm -f /tmp/releve_mac/* && cp releves/auto_ok/* /tmp/releve_mac/ 2>/dev/null
-            outils/publier_releves.sh /tmp/releve_mac   # remet le dépôt sur la branche commune à jour
+            rm -rf /tmp/releve_mac && mkdir -p /tmp/releve_mac && cp releves/auto_ok/* /tmp/releve_mac/ 2>/dev/null
+            ( cd .publication && ../outils/publier_releves.sh /tmp/releve_mac )   # fiches « Échec » et lots non encore publiés
           done
+          git worktree remove --force .publication
           [ "$ECHECS" -eq 0 ]
