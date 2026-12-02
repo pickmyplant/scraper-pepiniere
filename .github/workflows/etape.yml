@@ -1,0 +1,90 @@
+# Une étape du relevé automatique (appelée par actualiser.yml, jamais seule).
+# Étape 1 : les pépinières de la liste reçue. Étapes suivantes : seulement les parties qui ont manqué de temps
+# à l'étape précédente (artefact « reste-… »), avec les lots déjà faits téléchargés pour ne pas les refaire.
+# Ainsi un site long est relevé en plusieurs fois de moins de 6 heures, l'une après l'autre (une requête à la fois).
+name: Étape du relevé
+on:
+  workflow_call:
+    inputs:
+      etape: {type: number, required: true}
+      date: {type: string, required: true}
+      matrice: {type: string, required: false, default: '[]'}
+    secrets:
+      BDD_EXPORT_URL: {required: true}
+env:
+  BRANCHE: claude/vibrant-keller-jibr76
+jobs:
+  lister:
+    runs-on: ubuntu-latest
+    outputs:
+      matrice: ${{ steps.l.outputs.matrice }}
+    steps:
+      - id: l
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MATRICE: ${{ inputs.matrice }}
+        run: |
+          if [ "${{ inputs.etape }}" -eq 1 ]; then echo "matrice=$MATRICE" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Artefacts « reste-<pépinière>-<partie>-<total>-e<étape précédente> » de ce run
+          export PRECEDENTE=$(( ${{ inputs.etape }} - 1 ))
+          gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" --jq '.artifacts[].name' > noms.txt
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          p = os.environ["PRECEDENTE"]
+          m = [{"pepiniere": a, "partie": int(b), "total": int(c)}
+               for n in open("noms.txt").read().split() for a, b, c in re.findall(rf"^reste-([a-z0-9]+)-(\d+)-(\d+)-e{p}$", n)]
+          print("matrice=" + json.dumps(m))
+          PY
+  releve:
+    needs: lister
+    if: needs.lister.outputs.matrice != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.lister.outputs.matrice) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BRANCHE }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - if: inputs.etape > 1   # lots déjà faits aux étapes précédentes : sautés
+        uses: actions/download-artifact@v4
+        with:
+          path: releves/auto_ok
+          pattern: releve-${{ matrix.pepiniere }}-${{ matrix.partie }}-e*
+          merge-multiple: true
+      - env:
+          BDD_EXPORT_URL: ${{ secrets.BDD_EXPORT_URL }}
+          DATE_RELEVE: ${{ inputs.date }}
+          TEMPS_MAX_S: '19800'   # 5 h 30 : plus aucun lot lancé s'il risque de dépasser, reste repris à l'étape suivante
+        run: outils/actualiser.sh "${{ matrix.pepiniere }}" "${{ matrix.partie }}" "${{ matrix.total }}"
+      - uses: actions/upload-artifact@v4
+        if: always()   # lots réussis envoyés même si un lot suivant échoue ou si le job est coupé
+        with:
+          name: releve-${{ matrix.pepiniere }}-${{ matrix.partie }}-e${{ inputs.etape }}
+          path: releves/auto_ok/*
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles(format('releves/reste/{0}-{1}', matrix.pepiniere, matrix.partie)) != ''
+        with:
+          name: reste-${{ matrix.pepiniere }}-${{ matrix.partie }}-${{ matrix.total }}-e${{ inputs.etape }}
+          path: releves/reste/${{ matrix.pepiniere }}-${{ matrix.partie }}
+  publier:
+    needs: [lister, releve]
+    if: always() && needs.lister.result == 'success' && needs.lister.outputs.matrice != '[]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BRANCHE }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: nouveaux
+          pattern: releve-*-e${{ inputs.etape }}
+          merge-multiple: true
+      - run: outils/publier_releves.sh nouveaux
