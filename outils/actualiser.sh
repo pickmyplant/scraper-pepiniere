@@ -14,6 +14,8 @@
 # Temps limité : avec TEMPS_MAX_S (secondes), aucun lot n'est lancé s'il risque de dépasser (durée du plus long lot
 # déjà fait + 20 %) ; les lots restants sont notés dans releves/reste/<pep>-<partie> et l'étape suivante du workflow
 # les reprend (sortie 0 : ce n'est pas une erreur). Sans TEMPS_MAX_S : pas de limite (ordinateur de l'utilisatrice).
+# Publication lot par lot (Mac, 02/12/2026) : avec PUBLIER_CHAQUE_LOT=<copie de travail séparée>, chaque lot réussi est
+# publié aussitôt (outils/publier_releves.sh lancé dans cette copie) : un arrêt ne fait perdre que le lot en cours.
 # Ne fait ni commit ni push (.github/workflows/actualiser.yml s'en charge). Code 0 : tous les lots réussis.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -83,6 +85,10 @@ while read -r N PREMIER DERNIER; do
     mv "releves/$ID.tsv" "releves/$ID.json" releves/auto_ok/
     rm -f "releves/${ID}_anomalies.tsv"
     OK+=("$ID")
+    if [ -n "${PUBLIER_CHAQUE_LOT:-}" ]; then
+      rm -rf releves/un_lot && mkdir -p releves/un_lot && cp "releves/auto_ok/$ID.tsv" "releves/auto_ok/$ID.json" releves/un_lot/
+      ( cd "$PUBLIER_CHAQUE_LOT" && "$OLDPWD/outils/publier_releves.sh" "$OLDPWD/releves/un_lot" ) || echo "Publication de $ID échouée (refaite à la fin du site)."
+    fi
   else
     if [ "$CODE" -eq 2 ] && [ -f "releves/$ID.json" ]; then
       # Fiche « Échec » écrite par run.py (aucune offre) : transmise à la Sheet comme trace

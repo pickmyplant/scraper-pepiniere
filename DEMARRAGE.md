@@ -73,7 +73,7 @@ lancer `outils/publier.sh` après le commit. Ainsi chaque nouvelle conversation 
   restants (mêmes identifiants, date du début du run). Parties parallèles (liste PARTIES) : botanic, promessedefleurs, heijnen.
 - Sites qui refusent les serveurs de GitHub (liste MAC : verdiagarden, truffaut, croux) : hors du run automatique, relevés par le Mac
   de l'utilisatrice avec le workflow « Actualiser les offres (Mac) » (`actualiser_mac.yml`), lancé à la main dans la journée,
-  un site après l'autre, chacun publié dès qu'il est fini. Robots.txt refusé (405 de Truffaut…) = site bloqué, relevé « Échec ».
+  un site après l'autre, chaque lot publié dès qu'il est fini. Pause : Cancel, puis relancer en cochant « Reprendre » (lots déjà publiés sautés). Robots.txt refusé (405 de Truffaut…) = site bloqué, relevé « Échec ».
 - Les fichiers de workflow doivent être sur `main` pour être pris en compte (les y recopier après changement).
 - La Sheet importe seule les relevés de cette liste (menu Relevés > Activer l'import automatique).
 - `outils/lot.sh` nettoie aussi les variétés de chaque relevé manuel (`corriger_offres.py --releve`).
