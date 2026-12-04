@@ -1,0 +1,27 @@
+# Produits que des pépinières rangent sous une plante alors qu'ils en sont une autre (nom latin faux sur leur site).
+# Lu par core/matching.py (tous les adaptateurs : le produit est refusé pour ID et accepté pour la plante Vers),
+# par run.py (filet : offre retirée du relevé de ID) et par outils/corriger_offres.py (lignes déjà dans Offres).
+# Motifs : expressions régulières, séparées par « | », cherchées en mots entiers dans le texte normalisé
+# (sans accents ni ponctuation) : variété + nom latin + lien du produit. Vers vide = produit à écarter (autre chose).
+# Variété : nom retenu dans la plante Vers (vide = variété lue sur la page).
+ID;Motifs;Vers;Variété;Raison
+P606;bigarreaux?;P471;;bigarreau = cerise douce (Prunus avium), pas une griotte
+P606;rainier;P471;Rainier;cerise douce (Prunus avium), écrite Prunus cerasus sur le site
+P606;summit;P471;Summit;cerise douce (Prunus avium), écrite Prunus cerasus sur le site
+P606;sunburst;P471;Sunburst;cerise douce (Prunus avium), écrite Prunus cerasus sur le site
+P606;burlat;P471;Burlat;cerise douce (Prunus avium), écrite Prunus cerasus sur le site
+P606;napoleon;P471;Napoléon;cerise douce (Prunus avium), écrite Prunus cerasus sur le site
+P606;van;P471;Van;cerise douce (Prunus avium), écrite Prunus cerasus sur le site
+P606;moreau;P471;Moreau;cerise douce (Prunus avium), écrite Prunus cerasus sur le site
+P606;coeur de pigeon;P471;Cœur de Pigeon;cerise douce (Prunus avium), écrite Prunus cerasus sur le site
+P606;hedelfingen|geant d hedelfingen;P471;Hedelfingen;cerise douce (Prunus avium), écrite Prunus cerasus sur le site
+P606;bigalise|coeur de marmotte|delice de malicorne|hatif delbard|vignola|early rivers|reverchon|guin|stark gold|schneider|noir de meched;P471;;cerise douce (Prunus avium), écrite Prunus cerasus sur le site
+P606;allegria|delkarsun;P471;Allegria;cerisier colonnaire à cerises douces (Prunus avium), écrit Prunus cerasus sur le site
+P606;shangh?ai;P471;Shanghai;cerisier colonnaire à cerises douces (Prunus avium), écrit Prunus cerasus sur le site
+P606;hong kong;P471;Hong Kong;cerisier colonnaire à cerises douces (Prunus avium), écrit Prunus cerasus sur le site
+P606;porthos|cherry baby;P471;Porthos;cerisier nain à cerises douces (Prunus avium), écrit Prunus cerasus sur le site
+P606;maynard;P471;Nain Maynard;cerisier nain à cerises douces (Prunus avium), écrit Prunus cerasus sur le site
+P604;mini pothos marble queen epipremnum aureum;P413;Marble Queen;Epipremnum aureum 'Marble Queen', écrit Epipremnum pinnatum sur le site
+P604;golden pothos;P413;Golden Pothos;Epipremnum aureum 'Golden Pothos', écrit Epipremnum pinnatum sur le site
+P604;aureum;P413;;Epipremnum aureum (pothos), écrit Epipremnum pinnatum sur le site
+P599;dahlia;;;page d'un bulbe de dahlia, pas un bougainvillier

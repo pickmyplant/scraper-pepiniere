@@ -158,8 +158,8 @@ class Adaptateur:
         latin_h1 = h1.split("/", 1)[1].strip() if "/" in h1 else ""
         if not p:
             # Fiche sans offre en vente (ni données produit ni bouton panier) : produit indisponible
-            approche = None if M.latin_sur_fiche(plante, [h1]) else M.latin_approche(plante, [h1])
-            if M.latin_sur_fiche(plante, [h1]) or approche:
+            approche = None if M.latin_sur_fiche(plante, [h1], url=url, titre=h1) else M.latin_approche(plante, [h1])
+            if M.latin_sur_fiche(plante, [h1], url=url, titre=h1) or approche:
                 var, connue = self._variete(plante, "", latin_h1)
                 notes = ["Aucune offre en vente sur la fiche (produit indisponible)"]
                 if approche:
@@ -174,13 +174,13 @@ class Adaptateur:
         desc = _texte(p.get("description"))
         textes = [nom, h1, desc]
         notes_page = []
-        approche = None if M.latin_sur_fiche(plante, textes) else M.latin_approche(plante, textes)
+        approche = None if M.latin_sur_fiche(plante, textes, url=url, titre=h1) else M.latin_approche(plante, textes)
         equiv = M.equivalence_utilisee(plante, textes)
         if equiv:
             notes_page.append(f"Nom latin écrit « {equiv} » sur la fiche (équivalence validée)")
         if approche:
             notes_page.append(f"Nom latin écrit « {approche} » sur la fiche")
-        elif not M.latin_sur_fiche(plante, textes):
+        elif not M.latin_sur_fiche(plante, textes, url=url, titre=h1):
             var = M.variete_fiches(plante, h1)
             if M.contient(M.norm(" ".join(textes)), plante.genre) and var:
                 notes_page.append(f"Espèce absente de la fiche (genre {plante.genre} seul) ; "

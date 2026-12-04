@@ -193,7 +193,7 @@ class Adaptateur:
         notes_prod = []
 
         var_fiches = M.variete_fiches(plante, nom)
-        if not M.latin_sur_fiche(plante, textes):
+        if not M.latin_sur_fiche(plante, textes, url=url, titre=nom):
             approche = M.latin_approche(plante, textes)
             if approche:
                 notes_prod.append(f"Nom latin écrit « {approche} » sur la fiche")

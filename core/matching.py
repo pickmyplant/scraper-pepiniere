@@ -188,7 +188,61 @@ def variete_du_titre(plante, titre):
     return reste, False
 
 
-def latin_sur_fiche(plante, textes):
+_HORS_PLANTE = None
+
+
+def regles_hors_plante():
+    """Règles de data/hors_plante.csv : [(ID, motif compilé, Vers, Variété, Raison)] (04/12/2026)."""
+    global _HORS_PLANTE
+    if _HORS_PLANTE is None:
+        import os
+        chemin = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "hors_plante.csv")
+        _HORS_PLANTE = []
+        if os.path.exists(chemin):
+            for l in open(chemin, encoding="utf-8"):
+                l = l.rstrip("\n")
+                if not l.strip() or l.startswith("#") or l.startswith("ID;"):
+                    continue
+                pid, motifs, vers, variete, raison = (l.split(";", 4) + [""] * 5)[:5]
+                rx = re.compile(rf"(^| )(?:{motifs})( |$)")   # motifs écrits sans accents (texte normalisé)
+                _HORS_PLANTE.append((pid.strip(), rx, vers.strip(), variete.strip(), raison.strip()))
+    return _HORS_PLANTE
+
+
+def _texte_regle(textes):
+    return norm(" ".join(t.replace("-", " ").replace("/", " ") for t in textes if t))
+
+
+def hors_plante(pid, textes):
+    """Règle de data/hors_plante.csv qui sort ce produit de la plante pid : (Vers, Variété, Raison), sinon None."""
+    tn = _texte_regle(textes)
+    for p, rx, vers, variete, raison in regles_hors_plante():
+        if p == pid and rx.search(tn):
+            return vers, variete, raison
+    return None
+
+
+def recu_d_une_autre_plante(plante, textes):
+    """Règle qui range ce produit dans cette plante (nom latin faux sur le site) : (Variété, Raison), sinon None.
+    Le genre de la plante doit être cité (même genre que la plante d'origine)."""
+    tn = _texte_regle(textes)
+    if not contient(tn, plante.genre):
+        return None
+    for p, rx, vers, variete, raison in regles_hors_plante():
+        if vers == plante.id and rx.search(tn):
+            return variete, raison
+    return None
+
+
+def latin_sur_fiche(plante, textes, url="", titre=""):
+    """Nom latin de la plante (ou synonyme, équivalence) écrit sur la fiche.
+    Avec url ou titre (nom du produit, pas la description, qui cite souvent d'autres variétés), les règles de
+    data/hors_plante.csv passent avant (04/12/2026) : produit écarté de la mauvaise plante, accepté par la bonne."""
+    if url or titre:
+        if hors_plante(plante.id, [titre, url]):
+            return False
+        if recu_d_une_autre_plante(plante, [titre, url]):
+            return True
     tn = norm(" ".join(textes))
     return any(contient(tn, n) for n in noms_latins(plante))
 

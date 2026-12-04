@@ -134,7 +134,7 @@ class Adaptateur:
         notes_prod = []
 
         var_fiches = M.variete_fiches(plante, nom)
-        if not M.latin_sur_fiche(plante, textes):
+        if not M.latin_sur_fiche(plante, textes, url=url, titre=nom):
             if M.contient(M.norm(" ".join(textes)), plante.genre) and var_fiches:
                 notes_prod.append(f"Espèce absente de la fiche (genre {plante.genre} seul) ; "
                                   f"rapproché par la variété {var_fiches} de l'onglet Fiches")

@@ -232,8 +232,18 @@ class Analyse:
                                                           "autre espèce sur la fiche (%s %s)" % (self.plantes[r[0]][4], esp)]
             if re.fullmatch(r"0+(?:[.,]0*)?", r[5].strip()):   # prix nul : format non lu sur le site (afficherait « dès 0 € »)
                 suppr[(r[0], r[3], r[4], r[2], r[15])] = ["SUPPR", r[0], r[1], r[2], "", "", r[14], r[15], "", "prix nul (format non lu sur le site)"]
+            hp = M.hors_plante(r[0], [r[2], r[14], r[4]])   # data/hors_plante.csv (nom latin faux sur le site)
+            if hp and not hp[0]:
+                suppr[(r[0], r[3], r[4], r[2], r[15])] = ["SUPPR", r[0], r[1], r[2], "", "", r[14], r[15], "", hp[2]]
             if (r[0], r[3], r[4], r[2], r[15]) in suppr: compte["à supprimer"] += 1; continue
-            dl = self.decision_lien(r)
+            if hp:
+                c, formes, code = self.nettoyer(r[0], r[2]) if r[2] not in ("", "Espèce type") else ("", [], "")
+                if hp[1]:   # variété donnée par la règle (gardée même si ses mots sont dans le nom commun de la cible)
+                    dl = (hp[0], self.fiche[hp[0]].get(cle(hp[1]), hp[1]), formes, code, "", hp[2])
+                else:
+                    dl = self.appliquer(r[0], c, formes, code, ">%s:" % hp[0])[:5] + (hp[2],)
+            else:
+                dl = self.decision_lien(r)
             if dl: dec[("lien", r[0], r[4], r[2])] = dl
             elif r[2] in ("", "Espèce type"): compte["espèce type (inchangé)"] += 1; continue
             k = ("lien", r[0], r[4], r[2]) if dl else (r[0], r[2])

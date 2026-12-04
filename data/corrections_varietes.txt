@@ -893,3 +893,4 @@ P484|lien:pinus-cembra;lien:pinus-pumila|=SUPPR:autre espèce de pin (pas de fic
 P122|lien:phillyrea-angustifolia-green-ball|Green Ball
 P016|camille|Camilla
 P261|silveri blue|Silvery Blue
+P604|mosstok( scindapsus)?;(sur )?tuteur( mousse)?;mousse|=ET

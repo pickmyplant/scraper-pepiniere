@@ -207,7 +207,7 @@ class Adaptateur:
         bota, nom = fiche["botanique"], fiche["nom"] or url
         textes = [bota] if bota else [nom]
         notes_page = []
-        if M.latin_sur_fiche(plante, textes):
+        if M.latin_sur_fiche(plante, textes, url=url, titre=f"{nom} {bota}"):
             equiv = M.equivalence_utilisee(plante, textes)
             if equiv:
                 notes_page.append(f"Nom latin écrit « {equiv} » sur la fiche (équivalence validée)")

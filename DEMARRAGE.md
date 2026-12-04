@@ -57,6 +57,10 @@ lancer `outils/publier.sh` après le commit. Ainsi chaque nouvelle conversation 
    Synonymes, fiches mal rangées et erreurs : `data/corrections_varietes.txt` (une ligne par règle).
    Règle « lien:bout » (21/11/2026) : toute décision (déplacement >P123:Nom, variété, =ET, =SUPPR), prioritaire sur la variété ;
    sert quand la variété relevée est fausse (ex. épinettes blanches rangées en Épicéa du Colorado 'Glauca' -> P613).
+   **Toute correction d'Offres doit aussi empêcher l'erreur au prochain relevé** (consigne de l'utilisatrice, 04/12/2026) :
+   nom latin faux sur le site d'une pépinière (cerisiers doux écrits Prunus cerasus…) -> une ligne dans `data/hors_plante.csv`,
+   lue par tous les adaptateurs (`M.latin_sur_fiche(..., url=, titre=)`), par run.py (filet) et par corriger_offres.py ;
+   erreur de lecture propre à un site -> corriger `adapters/<nom>.py`.
    Nouvelle fiche : `NOUVELLES` (et `COMPLEMENTS` : autres noms, synonymes) en tête de `corriger_offres.py` ; colonnes 6-7 de `<ID>_plantes.tsv`.
 2. `python outils/decrire_varietes.py <ID> <cache.json>` : une page vendeur par variété absente de Fiches, pour le petit texte et la source
    (`corrections/<ID>_fiches.tsv`).

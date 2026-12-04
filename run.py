@@ -83,6 +83,8 @@ def main():
         for p in plantes:
             try:
                 o, a = ad.releve(p, aujourdhui)
+                o, a2 = hors_plante(p, o)
+                a = a + a2
                 o, n = baisses.verifier(o, anciens, lambda: relire(p))
                 nb_baisses += n
             except Bloque:
@@ -129,6 +131,27 @@ def main():
     if args.releve:
         ecrire_fiche_releve(args, module, plantes, offres, resultat="Partiel" if en_erreur else "Complet",
                             erreurs=erreurs_texte(en_erreur))
+
+
+def hors_plante(plante, offres):
+    """Filet (04/12/2026) : retire les offres qu'une règle de data/hors_plante.csv range dans une autre plante
+    (nom latin faux sur le site de la pépinière), quel que soit le chemin pris par l'adaptateur."""
+    from dataclasses import replace
+    from core import matching as M
+    garde, anomalies = [], []
+    for o in offres:
+        r = M.hors_plante(plante.id, [o.variete, o.nom_latin, o.lien]) if o.lien else None
+        if r:
+            vers, _, raison = r
+            anomalies.append((o.lien, f"Écarté de {plante.id} ({raison})" + (f" : relevé sous {vers}" if vers else "")))
+        else:
+            garde.append(o)
+    if offres and not garde:   # plus aucune offre : ligne « Non trouvé », comme l'adaptateur
+        o = offres[0]
+        garde = [replace(o, variete="", lien="", prix="", contenant="", disponibilite="", frais_port="",
+                         lien_affilie="", statut="À vérifier", notes="Non trouvé", nom_latin=plante.nom_latin,
+                         hauteur_forme="", lot="", expedie_de="")]
+    return garde, anomalies
 
 
 def nature_erreur(e):

@@ -236,13 +236,13 @@ class Adaptateur:
         titre = p["titre"]
         entete = f"{titre} {p['handle'].replace('-', ' ')}"
         notes_page = []
-        if M.latin_sur_fiche(plante, [entete]) or (
-                M.latin_sur_fiche(plante, [p["texte"]]) and not M.est_melange(titre)
+        if M.latin_sur_fiche(plante, [entete], url=url, titre=titre) or (
+                M.latin_sur_fiche(plante, [p["texte"]], url=url, titre=titre) and not M.est_melange(titre)
                 and (M.contient(M.norm(entete), plante.genre) or M.candidat_nom_commun(plante, titre))):
             equiv = M.equivalence_utilisee(plante, [entete, p["texte"]])
             if equiv:
                 notes_page.append(f"Nom latin écrit « {equiv} » sur la fiche (équivalence validée)")
-            if not M.latin_sur_fiche(plante, [entete]):
+            if not M.latin_sur_fiche(plante, [entete], url=url, titre=titre):
                 notes_page.append("Nom latin lu dans la description")
         else:
             approche = M.latin_approche(plante, [entete, p["texte"]])
