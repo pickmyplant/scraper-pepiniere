@@ -508,7 +508,6 @@ P553|crotonifolia.*|Crotonifolia
 P553|forme femelle|=ET
 P565|panache jaune|Luteopicta
 P570|herbstgruss v.*|Herbstgruss vom Bresserhof
-P570|prof(essor)? anton kippenberg|Professor Anton Kippenberg
 P570|automne;fleurs multicolores|=ET
 P583|.*(kiss|new day|zany|tiger stripes|sunshine hybrids|suncarpet|sun stopper).*|>P584
 P226|goutte d ?or|Goutte d'Or
@@ -895,3 +894,13 @@ P122|lien:phillyrea-angustifolia-green-ball|Green Ball
 P016|camille|Camilla
 P261|silveri blue|Silvery Blue
 P604|mosstok( scindapsus)?;(sur )?tuteur( mousse)?;mousse|=ET
+P007|evereste?;perpetu|>P1040:Evereste
+P614|amanogawa;ama ?no ?gawa|>P1041:Amanogawa
+P588|leonard messel;merrill;donna|>P1042:\g<0>
+P757|aztec pearl;aztec gold|>P1043:\g<0>
+P347|fastigiata;blue ice|>P1044:\g<0>
+P330|(lemon|papaya|mango) popsicle|>P1045:\1 Popsicle
+P570|jenny|>P858:Jenny
+P570|(prof(essor)? )?anton kippenberg|>P858:Professor Anton Kippenberg
+P787|arguta|=ET
+P261|lac[e]?y blue|Lisslitt
