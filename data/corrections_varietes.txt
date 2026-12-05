@@ -366,7 +366,7 @@ P387|(me )?donut samantha.*|Samantha
 P387|me (red )?pampana.*|Pampana
 P387|me yellow grocivac.*|Grocivac
 P387|ice peach gelo.*|Gelo
-P387|may flower|Amsden
+P387|may flower|Amsden June
 P387|nain crimson bonfire;crimson|Bonfire
 P387|peche de poche.*|Pêche de poche
 P387|reine des vergers blanche|Reine des Vergers
@@ -454,7 +454,7 @@ P462|dawick|Dawyck
 P462|dawick gold|Dawyck Gold
 P462|atropunicea;atropurpurea;purpurea atropunicea|Purpurea
 P462|purpurea tricolor|Tricolor
-P464|mughu|Mughus
+P464|mughu|subsp. mugo
 P464|winter gold.*;carsten s wintergold|Carsten's Wintergold
 P464|wintergold|Carsten's Wintergold
 P464|pumilio pousses|Pumilio
@@ -640,7 +640,7 @@ P471|lien:glandulosa-alba-plena|>P621:Alba Plena
 P471|lien:glandulosa-rosea-plena|>P621:Rosea Plena
 P471|lien:prunus-glandulosa|>P621
 P471|lien:prunus-serrulata|>P614:-
-P386|lien:prunus-serrulata-royal-burgundy|>P614:Royal Burgundy
+P386|lien:prunus-serrulata-royal-burgundy|>P1041:Royal Burgundy
 P386|lien:prunus-royal-flame|=SUPPR:cerisier à fleurs, pas un abricotier
 P464|lien:pinus-cembra|=SUPPR:autre espèce (Pinus cembra)
 P468|lien:if-du-japon|=SUPPR:autre espèce (Taxus cuspidata)
@@ -903,4 +903,18 @@ P330|(lemon|papaya|mango) popsicle|>P1045:\1 Popsicle
 P570|jenny|>P858:Jenny
 P570|(prof(essor)? )?anton kippenberg|>P858:Professor Anton Kippenberg
 P787|arguta|=ET
-P261|lac[e]?y blue|Lisslitt
+P261|lac[e]?y blue;lisslitt|>P1039:Lisslitt
+P328|hot lips;flower child;royal bumble;so ?cool pale blue;so ?cool purple|>P1046:\g<0>
+P328|pink lips;jeremy|>P1046:Jeremy
+P614|kanzan;kiku ?shidare( sakura| zakura)?;okame;pink perfection;royal burgundy;shirofugen;shirotae;sunset boulevard;tai ?haku;beni tamanishiki;beni yutaka;fugenzo;hanagasa;hokusai;ichiyo;matsumae fuki;shizuka;shogetsu;taoyame;ukon|>P1041:\g<0>
+P007|bauflor;baugene;golden gem;adirondack;apollo;aros;brandy magic;butterball;comtesse de paris;coralburst;coralcole;courtarou;coccinella;dark rosaleen;diable rouge;donald wyman;fontana;gardener s gold;golden hornet;harry baker;indian magic;jelly king;mattfru;(jfs )?ivory spear;john downie;laura;liset;madonna;mazam;pom ?zai;courtabri;prairie ?fire;princeton cardinal;raspberry spear;red jewel;red obelisk;red sentinel;royal beauty( variegata)?;royal raindrops;royalty;rudolph;scarlett;sugar tyme;sun rival|>P1040:\g<0>
+P330|flamenco;limelight;poco orange|>P1045:\g<0>
+P330|(red hot )?popsicle|>P1045:Red Hot Popsicle
+P347|carolina sapphire;blue pyramid;glauca;silver smoke|>P1044:\g<0>
+P464|mughu?s?|subsp. mugo
+P387|amsden( june)?|Amsden June
+P387|lien:sanguine-de-savoie|Sanguine de Savoie
+P387|lien:sanguine-vineuse|Sanguine Vineuse
+P387|lien:sanguine-d-aout|Sanguine d'Août
+P387|lien:sanguine-ferlay|Sanguine Ferlay
+P387|lien:sanguine-tardive|Sanguine Tardive

@@ -7,7 +7,7 @@ P614 'Amanogawa'                      -> P1041 (nouvelle fiche)  37
 P347 'Fastigiata'                     -> P1044 (nouvelle fiche)  36
 P757 'Aztec Pearl' / 'Aztec Gold'     -> P1043 (nouvelle fiche)  22 + 2
 P588 'Leonard Messel' / 'Merrill'     -> P1042 (nouvelle fiche)  20 + 10
-P261 'Lacey Blue'                     -> P261 'Lisslitt'         13
+P261 'Lacey Blue'                     -> P1039 'Lisslitt'        13
 P570 'Jenny' / 'Prof. Anton Kippenberg' -> P858                  12 + 9
 P330 'Lemon' / 'Papaya' / 'Mango Popsicle' -> P1045 (nouvelle fiche) 9 + 7 + 1
 
