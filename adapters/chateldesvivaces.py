@@ -48,7 +48,17 @@ PORT_PAR_FORMAT = {      # arbustes, vivaces, palmiers (hors bambous)
     "Pot 15 L": 12.60,        # GLS (Geodis 21,10), Trachycarpus
     "Pot 15 à 18 L": 17.16,   # GLS (Geodis 23,16), Nandina
 }
-PORT_BAMBOU = {5.0: 18.70, 10.0: 21.10}  # Geodis seulement
+# Bambous (05/12/2026) : le port dépend de la plante. Phyllostachys (grands bambous traçants) : Geodis seulement,
+# pot 5 L 18,70 et pot 10 L 21,10. Autres bambous (Fargesia, Pseudosasa, Arundinaria…) : comme les autres plantes, par GLS.
+PORT_PHYLLOSTACHYS = {5.0: 18.70, 10.0: 21.10}
+PORT_BAMBOU = {          # taille du pot (L) -> port
+    0.12: 8.90,          # pot de 12 cm (Fargesia rufa) : GLS (Geodis 11,30)
+    2.0: 10.08, 3.0: 10.08, 4.0: 10.08,  # GLS (Geodis 16,30)
+    5.0: 10.08,          # déduit (10,08 constaté à 4 L et à 7,5 L)
+    7.5: 10.08,          # GLS (Geodis 18,70), Fargesia 'Red Zebra'
+    15.0: 12.60,         # GLS (Geodis 18,70), Arundinaria
+}
+LOT_HAIE_6_BAMBOUS = 23.16  # « 5 m de haie 6 bambous » : Geodis seulement
 SEUIL_GRATUIT = 400      # port offert dès 400 € d'achat (indiqué par l'utilisatrice le 05/12/2026)
 LOT_5_POTS_3L = 12.60    # « 5 pots de 3L pour 5 m de haie » : GLS (Geodis 21,10)
 # Le port des grands pots dépend de la plante (poids réglé fiche par fiche) : valeurs constatées au panier,
@@ -68,7 +78,7 @@ GROS_SUJET = re.compile(r"\s*C(?:[2-9]\d|\d{3})\s*L\b", re.I)  # C20L et plus (�
 POT_COURT = re.compile(r"^\s*C?(\d+(?:[.,]\d+)?)\s*L\b", re.I)
 # Format dont le nom dit qu'il n'est pas vendu en ligne (« Pot 18L … vendu uniquement à la pépinière ou transport spécial »)
 PEPINIERE_SEULEMENT = re.compile(r"uniquement (?:à|a) la p[ée]pini[èe]re|transport sp[ée]cial|appelez[- ]nous", re.I)
-BAMBOUS = {"bambusa", "borinda", "chimonobambusa", "chusquea", "fargesia", "hibanobambusa", "himalayacalamus",
+BAMBOUS = {"arundinaria", "bambusa", "phyllosasa", "borinda", "chimonobambusa", "chusquea", "fargesia", "hibanobambusa", "himalayacalamus",
            "indocalamus", "phyllostachys", "pleioblastus", "pseudosasa", "sasa", "sasaella", "semiarundinaria",
            "shibataea", "thamnocalamus", "yushania"}
 CARTE = re.compile(r'<div class="product-variants__card([^"]*)">(.*?)</label>', re.S)
@@ -97,12 +107,17 @@ def _port(url, cont, nb, brut, bambou):
         return None, ""
     if nb == 5 and re.search(r"pots? de 3\s*L", brut, re.I):
         return prix_fr(LOT_5_POTS_3L), ""
+    if re.search(r"\b6 bambous\b", brut, re.I):
+        return prix_fr(LOT_HAIE_6_BAMBOUS), ""
     if not cont:
         return "", ""  # « Format non reconnu » déjà noté
     t = taille_contenant(cont)
     if bambou:
-        if t in PORT_BAMBOU:
-            return prix_fr(PORT_BAMBOU[t]), ""
+        table = PORT_PHYLLOSTACHYS if bambou == "phyllostachys" else PORT_BAMBOU
+        if cont == "Pot 12 cm" and bambou != "phyllostachys":
+            return prix_fr(PORT_BAMBOU[0.12]), ""
+        if t in table:
+            return prix_fr(table[t]), ""
     elif cont == "Godet":
         return prix_fr(PORT_LOT_GODETS if (nb or 1) >= 4 else PORT_PETIT), ""
     elif cont == "Pot 1,3 L":
@@ -234,7 +249,7 @@ class Adaptateur:
             notes_page.append(f"Variété trouvée : {variete} (absente de l'onglet Fiches)")
         nom_latin = f"{plante.nom_latin} '{variete}'" if variete else plante.nom_latin
 
-        bambou = M.norm(plante.genre) in BAMBOUS
+        bambou = M.norm(plante.genre) if M.norm(plante.genre) in BAMBOUS else ""
         lignes, retraits = [], []
         for v in page["lignes"]:
             notes = list(notes_page)
@@ -257,8 +272,8 @@ class Adaptateur:
             if port is None:
                 retraits.append(brut)
                 continue
-            if port and float(v["prix"] or 0) >= SEUIL_GRATUIT:
-                port = "0,00"
+            if float(v["prix"] or 0) >= SEUIL_GRATUIT and not note_port.startswith("Grand sujet"):
+                port, note_port = "0,00", ""  # offert dès 400 €, GLS comme Geodis (haie de 18 bambous : 0)
             if note_port:
                 notes.append(note_port)
             h = hauteur(brut) or forme(brut) or ""
