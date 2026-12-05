@@ -10,9 +10,11 @@ Les formats (« Godet 9x9x10cm », « Lot de 3 godets », « Pot 3 L »), prix, 
 viennent des cartes de déclinaisons (product-variants__card, « --out » = épuisé) ; une fiche sans déclinaison
 prend le prix et la disponibilité des données produit (data-product).
 
-Frais de port (confirmés au panier le 29/11/2026, France continentale, 69001) : chaque ligne porte le port à domicile le
+Frais de port (confirmés au panier les 29/11 et 05/12/2026, France continentale, 69001) : chaque ligne porte le port à domicile le
 moins cher (GLS ou Geodis) d'un panier ne contenant que ce format. La page Livraison (11,76 € de 1 à 3 godets, Geodis
 seul au-delà de 24) n'est plus à jour. Jamais offert (211 € de godets : 8,90). Voir data/frais_port.csv.
+Formats sans achat en ligne (retrait à la pépinière seulement, constaté au panier ou écrit dans le nom du format) :
+non relevés, signalés dans les anomalies. Le site ne l'indique pas sur la fiche ; seul le panier le montre.
 """
 import html
 import json
@@ -34,12 +36,31 @@ BASE = "https://www.le-chatel-des-vivaces.com"
 EXCLUS = re.compile(r"\b(carte cadeau|ch[eè]que cadeau|terreau|engrais|sécateur|secateur|gant|tuteur|paillage|"
                     r"arrosoir|livre)\b", re.I)
 MINIATURE = re.compile(r'<a class="product-miniature__title" href="([^"]+)"[^>]*>(.*?)</a>', re.S)
-# Port à domicile le moins cher (GLS ou Geodis), panier ne contenant que ce format, confirmé au panier le 29/11/2026
-PORT_PETIT = 11.90       # 1 à 3 godets ou pot 1,3 L : Geodis 11,90 (GLS 12,90)
-PORT_4_GODETS = 8.90     # 4 godets et plus (jusqu'à 48 testés) : GLS 8,90 (Geodis 11,30)
-PORT_POT_2_4 = 10.80     # pot de 2 à 4 L (vivace, arbuste, palmier) : GLS 10,80 (Geodis 16,30)
-PORT_POT_18_20 = 17.16   # pot 18-20 L (Elaeagnus) : GLS 17,16 (Geodis 23,16)
+# Port à domicile le moins cher (GLS ou Geodis), panier ne contenant que ce format, confirmé au panier (29/11 et 05/12/2026)
+PORT_PETIT = 11.90       # 1 à 3 godets, lot de 3 ou pot 1,3 L : Geodis 11,90 (GLS 12,90)
+PORT_LOT_GODETS = 11.30  # lot de 10 godets : Geodis seulement (4 godets à l'unité : GLS 8,90)
+PORT_PAR_FORMAT = {      # arbustes, vivaces, palmiers (hors bambous)
+    "Pot 2 L": 10.80, "Pot 2 à 3 L": 10.80, "Pot 3 L": 10.80, "Pot 3 à 4 L": 10.80,  # GLS (Geodis 16,30)
+    "Pot 5 L": 10.80,         # GLS (Geodis 18,70), Laurus et Hydrangea
+    "Pot 10 à 12 L": 12.60,   # GLS (Geodis 18,70), Nandina
+    "Pot 15 L": 12.60,        # GLS (Geodis 21,10), Trachycarpus
+    "Pot 15 à 18 L": 17.16,   # GLS (Geodis 23,16), Nandina
+}
 PORT_BAMBOU = {5.0: 18.70, 10.0: 21.10}  # Geodis seulement
+LOT_5_POTS_3L = 12.60    # « 5 pots de 3L pour 5 m de haie » : GLS (Geodis 21,10)
+# Le port des grands pots dépend de la plante (poids réglé fiche par fiche) : valeurs constatées au panier,
+# clé = (numéro de fiche, contenant). None = pas d'achat en ligne (retrait à la pépinière seulement).
+PORT_FICHE = {
+    ("2317", "Pot 18 à 20 L"): 17.16,  # Elaeagnus 'Gilt Edge' : GLS (Geodis 23,16)
+    ("2278", "Pot 18 à 20 L"): 26.76,  # Trachycarpus : Geodis seulement
+    ("2298", "Pot 35 L"): 26.76,       # Nandina : Geodis seulement
+    ("1447", "Pot 20 L"): None,        # Acer 'Bloodgood'
+    ("2285", "Pot 18 à 20 L"): None,   # Cupressus 'Totem'
+    ("2285", "Pot 25 L"): None,
+    ("2285", "Pot 30 L"): None,
+}
+# Format dont le nom dit qu'il n'est pas vendu en ligne (« Pot 18L … vendu uniquement à la pépinière ou transport spécial »)
+PEPINIERE_SEULEMENT = re.compile(r"uniquement (?:à|a) la p[ée]pini[èe]re|transport sp[ée]cial|appelez[- ]nous", re.I)
 BAMBOUS = {"bambusa", "borinda", "chimonobambusa", "chusquea", "fargesia", "hibanobambusa", "himalayacalamus",
            "indocalamus", "phyllostachys", "pleioblastus", "pseudosasa", "sasa", "sasaella", "semiarundinaria",
            "shibataea", "thamnocalamus", "yushania"}
@@ -58,25 +79,30 @@ def _prix(txt):
     return float(v.replace(".", "").replace(",", ".") if "," in v else v)
 
 
-def _port(cont, nb, bambou):
-    """(port, note) d'un panier ne contenant qu'un exemplaire de ce format."""
+def _port(url, cont, nb, brut, bambou):
+    """(port, note) d'un panier ne contenant qu'un exemplaire de ce format ; port None = pas d'achat en ligne."""
+    fiche = re.search(r"/(\d+)-", url)
+    cle = (fiche.group(1) if fiche else "", cont)
+    if cle in PORT_FICHE:
+        port = PORT_FICHE[cle]
+        return (None, "") if port is None else (prix_fr(port), "")
+    if nb == 5 and re.search(r"pots? de 3\s*L", brut, re.I):
+        return prix_fr(LOT_5_POTS_3L), ""
     if not cont:
         return "", ""  # « Format non reconnu » déjà noté
     t = taille_contenant(cont)
-    if cont == "Pot 20 L" or t > 20:
-        return "", "Retrait à la pépinière uniquement (pas de livraison)"
     if bambou:
         if t in PORT_BAMBOU:
             return prix_fr(PORT_BAMBOU[t]), ""
     elif cont == "Godet":
-        return prix_fr(PORT_4_GODETS if (nb or 1) >= 4 else PORT_PETIT), ""
+        return prix_fr(PORT_LOT_GODETS if (nb or 1) >= 4 else PORT_PETIT), ""
     elif cont == "Pot 1,3 L":
         return prix_fr(PORT_PETIT), ""
-    elif 2 <= t <= 4:
-        return prix_fr(PORT_POT_2_4), ""
-    elif cont == "Pot 18 à 20 L":
-        return prix_fr(PORT_POT_18_20), ""
-    return "", f"Port du format « {cont or 'inconnu'} » non vérifié au panier"
+    elif cont in PORT_PAR_FORMAT:
+        return prix_fr(PORT_PAR_FORMAT[cont]), ""
+    if t >= 18:
+        return "", "Grand sujet : livraison non vérifiée au panier (parfois retrait à la pépinière seulement)"
+    return "", f"Port du format « {cont} » non vérifié au panier"
 
 
 class Adaptateur:
@@ -200,7 +226,7 @@ class Adaptateur:
         nom_latin = f"{plante.nom_latin} '{variete}'" if variete else plante.nom_latin
 
         bambou = M.norm(plante.genre) in BAMBOUS
-        lignes = []
+        lignes, retraits = [], []
         for v in page["lignes"]:
             notes = list(notes_page)
             brut = v["titre"]
@@ -212,7 +238,13 @@ class Adaptateur:
                 notes.append(f"Format non reconnu : « {brut} »" if brut else "Format non indiqué")
             if v["barre"] and v["prix"] and v["barre"] > v["prix"]:
                 notes.append(f"Promotion (prix barré {prix_fr(v['barre'])} €)")
-            port, note_port = _port(cont, nb, bambou)
+            if PEPINIERE_SEULEMENT.search(brut):
+                retraits.append(brut)
+                continue
+            port, note_port = _port(url, cont, nb, brut, bambou)
+            if port is None:
+                retraits.append(brut)
+                continue
             if note_port:
                 notes.append(note_port)
             h = hauteur(brut) or forme(brut) or ""
@@ -221,15 +253,16 @@ class Adaptateur:
                       " ; ".join(notes), nom_latin, h)
             o.tri = taille_contenant(cont) * 1000 + float(v["prix"] or 0)
             lignes.append(o)
+        anomalies = [(url, f"Pas d'achat en ligne (retrait à la pépinière seulement), non relevé : « {r} »") for r in retraits]
         if not lignes:
-            return [], [(url, "Aucun format sur la fiche")]
+            return [], anomalies or [(url, "Aucun format sur la fiche")]
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:
             return [Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, "", "EUR", "",
                           "Rupture", "", aujourdhui, "", "À vérifier",
-                          " ; ".join(notes_page + ["Aucun format en stock"]), nom_latin, "")], []
+                          " ; ".join(notes_page + ["Aucun format en stock"]), nom_latin, "")], anomalies
         garde, coupe = repartis(en_stock, config.MAX_LIGNES_PAR_PRODUIT)
         garde.sort(key=lambda o: o.tri)
         if coupe:
             garde[-1].notes = " ; ".join(x for x in [garde[-1].notes, "autres formats disponibles"] if x)
-        return garde, []
+        return garde, anomalies
