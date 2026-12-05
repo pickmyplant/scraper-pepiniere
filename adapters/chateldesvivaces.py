@@ -12,7 +12,7 @@ prend le prix et la disponibilité des données produit (data-product).
 
 Frais de port (confirmés au panier les 29/11 et 05/12/2026, France continentale, 69001) : chaque ligne porte le port à domicile le
 moins cher (GLS ou Geodis) d'un panier ne contenant que ce format. La page Livraison (11,76 € de 1 à 3 godets, Geodis
-seul au-delà de 24) n'est plus à jour. Jamais offert (211 € de godets : 8,90). Voir data/frais_port.csv.
+seul au-delà de 24) n'est plus à jour. Offert dès 400 € (211 € de godets : 8,90). Voir data/frais_port.csv.
 Formats sans achat en ligne (retrait à la pépinière seulement, constaté au panier ou écrit dans le nom du format) :
 non relevés, signalés dans les anomalies. Le site ne l'indique pas sur la fiche ; seul le panier le montre.
 """
@@ -47,6 +47,7 @@ PORT_PAR_FORMAT = {      # arbustes, vivaces, palmiers (hors bambous)
     "Pot 15 à 18 L": 17.16,   # GLS (Geodis 23,16), Nandina
 }
 PORT_BAMBOU = {5.0: 18.70, 10.0: 21.10}  # Geodis seulement
+SEUIL_GRATUIT = 400      # port offert dès 400 € d'achat (indiqué par l'utilisatrice le 05/12/2026)
 LOT_5_POTS_3L = 12.60    # « 5 pots de 3L pour 5 m de haie » : GLS (Geodis 21,10)
 # Le port des grands pots dépend de la plante (poids réglé fiche par fiche) : valeurs constatées au panier,
 # clé = (numéro de fiche, contenant). None = pas d'achat en ligne (retrait à la pépinière seulement).
@@ -245,6 +246,8 @@ class Adaptateur:
             if port is None:
                 retraits.append(brut)
                 continue
+            if port and float(v["prix"] or 0) >= SEUIL_GRATUIT:
+                port = "0,00"
             if note_port:
                 notes.append(note_port)
             h = hauteur(brut) or forme(brut) or ""
