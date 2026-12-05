@@ -1,0 +1,16 @@
+{
+ "releve": "JTR-2026-12-05-A1",
+ "pepiniere": "Jardin Tropic",
+ "date": "05/12/2026",
+ "par": "Claude de Boutaina",
+ "plantes": [
+  "P053",
+  "P228"
+ ],
+ "nb_lignes": 7,
+ "fichier": "releves/JTR-2026-12-05-A1.tsv",
+ "branche": "claude/optimistic-bohr-1wrxs9",
+ "remarques": "Remplace les lignes « lot de 12/6 » fictives du 01/12 (circonférences de tronc lues comme des lots, corrigé dans l'adaptateur le 02/12) ; lignes reprises de JTR-2026-12-02-A1",
+ "resultat": "Complet",
+ "erreurs": ""
+}
