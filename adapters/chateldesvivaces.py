@@ -41,7 +41,9 @@ PORT_PETIT = 11.90       # 1 à 3 godets, lot de 3 ou pot 1,3 L : Geodis 11,90 (
 PORT_LOT_GODETS = 11.30  # lot de 10 godets : Geodis seulement (4 godets à l'unité : GLS 8,90)
 PORT_PAR_FORMAT = {      # arbustes, vivaces, palmiers (hors bambous)
     "Pot 2 L": 10.80, "Pot 2 à 3 L": 10.80, "Pot 3 L": 10.80, "Pot 3 à 4 L": 10.80,  # GLS (Geodis 16,30)
-    "Pot 5 L": 10.80,         # GLS (Geodis 18,70), Laurus et Hydrangea
+    "Pot 5 L": 10.08,         # GLS (Geodis 18,70), Laurus et Hydrangea (confirmé deux fois, moins que le pot 3 L)
+    "Pot 7 L": 12.60, "Pot 7,5 L": 12.60, "Pot 7 à 10 L": 12.60, "Pot 10 L": 12.60, "Pot 12 L": 12.60,
+    # 7-10 L (Elaeagnus) et 7,5 L (Cupressus) confirmés : GLS 12,60 (Geodis 18,70) ; 7, 10 et 12 L déduits
     "Pot 10 à 12 L": 12.60,   # GLS (Geodis 18,70), Nandina
     "Pot 15 L": 12.60,        # GLS (Geodis 21,10), Trachycarpus
     "Pot 15 à 18 L": 17.16,   # GLS (Geodis 23,16), Nandina
@@ -60,6 +62,10 @@ PORT_FICHE = {
     ("2285", "Pot 25 L"): None,
     ("2285", "Pot 30 L"): None,
 }
+# Gros sujets en conteneur « C25L », « C150L »… (Trachycarpus) : retrait à la pépinière seulement (panier, 05/12/2026)
+GROS_SUJET = re.compile(r"\s*C(?:[2-9]\d|\d{3})\s*L\b", re.I)  # C20L et plus (« C3L » est un pot de 3 L ordinaire)
+# Formats courts des bambous (« 2L- 30-40cm », « 7.5L- 100-120cm », « C3L 80-100 cm ») que contenant() ne lit pas
+POT_COURT = re.compile(r"^\s*C?(\d+(?:[.,]\d+)?)\s*L\b", re.I)
 # Format dont le nom dit qu'il n'est pas vendu en ligne (« Pot 18L … vendu uniquement à la pépinière ou transport spécial »)
 PEPINIERE_SEULEMENT = re.compile(r"uniquement (?:à|a) la p[ée]pini[èe]re|transport sp[ée]cial|appelez[- ]nous", re.I)
 BAMBOUS = {"bambusa", "borinda", "chimonobambusa", "chusquea", "fargesia", "hibanobambusa", "himalayacalamus",
@@ -87,6 +93,8 @@ def _port(url, cont, nb, brut, bambou):
     if cle in PORT_FICHE:
         port = PORT_FICHE[cle]
         return (None, "") if port is None else (prix_fr(port), "")
+    if GROS_SUJET.match(brut):
+        return None, ""
     if nb == 5 and re.search(r"pots? de 3\s*L", brut, re.I):
         return prix_fr(LOT_5_POTS_3L), ""
     if not cont:
@@ -232,6 +240,9 @@ class Adaptateur:
             notes = list(notes_page)
             brut = v["titre"]
             cont = contenant(brut)
+            court = POT_COURT.match(brut)
+            if not cont and court and not GROS_SUJET.match(brut):
+                cont = contenant(f"Pot {court.group(1).replace('.', ',')} L")
             nb = lot(brut)
             if nb:
                 notes.append(f"lot de {nb}")
