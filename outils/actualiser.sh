@@ -21,6 +21,10 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 PEP="${1:?pépinière manquante}"; PARTIE="${2:-1}"; TOTAL="${3:-1}"
 TAILLE_LOT="${TAILLE_LOT:-100}"   # modifiable pour un essai
+# Essai d'une nouvelle pépinière (ESSAI=1, case « Essai » du workflow Mac) : les 10 premières plantes seulement,
+# relevé <PREFIXE>-<date>-ESSAI (importé automatiquement comme les autres)
+ESSAI="${ESSAI:-}"; [ "$ESSAI" = "true" ] && ESSAI=1; [ "$ESSAI" = "false" ] && ESSAI=""
+[ -n "$ESSAI" ] && TAILLE_LOT=10
 PREFIXE="$(grep -m1 '^PREFIXE' "adapters/$PEP.py" | cut -d'"' -f2)"
 DATE="${DATE_RELEVE:-$(date +%F)}"   # date du début du run (étapes suivantes le lendemain : mêmes identifiants)
 mkdir -p releves/auto_ok
@@ -39,6 +43,7 @@ for n, i in enumerate(range(0, len(corps), taille), start=1):
     print(n, lot[0][0], lot[-1][0])
 PY
 )" || exit 1
+[ -n "$ESSAI" ] && LOTS="$(head -1 <<< "$LOTS")"
 
 OK=(); RATES=(); BLOQUE=""; RESTE=(); DEBUT=$SECONDS; PLUS_LONG=0
 TEMPS_MAX_S="${TEMPS_MAX_S:-0}"
@@ -64,7 +69,7 @@ PY
 }
 while read -r N PREMIER DERNIER; do
   [ -n "$N" ] || continue
-  ID="$PREFIXE-$DATE-AUTO-L$N"; CSV="data/auto_${PEP}_L$N.csv"
+  ID="$PREFIXE-$DATE-AUTO-L$N"; [ -n "$ESSAI" ] && ID="$PREFIXE-$DATE-ESSAI"; CSV="data/auto_${PEP}_L$N.csv"
   if [ -f "releves/auto_ok/$ID.json" ]; then echo "=== Lot $N déjà fait ($ID)"; continue; fi
   if [ "$TEMPS_MAX_S" -gt 0 ] && [ -z "$BLOQUE" ] && { [ "${#RESTE[@]}" -gt 0 ] || \
        [ $(( SECONDS - DEBUT + PLUS_LONG * 12 / 10 )) -gt "$TEMPS_MAX_S" ]; }; then

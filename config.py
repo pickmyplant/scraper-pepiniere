@@ -11,6 +11,7 @@ TIMEOUT_S = 30
 DELAIS_PAR_SITE = {
     "planfor": (1.0, 2.0),
     "jardindupicvert": (5.0, 7.0),   # 503 après 3 h à 3-5 s (17/11/2026) : relevé ralenti, en 2 parties successives
+    "gammvert": (4.0, 6.0),   # Cloudflare : relevé lent, par le Mac (liste MAC)
 }
 # Une seule nouvelle tentative en cas de coupure réseau (pas pour 403/429)
 PAUSE_AVANT_NOUVEL_ESSAI_S = 5.0

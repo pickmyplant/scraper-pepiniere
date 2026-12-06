@@ -1,4 +1,4 @@
-# Relevé des sites qui refusent les serveurs de GitHub (Verdiagarden, Truffaut, Croux), par le Mac de l'utilisatrice
+# Relevé des sites qui refusent les serveurs de GitHub (Verdiagarden, Truffaut, Croux, Gammvert), par le Mac de l'utilisatrice
 # (« runner » installé). Lancé à la main dans la journée, Mac allumé et branché : onglet Actions > « Actualiser les
 # offres (Mac) » > Run workflow. Les sites sont relevés l'un après l'autre (une requête à la fois), sans limite de
 # temps de GitHub ; chaque lot de 100 plantes est publié dès qu'il est fini (la Sheet l'importe seule).
@@ -15,7 +15,11 @@ on:
         default: false
       pepinieres:
         description: 'Pépinières à relever, dans l''ordre, séparées par des espaces'
-        default: 'croux verdiagarden truffaut'
+        default: 'croux verdiagarden truffaut gammvert'
+      essai:
+        description: 'Essai : les 10 premières plantes seulement (relevé <PREFIXE>-<date>-ESSAI)'
+        type: boolean
+        default: false
 permissions:
   contents: write
 env:
@@ -32,6 +36,7 @@ jobs:
           BDD_EXPORT_URL: ${{ secrets.BDD_EXPORT_URL }}
           CHOIX: ${{ github.event.inputs.pepinieres }}
           REPRENDRE: ${{ github.event.inputs.reprendre }}
+          ESSAI: ${{ github.event.inputs.essai }}
         run: |
           python3 -m venv .venv-releve && . .venv-releve/bin/activate && pip install -q --disable-pip-version-check requests
           set +e   # erreurs gérées une à une (avec -e, une commande sans importance arrêtait tout sans message)
