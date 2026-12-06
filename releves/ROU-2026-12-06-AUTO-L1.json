@@ -1,0 +1,13 @@
+{
+ "releve": "ROU-2026-12-06-AUTO-L1",
+ "pepiniere": "Roué Pépinières",
+ "date": "06/12/2026",
+ "par": "Automatique",
+ "plantes": [],
+ "nb_lignes": 0,
+ "fichier": "releves/ROU-2026-12-06-AUTO-L1.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "Lot arrêté : le site bloque l'accès.",
+ "resultat": "Échec",
+ "erreurs": "HTTP 503 sur https://rouepepinieres.com/1540-murier-sans-epine-black-satin.html ; lot arrêté, 100 plante(s) non relevée(s) (P001 à P100)"
+}

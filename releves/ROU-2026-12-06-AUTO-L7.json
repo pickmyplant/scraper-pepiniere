@@ -1,0 +1,13 @@
+{
+ "releve": "ROU-2026-12-06-AUTO-L7",
+ "pepiniere": "Roué Pépinières",
+ "date": "06/12/2026",
+ "par": "Automatique",
+ "plantes": [],
+ "nb_lignes": 0,
+ "fichier": "releves/ROU-2026-12-06-AUTO-L7.tsv",
+ "branche": "",
+ "remarques": "Lot non lancé : site bloqué.",
+ "resultat": "Échec",
+ "erreurs": "Non lancé, site bloqué sur un lot précédent : P602 à P701 non relevées"
+}
