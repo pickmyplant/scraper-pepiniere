@@ -63,9 +63,12 @@ lancer `outils/publier.sh` après le commit. Ainsi chaque nouvelle conversation 
    erreur de lecture propre à un site -> corriger `adapters/<nom>.py`.
    Nouvelle fiche : `NOUVELLES` (et `COMPLEMENTS` : autres noms, synonymes) en tête de `corriger_offres.py` ; colonnes 6-7 de `<ID>_plantes.tsv`.
 2. `python outils/decrire_varietes.py <ID> <cache.json>` : une page vendeur par variété absente de Fiches, pour le petit texte et la source
-   (`corrections/<ID>_fiches.tsv`).
+   (`corrections/<ID>_onglet_varietes.tsv`, aux colonnes de l'onglet Variétés). Depuis le 07/12/2026 (chantier « Variétés cherchables »
+   de PickmyPlant), chaque variété est une ligne de l'onglet Variétés de la BDD ; la colonne Variétés de Fiches ne reçoit plus rien.
+   Le scraper lit toujours les variétés dans la colonne G de l'onglet Export, qui reprend maintenant aussi l'onglet Variétés.
 3. Commit, `outils/publier.sh`, puis l'utilisatrice clique dans la BDD : Relevés > Appliquer des corrections d'offres…,
-   puis Relevés > Ajouter des variétés aux fiches… (même identifiant). Ne lire que `corrections/<ID>_resume.txt`.
+   puis Relevés > Ajouter des variétés aux fiches… (même identifiant ; ajoute les lignes à la fin de l'onglet Variétés,
+   après avoir recollé `outils/import_releve.gs` dans l'Apps Script de la BDD depuis le 07/12/2026). Ne lire que `corrections/<ID>_resume.txt`.
 
 ## Actualisation automatique (prix, stocks), sans Claude
 - `.github/workflows/actualiser.yml` : le 1er et le 15 du mois, `outils/actualiser.sh <pépinière>` pour chaque adaptateur (relevé complet

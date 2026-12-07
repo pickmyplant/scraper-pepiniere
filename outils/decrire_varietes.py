@@ -4,7 +4,11 @@
 Lit corrections/<ID>_varietes.tsv, ouvre une seule page par variété (celle de la pépinière qui a le plus d'offres),
 avec le client poli du dépôt (robots.txt, délais, arrêt sur blocage ; un fil par site, une requête à la fois par site).
 Les pages lues sont gardées dans un cache JSON (hors dépôt) pour pouvoir reprendre.
-Écrit corrections/<ID>_fiches.tsv : ID, Variété, ligne à ajouter dans la colonne Variétés de Fiches.
+Écrit corrections/<ID>_onglet_varietes.tsv : une ligne par variété, aux colonnes de l'onglet Variétés de la BDD
+(ID, Plante, Variété, Synonymes, Hauteur max (m), Rusticité (°C), Description, Sources, Critères vérifiés) + Lien source.
+Depuis le 07/12/2026 (chantier « Variétés cherchables » de PickmyPlant), chaque variété est une ligne de l'onglet
+Variétés et la colonne Variétés de Fiches ne reçoit plus rien : le menu Relevés > Ajouter des variétés aux fiches…
+ajoute ces lignes à la fin de l'onglet Variétés.
 Usage : python outils/decrire_varietes.py <ID> <cache.json> [--sans-reseau]
 """
 import csv, html, json, os, re, sys, threading, collections as C
@@ -64,6 +68,13 @@ def texte(d, variete, pepiniere):
     out = out.strip(" .!").replace("\t", " ")
     return out[:1].lower() + out[1:] if out and not out[:2].isupper() else out
 
+def metres(h):
+    """« De 1,5 à 2 m », « 40-60 cm » -> hauteur maximale en mètres, virgule décimale (« 2 », « 0,6 ») ; "" si illisible."""
+    nombres = [float(x.replace(",", ".")) for x in re.findall(r"\d+(?:[.,]\d+)?", h or "")]
+    if not nombres: return ""
+    m = max(nombres) / (100 if re.search(r"\bcm\b|\dcm", h) else 1)
+    return ("%.2f" % m).rstrip("0").rstrip(".").replace(".", ",")
+
 def main():
     ident, chemin = sys.argv[1], sys.argv[2]
     base = os.path.join(RACINE, "corrections", ident)
@@ -78,19 +89,20 @@ def main():
         for f in fils: f.start()
         for f in fils: f.join()
     n = C.Counter()
-    with open(base + "_fiches.tsv", "w", encoding="utf-8", newline="") as f:
+    with open(base + "_onglet_varietes.tsv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
-        w.writerow(["ID", "Variété", "Ligne à ajouter dans Fiches (colonne Variétés)", "Lien source"])
+        w.writerow(["ID", "Plante", "Variété", "Synonymes", "Hauteur max (m)", "Rusticité (°C)", "Description", "Sources",
+                    "Critères vérifiés", "Lien source"])
         for v in var:
             pep = v["Pépinières"].split(", ")[0]; src = pep.replace(" ", "-")
             c = cache.get(v["Lien source"]) or {}
             t = texte(c["d"], v["Variété"], pep) if c.get("d") else ""
             n["avec texte" if t else "sans texte"] += 1
-            ligne = "%s = %s (%s)" % (v["Variété"], t or "variété vendue par " + pep + ", description à compléter", src)
-            if v["Vendue aussi sous"]: ligne += " ; Synonymes : " + v["Vendue aussi sous"].replace(" ; ", ", ")
-            if c.get("h"): ligne += " ; Hauteur : " + c["h"]
-            if c.get("r"): ligne += " ; Rusticité : %s °C (%s)" % (c["r"], src)
-            w.writerow([v["ID"], v["Variété"], ligne, v["Lien source"]])
+            desc = "%s (%s)" % (t or "variété vendue par " + pep + ", description à compléter", src)
+            haut = metres(c.get("h", "")); rust = c.get("r", "")
+            sources = [e + " : " + src for e, x in (("Hauteur", haut), ("Rusticité", rust)) if x]
+            w.writerow([v["ID"], v.get("Plante", ""), v["Variété"], v["Vendue aussi sous"].replace(" ; ", ", "), haut, rust,
+                        desc, " ; ".join(sources), "Non", v["Lien source"]])
     print(dict(n))
 
 if __name__ == "__main__":

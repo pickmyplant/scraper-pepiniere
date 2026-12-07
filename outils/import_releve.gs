@@ -415,7 +415,12 @@ function creerFiches_(id) {
   return creees;
 }
 
-/** Ajoute dans la colonne Variétés de Fiches les lignes de <ID>_fiches.tsv (une variété déjà présente n'est pas ajoutée). */
+/**
+ * Ajoute à la fin de l'onglet Variétés les lignes de corrections/<ID>_onglet_varietes.tsv (decrire_varietes.py).
+ * Depuis le 07/12/2026 (chantier « Variétés cherchables » de PickmyPlant), une variété est une ligne de l'onglet
+ * Variétés, et la colonne Variétés de Fiches ne reçoit plus rien. Les colonnes sont reliées par leur titre ; une
+ * variété déjà dans l'onglet pour cette plante (nom ou synonyme) ou une plante absente de Fiches est ignorée.
+ */
 function ajouterVarietes() {
   var ui = SpreadsheetApp.getUi();
   var id = demanderCorrection_('Variétés à ajouter aux fiches');
@@ -424,36 +429,50 @@ function ajouterVarietes() {
   var verrou = LockService.getDocumentLock();
   verrou.waitLock(30000);
   try {
-    var lignes = tableau_(lireGithub_('corrections/' + id + '_fiches.tsv', BRANCHE_PAR_DEFAUT)).slice(1);
-    var fiches = SpreadsheetApp.getActive().getSheetByName('Fiches');
-    var titres = fiches.getRange(1, 1, 1, fiches.getLastColumn()).getValues()[0];
-    var colonne = titres.indexOf('Variétés') + 1;
-    if (!colonne) throw new Error('Colonne « Variétés » introuvable dans Fiches.');
-    var n = derniereLigne_(fiches) - 1;
-    var ids = fiches.getRange(2, 1, n, 1).getValues().map(function (x) { return String(x[0]); });
-    var plage = fiches.getRange(2, colonne, n, 1);
-    var cellules = plage.getValues();
+    var tsv = tableau_(lireGithub_('corrections/' + id + '_onglet_varietes.tsv', BRANCHE_PAR_DEFAUT));
+    var entete = tsv[0], lignes = tsv.slice(1).filter(function (l) { return l[0]; });
+    var classeur = SpreadsheetApp.getActive();
+    var onglet = classeur.getSheetByName('Variétés');
+    if (!onglet) throw new Error('Onglet « Variétés » introuvable.');
+    var titres = onglet.getRange(1, 1, 1, onglet.getLastColumn()).getValues()[0].map(String);
+    var cA = titres.indexOf('ID'), cC = titres.indexOf('Variété'), cD = titres.indexOf('Synonymes');
+    if (cA < 0 || cC < 0) throw new Error('Colonnes « ID » ou « Variété » introuvables dans l\'onglet Variétés.');
+    var fiches = classeur.getSheetByName('Fiches');
+    var idsFiches = fiches.getRange(1, 1, derniereLigne_(fiches), 1).getValues().map(function (x) { return String(x[0]); });
     var simple = function (s) {
       return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
     };
-    var ajoutees = 0, ignorees = 0, pleines = {};
-    lignes.forEach(function (l) {
-      var i = ids.indexOf(l[0]);
-      if (i < 0) { ignorees++; return; }
-      var texte = String(cellules[i][0]);
-      var noms = texte.split('\n').map(function (x) { return simple(x.split(' = ')[0]); });
-      if (noms.indexOf(simple(l[1])) >= 0) { ignorees++; return; }
-      if (texte.length + l[2].length + 1 > 49000) { pleines[l[0]] = true; ignorees++; return; }
-      cellules[i][0] = texte ? texte + '\n' + l[2] : l[2];
-      ajoutees++;
+    var n = derniereLigne_(onglet);
+    var deja = {};
+    if (n > 1) onglet.getRange(2, 1, n - 1, titres.length).getValues().forEach(function (r) {
+      var noms = [r[cC]].concat(cD >= 0 ? String(r[cD]).split(/\s*[,;]\s*/) : []);
+      noms.forEach(function (x) { if (simple(x)) deja[r[cA] + '|' + simple(x)] = true; });
     });
-    var rep = ui.alert('Variétés ' + id, ajoutees + ' variétés à ajouter dans Fiches (' + ignorees +
-      ' ignorées : déjà présentes, fiche absente ou cellule pleine). Continuer ?', ui.ButtonSet.OK_CANCEL);
+    var nombre = function (titre, v) {   // « Hauteur max (m) », « Rusticité (°C) »… : nombre, pas texte
+      if (!/\((m|°C|0-3)\)$/.test(titre) || v === '') return v;
+      var x = parseFloat(String(v).replace(',', '.'));
+      return isNaN(x) ? v : x;
+    };
+    var nouvelles = [], ignorees = 0;
+    lignes.forEach(function (l) {
+      var cle = l[0] + '|' + simple(l[entete.indexOf('Variété')]);
+      if (idsFiches.indexOf(l[0]) < 0 || deja[cle]) { ignorees++; return; }
+      deja[cle] = true;
+      nouvelles.push(titres.map(function (t) {
+        var k = entete.indexOf(t);
+        return k < 0 ? '' : nombre(t, l[k] || '');
+      }));
+    });
+    var rep = ui.alert('Variétés ' + id, nouvelles.length + ' variétés à ajouter à la fin de l\'onglet Variétés (' + ignorees +
+      ' ignorées : déjà présentes ou fiche absente). Continuer ?', ui.ButtonSet.OK_CANCEL);
     if (rep !== ui.Button.OK) return;
-    plage.setValues(cellules);
+    if (nouvelles.length) {
+      var manque = n + nouvelles.length - onglet.getMaxRows();
+      if (manque > 0) onglet.insertRowsAfter(onglet.getMaxRows(), manque);
+      onglet.getRange(n + 1, 1, nouvelles.length, titres.length).setValues(nouvelles);
+    }
     PropertiesService.getScriptProperties().setProperty('VAR_' + id, 'oui');
-    var p = Object.keys(pleines);
-    ui.alert('Terminé : ' + ajoutees + ' variétés ajoutées.' + (p.length ? ' Cellules pleines (limite de 50 000 caractères) : ' + p.join(', ') : ''));
+    ui.alert('Terminé : ' + nouvelles.length + ' variétés ajoutées à l\'onglet Variétés (lignes ' + (n + 1) + ' à ' + (n + nouvelles.length) + ').');
   } catch (e) {
     ui.alert('Ajout interrompu : ' + e.message);
   } finally {
