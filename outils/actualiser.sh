@@ -14,6 +14,10 @@
 # Temps limité : avec TEMPS_MAX_S (secondes), aucun lot n'est lancé s'il risque de dépasser (durée du plus long lot
 # déjà fait + 20 %) ; les lots restants sont notés dans releves/reste/<pep>-<partie> et l'étape suivante du workflow
 # les reprend (sortie 0 : ce n'est pas une erreur). Sans TEMPS_MAX_S : pas de limite (ordinateur de l'utilisatrice).
+# Lot coupé (07/12/2026, Plantes Avenue L7 bloqué 3 h 30 puis job annulé : lots 7 à 11 perdus sans trace) : avec
+# TEMPS_MAX_S, chaque lot est coupé (commande timeout) quand le temps restant est écoulé ; il est reporté avec les lots
+# suivants à l'étape suivante (marque releves/auto_ok/<ID>.coupe, transmise avec les lots faits). Coupé une 2e fois :
+# relevé « Échec » pour ce lot et passage au suivant.
 # Publication lot par lot (Mac, 02/12/2026) : avec PUBLIER_CHAQUE_LOT=<copie de travail séparée>, chaque lot réussi est
 # publié aussitôt (outils/publier_releves.sh lancé dans cette copie) : un arrêt ne fait perdre que le lot en cours.
 # Ne fait ni commit ni push (.github/workflows/actualiser.yml s'en charge). Code 0 : tous les lots réussis.
@@ -49,11 +53,12 @@ OK=(); RATES=(); BLOQUE=""; RESTE=(); DEBUT=$SECONDS; PLUS_LONG=0
 TEMPS_MAX_S="${TEMPS_MAX_S:-0}"
 # Relevé « Échec » d'un lot non lancé (site bloqué plus tôt) : fiche sans offre, pour l'onglet Relevés
 echec_non_lance() {
-  python - "$1" "$2" "$3" "$PEP" <<'PY'
+  python - "$1" "$2" "$3" "$PEP" "${4:-Lot non lancé : site bloqué.}" \
+    "${5:-Non lancé, site bloqué sur un lot précédent : $2 à $3 non relevées}" <<'PY'
 import csv, datetime as dt, json, sys
 sys.path.insert(0, ".")
 from core.export import COLONNES
-rid, premier, dernier, pep = sys.argv[1:5]
+rid, premier, dernier, pep, remarques, erreurs = sys.argv[1:7]
 nom = pep
 for l in open(f"adapters/{pep}.py", encoding="utf-8"):
     if l.startswith("NOM"):
@@ -62,8 +67,8 @@ for l in open(f"adapters/{pep}.py", encoding="utf-8"):
 tsv = f"releves/auto_ok/{rid}.tsv"
 csv.writer(open(tsv, "w", encoding="utf-8", newline=""), delimiter="\t", lineterminator="\n").writerow(COLONNES)
 json.dump({"releve": rid, "pepiniere": nom, "date": dt.date.today().strftime("%d/%m/%Y"), "par": "Automatique",
-           "plantes": [], "nb_lignes": 0, "fichier": tsv.replace("auto_ok/", ""), "branche": "", "remarques": "Lot non lancé : site bloqué.",
-           "resultat": "Échec", "erreurs": f"Non lancé, site bloqué sur un lot précédent : {premier} à {dernier} non relevées"},
+           "plantes": [], "nb_lignes": 0, "fichier": tsv.replace("auto_ok/", ""), "branche": "", "remarques": remarques,
+           "resultat": "Échec", "erreurs": erreurs},
           open(f"releves/auto_ok/{rid}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 PY
 }
@@ -82,8 +87,27 @@ while read -r N PREMIER DERNIER; do
   fi
   echo "=== Lot $N : $PREMIER à $DERNIER ($ID)"
   T0=$SECONDS
-  python run.py --pepiniere "$PEP" --plantes "$CSV" --releve "$ID" --par "Automatique" --silencieux
+  if [ "$TEMPS_MAX_S" -gt 0 ]; then   # coupé au bout du temps restant (sinon le job entier est annulé sans rien garder)
+    LIMITE=$(( TEMPS_MAX_S - (SECONDS - DEBUT) )); [ "$LIMITE" -lt 60 ] && LIMITE=60
+    timeout -k 60 "$LIMITE" python run.py --pepiniere "$PEP" --plantes "$CSV" --releve "$ID" --par "Automatique" --silencieux
+  else
+    python run.py --pepiniere "$PEP" --plantes "$CSV" --releve "$ID" --par "Automatique" --silencieux
+  fi
   CODE=$?
+  if [ "$TEMPS_MAX_S" -gt 0 ] && { [ "$CODE" -eq 124 ] || [ "$CODE" -eq 137 ]; }; then
+    rm -f "releves/$ID.tsv" "releves/$ID.json" "releves/${ID}_anomalies.tsv"
+    if [ -f "releves/auto_ok/$ID.coupe" ]; then
+      echo "Lot $N coupé une 2e fois ($(( SECONDS - T0 )) s) : relevé « Échec », lot suivant."
+      rm -f "releves/auto_ok/$ID.coupe"
+      echec_non_lance "$ID" "$PREMIER" "$DERNIER" "Lot coupé deux fois : trop long ou bloqué." \
+        "Lot coupé deux fois (temps dépassé, site très lent ou bloqué) : $PREMIER à $DERNIER non relevées"
+      RATES+=("$ID ($PREMIER-$DERNIER) : coupé deux fois (temps)")
+    else
+      echo "Lot $N coupé au bout de $(( SECONDS - T0 )) s : repris à l'étape suivante avec les lots restants."
+      touch "releves/auto_ok/$ID.coupe"; RESTE+=("$N")
+    fi
+    continue
+  fi
   [ $(( SECONDS - T0 )) -gt "$PLUS_LONG" ] && PLUS_LONG=$(( SECONDS - T0 ))
   if [ "$CODE" -eq 0 ] && python outils/corriger_offres.py --releve "releves/$ID.tsv" --actif; then
     python outils/resume.py "releves/$ID.tsv"
