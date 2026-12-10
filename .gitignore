@@ -224,3 +224,7 @@ cache/
 logs/
 releves/auto_ok/
 data/auto_*.csv
+
+# Map Graphify : cache local
+graphify-out/cache/
+graphify-out/memory/

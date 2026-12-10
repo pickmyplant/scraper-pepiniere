@@ -1,0 +1,232 @@
+{
+ "fichier": "DEMARRAGE.md",
+ "empreinte": "80ea4670db2ad2f44e411942569d45dff4981aaa99a77dd1f12337cd1b920371",
+ "notions": [
+  {
+   "nom": "Scraper des pépinières : dépôt scraper-pepiniere, branche commune claude/vibrant-keller-jibr76",
+   "sorte": "concept",
+   "pourquoi": "chaque conversation travaille sur sa branche mais publie sur la branche commune, pour que la suivante ait tous les adaptateurs",
+   "sections": [
+    "Branche commune",
+    "Règles essentielles"
+   ],
+   "code": [
+    "outils/publier.sh",
+    "outils/lot.sh"
+   ],
+   "questions": [
+    "où publier le travail du scraper",
+    "map du site pickmyplant"
+   ]
+  },
+  {
+   "nom": "Jamais d'écriture dans l'onglet Offres : l'utilisatrice importe avec Relevés > Importer un relevé",
+   "sorte": "rationale",
+   "pourquoi": "décision du 08/11/2026 ; le bouton remplace les anciennes lignes et remplit l'onglet Relevés",
+   "sections": [
+    "Règles essentielles",
+    "Faire un lot"
+   ],
+   "code": [
+    "outils/resume.py"
+   ],
+   "liees": [
+    "Onglet Relevés : Résultat (Complet, Partiel, Échec) et Erreurs",
+    "Onglet Offres : une ligne par plante, pépinière et format (contenant + hauteur)"
+   ]
+  },
+  {
+   "nom": "Politesse envers les sites : robots.txt, une requête à la fois, arrêt sur 403, 429, 503 ou captcha",
+   "sorte": "rationale",
+   "sections": [
+    "Règles essentielles"
+   ],
+   "code": [
+    "core/http.py",
+    "config.py"
+   ]
+  },
+  {
+   "nom": "Un adaptateur par pépinière : adapters/<nom>.py avec NOM, PREFIXE et Adaptateur.releve",
+   "sorte": "concept",
+   "pourquoi": "découverte automatique : rien à déclarer dans run.py ni dans lot.sh",
+   "sections": [
+    "Nouvelle pépinière",
+    "État"
+   ],
+   "code": [
+    "adapters/planfor.py",
+    "run.py"
+   ],
+   "questions": [
+    "ajouter une pépinière",
+    "étude du site avant feu vert"
+   ]
+  },
+  {
+   "nom": "Faire un lot : extraire_lot.py puis lot.sh <ID> <CSV>, identifiant à importer",
+   "sorte": "concept",
+   "sections": [
+    "Faire un lot"
+   ],
+   "code": [
+    "outils/extraire_lot.py:main",
+    "outils/lot.sh"
+   ],
+   "liees": [
+    "Onglet Export lu par le scraper des pépinières (colonne G Variétés)"
+   ]
+  },
+  {
+   "nom": "Onglet Export lu par le scraper des pépinières (colonne G Variétés)",
+   "sorte": "concept",
+   "pourquoi": "une ligne par plante déjà jointe (Plantes, Fiches, onglet Variétés) : le scraper ne lit pas la BDD elle-même",
+   "sections": [
+    "Faire un lot",
+    "Corriger les variétés"
+   ],
+   "code": [
+    "outils/extraire_lot.py",
+    "core/bdd.py"
+   ]
+  },
+  {
+   "nom": "Corriger les variétés d'Offres : corriger_offres.py puis decrire_varietes.py, sans écrire dans Offres",
+   "sorte": "concept",
+   "pourquoi": "toute correction d'Offres doit aussi empêcher l'erreur au prochain relevé (hors_plante.csv ou adaptateur)",
+   "sections": [
+    "Corriger les variétés"
+   ],
+   "code": [
+    "outils/corriger_offres.py",
+    "outils/decrire_varietes.py",
+    "core/matching.py:latin_sur_fiche"
+   ],
+   "liees": [
+    "Toute variété de l'onglet Offres a sa ligne de variété (nom ou synonyme)",
+    "Offres mal identifiées (variété notée par une couleur ou une forme)"
+   ]
+  },
+  {
+   "nom": "Toute variété de l'onglet Offres a sa ligne de variété (nom ou synonyme)",
+   "sorte": "concept",
+   "sections": [
+    "Corriger les variétés"
+   ],
+   "code": [
+    "outils/decrire_varietes.py"
+   ]
+  },
+  {
+   "nom": "Offres mal identifiées (variété notée par une couleur ou une forme)",
+   "sorte": "concept",
+   "sections": [
+    "Corriger les variétés",
+    "Règles ajoutées le 19/11/2026"
+   ],
+   "code": [
+    "core/matching.py:variete_fiches"
+   ]
+  },
+  {
+   "nom": "Rattacher une offre à sa variété : nom de Fiches cité le plus tôt puis le plus long, cultivar entre guillemets",
+   "sorte": "concept",
+   "sections": [
+    "Règles ajoutées le 19/11/2026"
+   ],
+   "code": [
+    "core/matching.py:variete_fiches",
+    "core/matching.py:cultivar_cite",
+    "core/matching.py:variete_du_titre"
+   ]
+  },
+  {
+   "nom": "Vente par lot (colonne Q « Lot » d'Offres)",
+   "sorte": "concept",
+   "sections": [
+    "Actualisation automatique",
+    "Règles ajoutées le 19/11/2026"
+   ],
+   "code": [
+    "core/lots.py:regrouper_lots"
+   ]
+  },
+  {
+   "nom": "Onglet Livraison : frais de port par pépinière (PMP.port)",
+   "sorte": "concept",
+   "pourquoi": "colonne J d'Offres = port du relevé ; Botanic et Truffaut : une ligne par fournisseur ; Plantes Avenue : colonne R Expédié de",
+   "sections": [
+    "État"
+   ]
+  },
+  {
+   "nom": "Actualisation automatique des prix le 1er et le 15 du mois (GitHub Actions, étapes de 5 h 30)",
+   "sorte": "concept",
+   "pourquoi": "sites qui refusent les serveurs de GitHub (verdiagarden, truffaut, croux) : workflow lancé sur le Mac",
+   "sections": [
+    "Actualisation automatique"
+   ],
+   "code": [
+    ".github/workflows/actualiser.yml",
+    ".github/workflows/etape.yml",
+    ".github/workflows/actualiser_mac.yml",
+    "outils/actualiser.sh"
+   ],
+   "liees": [
+    "Fraîcheur des prix : relevé toutes les 1 à 2 semaines, 30 jours au plus"
+   ]
+  },
+  {
+   "nom": "Fraîcheur des prix : relevé toutes les 1 à 2 semaines, 30 jours au plus",
+   "sorte": "concept",
+   "sections": [
+    "Actualisation automatique"
+   ]
+  },
+  {
+   "nom": "Garde-fou : prix en baisse de plus de moitié relu par un second adaptateur",
+   "sorte": "rationale",
+   "sections": [
+    "Actualisation automatique"
+   ],
+   "code": [
+    "core/baisses.py:verifier"
+   ]
+  },
+  {
+   "nom": "Onglet Relevés : Résultat (Complet, Partiel, Échec) et Erreurs",
+   "sorte": "concept",
+   "pourquoi": "écrits par le bouton d'import depuis releves/<ID>.json, lus par la page /admin/comparateur/ du site",
+   "sections": [
+    "Actualisation automatique"
+   ],
+   "code": [
+    "run.py"
+   ],
+   "liees": [
+    "Page Comparateur /admin/comparateur/ : offres, fraîcheur des prix, relevés, conflits par pépinière"
+   ]
+  },
+  {
+   "nom": "Page Comparateur /admin/comparateur/ : offres, fraîcheur des prix, relevés, conflits par pépinière",
+   "sorte": "concept",
+   "pourquoi": "page du site pickmyplant (scripts/comparateur-suivi.mjs dans l'autre dépôt)",
+   "sections": [
+    "Actualisation automatique"
+   ]
+  },
+  {
+   "nom": "Onglet Offres : une ligne par plante, pépinière et format (contenant + hauteur)",
+   "sorte": "concept",
+   "sections": [
+    "Corriger les variétés"
+   ],
+   "code": [
+    "core/formatting.py",
+    "core/export.py"
+   ]
+  }
+ ],
+ "lu_le": "10/12/2026",
+ "lignes_lues": 109
+}
