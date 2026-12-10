@@ -4,7 +4,7 @@ Source : l'onglet « Export » de BDD Plante (Plantes A:F + Variétés de Fiches
 publié sur le web au format CSV. Le lien est lu dans BDD_EXPORT_URL ou passé avec --url.
 
 Utilisation : python outils/extraire_lot.py P082 P120 [--url <lien CSV publié>]
-Écrit data/plantes_P082-P120.csv et affiche une seule ligne de bilan.
+Écrit data/plantes_P082-P120.csv (et data/especes_bdd.csv : toute la BDD, pour core/matching.py) et affiche une seule ligne de bilan.
 """
 import argparse
 import csv
@@ -21,6 +21,20 @@ COLONNES = ["ID", "Nom commun", "Autres noms", "Synonymes", "Genre", "Espèce", 
 def num(i):
     m = re.fullmatch(r"P(\d+)", (i or "").strip())
     return int(m.group(1)) if m else None
+
+
+def ecrire_especes(lignes, sortie="data/especes_bdd.csv"):
+    """Toutes les espèces de la BDD avec leurs variétés (noms et synonymes, séparés par « | »), pour que
+    core/matching.py reconnaisse une autre fiche de la base même hors du lot (10/12/2026, remarque 190)."""
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from core.bdd import lire_varietes
+    with open(sortie, "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["ID", "Genre", "Espèce", "Variétés"])
+        for l in lignes:
+            if (l.get("ID") or "").strip() and (l.get("Genre") or "").strip():
+                noms = [n for v in lire_varietes(l.get("Variétés")) for n in [v.nom] + v.synonymes]
+                w.writerow([l["ID"].strip(), l["Genre"].strip(), l["Espèce"].strip(), "|".join(n.replace("|", " ") for n in noms)])
 
 
 def main():
@@ -46,6 +60,7 @@ def main():
         w = csv.DictWriter(fh, fieldnames=COLONNES, extrasaction="ignore")
         w.writeheader()
         w.writerows(lot)
+    ecrire_especes(lignes)
     sans_var = sum(1 for l in lot if not l["Variétés"].strip())
     attendus = {f"P{n:03d}" for n in range(d, f + 1)}
     absents = sorted(attendus - {l["ID"] for l in lot})

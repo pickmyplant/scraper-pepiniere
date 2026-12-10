@@ -44,26 +44,65 @@ fenouil japonais japonaise odeur feuilles feuille tropical tropicale garden magi
 collection serie series""".split())
 
 
+_ESPECES = None
+
+
+def especes_bdd():
+    """Espèces de toute la BDD (data/especes_bdd.csv, écrit par outils/extraire_lot.py) :
+    genre -> {épithète: (ID, {noms de variétés normalisés, synonymes compris})} (10/12/2026)."""
+    global _ESPECES
+    if _ESPECES is None:
+        import csv
+        import os
+        chemin = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "especes_bdd.csv")
+        _ESPECES = {}
+        if os.path.exists(chemin):
+            with open(chemin, encoding="utf-8", newline="") as f:
+                for r in csv.DictReader(f):
+                    g, e = norm(r.get("Genre")), norm(r.get("Espèce")).split()
+                    if g and e and e[0] not in ("hybrides", "hybride", "groupe") and r.get("ID", "").strip():
+                        noms = {norm(v) for v in (r.get("Variétés") or "").split("|") if norm(v)}
+                        _ESPECES.setdefault(g, {}).setdefault(e[0], (r["ID"].strip(), noms))
+    return _ESPECES
+
+
 def autre_espece(plante, texte):
     """Épithète d'une autre espèce du même genre nommée dans le texte (« Prunus laurocerasus » pour
     Prunus avium), sinon None. Rien si l'espèce de la plante (ou un synonyme) est aussi citée, ni pour
-    une plante « Genre Hybrides... » ou « Genre a / b »."""
+    une plante « Genre a / b ».
+    Règle ajoutée le 10/12/2026 (remarque 190 de la Sheet) : l'épithète de l'espèce d'une AUTRE fiche de la BDD
+    (data/especes_bdd.csv) l'emporte sur le rapprochement par la variété, et aussi pour une plante
+    « Genre Hybrides… » ou « Genre Groupe… », quand a) un nom de variété de la fiche est fait de cette épithète
+    (« Tamarix africana » rapproché par la variété 'Africana' de Tamarix tetrandra) ou b) le texte cite une
+    variété de l'autre fiche (« Cornus mas 'Aurea' » sous Cornus alba, si Cornus mas a 'Aurea')."""
     tn = norm(texte)
     genre = norm(plante.genre)
     esp = norm(plante.espece)
-    if not genre or not esp or esp.split()[0] in ("hybrides", "hybride", "groupe") or "/" in plante.espece:
+    if not genre or not esp or "/" in plante.espece:
         return None
+    mots_esp = esp.split()
+    groupe = mots_esp[0] in ("hybrides", "hybride", "groupe")
     epithetes = set()
     for n in noms_latins(plante):
         t = norm(n).split()
         if len(t) > 1 and t[0] == genre:
             epithetes.add(t[1])
+    mots = tn.split()
+    if any(e in mots for e in epithetes if e not in ("hybrides", "hybride", "groupe")):
+        return None
     mots_varietes = set()
     for v in plante.varietes:
         for nom in [v.nom] + v.synonymes:
             mots_varietes.update(norm(nom).split())
-    mots = tn.split()
-    if not epithetes or any(e in mots for e in epithetes):
+    # Règle du 10/12/2026 : autre fiche de la BDD (épithète du nom du groupe exclue : « Clematis montana » pour le Groupe Montana)
+    for e, (pid, noms_autre) in especes_bdd().get(genre, {}).items():
+        if pid == plante.id or e in epithetes or e in mots_esp or e in _PAS_UNE_ESPECE:
+            continue
+        if not re.search(rf"(?:^| ){re.escape(genre)} {re.escape(e)}(?: |$)", tn):
+            continue
+        if e in mots_varietes or any(re.search(rf"(^| ){re.escape(n)}( |$)", tn) for n in noms_autre if len(n) >= 3):
+            return e
+    if groupe or not epithetes:
         return None
     proches = epithetes | mots_varietes
     for m in re.finditer(rf"(?:^| ){re.escape(genre)} ([a-z]+)", tn):

@@ -61,6 +61,9 @@ lancer `outils/publier.sh` après le commit. Ainsi chaque nouvelle conversation 
    nom latin faux sur le site d'une pépinière (cerisiers doux écrits Prunus cerasus…) -> une ligne dans `data/hors_plante.csv`,
    lue par tous les adaptateurs (`M.latin_sur_fiche(..., url=, titre=)`), par run.py (filet) et par corriger_offres.py ;
    erreur de lecture propre à un site -> corriger `adapters/<nom>.py`.
+   Autre espèce rapprochée par la variété (10/12/2026, remarque 190 : Cornus mas 'Aurea' sous Cornus alba 'Aurea') :
+   `M.autre_espece` refuse le produit quand le texte nomme l'espèce d'une autre fiche de la BDD (`data/especes_bdd.csv`,
+   réécrit par `extraire_lot.py`) et qu'une variété la relie ; tests : `python -m unittest tests.test_autre_espece`.
    Nouvelle fiche : `NOUVELLES` (et `COMPLEMENTS` : autres noms, synonymes) en tête de `corriger_offres.py` ; colonnes 6-7 de `<ID>_plantes.tsv`.
 2. `python outils/decrire_varietes.py <ID> <cache.json>` : une page vendeur par variété absente de Fiches, pour le petit texte et la source
    (`corrections/<ID>_onglet_varietes.tsv`, aux colonnes de l'onglet Variétés). Depuis le 07/12/2026 (chantier « Variétés cherchables »

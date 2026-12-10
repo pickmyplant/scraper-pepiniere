@@ -1,6 +1,6 @@
 {
  "fichier": "DEMARRAGE.md",
- "empreinte": "80ea4670db2ad2f44e411942569d45dff4981aaa99a77dd1f12337cd1b920371",
+ "empreinte": "b72c5a820d91bc5ecb7c2668ece2a4f0cefbe8e833fdd51ebfe1bba411b08f33",
  "notions": [
   {
    "nom": "Scraper des pépinières : dépôt scraper-pepiniere, branche commune claude/vibrant-keller-jibr76",
@@ -225,8 +225,25 @@
     "core/formatting.py",
     "core/export.py"
    ]
+  },
+  {
+   "nom": "Autre espèce rapprochée par la variété : refusée si c'est l'espèce d'une autre fiche de la BDD",
+   "sorte": "rationale",
+   "pourquoi": "remarque 190 de la Sheet (10/12/2026) : Cornus mas 'Aurea' rangé sous Cornus alba 'Aurea', Tamarix africana sous la variété 'Africana' ; les espèces sans fiche passent par data/hors_plante.csv",
+   "sections": [
+    "Corriger les variétés"
+   ],
+   "code": [
+    "core/matching.py:autre_espece",
+    "core/matching.py:especes_bdd",
+    "outils/extraire_lot.py:ecrire_especes",
+    "tests/test_autre_espece.py"
+   ],
+   "liees": [
+    "Corriger les variétés d'Offres : corriger_offres.py puis decrire_varietes.py, sans écrire dans Offres"
+   ]
   }
  ],
  "lu_le": "10/12/2026",
- "lignes_lues": 109
+ "lignes_lues": 112
 }
