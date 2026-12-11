@@ -1,0 +1,6 @@
+CORR-2026-12-04-A1 (04/12/2026) : remarques du 18/11/2026 sur P606, P604 et P599 (règles data/hors_plante.csv), limité à ces plantes.
+- P606 Griottier -> P471 Cerisier : 17 lignes de cerisiers doux (Allegria, Shanghai, Hong Kong, Rainier, Nain Maynard, Guin, Porthos 'Cherry Baby') chez Le Jardin du Pic Vert, Promesse de Fleurs et Planfor.
+- P604 Pothos dragon -> P413 Pothos : 6 lignes d'Epipremnum aureum (Golden Pothos, Aureum, Marble Queen, pothos XL) chez Jardin Tropic et La Green Touch.
+- P604 : 'Mosstok Scindapsus' (3, Jardin Tropic) et 'Mousse' (1, La Green Touch) = tuteur, ramenés à Espèce type.
+- P599 : ligne La Green Touch 'Fuchsia' (lien de bulbe de dahlia) supprimée.
+Aucune variété ni plante à ajouter (fichiers _varietes et _plantes vides).

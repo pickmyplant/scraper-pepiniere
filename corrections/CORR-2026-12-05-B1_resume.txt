@@ -1,0 +1,14 @@
+CORR-2026-12-05-B1 — remarques « Page Photos de variétés » (Remarques 255 à 324), partie A : variétés mal rangées.
+329 lignes MODIF (aucune suppression). Fiches, Variétés et Photos déjà mises à jour ; règles ajoutées dans data/corrections_varietes.txt.
+
+P787 'Arguta'                         -> P787 Espèce type        94
+P007 'Evereste'                       -> P1040 (nouvelle fiche)  57
+P614 'Amanogawa'                      -> P1041 (nouvelle fiche)  37
+P347 'Fastigiata'                     -> P1044 (nouvelle fiche)  36
+P757 'Aztec Pearl' / 'Aztec Gold'     -> P1043 (nouvelle fiche)  22 + 2
+P588 'Leonard Messel' / 'Merrill'     -> P1042 (nouvelle fiche)  20 + 10
+P261 'Lacey Blue'                     -> P1039 'Lisslitt'        13
+P570 'Jenny' / 'Prof. Anton Kippenberg' -> P858                  12 + 9
+P330 'Lemon' / 'Papaya' / 'Mango Popsicle' -> P1045 (nouvelle fiche) 9 + 7 + 1
+
+Appliquer : Relevés > Appliquer des corrections d'offres… > CORR-2026-12-05-B1

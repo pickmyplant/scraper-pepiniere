@@ -1,0 +1,112 @@
+# Démarrage rapide (à lire en premier, à la place de PASSATION.md et du README)
+
+Ne lire PASSATION.md ou le README qu'en cas de doute précis (format des colonnes, décisions, historique).
+
+## Règles essentielles
+- Seulement le dépôt `pickmyplant/scraper-pepiniere`, sur sa propre branche (Claude A : `claude/vibrant-keller-jibr76`).
+- Rien de secret ou de personnel dans les commits.
+- robots.txt respecté, une requête à la fois ; sur 403, 429, 503 ou captcha : arrêt et on prévient, sans contourner.
+- **Jamais d'écriture dans l'onglet Offres** (ni avec le connecteur) : l'utilisatrice importe elle-même avec Relevés > Importer un relevé (confirmé le 08/11/2026).
+- Questions à trancher : une ligne dans l'onglet Questions, sans décider seul.
+
+## État
+- Avancement par pépinière et par lot : onglet Réservations (ne pas le recopier ici).
+- Adaptateurs : un fichier par pépinière dans `adapters/` (`NOM` et `PREFIXE` en tête) : arborescence (ARB),
+  clorofila (CLO), mapepiniere (MPE), naudet (NAU), planfor (PLF), promessedefleurs (PDF, Claude B),
+  rayondeserre (RDS), truffaut (TRU : Truffaut + Arborix + Bloomique en un seul relevé), verdiagarden (VER).
+- Frais de port (23/11/2026) : colonne J d'Offres = port du relevé (offre achetée seule), écrit par le bouton d'import ; J1 = simple en-tête (plus de formule). Règles complètes par pépinière : onglet Livraison de la BDD.
+- Botanic (20/11/2026) : une plante livrée par un fournisseur est notée « Botanic - <fournisseur> » dans Pépinière (frais de port
+  à part dans l'onglet Livraison de la BDD) ; le bouton d'import remplace ces lignes avec le relevé Botanic. Nouveau fournisseur :
+  lui ajouter une ligne dans les onglets Pépinières et Livraison de la BDD.
+- Truffaut (23/11/2026) : même principe pour la marketplace : « Truffaut - Arborix » et « Truffaut - Bloomique » (port offert,
+  lignes dans Pépinières et Livraison) ; port par offre dans l'adaptateur (7,90 / 4,90 / offert dès 500 € pour Truffaut).
+- Plantes Avenue (20/11/2026) : colonne R « Expédié de » d'Offres (relevés à 18 colonnes), remplie par l'adaptateur avec le lieu
+  de la fiche (« Angers (49) », « Orleans (45) »… : `manufacturer_name` de la page) ; le site compte un port par lieu. Vide pour les
+  autres pépinières. Le bouton d'import accepte toujours les relevés à 16 ou 17 colonnes. Après changement de
+  `outils/import_releve.gs`, le recoller dans la Sheet (Extensions > Apps Script).
+- Promesse de Fleurs : Claude B seulement. Mes Arbustes : abandonné (Cloudflare).
+- Arborescence, décisions : prix en MAD sans conversion ; tout format vendu = « En stock » (stock non affiché, mention dans Notes) ;
+  une fiche « Genre a / b » (deux espèces) est gardée pour les deux plantes.
+
+## Branche commune
+Chaque conversation travaille sur sa propre branche, mais publie sur `claude/vibrant-keller-jibr76` :
+`outils/lot.sh` le fait tout seul (via `outils/publier.sh`). Pour tout autre travail (nouvel adaptateur, correction),
+lancer `outils/publier.sh` après le commit. Ainsi chaque nouvelle conversation a tous les adaptateurs.
+
+## Nouvelle pépinière
+1. Étude du site (robots.txt, sitemap, JSON-LD, API) : rapport à l'utilisatrice, attendre son feu vert.
+2. Un seul fichier à créer : `adapters/<nom>.py`, avec `NOM = "..."`, `PREFIXE = "XXX"` (3 lettres, pas déjà pris)
+   et une classe `Adaptateur` exposant `releve(plante, date)` -> `(offres, anomalies)` ; s'inspirer de `adapters/planfor.py`.
+   Rien à déclarer dans `run.py` ni dans `outils/lot.sh` (découverte automatique).
+3. Délai propre au site, si accordé : `DELAIS_PAR_SITE` dans `config.py`.
+4. Essai sur 5 plantes : `outils/lot.sh XXX-AAAA-MM-JJ-A1 data/plantes_<lot>.csv` (publie tout seul).
+
+## Faire un lot (5 étapes)
+1. Sheet de coordination `1QfeIyLnsM3EMQf_cc1KmPNYQ1xJJzRG_kYJr5ZfIFIM` : lire seulement Règles, Réservations, Questions ; ajouter une ligne « En cours » dans Réservations.
+2. Extraire le lot sans le lire : `python outils/extraire_lot.py P082 P120` (onglet Export de la BDD publié en CSV, lien dans `BDD_EXPORT_URL`). Secours : lire seulement `Export!A<n>:G<m>` avec le connecteur (une ligne par plante, déjà jointe). Ne jamais afficher la colonne Variétés en entier : elle est très longue.
+3. Une seule commande, qui lance le relevé, affiche le résumé, fait le commit et le push :
+   ```bash
+   outils/lot.sh PLF-AAAA-MM-JJ-A5 data/plantes_<lot>.csv
+   ```
+4. Ne regarder que les cas « À vérifier » du résumé ; sur arrêt (code 2), prévenir.
+5. Terminer la réponse par la ligne « Identifiant à importer : <ID> » (sans parenthèses ; le bouton trouve la branche tout seul). Identifiant unique : vérifier dans Réservations le dernier numéro utilisé ; après import : une ligne « Terminé » dans Réservations et une dans Journal.
+
+## Corriger les variétés de l'onglet Offres (sans écrire dans Offres)
+1. `python outils/corriger_offres.py CORR-AAAA-MM-JJ-A1` : lit les onglets publiés (Offres, Export), nettoie la colonne Variété
+   (formes, tailles, cache-pots, nom d'espèce répété), relie aux variétés de Fiches et écrit `corrections/<ID>*.tsv`.
+   Synonymes, fiches mal rangées et erreurs : `data/corrections_varietes.txt` (une ligne par règle).
+   Règle « lien:bout » (21/11/2026) : toute décision (déplacement >P123:Nom, variété, =ET, =SUPPR), prioritaire sur la variété ;
+   sert quand la variété relevée est fausse (ex. épinettes blanches rangées en Épicéa du Colorado 'Glauca' -> P613).
+   **Toute correction d'Offres doit aussi empêcher l'erreur au prochain relevé** (consigne de l'utilisatrice, 04/12/2026) :
+   nom latin faux sur le site d'une pépinière (cerisiers doux écrits Prunus cerasus…) -> une ligne dans `data/hors_plante.csv`,
+   lue par tous les adaptateurs (`M.latin_sur_fiche(..., url=, titre=)`), par run.py (filet) et par corriger_offres.py ;
+   erreur de lecture propre à un site -> corriger `adapters/<nom>.py`.
+   Autre espèce rapprochée par la variété (10/12/2026, remarque 190 : Cornus mas 'Aurea' sous Cornus alba 'Aurea') :
+   `M.autre_espece` refuse le produit quand le texte nomme l'espèce d'une autre fiche de la BDD (`data/especes_bdd.csv`,
+   réécrit par `extraire_lot.py`) et qu'une variété la relie ; tests : `python -m unittest tests.test_autre_espece`.
+   Nouvelle fiche : `NOUVELLES` (et `COMPLEMENTS` : autres noms, synonymes) en tête de `corriger_offres.py` ; colonnes 6-7 de `<ID>_plantes.tsv`.
+2. `python outils/decrire_varietes.py <ID> <cache.json>` : une page vendeur par variété absente de Fiches, pour le petit texte et la source
+   (`corrections/<ID>_onglet_varietes.tsv`, aux colonnes de l'onglet Variétés). Depuis le 07/12/2026 (chantier « Variétés cherchables »
+   de PickmyPlant), chaque variété est une ligne de l'onglet Variétés de la BDD ; la colonne Variétés de Fiches ne reçoit plus rien.
+   Le scraper lit toujours les variétés dans la colonne G de l'onglet Export, qui reprend maintenant aussi l'onglet Variétés.
+3. Commit, `outils/publier.sh`, puis l'utilisatrice clique dans la BDD : Relevés > Appliquer des corrections d'offres…,
+   puis Relevés > Ajouter des variétés aux fiches… (même identifiant ; ajoute les lignes à la fin de l'onglet Variétés,
+   après avoir recollé `outils/import_releve.gs` dans l'Apps Script de la BDD depuis le 07/12/2026). Ne lire que `corrections/<ID>_resume.txt`.
+
+## Actualisation automatique (prix, stocks), sans Claude
+- `.github/workflows/actualiser.yml` : le 1er et le 15 du mois, `outils/actualiser.sh <pépinière>` pour chaque adaptateur (relevé complet
+  par lots de 100 plantes, un relevé par lot `<PREFIXE>-<date>-AUTO-L<n>`, variétés nettoyées), puis un commit sur la branche commune
+  et la liste `releves/a_importer.txt`. Lot raté (listé dans le résumé de la tâche GitHub) : le relancer avec `outils/lot.sh` et le même identifiant (ajouté seul à `releves/a_importer.txt`, donc importé automatiquement).
+  Garde-fous : 100 formats par produit, 1000 fiches par plante (`config.py`).
+- Étapes (02/12/2026) : chaque site est relevé en étapes successives de 5 h 30 au plus (`.github/workflows/etape.yml`,
+  5 étapes) : quand le temps manque, `actualiser.sh` ne lance plus de lot (`TEMPS_MAX_S`) et l'étape suivante reprend les lots
+  restants (mêmes identifiants, date du début du run). Parties parallèles (liste PARTIES) : botanic, promessedefleurs, heijnen.
+- Sites qui refusent les serveurs de GitHub (liste MAC : verdiagarden, truffaut, croux) : hors du run automatique, relevés par le Mac
+  de l'utilisatrice avec le workflow « Actualiser les offres (Mac) » (`actualiser_mac.yml`), lancé à la main dans la journée,
+  un site après l'autre, chaque lot publié dès qu'il est fini. Pause : Cancel, puis relancer en cochant « Reprendre » (lots déjà publiés sautés). Robots.txt refusé (405 de Truffaut…) = site bloqué, relevé « Échec ».
+- Les fichiers de workflow doivent être sur `main` pour être pris en compte (les y recopier après changement).
+- La Sheet importe seule les relevés de cette liste (menu Relevés > Activer l'import automatique).
+- `outils/lot.sh` nettoie aussi les variétés de chaque relevé manuel (`corriger_offres.py --releve`).
+- Lots (colonne Q « Lot » d'Offres, 19/11/2026) : l'adaptateur note seulement « lot de N » dans Notes avec le prix du lot ;
+  `core/lots.py` (appelé à l'export) regroupe : lot doublant une ligne à l'unité → reporté dans ses Notes ; vendu seulement
+  par lot → Prix d'un plant, Lot = « N ; prix du lot » (plus petit lot), détail dans Notes. Relevés à 17 colonnes.
+- Garde-fou (02/12/2026, `core/baisses.py`, appelé par `run.py`) : prix à l'unité en baisse de plus de moitié depuis le dernier
+  relevé de la pépinière (releves/<PREFIXE>-*.tsv) -> page relue par un second adaptateur, résultat noté dans Notes (« Baisse de plus de moitié… »).
+  Jardin Tropic : « Par 14/15cm » = circonférence, « N pieds » = même pot, lot seulement si « lot de » ; JDP : option grisée = Rupture.
+- Claude n'intervient que si un adaptateur casse (tâche en échec dans l'onglet Actions de GitHub).
+- Résultat de chaque relevé (01/12/2026, demande d'Ugo) : la fiche `releves/<ID>.json` porte `resultat` (Complet, Partiel :
+  des plantes en erreur, Échec : site bloqué) et `erreurs` (« HTTP 500 : P109, P110 ; ReadTimeout : P118 ») ; le bouton
+  d'import les écrit dans les colonnes J et K de l'onglet Relevés de la BDD, lues par la page /admin/comparateur/ du site.
+  Site bloqué : le lot arrêté et les lots non lancés deviennent des relevés « Échec » sans offre (rien de remplacé dans Offres).
+  Après changement de `outils/import_releve.gs`, le recoller dans la Sheet (Extensions > Apps Script).
+
+## Règles ajoutées le 19/11/2026 (contrôle des offres des 10 plantes les plus vendues)
+- Variété : `core/matching.variete_fiches` retient le nom de Fiches cité le plus tôt dans le texte, puis le plus long
+  (« Endless Summer The Bride » -> The Bride grâce au synonyme ; « Cherry Bouquet Rouge » -> Cherry Bouquet).
+  Une sous-variété vendue sous le nom d'une gamme se règle donc en l'ajoutant à Fiches > Variétés avec le nom complet en synonyme.
+- Cultivar entre guillemets : `M.cultivar_cite` / `M._CITE` (apostrophe intérieure gardée : 'Rambour d'Hiver', 'Longue d'Août') ;
+  `variete_du_titre` le lit avant de conclure à l'espèce type (‘Granny Smith’ chez Le Jardin de Pascal).
+- Lots : `corriger_offres.regrouper_lots`, appliqué à chaque relevé (manuel et automatique) : une ligne de lot qui double la ligne
+  à l'unité est retirée et notée sur celle-ci ; un produit vendu seulement par lot garde le prix d'un plant et la note
+  « Vendu seulement par lot : … » (consignes de la BDD, section 7).
+- Autres espèces exclues par leur lien et orthographes unifiées : bloc du 19/11/2026 de `data/corrections_varietes.txt`.

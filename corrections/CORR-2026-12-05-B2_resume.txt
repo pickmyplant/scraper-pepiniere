@@ -1,0 +1,14 @@
+CORR-2026-12-05-B2 — remarques « Page Photos de variétés », partie D (réponses de l'utilisatrice du 05/12/2026).
+524 lignes MODIF (aucune suppression). Fiches, Photos et règles (data/corrections_varietes.txt) déjà mises à jour.
+
+P614 cultivars Sato-zakura (Kanzan, Kiku Shidare Sakura, Royal Burgundy…) -> P1041 Cerisier du Japon hybride   219
+P007 pommiers d'ornement (Red Sentinel, Courtarou, Royalty…)          -> P1040 Pommier d'ornement hybride     148
+P328 Hot Lips, Royal Bumble, So Cool Pale Blue, So Cool Purple        -> P1046 Sauge arbustive hybride (nouvelle fiche)  69
+P328 Pink Lips                                                        -> P1046 'Jeremy'                         15
+P387 Amsden                                                           -> P387 'Amsden June'                     34
+P387 Sanguine (selon la page) -> Sanguine de Savoie 3, Vineuse 3, d'Août 2, Ferlay 1, Tardive 1               10
+P464 Mughus                                                           -> P464 'subsp. mugo'                     21
+P330 Flamenco, Limelight, POCO Orange, Popsicle (= Red Hot Popsicle)  -> P1045 Tritoma hybride                   8
+
+CORR-2026-12-05-B1 modifié avant import : 'Lacey Blue' (P261, 13 lignes) va maintenant en P1039 Pérovskia hybride 'Lisslitt'.
+Appliquer B1 puis B2 : Relevés > Appliquer des corrections d'offres…
