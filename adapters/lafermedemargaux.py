@@ -10,7 +10,8 @@ Particularités :
 - le nom latin n'est presque jamais écrit : l'espèce vient du début du titre (Pommier, Poirier, Nashi…),
   avec quelques exceptions (griottes = Prunus cerasus, Noisetier Purpurea = Corylus maxima) ;
 - une seule déclinaison : le porte-greffe, présenté comme la taille adulte de l'arbre (noté) ;
-- contenant : racines nues (scion d'un an) pour tout le catalogue ;
+- contenant : racines nues pour tout le catalogue ; scion d'un an et hauteur livrée (90-142 cm, texte type)
+  seulement pour les fruitiers greffés (les petits fruits et noisetiers peuvent être plus petits) ;
 - « Déclassé Surprise » (variété non dite) et porte-greffes de semis : écartés ;
 - frais de port non publiés (calculés au panier).
 """
@@ -30,6 +31,7 @@ NOM = "La Ferme de Margaux"
 PREFIXE = "LFM"  # préfixe des identifiants de relevé (outils/lot.sh)
 BASE = "https://lafermedemargaux.fr"
 API = BASE + "/wp-json/wc/store/v1/products?per_page=100&page=%d"
+GREFFES = {"Malus", "Pyrus", "Prunus", "Cydonia"}  # fruitiers greffés (porte-greffe au choix)
 EXCLUS = re.compile(r"(?i)porte[ -]greffe|d[ée]class[ée] surprise")
 # Début du titre -> (espèce, mots du titre à retirer pour garder la variété) ; le premier motif trouvé l'emporte
 PAR_TITRE = [
@@ -184,9 +186,16 @@ class Adaptateur:
             notes_page.append("Fiche : Pyrus bretschneideri (nashi chinois)")
         if any(r.endswith("-archives") for r in c["rubriques"]):
             notes_page.append("Rubrique « archivés » du site")
-        notes_page.append("Scion d'un an")
+        # « Scions d'un an » et « mesure entre 90 et 142 cm » : texte type du site, valable pour les fruitiers greffés ;
+        # « les petits fruits, noisetiers et arbres non greffés peuvent avoir une taille inférieure » (site, 12/12/2026)
         h = re.search(r"mesure entre\s*(\d+)\s*(?:cm)?\s*et\s*(\d+)\s*cm", texte, re.I)
-        hauteur = f"{h.group(1)}-{h.group(2)} cm" if h else ""
+        hauteur = ""
+        if c["latin"].split()[0] in GREFFES:
+            notes_page.append("Scion d'un an")
+            hauteur = f"{h.group(1)}-{h.group(2)} cm" if h else ""
+        elif h:
+            notes_page.append(f"Hauteur non précisée (texte type du site : {h.group(1)}-{h.group(2)} cm pour les greffés, "
+                              "parfois moins pour les petits fruits et noisetiers)")
         nom_latin = f"{plante.nom_latin} '{variete}'" if variete else plante.nom_latin
         variete_col = variete or "Espèce type"
 
@@ -226,6 +235,6 @@ class Adaptateur:
         if not en_stock:
             return [Offre(plante.id, plante.nom_commun, variete_col, NOM, url, "", c["devise"], "Racines nues",
                           "Rupture", "", aujourdhui, "", "À vérifier",
-                          " ; ".join(notes_page + ["Aucun porte-greffe en stock"]), nom_latin, hauteur)], []
+                          " ; ".join(notes_page + ["Aucun porte-greffe en stock" if variations else "En rupture de stock"]), nom_latin, hauteur)], []
         en_stock.sort(key=lambda o: o.tri)
         return en_stock[: config.MAX_LIGNES_PAR_PRODUIT], []
