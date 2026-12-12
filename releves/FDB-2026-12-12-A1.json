@@ -1,0 +1,28 @@
+{
+ "releve": "FDB-2026-12-12-A1",
+ "pepiniere": "Fou de Bassin",
+ "date": "12/12/2026",
+ "par": "Claude A",
+ "plantes": [
+  "P140",
+  "P153",
+  "P158",
+  "P161",
+  "P162",
+  "P164",
+  "P165",
+  "P172",
+  "P174",
+  "P175",
+  "P180",
+  "P184",
+  "P187",
+  "P288"
+ ],
+ "nb_lignes": 19,
+ "fichier": "releves/FDB-2026-12-12-A1.tsv",
+ "branche": "claude/peaceful-keller-80jghg",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}
