@@ -50,6 +50,8 @@ def main():
     r.raise_for_status()
     r.encoding = "utf-8"
     lignes = list(csv.DictReader(io.StringIO(r.text)))
+    # En-têtes sur plusieurs lignes (ex. « Variétés\nVariété = … ») : seule la première ligne compte
+    lignes = [{(k or "").split("\n")[0].strip(): v for k, v in l.items()} for l in lignes]
     manque = [c for c in COLONNES if lignes and c not in lignes[0]]
     if manque:
         sys.exit(f"Colonnes absentes de l'onglet Export : {', '.join(manque)}")
