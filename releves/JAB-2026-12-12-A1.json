@@ -1,0 +1,25 @@
+{
+ "releve": "JAB-2026-12-12-A1",
+ "pepiniere": "Pépinières Jabouin",
+ "date": "12/12/2026",
+ "par": "Claude A",
+ "plantes": [
+  "P226",
+  "P246",
+  "P470",
+  "P390",
+  "P386",
+  "P471",
+  "P606",
+  "P387",
+  "P388",
+  "P224",
+  "P348"
+ ],
+ "nb_lignes": 352,
+ "fichier": "releves/JAB-2026-12-12-A1.tsv",
+ "branche": "claude/exciting-tesla-b621jx",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}
