@@ -1,0 +1,11 @@
+# Fichiers que la map Graphify ne lit pas (outils/graphify/construire-map.py).
+# Données : relevés, entrées, corrections, offres de test (milliers de fichiers).
+releves/
+data/
+corrections/
+cache/
+logs/
+*.tsv
+*.csv
+*.json
+graphify-out/

@@ -1,0 +1,20 @@
+{
+ "releve": "JTR-2026-12-02-A1",
+ "pepiniere": "Jardin Tropic",
+ "date": "02/12/2026",
+ "par": "Claude de Boutaina",
+ "plantes": [
+  "P035",
+  "P043",
+  "P053",
+  "P222",
+  "P228",
+  "P229"
+ ],
+ "nb_lignes": 111,
+ "fichier": "releves/JTR-2026-12-02-A1.tsv",
+ "branche": "claude/happy-shannon-3c6nzm",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}

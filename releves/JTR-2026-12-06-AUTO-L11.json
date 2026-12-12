@@ -1,0 +1,13 @@
+{
+ "releve": "JTR-2026-12-06-AUTO-L11",
+ "pepiniere": "Jardin Tropic",
+ "date": "06/12/2026",
+ "par": "Automatique",
+ "plantes": [],
+ "nb_lignes": 0,
+ "fichier": "releves/JTR-2026-12-06-AUTO-L11.tsv",
+ "branche": "",
+ "remarques": "Lot non lancé : site bloqué.",
+ "resultat": "Échec",
+ "erreurs": "Non lancé, site bloqué sur un lot précédent : P981 à P1046 non relevées"
+}
