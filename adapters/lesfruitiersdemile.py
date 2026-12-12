@@ -218,6 +218,8 @@ class Adaptateur:
         elif M.norm(latin) == M.norm(plante.genre) and any(
                 M.norm(GENRE_SEUL.get(r, "")) == M.norm(plante.nom_latin) for r in p["rubriques"]):
             notes.append(f"Nom latin écrit « {latin} » (genre seul) : espèce de la rubrique du site")
+        elif M.latin_approche(plante, [latin]):   # faute de frappe du site (« Rubus Ideaus »)
+            notes.append(f"Nom latin écrit « {latin} » sur la fiche")
         else:
             return [], [(url, f"Nom latin « {latin} » différent de {plante.nom_latin}")]
         if M.autre_espece(plante, titre):
