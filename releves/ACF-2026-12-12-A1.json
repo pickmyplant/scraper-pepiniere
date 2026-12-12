@@ -1,0 +1,23 @@
+{
+ "releve": "ACF-2026-12-12-A1",
+ "pepiniere": "Au coin du fruit",
+ "date": "12/12/2026",
+ "par": "Claude A",
+ "plantes": [
+  "P224",
+  "P226",
+  "P349",
+  "P350",
+  "P387",
+  "P390",
+  "P470",
+  "P659",
+  "P727"
+ ],
+ "nb_lignes": 142,
+ "fichier": "releves/ACF-2026-12-12-A1.tsv",
+ "branche": "claude/sleepy-hypatia-hpa1nr",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}
