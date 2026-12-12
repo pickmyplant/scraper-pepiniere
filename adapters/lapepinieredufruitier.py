@@ -9,7 +9,7 @@ Déclinaisons (forme de l'arbre x porte-greffe, pot, âge…) : lues par lots de
 ?type=variation&parent[]=… (prix et stock de chaque combinaison), sans ouvrir les pages.
 Une ligne par déclinaison en stock ; le porte-greffe va en note. Les arbres sans contenant dans le libellé
 (scion, basse-, demi-, haute-tige) sont vendus en racines nues (page « Livraison et commande des arbres »).
-Catégories écartées : porte-greffes vendus seuls, accessoires, carte cadeau.
+Catégories écartées : porte-greffes vendus seuls, accessoires, carte cadeau, pluots (« Prunier X … »).
 """
 import datetime as dt
 import glob
@@ -32,10 +32,11 @@ BASE = "https://lapepinieredufruitier.fr"
 API = BASE + "/wp-json/wc/store/v1/products"
 DUREE_CACHE_JOURS = 1
 PAR_LOT = 40  # fiches par requête de déclinaisons
-CATEGORIES_EXCLUES = {"porte-greffe", "accessoires-de-larbre"}
+CATEGORIES_EXCLUES = {"porte-greffe", "accessoires-de-larbre", "pluots-hybrides-prunus"}  # pluots : hybrides sans fiche BDD
 # Nom commun suivi d'un qualificatif d'une autre espèce (« Cerisier japonais » = Prunus serrulata)
-AUTRE_ESPECE = re.compile(r"^(?:japonais|du japon|de chine|de virginie|du canada|à fleurs?|d'ornement|"
-                          r"sauvage|des osages|à miel)\b", re.I)
+# (texte normalisé par M.norm) ; « Prunier X ‘Splash’ » = pluot (hybride), « Pommier pollinisateur » = Malus d'ornement
+AUTRE_ESPECE = re.compile(r"^(?:japonais|du japon|de chine|de virginie|du canada|a fleurs?|d ?ornement|"
+                          r"sauvage|des osages|a miel|pollinisateur|rustique|x)\b")
 LOT = re.compile(r"^(?:lot|pack|collection)\b|\blot de\b", re.I)
 
 
@@ -133,6 +134,12 @@ class Adaptateur:
     def _noms(self, plante):
         return sorted({n for n in [plante.nom_commun] + plante.autres_noms if n}, key=len, reverse=True)
 
+    @staticmethod
+    def _en_tete(titre_norm, nom):
+        """Nom commun en tête du titre (« Pêcher ‘Pêche de Vigne’ » n'est pas une vigne)."""
+        n = M.norm(nom)
+        return bool(n) and (titre_norm == n or titre_norm.startswith(n + " "))
+
     def candidats(self, plante):
         noms = self._noms(plante)
         res = []
@@ -140,7 +147,7 @@ class Adaptateur:
             if set(p["categories"]) & CATEGORIES_EXCLUES or "carte cadeau" in p["titre"].lower():
                 continue
             tn = M.norm(p["titre"])
-            if (any(M.contient(tn, n) for n in noms)
+            if (any(self._en_tete(tn, n) for n in noms)
                     or any(M.contient(M.norm(f"{p['titre']} {p['court']} {p['texte']}"), n)
                            for n in M.noms_latins(plante))):
                 res.append(p)
@@ -209,13 +216,13 @@ class Adaptateur:
         tn = M.norm(titre)
         tout = f"{titre} {p['court']} {p['texte']}"
         par_latin = M.latin_sur_fiche(plante, [titre, p["court"], p["texte"]])
-        if not par_latin and not any(M.contient(tn, n) for n in noms):
+        if not par_latin and not any(self._en_tete(tn, n) for n in noms):
             return [], [(url, f"Nom « {titre} » sans le nom commun de {plante.nom_latin} : non relevé")]
         if LOT.search(titre) or M.est_melange(titre):
             return [], [(url, f"Lot ou collection (« {titre} ») : aucun prix relevé")]
         for n in noms:
             r = M._apres(titre, n)
-            if r is not None and AUTRE_ESPECE.search(r.strip(" -–")):
+            if r is not None and (AUTRE_ESPECE.search(M.norm(r)) or re.match(r"(?i)x\b", r)):
                 return [], [(url, f"Autre espèce (« {titre} ») : non relevé")]
         if not par_latin:
             autre = M.autre_espece(plante, tout)
