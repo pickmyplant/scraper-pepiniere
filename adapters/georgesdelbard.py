@@ -35,6 +35,7 @@ DUREE_CACHE_JOURS = 7
 EXCLUS = re.compile(r"^(collection|carte cadeau|engrais|formation|treillage)\b", re.I)
 SEUIL_GRATUITE = 150.0
 PORT_ARBRE, PORT_PETITS_FRUITS = 15.0, 9.0
+GENRES_PETITS_FRUITS = {"ribes", "rubus", "fragaria", "vaccinium", "lonicera", "lycium", "vitis"}
 NOTE_PORT = "port 15 € avec un arbre fruitier, 9 € petits fruits seuls ; offert dès 150 € (France métropolitaine)"
 
 
@@ -218,11 +219,15 @@ class Adaptateur:
                                   "rapproché par le nom commun")
             else:
                 return [], [(url, f"Fiche « {titre} » : genre {d['genre']} sans espèce, {plante.nom_latin} non vérifié")]
+        bio = re.search(r"\bagriculture biologique\b", titre, re.I)
+        if bio:
+            titre = re.sub(r"\s*agriculture biologique\b", "", titre, flags=re.I).strip()
+            notes_page.append("Agriculture biologique (AB)")
         variete, connue = self._variete(plante, titre, desc)
         if variete and not connue:
             notes_page.append(f"Variété trouvée : {variete} (absente de l'onglet Fiches)")
         nom_latin = f"{plante.nom_latin} '{variete}'" if variete else plante.nom_latin
-        petits_fruits = any("/petits-fruits" in a for a in d["ariane"])
+        petits_fruits = any("/petits-fruits" in a for a in d["ariane"]) or M.norm(d["genre"]) in GENRES_PETITS_FRUITS
 
         lignes = []
         for f in d["formats"]:
@@ -237,7 +242,7 @@ class Adaptateur:
             if not cont:
                 notes.append(f"Format non reconnu (« {cond or f['forme']} »)")
             notes.append(NOTE_PORT)
-            forme = f["forme"] if M.norm(f["forme"]) != M.norm(titre) else ""
+            forme = f["forme"] if M.norm(f["forme"]) not in (M.norm(d["titre"]), M.norm(titre), "la plante") else ""
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url,
                       prix_fr(f["prix"]) if f["prix"] is not None else "", "EUR", cont,
                       "En stock" if f["en_stock"] else "Rupture", _port(f["prix"], petits_fruits), aujourdhui, "",
