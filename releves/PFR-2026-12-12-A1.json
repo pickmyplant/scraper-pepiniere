@@ -1,0 +1,25 @@
+{
+ "releve": "PFR-2026-12-12-A1",
+ "pepiniere": "La Pépinière des Fruitiers",
+ "date": "12/12/2026",
+ "par": "Claude A",
+ "plantes": [
+  "P095",
+  "P126",
+  "P226",
+  "P311",
+  "P349",
+  "P386",
+  "P389",
+  "P726",
+  "P728",
+  "P730",
+  "P787"
+ ],
+ "nb_lignes": 130,
+ "fichier": "releves/PFR-2026-12-12-A1.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}
