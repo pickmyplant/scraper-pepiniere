@@ -49,7 +49,8 @@ def main():
     r = requests.get(a.url, timeout=60)
     r.raise_for_status()
     r.encoding = "utf-8"
-    lignes = list(csv.DictReader(io.StringIO(r.text)))
+    # En-tête réduit à sa première ligne (« Variétés\nVariété = … » depuis le 12/12/2026 : note sous le titre)
+    lignes = [{(k or "").split("\n")[0].strip(): v for k, v in l.items()} for l in csv.DictReader(io.StringIO(r.text))]
     manque = [c for c in COLONNES if lignes and c not in lignes[0]]
     if manque:
         sys.exit(f"Colonnes absentes de l'onglet Export : {', '.join(manque)}")
