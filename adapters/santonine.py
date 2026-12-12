@@ -142,16 +142,28 @@ class Adaptateur:
                 notes.append(f"Nom latin écrit « {equiv} » sur la fiche (équivalence validée)")
         else:
             approche = M.latin_approche(plante, [titre])
-            if not approche:
+            if approche:
+                notes.append(f"Nom latin écrit « {approche} » sur la fiche")
+            elif M.contient(M.norm(titre), plante.genre) and M.variete_fiches(plante, titre):
+                # Nymphaea 'Albatros' pour « Nymphaea Hybrides rustiques » : rapproché par la variété de Fiches
+                notes.append("Espèce absente de la fiche ; rapproché par la variété de l'onglet Fiches")
+            elif M.autre_espece(plante, titre):
+                return [], []  # autre espèce du même genre (dans la BDD) : écartée sans anomalie
+            else:
                 return [], [(url, f"Nom latin « {titre} » différent de {plante.nom_latin}")]
-            notes.append(f"Nom latin écrit « {approche} » sur la fiche")
         if M.est_melange(titre):
             return [], [(url, f"Collection ou mélange (« {titre} ») : aucun prix relevé")]
         if not fiche["prix"]:
             return [], [(url, "Prix absent de la fiche")]
         if fiche["declinaisons"]:
             notes.append("Fiche à déclinaisons : seul le format par défaut est relevé")
-        variete = M.variete_fiches(plante, titre) or ""
+        variete, connue = M.variete_fiches(plante, titre), True
+        if not variete:  # cultivar entre guillemets (« Iris pseudacorus 'Berlin Tiger' »), ou « var. bastardii »
+            m = re.search(r"(?i)\b(var\.|subsp\.)\s*([a-zà-ÿ-]+)", titre)
+            variete = M.cultivar_cite(titre) or (f"{m.group(1).lower()} {m.group(2)}" if m else "")
+            connue = not variete
+        if variete and not connue:
+            notes.append(f"Variété « {variete} » absente de l'onglet Fiches")
         cont = self._format(fiche["conditionnement"])
         if not cont:
             notes.append(f"Conditionnement : « {fiche['conditionnement']} »" if fiche["conditionnement"]
