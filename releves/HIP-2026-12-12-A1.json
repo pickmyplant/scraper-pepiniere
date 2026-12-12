@@ -1,0 +1,21 @@
+{
+ "releve": "HIP-2026-12-12-A1",
+ "pepiniere": "Hippuris",
+ "date": "12/12/2026",
+ "par": "Claude A",
+ "plantes": [
+  "P140",
+  "P154",
+  "P155",
+  "P156",
+  "P158",
+  "P292",
+  "P293"
+ ],
+ "nb_lignes": 14,
+ "fichier": "releves/HIP-2026-12-12-A1.tsv",
+ "branche": "claude/pensive-rubin-02bu9j",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}
