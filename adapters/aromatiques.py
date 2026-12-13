@@ -130,8 +130,12 @@ class Adaptateur:
         if url not in self.pages:
             t = self.http.get(url).text
             h1 = re.search(r"<h1[^>]*>(.*?)</h1>", t, re.S)
-            d = re.search(r'data-product="([^"]*)"', t)
-            d = json.loads(html.unescape(d.group(1))) if d else {}
+            # data-product entre guillemets ou entre apostrophes selon les fiches (« 904-tomate-coeur-de-boeuf-noire »)
+            d = re.search(r'data-product="([^"]*)"', t) or re.search(r"data-product='([^']*)'", t)
+            try:
+                d = json.loads(html.unescape(d.group(1))) if d else {}
+            except ValueError:
+                d = {}
             ld = {}
             for x in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', t, re.S):
                 try:
@@ -171,7 +175,7 @@ class Adaptateur:
             offres = sorted((o for o in offres if o.prix), key=lambda o: o.tri) + [o for o in offres if not o.prix]
         return offres, anomalies
 
-    def _variete(self, plante, textes):
+    def _variete(self, plante, textes, latin):
         """(variété, connue_dans_Fiches) ; variété vide = espèce type."""
         v = M.variete_fiches(plante, " ".join(textes))
         if v:
@@ -180,6 +184,13 @@ class Adaptateur:
             m = M._CITE.search(t)   # « Solanum lycopersicum "Green Zebra" », « Piment "Habanero" »
             if m:
                 return m.group(1).strip(), False
+        # Variété sans guillemets après le nom latin : « Mentha spicata Ingauno », « Petroselinum crispum tuberosum »
+        mots = latin.split()
+        if plante.espece and len(mots) > 2 and M.norm(" ".join(mots[:2])) == M.norm(plante.nom_latin) \
+                and not re.match(r"(?i)(x|×|subsp|ssp|var|f)\.?$", mots[2]):
+            reste = " ".join(mots[2:]).strip(" .,;")
+            v = M.variete_fiches(plante, f"'{reste}'")
+            return (v, True) if v else (reste, False)
         return "", True
 
     def _analyser(self, plante, page, url, aujourdhui):
@@ -199,7 +210,7 @@ class Adaptateur:
             return [], [(url, f"Assortiment de plusieurs plantes (« {titre} ») : aucun prix relevé")]
         if not d:
             return [], [(url, f"Données produit absentes (« {titre} ») : aucun prix relevé")]
-        variete, connue = self._variete(plante, textes)
+        variete, connue = self._variete(plante, textes, latin)
         if variete and not connue:
             notes.append(f"Variété trouvée : {variete} (absente de l'onglet Fiches)")
         nom_latin = f"{plante.nom_latin} '{variete}'" if variete else plante.nom_latin
