@@ -1,0 +1,19 @@
+{
+ "releve": "RXL-2026-12-13-A1",
+ "pepiniere": "Pépinières Rouxel",
+ "date": "13/12/2026",
+ "par": "Claude A",
+ "plantes": [
+  "P047",
+  "P058",
+  "P095",
+  "P109",
+  "P762"
+ ],
+ "nb_lignes": 34,
+ "fichier": "releves/RXL-2026-12-13-A1.tsv",
+ "branche": "claude/eager-pasteur-zkj2b6",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}

@@ -111,7 +111,9 @@ class Adaptateur:
             if prix:
                 decls.append({"libelle": "", "prix": float(prix.group(1)), "sans_decl": True,
                               "dispo": bool(dispo and dispo.group(1) == "success"), "choisie": True})
-        return {"nom": _texte(h1.group(1)) if h1 else "", "decls": decls}
+        # Produit retiré : l'adresse renvoie vers sa catégorie (« Arbres fruitiers »), sans données produit
+        retiree = '<body id="product"' not in t
+        return {"nom": _texte(h1.group(1)) if h1 else "", "decls": decls, "retiree": retiree}
 
     def _fiche(self, url):
         if url not in self.fiches:
@@ -159,6 +161,8 @@ class Adaptateur:
         return M.variete_du_titre(plante, slug)
 
     def _analyser(self, plante, url, fiche, aujourdhui):
+        if fiche.get("retiree"):
+            return [], [(url, "Fiche retirée du site (renvoie vers une catégorie, encore dans le sitemap)")]
         titre = fiche["nom"] or url
         slug = re.sub(r"^\d+-", "", url.rsplit("/", 1)[-1][:-5]).replace("-", " ")
         notes_page = []
@@ -204,7 +208,8 @@ class Adaptateur:
                 notes.append(f"Promotion (prix barré {prix_fr(d['barre'])} €)")
             # Hauteur livrée ou force de la tige (« Tige 8/10 » : circonférence en cm), et forme
             tige = re.search(r"(?i)\b(1/2 tige|tige|baliveau)\s+(\d+/\d+)\b", lib)
-            h = ", ".join(x for x in [forme(re.sub(r"(?i)\b1/2 tige", "demi-tige", lib)), hauteur(lib),
+            h = ", ".join(x for x in [forme(re.sub(r"(?i)\b1/2 tige", "demi-tige", lib)),
+                                      "Palmette" if re.search(r"(?i)\bpalmette\b", lib) else None, hauteur(lib),
                                       f"circonférence {tige.group(2).replace('/', '-')} cm" if tige else None] if x)
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(d["prix"]),
                       "EUR", cont or "", "En stock" if d["dispo"] else "Rupture", "", aujourdhui, "", "À vérifier",
