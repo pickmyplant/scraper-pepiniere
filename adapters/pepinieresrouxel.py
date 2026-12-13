@@ -55,12 +55,13 @@ def _texte(x):
 
 
 def _nom_site(nom):
-    """Nom latin du produit (avant « - »), avec les noms propres au site traduits."""
+    """(nom latin du produit (avant « - »), nom du site traduit ou "", nom de la BDD visé ou "")."""
     latin = nom.split(" - ")[0].strip()
     for motif, bdd in NOMS_SITE:
-        if motif.search(latin):
-            return motif.sub(bdd, latin), True
-    return latin, False
+        m = motif.search(latin)
+        if m:
+            return motif.sub(bdd, latin), m.group(0), bdd
+    return latin, "", ""
 
 
 def _pot(valeur):
@@ -218,8 +219,11 @@ class Adaptateur:
         titre = page["nom"]
         if not titre or not page["combis"] or all(c["prix"] is None for c in page["combis"]):
             return [], [(url, "Fiche retirée du site (renvoie vers une catégorie) : aucun prix relevé")]
-        latin, traduit = _nom_site(titre)
-        notes_page = [f"Nom du site « {titre.split(' - ')[0]} » lu comme {latin}"] if traduit else []
+        latin, traduit, vise = _nom_site(titre)
+        if traduit and M.norm(vise) != M.norm(plante.nom_latin):
+            # « Azalea mollis » désigne une autre fiche (azalées caduques) : pas de rapprochement par la variété
+            return [], [(url, f"« {traduit} » (fiche « {titre} ») correspond à {vise}, pas à {plante.nom_latin}")]
+        notes_page = [f"Nom du site « {traduit} » lu comme {vise}"] if traduit else []
         if M.latin_sur_fiche(plante, [latin], url=url, titre=titre):
             equiv = M.equivalence_utilisee(plante, [latin])
             if equiv:
