@@ -1,0 +1,19 @@
+{
+ "releve": "ALS-2026-12-13-A1",
+ "pepiniere": "Alsagarden",
+ "date": "13/12/2026",
+ "par": "Claude A",
+ "plantes": [
+  "P001",
+  "P089",
+  "P707",
+  "P716",
+  "P1256"
+ ],
+ "nb_lignes": 45,
+ "fichier": "releves/ALS-2026-12-13-A1.tsv",
+ "branche": "claude/adoring-heisenberg-zsq1w6",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}
