@@ -24,7 +24,7 @@ Ne lire PASSATION.md ou le README qu'en cas de doute précis (format des colonne
   de la fiche (« Angers (49) », « Orleans (45) »… : `manufacturer_name` de la page) ; le site compte un port par lieu. Vide pour les
   autres pépinières. Le bouton d'import accepte toujours les relevés à 16 ou 17 colonnes. Après changement de
   `outils/import_releve.gs`, le recoller dans la Sheet (Extensions > Apps Script).
-- Promesse de Fleurs : Claude B seulement. Mes Arbustes : abandonné (Cloudflare).
+- Promesse de Fleurs : Claude B seulement. Mes Arbustes : abandonné (Cloudflare). Biotop (biotop-aromatiques.com) : écarté le 13/12/2026 (catalogue de gros sans boutique, tarifs 2024 pas à jour).
 - Arborescence, décisions : prix en MAD sans conversion ; tout format vendu = « En stock » (stock non affiché, mention dans Notes) ;
   une fiche « Genre a / b » (deux espèces) est gardée pour les deux plantes.
 

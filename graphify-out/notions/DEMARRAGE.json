@@ -1,6 +1,6 @@
 {
  "fichier": "DEMARRAGE.md",
- "empreinte": "b72c5a820d91bc5ecb7c2668ece2a4f0cefbe8e833fdd51ebfe1bba411b08f33",
+ "empreinte": "6faab740dd9a5ba252e14cc2729e034ce00ed92150092aba55970a609110585f",
  "notions": [
   {
    "nom": "Scraper des pépinières : dépôt scraper-pepiniere, branche commune claude/vibrant-keller-jibr76",
@@ -242,8 +242,21 @@
    "liees": [
     "Corriger les variétés d'Offres : corriger_offres.py puis decrire_varietes.py, sans écrire dans Offres"
    ]
+  },
+  {
+   "nom": "Pépinières écartées : Mes Arbustes (Cloudflare), Biotop (tarifs 2024, catalogue de gros)",
+   "sorte": "décision",
+   "pourquoi": "ne pas refaire l'étude d'un site déjà écarté",
+   "sections": [
+    "État"
+   ],
+   "code": [],
+   "questions": [
+    "Biotop a-t-il un adaptateur ?",
+    "quelles pépinières ont été abandonnées ?"
+   ]
   }
  ],
- "lu_le": "10/12/2026",
+ "lu_le": "13/12/2026",
  "lignes_lues": 112
 }
