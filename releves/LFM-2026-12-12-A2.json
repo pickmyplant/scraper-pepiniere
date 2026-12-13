@@ -1,0 +1,30 @@
+{
+ "releve": "LFM-2026-12-12-A2",
+ "pepiniere": "La Ferme de Margaux",
+ "date": "13/12/2026",
+ "par": "Claude A",
+ "plantes": [
+  "P470",
+  "P390",
+  "P611",
+  "P471",
+  "P606",
+  "P387",
+  "P388",
+  "P389",
+  "P634",
+  "P658",
+  "P659",
+  "P713",
+  "P660",
+  "P1204",
+  "P965",
+  "P386"
+ ],
+ "nb_lignes": 201,
+ "fichier": "releves/LFM-2026-12-12-A2.tsv",
+ "branche": "claude/vigilant-wright-2iqvsb",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}
