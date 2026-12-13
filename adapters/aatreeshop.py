@@ -158,6 +158,15 @@ def declinaisons(page):
                     "commandable": "prod_qty" in b})
     if res:
         return res
+    # Article simple (sans déclinaison) : prix dans itemprop="price", champ de quantité de la fiche
+    pr = re.search(r'itemprop="price" content="([\d.]+)"', page)
+    if pr:
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
+        reco = re.search(r'<div class="price">\s*<span class="recommended">([^<]*)</span>', page)
+        prix = round(float(pr.group(1)), 2)
+        barre = _prix(_texte(reco.group(1))) if reco else None
+        return [{"nom": _texte(h1.group(1)) if h1 else "", "prix": prix, "barre": barre, "mesure": "",
+                 "stock_txt": "", "commandable": 'id="article_order_form_quantity"' in page}]
     m = re.search(r"var results = \{ articles: (\[.*?\]) \};", page, re.S)
     try:
         articles = json.loads(m.group(1)) if m else []
@@ -219,6 +228,11 @@ class Adaptateur:
                 if _n(lat) == _n(lp) or _n(lp) in _n(lat):
                     note = f"Fiche : {latin_page}" if _n(lp) != _n(latin_page) else ""
                     return lat, note
+            g, _, e = _n(latin_page).partition(" ")
+            for lat in c["latins"]:  # faute de frappe du site : « Rubus fruticose », « Vaccimium corymbosum »
+                lg, _, le = _n(lat).partition(" ")
+                if M._distance(g, lg) <= 1 and M._distance(e, le.split(" ")[-1]) <= 2:
+                    return lat, f"Fiche : {latin_page}"
             if latin_page.split()[0] == c["latins"][0].split()[0]:
                 return None, f"Autre espèce sur la fiche : {latin_page}"
         return c["latins"][0], ""
@@ -280,6 +294,10 @@ class Adaptateur:
 
         decl = declinaisons(page)
         if not decl:
+            if "article_order_form_variant_children" in page and 'itemprop="price"' not in page:
+                return [Offre(plante.id, plante.nom_commun, variete_col, NOM, url, "", "EUR", "", "Rupture", "",
+                              aujourdhui, "", "À vérifier", " ; ".join(notes_page + ["Aucun format en vente sur la fiche"]),
+                              nom_latin, "")], []
             return [], [(url, f"Aucune déclinaison lisible sur « {titre} »")]
         lignes = []
         for d in decl:
@@ -290,7 +308,7 @@ class Adaptateur:
             cont = contenant(nom)
             if cont == "Racines nues":
                 notes.append("Racines nues (déduit : pas de conteneur indiqué)")
-            f = forme(nom)
+            f = forme(re.sub(r"(?i)\(ou basse-tige\)", "", nom))
             age = re.search(r"(\d)\s*-?\s*ans?\b", nom, re.I)
             if f:
                 notes.append(f"Forme : {f}" + (f", {age.group(1)} an{'s' if age.group(1) != '1' else ''}" if age else ""))
