@@ -1,0 +1,19 @@
+{
+ "releve": "ARO-2026-12-13-E1",
+ "pepiniere": "Aromatiques.fr",
+ "date": "13/12/2026",
+ "par": "Claude A",
+ "plantes": [
+  "P088",
+  "P296",
+  "P298",
+  "P631",
+  "P656"
+ ],
+ "nb_lignes": 40,
+ "fichier": "releves/ARO-2026-12-13-E1.tsv",
+ "branche": "claude/relaxed-einstein-2d1mpr",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}
