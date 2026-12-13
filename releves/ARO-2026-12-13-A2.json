@@ -1,0 +1,19 @@
+{
+ "releve": "ARO-2026-12-13-A2",
+ "pepiniere": "Aromaticulture",
+ "date": "13/12/2026",
+ "par": "Claude A",
+ "plantes": [
+  "P045",
+  "P096",
+  "P295",
+  "P296",
+  "P298"
+ ],
+ "nb_lignes": 17,
+ "fichier": "releves/ARO-2026-12-13-A2.tsv",
+ "branche": "claude/loving-gauss-j8sg9v",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}

@@ -164,6 +164,10 @@ class Adaptateur:
             return v, True
         if cultivar:
             return cultivar, False
+        # Chémotype (« Thymus vulgaris CT Linalol ») : pas l'espèce type
+        ct = re.search(r"\bCT\.?\s+([A-Za-zÀ-ÿ-]+)", titre)
+        if ct:
+            return f"CT {ct.group(1)}", False
         m = M._CITE.search(titre)   # apostrophe intérieure gardée (19/11/2026)
         if m:
             return m.group(1).strip(), False
