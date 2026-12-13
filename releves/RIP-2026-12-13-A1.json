@@ -1,0 +1,19 @@
+{
+ "releve": "RIP-2026-12-13-A1",
+ "pepiniere": "Ripaud Pépinières",
+ "date": "13/12/2026",
+ "par": "Claude A",
+ "plantes": [
+  "P224",
+  "P245",
+  "P301",
+  "P875",
+  "P1146"
+ ],
+ "nb_lignes": 31,
+ "fichier": "releves/RIP-2026-12-13-A1.tsv",
+ "branche": "claude/fervent-feynman-ekkfl3",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}
