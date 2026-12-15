@@ -1,5 +1,5 @@
 """Adaptateur Pépinière Arom'antique (https://www.plantearomatique.com, PrestaShop, producteur bio de plantes
-aromatiques, médicinales et potagères vivaces, Charente-Maritime).
+aromatiques, médicinales et potagères vivaces, Parnans, Drôme).
 
 Méthode : pas de sitemap public et la recherche (search_query) est interdite par robots.txt.
 L'index vient de la catégorie « Nos plantes » (/42-nos-plantes, tout le catalogue de plantes, pages ?page=N
