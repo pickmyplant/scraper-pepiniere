@@ -13,7 +13,13 @@ log = logging.getLogger("scraper")
 
 
 class Bloque(Exception):
-    """Le site refuse l'accès (403, 429, captcha) : on arrête tout."""
+    """Le site refuse l'accès (403, 405, captcha, ou 429/503 qui persistent après les pauses) : on arrête tout.
+    temporaire=True : refus 429/503 resté après les pauses (config.PAUSES_REFUS_TEMPORAIRE_S) ; le lot peut être
+    repris plus tard (outils/actualiser.sh), au lieu d'être déclaré en échec tout de suite."""
+
+    def __init__(self, message="", temporaire=False):
+        super().__init__(message)
+        self.temporaire = temporaire
 
 
 class InterditParRobots(Exception):
@@ -67,6 +73,16 @@ class Robots:
         return True if meilleur is None else meilleur[0]
 
 
+def pause_refus(reponse, defaut):
+    """Durée de la pause après un 429/503 : en-tête Retry-After (en secondes) s'il est plus long que la pause prévue,
+    dans la limite de config.RETRY_AFTER_MAX_S."""
+    try:
+        demande = float(reponse.headers.get("Retry-After", ""))
+    except (TypeError, ValueError):
+        demande = 0.0
+    return min(max(defaut, demande), config.RETRY_AFTER_MAX_S)
+
+
 class ClientPoli:
     def __init__(self, base_url, delai_min=None, delai_max=None):
         """Délais propres au site (sinon ceux de config) ; le Crawl-delay de robots.txt est toujours respecté."""
@@ -103,7 +119,8 @@ class ClientPoli:
         if verifier_robots and not self.robots.autorise(url):
             log.warning("ROBOTS interdit, non lu : %s", url)
             raise InterditParRobots(url)
-        for essai in (1, 2):
+        essai, pauses = 1, 0   # essai : tentatives après coupure réseau ou erreur 5xx (les pauses 429/503 sont à part)
+        while True:
             self._attendre()
             t0 = time.time()
             try:
@@ -113,15 +130,28 @@ class ClientPoli:
                 self.nb_requetes += 1
                 log.warning("ERREUR réseau (essai %d) %s : %s", essai, url, e.__class__.__name__)
                 if essai == 1:
+                    essai += 1
                     time.sleep(config.PAUSE_AVANT_NOUVEL_ESSAI_S)
                     continue
                 raise
             self._derniere = time.time()
             self.nb_requetes += 1
             log.info("GET %s -> %s (%.1f s, %d o)", url, r.status_code, time.time() - t0, len(r.content))
-            if r.status_code in (403, 405, 429, 503):   # 405 sur un GET : refus anti-robot (Truffaut)
+            if r.status_code in (429, 503):
+                # Refus souvent temporaire (limite de débit, site surchargé) : pauses longues puis nouvelle
+                # tentative de la même page, au lieu d'arrêter le lot à la première fois (15/12/2026).
+                if pauses < len(config.PAUSES_REFUS_TEMPORAIRE_S):
+                    attente = pause_refus(r, config.PAUSES_REFUS_TEMPORAIRE_S[pauses])
+                    pauses += 1
+                    log.warning("HTTP %s sur %s : pause de %.0f s, nouvel essai (%d/%d)", r.status_code, url, attente,
+                                pauses, len(config.PAUSES_REFUS_TEMPORAIRE_S))
+                    time.sleep(attente)
+                    continue
+                raise Bloque(f"HTTP {r.status_code} sur {url}", temporaire=True)
+            if r.status_code in (403, 405):   # 405 sur un GET : refus anti-robot (Truffaut)
                 raise Bloque(f"HTTP {r.status_code} sur {url}")
             if r.status_code >= 500 and essai == 1:
+                essai += 1
                 time.sleep(config.PAUSE_AVANT_NOUVEL_ESSAI_S)
                 continue
             r.raise_for_status()

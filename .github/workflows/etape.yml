@@ -61,6 +61,8 @@ jobs:
       - env:
           BDD_EXPORT_URL: ${{ secrets.BDD_EXPORT_URL }}
           DATE_RELEVE: ${{ inputs.date }}
+          ETAPE: ${{ inputs.etape }}
+          LOTS_CHOISIS: ${{ matrix.lots }}   # vide, sauf relance ciblée (entrée « botanic:9,11 » de actualiser.yml)
           TEMPS_MAX_S: '19800'   # 5 h 30 : plus aucun lot lancé s'il risque de dépasser, reste repris à l'étape suivante
         run: outils/actualiser.sh "${{ matrix.pepiniere }}" "${{ matrix.partie }}" "${{ matrix.total }}"
       - uses: actions/upload-artifact@v4
@@ -69,6 +71,11 @@ jobs:
           name: releve-${{ matrix.pepiniere }}-${{ matrix.partie }}-e${{ inputs.etape }}
           path: releves/auto_ok/*
           if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles(format('releves/bilan/{0}-{1}.json', matrix.pepiniere, matrix.partie)) != ''
+        with:
+          name: bilan-${{ matrix.pepiniere }}-${{ matrix.partie }}-e${{ inputs.etape }}
+          path: releves/bilan/${{ matrix.pepiniere }}-${{ matrix.partie }}.json
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles(format('releves/reste/{0}-{1}', matrix.pepiniere, matrix.partie)) != ''
         with:

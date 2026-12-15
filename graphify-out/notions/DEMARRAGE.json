@@ -1,6 +1,6 @@
 {
  "fichier": "DEMARRAGE.md",
- "empreinte": "6faab740dd9a5ba252e14cc2729e034ce00ed92150092aba55970a609110585f",
+ "empreinte": "e8e1167559111ff7305c72c0a77808298abe42c87f6212d936e331d4bdaa069b",
  "notions": [
   {
    "nom": "Scraper des pépinières : dépôt scraper-pepiniere, branche commune claude/vibrant-keller-jibr76",
@@ -36,7 +36,7 @@
    ]
   },
   {
-   "nom": "Politesse envers les sites : robots.txt, une requête à la fois, arrêt sur 403, 429, 503 ou captcha",
+   "nom": "Politesse envers les sites : robots.txt, une requête à la fois, arrêt sur 403, 405 ou captcha ; 429 et 503 : pauses puis nouvel essai, lot reporté s'il persiste",
    "sorte": "rationale",
    "sections": [
     "Règles essentielles"
@@ -255,8 +255,20 @@
     "Biotop a-t-il un adaptateur ?",
     "quelles pépinières ont été abandonnées ?"
    ]
+  },
+  {
+   "nom": "Bilan et relance d'un run : résumé des lots à relancer, relance par lots (nom:9,11)",
+   "sorte": "rationale",
+   "sections": [
+    "Règles essentielles"
+   ],
+   "code": [
+    "outils/bilan_run.py",
+    "outils/actualiser.sh",
+    ".github/workflows/actualiser.yml"
+   ]
   }
  ],
- "lu_le": "13/12/2026",
- "lignes_lues": 112
+ "lu_le": "15/12/2026",
+ "lignes_lues": 113
 }

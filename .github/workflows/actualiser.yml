@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       pepinieres:
-        description: 'Pépinières à relever, séparées par des espaces (vide = toutes sauf celles du Mac)'
+        description: 'Pépinières à relever, séparées par des espaces (vide = toutes sauf celles du Mac). Pour ne refaire que certains lots : nom:9,11 (ex. botanic:9,11 aquastore:1,2 ; ligne donnée par le bilan du run précédent)'
         default: ''
 permissions:
   contents: write
@@ -43,11 +43,17 @@ jobs:
           import glob, json, os
           PARTIES = {"botanic": 2, "promessedefleurs": 3, "heijnen": 2}
           MAC = {"verdiagarden", "truffaut", "croux", "gammvert"}   # relevés par actualiser_mac.yml
-          noms = os.environ.get("CHOIX", "").split() or sorted(
+          choix = os.environ.get("CHOIX", "").split() or sorted(
               os.path.basename(f)[:-3] for f in glob.glob("adapters/*.py")
               if not os.path.basename(f).startswith("__") and os.path.basename(f)[:-3] not in MAC)
-          gh = [{"pepiniere": n, "partie": p, "total": PARTIES.get(n, 1)}
-                for n in noms for p in range(1, PARTIES.get(n, 1) + 1)]
+          gh = []
+          for c in choix:
+              n, _, lots = c.partition(":")   # « botanic:9,11 » : seulement ces lots, en une seule partie
+              if lots:
+                  gh.append({"pepiniere": n, "partie": 1, "total": 1, "lots": lots})
+              else:
+                  gh += [{"pepiniere": n, "partie": p, "total": PARTIES.get(n, 1), "lots": ""}
+                         for p in range(1, PARTIES.get(n, 1) + 1)]
           print("github=" + json.dumps(gh))
           PY
   etape1:
@@ -79,3 +85,18 @@ jobs:
     uses: ./.github/workflows/etape.yml
     with: {etape: 5, date: '${{ needs.lister.outputs.date }}'}
     secrets: inherit
+  bilan:
+    # Résumé de fin de run : lots réussis, lots à relancer et la ligne à coller pour les relancer (outils/bilan_run.py)
+    needs: [lister, etape5]
+    if: always() && needs.lister.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BRANCHE }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: bilans
+          pattern: bilan-*
+        continue-on-error: true
+      - run: python3 outils/bilan_run.py resumer bilans >> "$GITHUB_STEP_SUMMARY"

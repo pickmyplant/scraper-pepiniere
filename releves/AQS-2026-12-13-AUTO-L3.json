@@ -4,7 +4,6 @@
  "date": "13/12/2026",
  "par": "Automatique",
  "plantes": [
-  "P201",
   "P202",
   "P203",
   "P204",
@@ -105,10 +104,10 @@
   "P299",
   "P300"
  ],
- "nb_lignes": 100,
+ "nb_lignes": 99,
  "fichier": "releves/AQS-2026-12-13-AUTO-L3.tsv",
  "branche": "claude/vibrant-keller-jibr76",
- "remarques": "",
- "resultat": "Complet",
- "erreurs": ""
+ "remarques": "Non relevées (erreur, à relancer) : P201.",
+ "resultat": "Partiel",
+ "erreurs": "ConnectionError : P201"
 }

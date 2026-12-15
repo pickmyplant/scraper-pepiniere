@@ -12,9 +12,17 @@ DELAIS_PAR_SITE = {
     "planfor": (1.0, 2.0),
     "jardindupicvert": (5.0, 7.0),   # 503 après 3 h à 3-5 s (17/11/2026) : relevé ralenti, en 2 parties successives
     "gammvert": (4.0, 6.0),   # Cloudflare : relevé lent, par le Mac (liste MAC)
+    # 429 (Botanic) et 503 (Promesse de Fleurs) le 14/12/2026 à 3-5 s, avec 2-3 parties en parallèle : relevé ralenti
+    "botanic": (6.0, 9.0),
+    "promessedefleurs": (6.0, 9.0),
 }
-# Une seule nouvelle tentative en cas de coupure réseau (pas pour 403/429)
+# Une seule nouvelle tentative en cas de coupure réseau (pas pour 403/405/captcha)
 PAUSE_AVANT_NOUVEL_ESSAI_S = 5.0
+# Refus 429/503 (souvent temporaires) : pauses successives (secondes) puis nouvel essai de la même page ; si le refus
+# persiste après la dernière, le lot est reporté (outils/actualiser.sh). L'en-tête Retry-After, s'il est plus long,
+# remplace la pause (plafonné par RETRY_AFTER_MAX_S).
+PAUSES_REFUS_TEMPORAIRE_S = (300, 900)
+RETRY_AFTER_MAX_S = 1800
 
 # Plafonds de lignes
 # Par fiche produit (une fiche = une variété) : au-delà, formats les mieux répartis
