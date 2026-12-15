@@ -1,0 +1,19 @@
+{
+ "releve": "PAA-2026-12-13-A1",
+ "pepiniere": "Pépinière Arom'antique",
+ "date": "13/12/2026",
+ "par": "Claude A",
+ "plantes": [
+  "P072",
+  "P096",
+  "P296",
+  "P1085",
+  "P1362"
+ ],
+ "nb_lignes": 20,
+ "fichier": "releves/PAA-2026-12-13-A1.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}

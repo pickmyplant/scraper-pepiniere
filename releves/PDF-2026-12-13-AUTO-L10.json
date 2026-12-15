@@ -1,0 +1,13 @@
+{
+ "releve": "PDF-2026-12-13-AUTO-L10",
+ "pepiniere": "Promesse de Fleurs",
+ "date": "14/12/2026",
+ "par": "Automatique",
+ "plantes": [],
+ "nb_lignes": 0,
+ "fichier": "releves/PDF-2026-12-13-AUTO-L10.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "Lot arrêté : le site bloque l'accès.",
+ "resultat": "Échec",
+ "erreurs": "HTTP 503 sur https://www.promessedefleurs.com/bulbes-d-ete/dahlias/dahlia-anemone-totally-tangerine.html ; lot arrêté, 100 plante(s) non relevée(s) (P901 à P1113)"
+}

@@ -1,0 +1,28 @@
+{
+ "releve": "NEL-2026-12-12-A1",
+ "pepiniere": "Le Jardin Nelumbo",
+ "date": "12/12/2026",
+ "par": "Claude A",
+ "plantes": [
+  "P067",
+  "P145",
+  "P150",
+  "P151",
+  "P152",
+  "P154",
+  "P155",
+  "P156",
+  "P158",
+  "P161",
+  "P165",
+  "P174",
+  "P175",
+  "P288"
+ ],
+ "nb_lignes": 130,
+ "fichier": "releves/NEL-2026-12-12-A1.tsv",
+ "branche": "claude/focused-gates-888ryz",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}

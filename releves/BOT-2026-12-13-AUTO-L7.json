@@ -1,0 +1,13 @@
+{
+ "releve": "BOT-2026-12-13-AUTO-L7",
+ "pepiniere": "Botanic",
+ "date": "14/12/2026",
+ "par": "Automatique",
+ "plantes": [],
+ "nb_lignes": 0,
+ "fichier": "releves/BOT-2026-12-13-AUTO-L7.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "Lot arrêté : le site bloque l'accès.",
+ "resultat": "Échec",
+ "erreurs": "HTTP 429 sur https://www.botanic.com/produit/688186/palmier-nain-chamaerops-vulcano-le-pot-de-3-litres.html ; lot arrêté, 100 plante(s) non relevée(s) (P601 à P700)"
+}

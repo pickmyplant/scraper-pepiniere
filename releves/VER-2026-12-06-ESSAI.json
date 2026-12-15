@@ -1,0 +1,24 @@
+{
+ "releve": "VER-2026-12-06-ESSAI",
+ "pepiniere": "Verdia Garden",
+ "date": "06/12/2026",
+ "par": "Automatique",
+ "plantes": [
+  "P001",
+  "P002",
+  "P003",
+  "P004",
+  "P005",
+  "P006",
+  "P007",
+  "P008",
+  "P009",
+  "P010"
+ ],
+ "nb_lignes": 12,
+ "fichier": "releves/VER-2026-12-06-ESSAI.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}

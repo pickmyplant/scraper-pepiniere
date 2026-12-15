@@ -1,0 +1,28 @@
+{
+ "releve": "GDL-2026-12-12-A1",
+ "pepiniere": "Georges Delbard",
+ "date": "12/12/2026",
+ "par": "Claude A",
+ "plantes": [
+  "P470",
+  "P390",
+  "P471",
+  "P386",
+  "P226",
+  "P659",
+  "P632",
+  "P634",
+  "P787",
+  "P661",
+  "P302",
+  "P730",
+  "P662",
+  "P246"
+ ],
+ "nb_lignes": 524,
+ "fichier": "releves/GDL-2026-12-12-A1.tsv",
+ "branche": "claude/practical-gauss-t41ase",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}

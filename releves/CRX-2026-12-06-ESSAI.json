@@ -1,0 +1,13 @@
+{
+ "releve": "CRX-2026-12-06-ESSAI",
+ "pepiniere": "Pépinières Croux",
+ "date": "06/12/2026",
+ "par": "Automatique",
+ "plantes": [],
+ "nb_lignes": 0,
+ "fichier": "releves/CRX-2026-12-06-ESSAI.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "Lot arrêté : le site bloque l'accès.",
+ "resultat": "Échec",
+ "erreurs": "HTTP 503 sur https://www.croux.fr/robots.txt ; lot arrêté, 10 plante(s) non relevée(s) (P001 à P010)"
+}

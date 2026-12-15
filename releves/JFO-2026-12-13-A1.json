@@ -1,0 +1,19 @@
+{
+ "releve": "JFO-2026-12-13-A1",
+ "pepiniere": "Pépinière Jardin Forêt",
+ "date": "13/12/2026",
+ "par": "Claude A",
+ "plantes": [
+  "P349",
+  "P713",
+  "P717",
+  "P965",
+  "P1235"
+ ],
+ "nb_lignes": 72,
+ "fichier": "releves/JFO-2026-12-13-A1.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}
