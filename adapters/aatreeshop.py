@@ -47,10 +47,10 @@ PAR_ADRESSE = [
     (r"^pommier", ["Malus domestica"]),
     (r"^(?:poir+iers?|-beurr)", ["Pyrus communis"]),
     (r"^cerisier", ["Prunus avium", "Prunus cerasus"]),
-    (r"^prunier", ["Prunus domestica"]),
+    (r"^prunier", ["Prunus domestica", "Prunus salicina"]),
     (r"^abricotier", ["Prunus armeniaca"]),
     (r"^(?:p-cher|nectarinier)", ["Prunus persica"]),
-    (r"^amandier", ["Prunus dulcis", "Prunus × persicoides"]),
+    (r"^amandier", ["Prunus amygdalus", "Prunus × persicoides"]),
     (r"^co(?:gn|gan)ass?ier", ["Cydonia oblonga"]),
     (r"^n-flier", ["Mespilus germanica"]),
     (r"^(?:ch-taignier|chataignier)", ["Castanea sativa"]),
@@ -83,7 +83,7 @@ MOTS = [
 ]
 # Nom latin de la fiche admis pour une espèce de la BDD (agrégat ou synonyme)
 LATIN_ADMIS = {"rubus armeniacus": "Rubus fruticosus", "actinidia deliciosa": "Actinidia chinensis var. deliciosa",
-               "prunus amygdalus": "Prunus dulcis", "fragaria ananassa": "Fragaria × ananassa"}
+               "prunus dulcis": "Prunus amygdalus", "fragaria ananassa": "Fragaria × ananassa"}
 
 
 def _texte(x):
