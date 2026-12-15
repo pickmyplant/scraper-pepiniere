@@ -5,7 +5,7 @@ Ne lire PASSATION.md ou le README qu'en cas de doute précis (format des colonne
 ## Règles essentielles
 - Seulement le dépôt `pickmyplant/scraper-pepiniere`, sur sa propre branche (Claude A : `claude/vibrant-keller-jibr76`).
 - Rien de secret ou de personnel dans les commits.
-- robots.txt respecté, une requête à la fois ; sur 403, 429, 503 ou captcha : arrêt et on prévient, sans contourner.
+- robots.txt respecté, une requête à la fois ; sur 403, 405 ou captcha : arrêt et on prévient, sans contourner. Sur 429 ou 503 (15/12/2026) : pauses de 5 puis 15 min (ou `Retry-After`) et nouvel essai de la même page ; si le refus persiste, code 3 : le relevé automatique reporte le lot à l'étape suivante (reprise après 30 min) et ne le déclare « Échec » qu'au second refus. Botanic et Promesse de Fleurs sont relevés à 6-9 s.
 - **Jamais d'écriture dans l'onglet Offres** (ni avec le connecteur) : l'utilisatrice importe elle-même avec Relevés > Importer un relevé (confirmé le 08/11/2026).
 - Questions à trancher : une ligne dans l'onglet Questions, sans décider seul.
 

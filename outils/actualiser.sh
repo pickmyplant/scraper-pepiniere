@@ -20,6 +20,11 @@
 # relevé « Échec » pour ce lot et passage au suivant.
 # Publication lot par lot (Mac, 02/12/2026) : avec PUBLIER_CHAQUE_LOT=<copie de travail séparée>, chaque lot réussi est
 # publié aussitôt (outils/publier_releves.sh lancé dans cette copie) : un arrêt ne fait perdre que le lot en cours.
+# Refus temporaire (15/12/2026, Botanic 429 et Promesse de Fleurs 503 : tous les lots restants perdus) : core/http.py
+# fait d'abord des pauses (5 puis 15 min, ou Retry-After) ; si le refus 429/503 persiste, run.py sort avec le code 3
+# (sans fiche « Échec ») : avec TEMPS_MAX_S, le lot et les suivants sont reportés à l'étape suivante (marque
+# releves/auto_ok/<ID>.bloque, transmise avec les lots faits), qui attend 30 min avant de le reprendre. Refusé une
+# 2e fois (ou sans TEMPS_MAX_S) : relevé « Échec » et arrêt du site, comme pour un blocage (code 2).
 # Ne fait ni commit ni push (.github/workflows/actualiser.yml s'en charge). Code 0 : tous les lots réussis.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -85,6 +90,10 @@ while read -r N PREMIER DERNIER; do
     echec_non_lance "$ID" "$PREMIER" "$DERNIER"
     continue
   fi
+  if [ "$TEMPS_MAX_S" -gt 0 ] && [ -f "releves/auto_ok/$ID.bloque" ]; then
+    echo "Lot $N refusé à l'étape précédente (429/503) : attente de 30 min avant de le reprendre."
+    sleep 1800
+  fi
   echo "=== Lot $N : $PREMIER à $DERNIER ($ID)"
   T0=$SECONDS
   if [ "$TEMPS_MAX_S" -gt 0 ]; then   # coupé au bout du temps restant (sinon le job entier est annulé sans rien garder)
@@ -105,6 +114,21 @@ while read -r N PREMIER DERNIER; do
     else
       echo "Lot $N coupé au bout de $(( SECONDS - T0 )) s : repris à l'étape suivante avec les lots restants."
       touch "releves/auto_ok/$ID.coupe"; RESTE+=("$N")
+    fi
+    continue
+  fi
+  if [ "$CODE" -eq 3 ]; then   # refus 429/503 resté après les pauses de core/http.py
+    rm -f "releves/$ID.tsv" "releves/$ID.json" "releves/${ID}_anomalies.tsv"
+    if [ "$TEMPS_MAX_S" -gt 0 ] && [ ! -f "releves/auto_ok/$ID.bloque" ]; then
+      echo "Lot $N refusé (429/503) : repris à l'étape suivante avec les lots restants."
+      touch "releves/auto_ok/$ID.bloque"; RESTE+=("$N")
+    else
+      echo "Lot $N refusé (429/503) une 2e fois : relevé « Échec »."
+      rm -f "releves/auto_ok/$ID.bloque"
+      echec_non_lance "$ID" "$PREMIER" "$DERNIER" "Lot arrêté : le site refuse l'accès (429/503 persistant)." \
+        "Refus temporaire (429/503) persistant : $PREMIER à $DERNIER non relevées"
+      RATES+=("$ID ($PREMIER-$DERNIER) : refus 429/503 persistant")
+      BLOQUE=1; echo "ARRÊT : site bloqué (refus 429/503 persistant), lots suivants non lancés."
     fi
     continue
   fi

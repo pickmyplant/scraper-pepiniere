@@ -101,6 +101,11 @@ def main():
     except Bloque as e:
         log.error("ARRÊT : le site bloque l'accès (%s). Aucun contournement tenté.", e)
         ecrire_tsv(args.sortie, [] if args.releve else offres)
+        if e.temporaire and args.releve:
+            # 429/503 resté après les pauses (core/http.py) : code 3, sans fiche « Échec » ; outils/actualiser.sh
+            # reporte le lot à l'étape suivante, et ne le déclare en échec que s'il est refusé une seconde fois.
+            log.error("Refus temporaire persistant : lot à reprendre plus tard (code 3).")
+            sys.exit(3)
         if args.releve:
             # Trace de l'échec pour l'onglet Relevés (01/12/2026) : fiche sans aucune offre (rien n'est remplacé dans
             # Offres), Résultat « Échec ». Le relevé manuel (outils/lot.sh) ne la commite pas ; le relevé automatique
