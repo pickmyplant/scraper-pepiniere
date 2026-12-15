@@ -70,6 +70,15 @@ def _sep(t):
     return re.sub(r"([’'])(?=\w)", r"\1 ", t)
 
 
+GREFFE = re.compile(r"(?i)\bporte[- ]greffes?\b[^.]{0,120}|\bgreff[ée]e?s? sur\b[^.]{0,80}")
+
+
+def _sans_greffe(t):
+    """Texte sans les mentions de porte-greffe (« Porte-greffes : FA5, Poncirus trifoliata ») : le Poncirus
+    ou le D. lotus d'un porte-greffe ne fait pas de la fiche une offre de cette espèce."""
+    return GREFFE.sub(" ", t)
+
+
 def _prix(p):
     """Montants de l'API (en centimes) -> (« 29.00 », prix barré ou « »)."""
     pr = p.get("prices") or {}
@@ -121,7 +130,8 @@ class Adaptateur:
             for p in lot:
                 produits.append({
                     "id": p["id"], "titre": _texte(p.get("name")), "url": p.get("permalink"),
-                    "court": _sep(_texte(p.get("short_description"))), "texte": _sep(_texte(p.get("description")))[:20000],
+                    "court": _sans_greffe(_sep(_texte(p.get("short_description")))),
+                    "texte": _sans_greffe(_sep(_texte(p.get("description"))))[:20000],
                     "categories": [c.get("slug") or "" for c in p.get("categories") or []],
                     "prix": _prix(p), "stock": bool(p.get("is_in_stock")),
                     "achetable": bool(p.get("is_purchasable")), "variable": bool(p.get("variations")),
@@ -242,6 +252,10 @@ class Adaptateur:
         par_categorie = len(esp) == 1 and bool(esp & self._latins(plante))
         if not (par_latin or par_categorie or any(self._en_tete(tn, n) for n in noms)):
             return [], [(url, f"Nom « {titre} » sans le nom commun de {plante.nom_latin} : non relevé")]
+        autre_titre = M.autre_espece(plante, titre)
+        if (autre_titre and autre_titre in M.especes_bdd().get(M.norm(plante.genre), {})
+                and not M.latin_sur_fiche(plante, [titre])):  # « Tilia Cordata » ; pas « Amélanchier Prince William »
+            return [], [(url, f"Autre espèce dans le titre « {titre} » ({autre_titre}) : non relevé")]
         if M.est_melange(titre):
             return [], [(url, f"Lot ou collection (« {titre} ») : aucun prix relevé")]
         tl = _latin(tout)
