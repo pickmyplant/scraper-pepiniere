@@ -15,6 +15,6 @@ Tout le travail est sur la branche `claude/vibrant-keller-jibr76` (`main` ne con
 4. Sheet de coordination `1QfeIyLnsM3EMQf_cc1KmPNYQ1xJJzRG_kYJr5ZfIFIM` : lire seulement Règles, Réservations, Questions.
 5. Extraire un lot sans lire la BDD : `python outils/extraire_lot.py P0xx P0yy` (lien de l'onglet Export dans
    `BDD_EXPORT_URL`, sinon le demander à l'utilisatrice ; ne jamais le commiter). Lancer : `outils/lot.sh <ID> <CSV>`.
-   Nouvelle pépinière : section « Nouvelle pépinière » de DEMARRAGE.md (un seul fichier `adapters/<nom>.py`).
+   Nouvelle pépinière : compétence `.claude/skills/nouvel-adaptateur/SKILL.md` (à lire en entier, sur la branche commune).
 6. Ne jamais écrire dans l'onglet Offres (l'utilisatrice importe avec le bouton). Rien de secret ni de personnel dans les commits.
 7. Réponses concises : un résumé court et seulement les cas à vérifier.

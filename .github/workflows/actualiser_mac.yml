@@ -17,7 +17,7 @@ on:
         description: 'Pépinières à relever, dans l''ordre, séparées par des espaces'
         default: 'croux verdiagarden truffaut gammvert'
       essai:
-        description: 'Essai : les 10 premières plantes seulement (relevé <PREFIXE>-<date>-ESSAI)'
+        description: 'Essai : les plantes de data/essai/<nom>.txt (sinon les 10 premières), relevé <PREFIXE>-<date>-ESSAI publié mais non importé'
         type: boolean
         default: false
 permissions:

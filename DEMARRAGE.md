@@ -12,9 +12,8 @@ Ne lire PASSATION.md ou le README qu'en cas de doute précis (format des colonne
 
 ## État
 - Avancement par pépinière et par lot : onglet Réservations (ne pas le recopier ici).
-- Adaptateurs : un fichier par pépinière dans `adapters/` (`NOM` et `PREFIXE` en tête) : arborescence (ARB),
-  clorofila (CLO), mapepiniere (MPE), naudet (NAU), planfor (PLF), promessedefleurs (PDF, Claude B),
-  rayondeserre (RDS), truffaut (TRU : Truffaut + Arborix + Bloomique en un seul relevé), verdiagarden (VER).
+- Adaptateurs : un fichier par pépinière dans `adapters/` (`NOM`, `MISE_EN_SERVICE`, `PREFIXE` en tête ; liste :
+  `ls adapters/`, préfixes pris : `grep -h '^PREFIXE' adapters/*.py`). Truffaut (TRU) : Truffaut + Arborix + Bloomique en un seul relevé.
 - Frais de port (23/11/2026) : colonne J d'Offres = port du relevé (offre achetée seule), écrit par le bouton d'import ; J1 = simple en-tête (plus de formule). Règles complètes par pépinière : onglet Livraison de la BDD.
 - Botanic (20/11/2026) : une plante livrée par un fournisseur est notée « Botanic - <fournisseur> » dans Pépinière (frais de port
   à part dans l'onglet Livraison de la BDD) ; le bouton d'import remplace ces lignes avec le relevé Botanic. Nouveau fournisseur :
@@ -35,12 +34,15 @@ Chaque conversation travaille sur sa propre branche, mais publie sur `claude/vib
 lancer `outils/publier.sh` après le commit. Ainsi chaque nouvelle conversation a tous les adaptateurs.
 
 ## Nouvelle pépinière
-1. Étude du site (robots.txt, sitemap, JSON-LD, API) : rapport à l'utilisatrice, attendre son feu vert.
-2. Un seul fichier à créer : `adapters/<nom>.py`, avec `NOM = "..."`, `PREFIXE = "XXX"` (3 lettres, pas déjà pris)
-   et une classe `Adaptateur` exposant `releve(plante, date)` -> `(offres, anomalies)` ; s'inspirer de `adapters/planfor.py`.
-   Rien à déclarer dans `run.py` ni dans `outils/lot.sh` (découverte automatique).
-3. Délai propre au site, si accordé : `DELAIS_PAR_SITE` dans `config.py`.
-4. Essai sur 5 plantes : `outils/lot.sh XXX-AAAA-MM-JJ-A1 data/plantes_<lot>.csv` (publie tout seul).
+Parcours complet (15/12/2026) : compétence `.claude/skills/nouvel-adaptateur/SKILL.md` (étude et rapport, feu vert,
+adaptateur, onglets Pépinières et Livraison de la BDD, essai sur GitHub, rodage, validation). En bref :
+1. Étude du site (robots.txt, sitemap, plateforme, API, frais de port, affiliation) : rapport, attendre le feu vert.
+2. Un seul fichier `adapters/<nom>.py` (`NOM`, `MISE_EN_SERVICE = "essai"`, `PREFIXE`, classe `Adaptateur`),
+   d'après l'adaptateur de référence de la plateforme ; `data/essai/<nom>.txt` (≈ 10 plantes que le site vend).
+3. Lignes Pépinières et Livraison dans la BDD, ligne Journal.
+4. Mise en service progressive, lue par `actualiser.yml` et `outils/actualiser.sh` : `essai` (seulement la case
+   « Essai » du workflow, relevé `<PREFIXE>-<date>-ESSAI` publié mais non importé, verdict GitHub accepté ou refusé
+   dans le résumé du run) -> `rodage` (le run ne relève que le lot 1) -> `auto` (toute la BDD, sur accord de l'utilisatrice).
 
 ## Faire un lot (5 étapes)
 1. Sheet de coordination `1QfeIyLnsM3EMQf_cc1KmPNYQ1xJJzRG_kYJr5ZfIFIM` : lire seulement Règles, Réservations, Questions ; ajouter une ligne « En cours » dans Réservations.
@@ -82,7 +84,7 @@ lancer `outils/publier.sh` après le commit. Ainsi chaque nouvelle conversation 
 - Étapes (02/12/2026) : chaque site est relevé en étapes successives de 5 h 30 au plus (`.github/workflows/etape.yml`,
   5 étapes) : quand le temps manque, `actualiser.sh` ne lance plus de lot (`TEMPS_MAX_S`) et l'étape suivante reprend les lots
   restants (mêmes identifiants, date du début du run). Parties parallèles (liste PARTIES) : botanic, promessedefleurs, heijnen.
-- Sites qui refusent les serveurs de GitHub (liste MAC : verdiagarden, truffaut, croux) : hors du run automatique, relevés par le Mac
+- Sites qui refusent les serveurs de GitHub (liste MAC : verdiagarden, truffaut, croux, gammvert) : hors du run automatique, relevés par le Mac
   de l'utilisatrice avec le workflow « Actualiser les offres (Mac) » (`actualiser_mac.yml`), lancé à la main dans la journée,
   un site après l'autre, chaque lot publié dès qu'il est fini. Pause : Cancel, puis relancer en cochant « Reprendre » (lots déjà publiés sautés). Robots.txt refusé (405 de Truffaut…) = site bloqué, relevé « Échec ».
 - Les fichiers de workflow doivent être sur `main` pour être pris en compte (les y recopier après changement).

@@ -1,6 +1,6 @@
 {
  "fichier": "DEMARRAGE.md",
- "empreinte": "05221f041ede298cbf602b3e89b45ac7a58b39793861754a39361cd091aa27d8",
+ "empreinte": "7827950073a444d08ecc260e1345917f6b7135107a8afd74d563fe9699e63455",
  "notions": [
   {
    "nom": "Scraper des pépinières : dépôt scraper-pepiniere, branche commune claude/vibrant-keller-jibr76",
@@ -49,18 +49,22 @@
   {
    "nom": "Un adaptateur par pépinière : adapters/<nom>.py avec NOM, PREFIXE et Adaptateur.releve",
    "sorte": "concept",
-   "pourquoi": "découverte automatique : rien à déclarer dans run.py ni dans lot.sh",
+   "pourquoi": "découverte automatique : rien à déclarer dans run.py ni dans lot.sh ; parcours complet de création dans la compétence nouvel-adaptateur",
    "sections": [
     "Nouvelle pépinière",
     "État"
    ],
    "code": [
     "adapters/planfor.py",
-    "run.py"
+    "run.py",
+    ".claude/skills/nouvel-adaptateur/SKILL.md"
    ],
    "questions": [
     "ajouter une pépinière",
     "étude du site avant feu vert"
+   ],
+   "liees": [
+    "Mise en service progressive d'un adaptateur : essai, rodage, auto"
    ]
   },
   {
@@ -162,7 +166,7 @@
   {
    "nom": "Actualisation automatique des prix le 1er et le 15 du mois (GitHub Actions, étapes de 5 h 30)",
    "sorte": "concept",
-   "pourquoi": "sites qui refusent les serveurs de GitHub (verdiagarden, truffaut, croux) : workflow lancé sur le Mac",
+   "pourquoi": "sites qui refusent les serveurs de GitHub (verdiagarden, truffaut, croux, gammvert) : workflow lancé sur le Mac",
    "sections": [
     "Actualisation automatique"
    ],
@@ -267,8 +271,32 @@
     "outils/actualiser.sh",
     ".github/workflows/actualiser.yml"
    ]
+  },
+  {
+   "nom": "Mise en service progressive d'un adaptateur : essai, rodage, auto",
+   "sorte": "décision",
+   "pourquoi": "décision de l'utilisatrice du 15/12/2026 : un nouvel adaptateur ne part plus sur toute la BDD d'un coup ; essai (case Essai du workflow, data/essai/<nom>.txt, relevé -ESSAI publié mais non importé, verdict GitHub accepté ou refusé), rodage (lot 1 seulement), auto sur accord de l'utilisatrice ; lignes Pépinières et Livraison de la BDD faites à la création",
+   "sections": [
+    "Nouvelle pépinière"
+   ],
+   "code": [
+    ".github/workflows/actualiser.yml",
+    "outils/actualiser.sh",
+    "outils/verdict_essai.py:verdict",
+    "outils/publier_releves.sh",
+    ".claude/skills/nouvel-adaptateur/SKILL.md"
+   ],
+   "liees": [
+    "Onglet Livraison : frais de port par pépinière (PMP.port)",
+    "Actualisation automatique des prix le 1er et le 15 du mois (GitHub Actions, étapes de 5 h 30)"
+   ],
+   "questions": [
+    "comment créer un nouvel adaptateur ?",
+    "pourquoi un adaptateur n'est-il pas relevé ?",
+    "comment tester une nouvelle pépinière ?"
+   ]
   }
  ],
  "lu_le": "15/12/2026",
- "lignes_lues": 113
+ "lignes_lues": 115
 }

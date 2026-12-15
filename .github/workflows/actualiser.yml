@@ -19,6 +19,10 @@ on:
       pepinieres:
         description: 'Pépinières à relever, séparées par des espaces (vide = toutes sauf celles du Mac). Pour ne refaire que certains lots : nom:9,11 (ex. botanic:9,11 aquastore:1,2 ; ligne donnée par le bilan du run précédent)'
         default: ''
+      essai:
+        description: 'Essai : seulement les ~10 plantes de data/essai/<nom>.txt (sinon les 10 premières), relevé <PREFIXE>-<date>-ESSAI publié mais non importé. Nommer la ou les pépinières ci-dessus.'
+        type: boolean
+        default: false
 permissions:
   contents: write
   actions: read
@@ -37,22 +41,36 @@ jobs:
       - id: l
         env:
           CHOIX: ${{ github.event.inputs.pepinieres }}
+          ESSAI: ${{ github.event.inputs.essai }}
         run: |
+          if [ "$ESSAI" = "true" ] && [ -z "$CHOIX" ]; then echo "::error::Essai : nommer la ou les pépinières à essayer."; exit 1; fi
           echo "date=$(date +%F)" >> "$GITHUB_OUTPUT"
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import glob, json, os
+          import glob, json, os, re
           PARTIES = {"botanic": 2, "promessedefleurs": 3, "heijnen": 2}
           MAC = {"verdiagarden", "truffaut", "croux", "gammvert"}   # relevés par actualiser_mac.yml
+          def palier(n):
+              # Mise en service progressive (15/12/2026) : MISE_EN_SERVICE = "essai" | "rodage" | "auto" en tête de l'adaptateur
+              # (absent = auto). essai : jamais dans le run complet ; rodage : seulement le lot 1 (100 plantes).
+              try:
+                  m = re.search(r'^MISE_EN_SERVICE\s*=\s*"(\w+)"', open(f"adapters/{n}.py", encoding="utf-8").read(), re.M)
+              except OSError:
+                  return "auto"
+              return m.group(1) if m else "auto"
+          essai = os.environ.get("ESSAI") == "true"
           choix = os.environ.get("CHOIX", "").split() or sorted(
               os.path.basename(f)[:-3] for f in glob.glob("adapters/*.py")
-              if not os.path.basename(f).startswith("__") and os.path.basename(f)[:-3] not in MAC)
+              if not os.path.basename(f).startswith("__") and os.path.basename(f)[:-3] not in MAC
+              and palier(os.path.basename(f)[:-3]) != "essai")
           gh = []
           for c in choix:
               n, _, lots = c.partition(":")   # « botanic:9,11 » : seulement ces lots, en une seule partie
-              if lots:
-                  gh.append({"pepiniere": n, "partie": 1, "total": 1, "lots": lots})
+              if essai or palier(n) == "essai":   # essai : une seule partie, quelques plantes
+                  gh.append({"pepiniere": n, "partie": 1, "total": 1, "lots": "", "essai": "1"})
+              elif lots or palier(n) == "rodage":
+                  gh.append({"pepiniere": n, "partie": 1, "total": 1, "lots": lots or "1", "essai": ""})
               else:
-                  gh += [{"pepiniere": n, "partie": p, "total": PARTIES.get(n, 1), "lots": ""}
+                  gh += [{"pepiniere": n, "partie": p, "total": PARTIES.get(n, 1), "lots": "", "essai": ""}
                          for p in range(1, PARTIES.get(n, 1) + 1)]
           print("github=" + json.dumps(gh))
           PY

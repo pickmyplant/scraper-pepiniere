@@ -31,20 +31,31 @@ cd "$(dirname "$0")/.."
 PEP="${1:?pépinière manquante}"; PARTIE="${2:-1}"; TOTAL="${3:-1}"
 TAILLE_LOT="${TAILLE_LOT:-100}"   # modifiable pour un essai
 # Essai d'une nouvelle pépinière (ESSAI=1, case « Essai » du workflow Mac) : les 10 premières plantes seulement,
-# relevé <PREFIXE>-<date>-ESSAI (importé automatiquement comme les autres)
+# relevé <PREFIXE>-<date>-ESSAI, publié mais pas importé dans Offres (outils/publier_releves.sh, 15/12/2026)
 ESSAI="${ESSAI:-}"; [ "$ESSAI" = "true" ] && ESSAI=1; [ "$ESSAI" = "false" ] && ESSAI=""
-[ -n "$ESSAI" ] && TAILLE_LOT=10
 PREFIXE="$(grep -m1 '^PREFIXE' "adapters/$PEP.py" | cut -d'"' -f2)"
+# Mise en service progressive (15/12/2026) : MISE_EN_SERVICE en tête de l'adaptateur (absent = auto).
+# essai : toujours relevé en essai ; rodage : seulement le lot 1 (100 plantes), sauf lots choisis ; auto : tout.
+PALIER="$(grep -m1 '^MISE_EN_SERVICE' "adapters/$PEP.py" | cut -d'"' -f2)"; PALIER="${PALIER:-auto}"
+[ "$PALIER" = "essai" ] && ESSAI=1
+[ "$PALIER" = "rodage" ] && [ -z "$ESSAI" ] && [ -z "${LOTS_CHOISIS:-}" ] && LOTS_CHOISIS=1 \
+  && echo "$PEP en rodage : seulement le lot 1 (100 plantes)."
+# Plantes de l'essai : data/essai/<pep>.txt (IDs que le site vend, choisis à la création de l'adaptateur), sinon les 10 premières
+ESSAI_IDS=""; [ -n "$ESSAI" ] && [ -f "data/essai/$PEP.txt" ] && ESSAI_IDS="data/essai/$PEP.txt"
+[ -n "$ESSAI" ] && TAILLE_LOT=10 && [ -n "$ESSAI_IDS" ] && TAILLE_LOT=1000
 DATE="${DATE_RELEVE:-$(date +%F)}"   # date du début du run (étapes suivantes le lendemain : mêmes identifiants)
 mkdir -p releves/auto_ok
 python outils/extraire_lot.py P001 P999999 > /dev/null || exit 1   # bilan non affiché (liste des numéros libres très longue)
 
 # Découpe en lots de 100 plantes (dans l'ordre de l'export) : data/auto_<PEP>_L<n>.csv ; affiche « n premier dernier »
-LOTS="$(python - "data/plantes_P001-P999999.csv" "$PEP" "$TAILLE_LOT" "$PARTIE" "$TOTAL" <<'PY'
-import csv, sys
+LOTS="$(python - "data/plantes_P001-P999999.csv" "$PEP" "$TAILLE_LOT" "$PARTIE" "$TOTAL" "$ESSAI_IDS" <<'PY'
+import csv, re, sys
 chemin, pep, taille, partie, total = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
 lignes = list(csv.reader(open(chemin, encoding="utf-8")))
 tete, corps = lignes[0], lignes[1:]
+if sys.argv[6]:   # essai sur une liste d'IDs (un par ligne, commentaires après #)
+    ids = set(re.findall(r"\bP\d+\b", re.sub(r"#.*", "", open(sys.argv[6], encoding="utf-8").read())))
+    corps = [l for l in corps if l and l[0] in ids]
 for n, i in enumerate(range(0, len(corps), taille), start=1):
     if (n - 1) % total != partie - 1: continue
     lot = corps[i:i + taille]
@@ -191,6 +202,12 @@ echo "$BILAN"
 for r in "${RATES[@]+"${RATES[@]}"}"; do echo "  raté : $r"; done
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
   { echo "### $BILAN"; for r in "${RATES[@]+"${RATES[@]}"}"; do echo "- raté : $r"; done; } >> "$GITHUB_STEP_SUMMARY"
+fi
+# Essai (15/12/2026) : verdict lisible dans le résumé du run, pour décider GitHub ou Mac, puis le passage en rodage
+if [ -n "$ESSAI" ]; then
+  VERDICT="$(python outils/verdict_essai.py "releves/auto_ok/$PREFIXE-$DATE-ESSAI.json" "$PEP" "${BLOQUE:+1}")"
+  echo "$VERDICT"
+  [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "**$VERDICT**" >> "$GITHUB_STEP_SUMMARY"
 fi
 # Bilan de cette étape pour le résumé de fin de run (outils/bilan_run.py), publié en artefact par etape.yml
 { for i in "${OK[@]+"${OK[@]}"}"; do echo "OK $i"; done
