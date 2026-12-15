@@ -1,6 +1,6 @@
 {
  "fichier": "DEMARRAGE.md",
- "empreinte": "92ad4aed8fc6a0f20aea5501cf9f62d1321cf66480cc91d97d47c3ed76aaa46b",
+ "empreinte": "e8e1167559111ff7305c72c0a77808298abe42c87f6212d936e331d4bdaa069b",
  "notions": [
   {
    "nom": "Scraper des pépinières : dépôt scraper-pepiniere, branche commune claude/vibrant-keller-jibr76",
@@ -255,8 +255,20 @@
     "Biotop a-t-il un adaptateur ?",
     "quelles pépinières ont été abandonnées ?"
    ]
+  },
+  {
+   "nom": "Bilan et relance d'un run : résumé des lots à relancer, relance par lots (nom:9,11)",
+   "sorte": "rationale",
+   "sections": [
+    "Règles essentielles"
+   ],
+   "code": [
+    "outils/bilan_run.py",
+    "outils/actualiser.sh",
+    ".github/workflows/actualiser.yml"
+   ]
   }
  ],
  "lu_le": "15/12/2026",
- "lignes_lues": 112
+ "lignes_lues": 113
 }

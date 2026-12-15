@@ -53,6 +53,15 @@ for n, i in enumerate(range(0, len(corps), taille), start=1):
 PY
 )" || exit 1
 [ -n "$ESSAI" ] && LOTS="$(head -1 <<< "$LOTS")"
+# Relance ciblée (16/12/2026) : LOTS_CHOISIS="9,11,13" ne relève que ces lots (entrée « botanic:9,11,13 » du workflow).
+# Le choix est gardé dans releves/auto_ok/FILTRE-<pép>-<partie>.txt, transmis aux étapes suivantes avec les lots faits.
+FILTRE_F="releves/auto_ok/FILTRE-$PEP-$PARTIE.txt"
+[ -z "${LOTS_CHOISIS:-}" ] && [ -f "$FILTRE_F" ] && LOTS_CHOISIS="$(cat "$FILTRE_F")"
+if [ -n "${LOTS_CHOISIS:-}" ]; then
+  echo "$LOTS_CHOISIS" > "$FILTRE_F"
+  LOTS="$(awk -v l=",${LOTS_CHOISIS// /}," 'index(l, "," $1 ",")' <<< "$LOTS")"
+fi
+TOUS_LES_LOTS="$(awk '{print $1}' <<< "$LOTS" | tr '\n' ' ')"
 
 OK=(); RATES=(); BLOQUE=""; RESTE=(); DEBUT=$SECONDS; PLUS_LONG=0
 TEMPS_MAX_S="${TEMPS_MAX_S:-0}"
@@ -96,13 +105,30 @@ while read -r N PREMIER DERNIER; do
   fi
   echo "=== Lot $N : $PREMIER à $DERNIER ($ID)"
   T0=$SECONDS
-  if [ "$TEMPS_MAX_S" -gt 0 ]; then   # coupé au bout du temps restant (sinon le job entier est annulé sans rien garder)
-    LIMITE=$(( TEMPS_MAX_S - (SECONDS - DEBUT) )); [ "$LIMITE" -lt 60 ] && LIMITE=60
-    timeout -k 60 "$LIMITE" python run.py --pepiniere "$PEP" --plantes "$CSV" --releve "$ID" --par "Automatique" --silencieux
-  else
-    python run.py --pepiniere "$PEP" --plantes "$CSV" --releve "$ID" --par "Automatique" --silencieux
-  fi
+  lancer_lot() {
+    if [ "$TEMPS_MAX_S" -gt 0 ]; then   # coupé au bout du temps restant (sinon le job entier est annulé sans rien garder)
+      LIMITE=$(( TEMPS_MAX_S - (SECONDS - DEBUT) )); [ "$LIMITE" -lt 60 ] && LIMITE=60
+      timeout -k 60 "$LIMITE" python run.py --pepiniere "$PEP" --plantes "$CSV" --releve "$ID" --par "Automatique" --silencieux
+    else
+      python run.py --pepiniere "$PEP" --plantes "$CSV" --releve "$ID" --par "Automatique" --silencieux
+    fi
+  }
+  lancer_lot
   CODE=$?
+  # Refus 429/503 persistant (code 3) : une 2e tentative dans le même job après 30 min, sans attendre la fin des autres
+  # jobs de l'étape, s'il reste assez de temps (au moins 1 h de plus que le lot le plus long déjà fait) ; sinon le lot
+  # est reporté à l'étape suivante (plus bas).
+  if [ "$CODE" -eq 3 ] && [ ! -f "releves/auto_ok/$ID.bloque" ]; then
+    RESTANT=$(( TEMPS_MAX_S - (SECONDS - DEBUT) )); BESOIN=$(( 1800 + 3600 + PLUS_LONG * 12 / 10 ))
+    if [ "$TEMPS_MAX_S" -eq 0 ] || [ "$RESTANT" -gt "$BESOIN" ]; then
+      echo "Lot $N refusé (429/503) : nouvelle tentative dans ce job après 30 min."
+      rm -f "releves/$ID.tsv" "releves/$ID.json" "releves/${ID}_anomalies.tsv"
+      sleep 1800; T0=$SECONDS
+      lancer_lot
+      CODE=$?
+      [ "$CODE" -eq 3 ] && touch "releves/auto_ok/$ID.bloque"   # déjà réessayé ici : au prochain refus, « Échec »
+    fi
+  fi
   if [ "$TEMPS_MAX_S" -gt 0 ] && { [ "$CODE" -eq 124 ] || [ "$CODE" -eq 137 ]; }; then
     rm -f "releves/$ID.tsv" "releves/$ID.json" "releves/${ID}_anomalies.tsv"
     if [ -f "releves/auto_ok/$ID.coupe" ]; then
@@ -166,5 +192,10 @@ for r in "${RATES[@]+"${RATES[@]}"}"; do echo "  raté : $r"; done
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
   { echo "### $BILAN"; for r in "${RATES[@]+"${RATES[@]}"}"; do echo "- raté : $r"; done; } >> "$GITHUB_STEP_SUMMARY"
 fi
+# Bilan de cette étape pour le résumé de fin de run (outils/bilan_run.py), publié en artefact par etape.yml
+{ for i in "${OK[@]+"${OK[@]}"}"; do echo "OK $i"; done
+  for r in "${RATES[@]+"${RATES[@]}"}"; do echo "RATE $r"; done
+  for n in "${RESTE[@]+"${RESTE[@]}"}"; do echo "RESTE $n"; done
+  echo "LOTS $TOUS_LES_LOTS"; } | python outils/bilan_run.py ecrire "$PEP" "$PARTIE" "$TOTAL" "${ETAPE:-0}" "${BLOQUE:+1}"
 [ -n "$BLOQUE" ] && exit 2
 [ "${#RATES[@]}" -eq 0 ] || exit 1
