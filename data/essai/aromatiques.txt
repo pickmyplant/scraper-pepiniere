@@ -1,0 +1,11 @@
+# Essai Aromatiques.fr (ATQ) : plantes que le site vend (essai du 13/12 : P088, P296, P298, P631, P656)
+P088  # Persil
+P296  # Lavande vraie
+P298  # Thym commun
+P631  # Tomate (variétés anciennes, beaucoup en rupture en hiver)
+P656  # Menthe verte
+P096  # Sauge officinale
+P295  # Romarin
+P634  # Framboisier
+P705  # Ciboulette
+P1134 # Estragon

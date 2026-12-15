@@ -37,7 +37,7 @@ Requêtes à la main, espacées : `robots.txt`, sitemap, une fiche produit. Reco
 Relever aussi, pour l'étape 5 :
 - **Pépinières** : pays, type (Généraliste / Spécialisée (…) / Pépinière), pays livrés, contact (adresse du service client publiée).
 - **Livraison** : la page des frais de port (seuils, prix, franco, express, port par plante, devise).
-- **Affiliation** : chercher le site chez Awin (`awin_list_programmes`), Affilae (`publisher_programs_list`) et Adtraction (`api.adtraction.com`), connectés à la session.
+- **Affiliation** : Affilae (`publisher_programs_list`, paramètre `search` = nom du site) ; Awin (`awin_list_programmes`, `relationship` notjoined, `country_code` FR) n'a pas de recherche par nom (environ 750 programmes) : n'y chercher que si le site affiche un lien Awin, sinon noter « Awin non vérifié » ; Adtraction (`api.adtraction.com`) de même.
 
 Rapport à l'utilisatrice, court, dans cet ordre :
 1. Site, plateforme, taille du catalogue, plantes de la BDD qu'il vend (ordre de grandeur).
@@ -53,6 +53,7 @@ Rapport à l'utilisatrice, court, dans cet ordre :
 - Un seul fichier `adapters/<nom>.py` (rien à déclarer ailleurs), en partant de l'adaptateur de référence de la plateforme.
   En tête : docstring (site, méthode, particularités), `NOM = "..."` (**exactement** le nom de la colonne A de Pépinières),
   `MISE_EN_SERVICE = "essai"`, `PREFIXE = "XXX"`, classe `Adaptateur` avec `releve(plante, date) -> (offres, anomalies)`.
+- Tout ce qui porte un nom (fichiers de cache `index_<préfixe>_…`, échantillons `data/plantes_<PREFIXE>-…`) prend le préfixe de l'adaptateur, jamais celui d'un autre site (Aromatiques.fr et Aromaticulture partageaient `ARO` et le même cache, 15/12/2026).
 - Toujours passer par `core.http.ClientPoli` (robots.txt, délai, pauses 429/503), `core.matching` (`latin_sur_fiche`, `autre_espece`, variété) et `core.formatting.Offre`.
 - Frais de port par offre seulement s'ils dépendent du produit (cas Truffaut) ; sinon ils vont dans Livraison (étape 5).
 - Délai propre au site : `DELAIS_PAR_SITE` de `config.py`.
