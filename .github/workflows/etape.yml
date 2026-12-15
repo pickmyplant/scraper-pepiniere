@@ -62,6 +62,7 @@ jobs:
           BDD_EXPORT_URL: ${{ secrets.BDD_EXPORT_URL }}
           DATE_RELEVE: ${{ inputs.date }}
           ETAPE: ${{ inputs.etape }}
+          ESSAI: ${{ matrix.essai }}   # « 1 » : essai d'une nouvelle pépinière (quelques plantes, non importé)
           LOTS_CHOISIS: ${{ matrix.lots }}   # vide, sauf relance ciblée (entrée « botanic:9,11 » de actualiser.yml)
           TEMPS_MAX_S: '19800'   # 5 h 30 : plus aucun lot lancé s'il risque de dépasser, reste repris à l'étape suivante
         run: outils/actualiser.sh "${{ matrix.pepiniere }}" "${{ matrix.partie }}" "${{ matrix.total }}"
