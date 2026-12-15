@@ -11,8 +11,8 @@
  *     demande confirmation puis supprime ces anciennes lignes ;
  *  4. ajoute toutes les nouvelles lignes en un seul bloc en bas de « Offres » ;
  *  5. ajoute une ligne dans « Relevés » ;
- *  6. ajoute une ligne « Terminé » dans l'onglet Réservations de la Sheet de coordination
- *     (si l'écriture échoue, l'import reste fait et le message le signale).
+ *  (Depuis le 15/12/2026, plus aucune écriture dans la Sheet de coordination : elle est archivée, la coordination
+ *  est dans le dépôt, COORDINATION.md.)
  *
  * Le jeton GitHub (lecture seule, dépôt pickmyplant/scraper-pepiniere) est stocké dans les
  * propriétés du script via le menu « Relevés > Configurer le jeton GitHub ». Il n'est jamais écrit
@@ -23,8 +23,6 @@ var DEPOT = 'pickmyplant/scraper-pepiniere';
 var BRANCHE_PAR_DEFAUT = 'claude/vibrant-keller-jibr76';
 var ONGLET_OFFRES = 'Offres';
 var ONGLET_REGISTRE = 'Relevés';
-var COORDINATION_ID = '1QfeIyLnsM3EMQf_cc1KmPNYQ1xJJzRG_kYJr5ZfIFIM';
-var ONGLET_RESERVATIONS = 'Réservations';
 var COLONNES = ['ID', 'Plante', 'Variété', 'Pépinière', 'Lien du produit', 'Prix', 'Devise', 'Contenant',
   'Disponibilité', 'Frais de port', 'Relevé le', 'Lien affilié', 'Statut', 'Notes', 'Nom latin',
   'Hauteur ou forme', 'Lot', 'Expédié de'];   // Lot (Q, 19/11/2026) : « N ; prix du lot » si vendu seulement par lot ;
@@ -175,31 +173,6 @@ function trouverReleve_(id) {
   return origine || trouves[0];
 }
 
-/**
- * Ajoute une ligne « Terminé » dans Réservations (Sheet de coordination), en reprenant la
- * pépinière et les plantes de la dernière réservation qui cite cet identifiant.
- */
-function marquerTermine_(id, fiche, debut, fin) {
-  var onglet = SpreadsheetApp.openById(COORDINATION_ID).getSheetByName(ONGLET_RESERVATIONS);
-  if (!onglet) throw new Error('onglet ' + ONGLET_RESERVATIONS + ' introuvable');
-  var pepiniere = fiche.pepiniere, plantes = '';
-  var n = onglet.getLastRow();
-  if (n > 1) {
-    var lignes = onglet.getRange(2, 1, n - 1, 6).getDisplayValues();
-    for (var i = lignes.length - 1; i >= 0; i--) {
-      if (lignes[i][5].indexOf(id) >= 0) { pepiniere = lignes[i][2]; plantes = lignes[i][3]; break; }
-    }
-  }
-  if (!plantes) {
-    var ps = fiche.plantes.slice().sort();
-    plantes = ps.length > 1 ? ps[0] + ' à ' + ps[ps.length - 1] : ps.join('');
-  }
-  var date = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy');
-  onglet.appendRow([date, fiche.par, pepiniere, plantes, 'Terminé',
-    'Offres ' + debut + '-' + fin + ' (' + id + '), importé par le bouton']);
-  onglet.getRange(onglet.getLastRow(), 1).setNumberFormat('@').setValue(date);
-}
-
 function importerReleve() {
   var ui = SpreadsheetApp.getUi();
   var r = ui.prompt('Importer un relevé',
@@ -289,19 +262,8 @@ function importerUn_(id, brancheForcee, ui) {
       fiche.fichier + ' (branche ' + branche + ')', remarques, resultat, fiche.erreurs || '']);
     registre.getRange(registre.getLastRow(), 3).setNumberFormat('dd/MM/yyyy');
 
-    var reservation;
-    if (!lignes.length) {
-      reservation = '\nRelevé « ' + (resultat || 'Échec') + ' » sans offre : rien de remplacé, Réservations non modifiées.';
-    } else try {
-      marquerTermine_(id, fiche, debut, fin);
-      reservation = '\nRéservations : ligne « Terminé » ajoutée.';
-    } catch (e2) {
-      reservation = '\nRéservations : ligne « Terminé » NON ajoutée (' + e2.message + ').';
-    }
-
     if (ui) ui.alert('Import terminé : lignes ' + debut + ' à ' + fin + ' de « Offres »' +
-      (anciennes.length ? ', ' + anciennes.length + ' ancienne(s) ligne(s) remplacée(s)' : '') + '.' +
-      reservation);
+      (anciennes.length ? ', ' + anciennes.length + ' ancienne(s) ligne(s) remplacée(s)' : '') + '.');
     return 'importé';
   } catch (e) {
     if (!ui) throw e;
@@ -526,8 +488,7 @@ function importerNouveauxReleves() {
 
 /**
  * Importe plusieurs relevés d'un coup (sans question, verrou déjà pris par l'appelant). Mêmes règles que importerUn_ :
- * anciennes lignes de la pépinière pour les plantes du relevé supprimées, lignes ajoutées en bloc, registre,
- * Réservations. Un relevé illisible (GitHub, nombre de lignes) est sauté et réessayé à la prochaine exécution.
+ * anciennes lignes de la pépinière pour les plantes du relevé supprimées, lignes ajoutées en bloc, registre. Un relevé illisible (GitHub, nombre de lignes) est sauté et réessayé à la prochaine exécution.
  */
 function importerLot_(ids) {
   var entetes = enTetes_(), base = 'https://api.github.com/repos/' + DEPOT + '/contents/';
@@ -608,31 +569,4 @@ function importerLot_(ids) {
   var premiere = registre.getLastRow() + 1;
   registre.getRange(premiere, 1, lignesReg.length, 11).setValues(lignesReg);
   registre.getRange(premiere, 3, lignesReg.length, 1).setNumberFormat('dd/MM/yyyy');
-
-  // 5. Réservations : une ligne « Terminé » par relevé avec offres, en un seul bloc (sans bloquer l'import si elle échoue)
-  try { marquerTermineLot_(prets.filter(function (x) { return x.lignes.length; })); }
-  catch (e) { console.error('Réservations non mises à jour : ' + e.message); }
-}
-
-/** Comme marquerTermine_, pour plusieurs relevés : un seul accès à la Sheet de coordination. */
-function marquerTermineLot_(prets) {
-  if (!prets.length) return;
-  var onglet = SpreadsheetApp.openById(COORDINATION_ID).getSheetByName(ONGLET_RESERVATIONS);
-  if (!onglet) throw new Error('onglet ' + ONGLET_RESERVATIONS + ' introuvable');
-  var n = onglet.getLastRow(), lignes = n > 1 ? onglet.getRange(2, 1, n - 1, 6).getDisplayValues() : [];
-  var date = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy');
-  var ajout = prets.map(function (x) {
-    var pepiniere = x.fiche.pepiniere, plantes = '';
-    for (var i = lignes.length - 1; i >= 0; i--) {
-      if (lignes[i][5].indexOf(x.id) >= 0) { pepiniere = lignes[i][2]; plantes = lignes[i][3]; break; }
-    }
-    if (!plantes) {
-      var ps = x.fiche.plantes.slice().sort();
-      plantes = ps.length > 1 ? ps[0] + ' à ' + ps[ps.length - 1] : ps.join('');
-    }
-    return [date, x.fiche.par, pepiniere, plantes, 'Terminé', 'Offres ' + x.debut + '-' + x.fin + ' (' + x.id + '), importé par le bouton'];
-  });
-  var premiere = onglet.getLastRow() + 1;
-  onglet.getRange(premiere, 1, ajout.length, 1).setNumberFormat('@');
-  onglet.getRange(premiere, 1, ajout.length, 6).setValues(ajout);
 }

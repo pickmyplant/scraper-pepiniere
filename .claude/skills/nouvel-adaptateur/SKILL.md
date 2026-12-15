@@ -19,7 +19,7 @@ jamais d'écriture dans l'onglet Offres, rien de secret dans les commits (`DEMAR
 
 ## 1. Vérifier que la pépinière est nouvelle
 - `ls adapters/` et `grep -h '^PREFIXE' adapters/*.py | sort` (préfixe de 3 lettres libre).
-- Écartées ou abandonnées : `DEMARRAGE.md`, « État » (Mes Arbustes, Biotop…).
+- Écartées ou abandonnées : `DEMARRAGE.md`, « État » (Mes Arbustes, Biotop…) ; personne d'autre dessus : `COORDINATION.md`, « Éviter de travailler à deux sur le même site ».
 - BDD Plante, onglet Pépinières : lire seulement la colonne A (`Pépinières!A:A`) pour voir si la ligne existe déjà.
 
 ## 2. Étudier le site (sans coder) puis faire le rapport
@@ -47,7 +47,7 @@ Rapport à l'utilisatrice, court, dans cet ordre :
 5. Valeurs prévues pour Pépinières et Livraison, et programme d'affiliation trouvé (ou « aucun »).
 6. Points à trancher.
 
-**Attendre son feu vert.** Une question qu'elle ne tranche pas tout de suite : une ligne dans l'onglet Questions de la coordination.
+**Attendre son feu vert.** Une question qu'elle ne tranche pas tout de suite : une ligne dans l'onglet Remarques de la BDD, « Qui fait le travail » = « Ugo (à trancher) ».
 
 ## 3. Écrire l'adaptateur
 - Un seul fichier `adapters/<nom>.py` (rien à déclarer ailleurs), en partant de l'adaptateur de référence de la plateforme.

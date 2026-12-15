@@ -8,10 +8,10 @@ Ne lire PASSATION.md ou le README qu'en cas de doute précis (format des colonne
 - robots.txt respecté, une requête à la fois ; sur 403, 405 ou captcha : arrêt et on prévient, sans contourner. Sur 429 ou 503 (15/12/2026) : pauses de 5 puis 15 min (ou `Retry-After`) et nouvel essai de la même page ; si le refus persiste, code 3 : le relevé automatique reporte le lot à l'étape suivante (reprise après 30 min) et ne le déclare « Échec » qu'au second refus. Botanic et Promesse de Fleurs sont relevés à 6-9 s. Un lot refusé (code 3) est réessayé dans le même job après 30 min s'il reste du temps.
 - Bilan et relance (16/12/2026) : à la fin d'un run « Actualiser les offres », le résumé du run (job `bilan`, `outils/bilan_run.py`) donne les lots réussis, les lots à relancer avec la cause et la ligne à coller dans « Pépinières à relever » (`botanic:9,11 aquastore:2`) pour ne refaire que ces lots (nouveaux relevés à la date du jour). Ces changements de `actualiser.yml` et `etape.yml` ne jouent que s'ils sont aussi sur `main`. Import dans la Sheet (15/12/2026) : `outils/import_releve.gs` importe maintenant par lots de 25 relevés, toutes les 10 min (menu Relevés > Activer l'import automatique après avoir recollé le fichier dans Apps Script) ; la liste `releves/a_importer.txt` garde 2000 relevés (600 en faisaient perdre 134 sur un run complet).
 - **Jamais d'écriture dans l'onglet Offres** (ni avec le connecteur) : l'utilisatrice importe elle-même avec Relevés > Importer un relevé (confirmé le 08/11/2026).
-- Questions à trancher : une ligne dans l'onglet Questions, sans décider seul.
+- Questions à trancher : une ligne dans l'onglet Remarques de la BDD (« Qui fait le travail » = « Ugo (à trancher) »), sans décider seul.
 
 ## État
-- Avancement par pépinière et par lot : onglet Réservations (ne pas le recopier ici).
+- Coordination (15/12/2026) : `COORDINATION.md` (Sheet de coordination archivée ; le bouton d'import n'y écrit plus, `outils/import_releve.gs` à recoller). Avancement : `ls adapters/`, `releves/` et l'onglet Relevés de la BDD.
 - Adaptateurs : un fichier par pépinière dans `adapters/` (`NOM`, `MISE_EN_SERVICE`, `PREFIXE` en tête ; liste :
   `ls adapters/`, préfixes pris : `grep -h '^PREFIXE' adapters/*.py`). Truffaut (TRU) : Truffaut + Arborix + Bloomique en un seul relevé.
 - Frais de port (23/11/2026) : colonne J d'Offres = port du relevé (offre achetée seule), écrit par le bouton d'import ; J1 = simple en-tête (plus de formule). Règles complètes par pépinière : onglet Livraison de la BDD.
@@ -45,14 +45,14 @@ adaptateur, onglets Pépinières et Livraison de la BDD, essai sur GitHub, rodag
    dans le résumé du run) -> `rodage` (le run ne relève que le lot 1) -> `auto` (toute la BDD, sur accord de l'utilisatrice).
 
 ## Faire un lot (5 étapes)
-1. Sheet de coordination `1QfeIyLnsM3EMQf_cc1KmPNYQ1xJJzRG_kYJr5ZfIFIM` : lire seulement Règles, Réservations, Questions ; ajouter une ligne « En cours » dans Réservations.
+1. Vérifier que personne d'autre ne relève ce site en ce moment (`COORDINATION.md`, « Éviter de travailler à deux sur le même site »).
 2. Extraire le lot sans le lire : `python outils/extraire_lot.py P082 P120` (onglet Export de la BDD publié en CSV, lien dans `BDD_EXPORT_URL`). Secours : lire seulement `Export!A<n>:G<m>` avec le connecteur (une ligne par plante, déjà jointe). Ne jamais afficher la colonne Variétés en entier : elle est très longue.
 3. Une seule commande, qui lance le relevé, affiche le résumé, fait le commit et le push :
    ```bash
    outils/lot.sh PLF-AAAA-MM-JJ-A5 data/plantes_<lot>.csv
    ```
 4. Ne regarder que les cas « À vérifier » du résumé ; sur arrêt (code 2), prévenir.
-5. Terminer la réponse par la ligne « Identifiant à importer : <ID> » (sans parenthèses ; le bouton trouve la branche tout seul). Identifiant unique : vérifier dans Réservations le dernier numéro utilisé ; après import : une ligne « Terminé » dans Réservations et une dans Journal.
+5. Terminer la réponse par la ligne « Identifiant à importer : <ID> » (sans parenthèses ; le bouton trouve la branche tout seul). Identifiant unique : `ls releves/ | grep '^<PREFIXE>-<date>'` sur la branche commune donne le dernier numéro utilisé.
 
 ## Corriger les variétés de l'onglet Offres (sans écrire dans Offres)
 1. `python outils/corriger_offres.py CORR-AAAA-MM-JJ-A1` : lit les onglets publiés (Offres, Export), nettoie la colonne Variété

@@ -1,0 +1,47 @@
+{
+ "fichier": "COORDINATION.md",
+ "empreinte": "f2f7ab0a76b36b3a354ac816a6ba157cf0a92a5e249bd80c3e857818949d85a7",
+ "notions": [
+  {
+   "nom": "Coordination des conversations : COORDINATION.md, Sheet de coordination archivée le 15/12/2026",
+   "sorte": "décision",
+   "sections": [
+    "Où se fait quoi",
+    "Archive"
+   ],
+   "code": []
+  },
+  {
+   "nom": "Éviter de travailler à deux sur le même site : historique de la branche commune",
+   "sorte": "rationale",
+   "pourquoi": "remplace l'onglet Réservations : un commit de moins de 3 jours sur le site par une autre conversation, demander avant",
+   "sections": [
+    "Éviter de travailler à deux"
+   ],
+   "code": [],
+   "liees": [
+    "Coordination des conversations : COORDINATION.md, Sheet de coordination archivée le 15/12/2026"
+   ]
+  },
+  {
+   "nom": "Découvertes par pépinière (robots.txt, sitemap, données produit, blocages)",
+   "sorte": "concept",
+   "pourquoi": "anciennes découvertes de la Sheet ; les récentes sont dans la docstring de chaque adaptateur",
+   "sections": [
+    "Découvertes"
+   ],
+   "code": [
+    "adapters/planfor.py",
+    "adapters/botanic.py",
+    "adapters/truffaut.py",
+    "adapters/promessedefleurs.py"
+   ],
+   "questions": [
+    "que sait-on de ce site ?",
+    "pourquoi Mes Arbustes est-il abandonné ?"
+   ]
+  }
+ ],
+ "lu_le": "15/12/2026",
+ "lignes_lues": 75
+}

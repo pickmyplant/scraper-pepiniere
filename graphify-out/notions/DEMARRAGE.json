@@ -1,6 +1,6 @@
 {
  "fichier": "DEMARRAGE.md",
- "empreinte": "7827950073a444d08ecc260e1345917f6b7135107a8afd74d563fe9699e63455",
+ "empreinte": "e0400c7dda4ed73ac1c4ce80f5ebeaa92765c289dd0e7ad3533c4546b630dce9",
  "notions": [
   {
    "nom": "Scraper des pépinières : dépôt scraper-pepiniere, branche commune claude/vibrant-keller-jibr76",
@@ -294,6 +294,24 @@
     "comment créer un nouvel adaptateur ?",
     "pourquoi un adaptateur n'est-il pas relevé ?",
     "comment tester une nouvelle pépinière ?"
+   ]
+  },
+  {
+   "nom": "Coordination des conversations : COORDINATION.md, Sheet de coordination archivée le 15/12/2026",
+   "sorte": "décision",
+   "pourquoi": "décision de l'utilisatrice du 15/12/2026 : économiser les tokens ; questions à trancher dans Remarques de la BDD (Ugo (à trancher)), plus de Réservations ni d'écriture du bouton d'import dans la Sheet",
+   "sections": [
+    "État",
+    "Règles essentielles",
+    "Faire un lot"
+   ],
+   "code": [
+    "COORDINATION.md"
+   ],
+   "questions": [
+    "où sont les règles de coordination ?",
+    "où poser une question à l'utilisatrice ?",
+    "quel identifiant de relevé prendre ?"
    ]
   }
  ],
