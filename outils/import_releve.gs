@@ -483,13 +483,15 @@ function ajouterVarietes() {
 
 /* ------------------------------------------------------------------------------------------------
  * Import automatique : le relevé programmé (GitHub Actions) écrit la liste de ses relevés dans
- * releves/a_importer.txt ; toutes les heures, les relevés de cette liste absents du registre sont importés.
+ * releves/a_importer.txt ; toutes les 10 minutes, les relevés de cette liste absents du registre sont importés, par lots
+ * (importerLot_ : une seule lecture d'Offres, une suppression, un ajout et une écriture du registre pour tout le lot ;
+ * 15/12/2026 : l'import un par un ne faisait que 3 ou 4 relevés par heure, 649 en attente après un run complet).
  * ---------------------------------------------------------------------------------------------- */
 
 function activerImportAuto() {
   arreterImportAuto();
-  ScriptApp.newTrigger('importerNouveauxReleves').timeBased().everyHours(1).create();
-  SpreadsheetApp.getUi().alert('Import automatique activé : vérification toutes les heures.');
+  ScriptApp.newTrigger('importerNouveauxReleves').timeBased().everyMinutes(10).create();
+  SpreadsheetApp.getUi().alert('Import automatique activé : vérification toutes les 10 minutes.');
 }
 
 function arreterImportAuto() {
@@ -498,16 +500,139 @@ function arreterImportAuto() {
   });
 }
 
+var TAILLE_LOT_IMPORT = 25;      // relevés importés d'un coup
+var TEMPS_MAX_IMPORT_MS = 4 * 60 * 1000;   // limite de 6 minutes par exécution : aucun nouveau lot au-delà
+
 function importerNouveauxReleves() {
   var debut = Date.now(), liste;
-  try { liste = lireGithub_('releves/a_importer.txt', BRANCHE_PAR_DEFAUT); } catch (e) { return; }
-  var registre = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ONGLET_REGISTRE);
-  var n = registre.getLastRow();
-  var faits = n > 1 ? registre.getRange(2, 1, n - 1, 1).getValues().map(function (x) { return String(x[0]); }) : [];
-  var ids = liste.split('\n').map(function (x) { return x.trim(); }).filter(function (x) { return x && faits.indexOf(x) < 0; });
-  for (var i = 0; i < ids.length; i++) {
-    if (Date.now() - debut > 4 * 60 * 1000) return;   // la suite à la prochaine heure (limite de 6 minutes)
-    try { importerUn_(ids[i], BRANCHE_PAR_DEFAUT, null); }
-    catch (e) { console.error('Import automatique de ' + ids[i] + ' : ' + e.message); }
+  var verrou = LockService.getDocumentLock();
+  if (!verrou.tryLock(5000)) return;   // un import (manuel ou précédent) est en cours : la prochaine fois
+  try {
+    try { liste = lireGithub_('releves/a_importer.txt', BRANCHE_PAR_DEFAUT); } catch (e) { return; }
+    var registre = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ONGLET_REGISTRE);
+    var n = registre.getLastRow();
+    var faits = {};
+    if (n > 1) registre.getRange(2, 1, n - 1, 1).getValues().forEach(function (x) { faits[String(x[0])] = true; });
+    var ids = liste.split('\n').map(function (x) { return x.trim(); }).filter(function (x) { return x && !faits[x]; });
+    for (var i = 0; i < ids.length; i += TAILLE_LOT_IMPORT) {
+      if (Date.now() - debut > TEMPS_MAX_IMPORT_MS) return;   // la suite à la prochaine exécution
+      try { importerLot_(ids.slice(i, i + TAILLE_LOT_IMPORT)); }
+      catch (e) { console.error('Import automatique du lot ' + ids[i] + '… : ' + e.message); }
+    }
+  } finally {
+    verrou.releaseLock();
   }
+}
+
+/**
+ * Importe plusieurs relevés d'un coup (sans question, verrou déjà pris par l'appelant). Mêmes règles que importerUn_ :
+ * anciennes lignes de la pépinière pour les plantes du relevé supprimées, lignes ajoutées en bloc, registre,
+ * Réservations. Un relevé illisible (GitHub, nombre de lignes) est sauté et réessayé à la prochaine exécution.
+ */
+function importerLot_(ids) {
+  var entetes = enTetes_(), base = 'https://api.github.com/repos/' + DEPOT + '/contents/';
+  var url = function (chemin) { return base + encodeURI(chemin) + '?ref=' + encodeURIComponent(BRANCHE_PAR_DEFAUT); };
+  var requete = function (chemin) { return {url: url(chemin), headers: entetes, muteHttpExceptions: true}; };
+
+  // 1. Fiches .json puis .tsv, en parallèle
+  var reps = UrlFetchApp.fetchAll(ids.map(function (id) { return requete('releves/' + id + '.json'); }));
+  var releves = [];
+  reps.forEach(function (r, k) {
+    if (r.getResponseCode() !== 200) { console.error('GitHub ' + r.getResponseCode() + ' pour ' + ids[k]); return; }
+    try { releves.push({id: ids[k], fiche: JSON.parse(r.getContentText('UTF-8'))}); }
+    catch (e) { console.error('Fiche illisible : ' + ids[k]); }
+  });
+  var tsv = UrlFetchApp.fetchAll(releves.map(function (x) { return requete(x.fiche.fichier); }));
+  var prets = [];
+  tsv.forEach(function (r, k) {
+    var x = releves[k];
+    if (r.getResponseCode() !== 200) { console.error('GitHub ' + r.getResponseCode() + ' pour ' + x.fiche.fichier); return; }
+    try { x.lignes = lireTsv_(r.getContentText('UTF-8')); }
+    catch (e) { console.error(x.id + ' : TSV illisible (' + e.message + ')'); return; }   // sauté, pas de blocage du lot
+    if (x.lignes.length !== x.fiche.nb_lignes) {
+      console.error(x.id + ' : ' + x.lignes.length + ' lignes lues, ' + x.fiche.nb_lignes + ' annoncées'); return;
+    }
+    prets.push(x);
+  });
+  if (!prets.length) return;
+
+  // 2. Anciennes lignes : une seule lecture d'Offres pour tout le lot
+  var classeur = SpreadsheetApp.getActiveSpreadsheet();
+  var offres = classeur.getSheetByName(ONGLET_OFFRES), registre = classeur.getSheetByName(ONGLET_REGISTRE);
+  var parPlante = {};
+  prets.forEach(function (x) {
+    x.anciennes = 0;
+    x.fiche.plantes.forEach(function (p) { (parPlante[p] = parPlante[p] || []).push(x); });
+  });
+  var nbOff = derniereLigne_(offres), aSupprimer = [];
+  if (nbOff > 1) {
+    var colA = offres.getRange(2, 1, nbOff - 1, 1).getValues();
+    var colD = offres.getRange(2, 4, nbOff - 1, 1).getValues();
+    for (var i = 0; i < colA.length; i++) {
+      var candidats = parPlante[String(colA[i][0]).trim()];
+      if (!candidats) continue;
+      var pep = String(colD[i][0]).trim();
+      for (var c = 0; c < candidats.length; c++) {
+        if (memePepiniere_(pep, candidats[c].fiche.pepiniere)) { aSupprimer.push(i + 2); candidats[c].anciennes++; break; }
+      }
+    }
+  }
+  plages_(aSupprimer).forEach(function (p) { offres.deleteRows(p[0], p[1]); });
+
+  // 3. Ajout en un seul bloc, relevé après relevé dans l'ordre de la liste
+  var toutes = [];
+  var debut = derniereLigne_(offres) + 1, ligne = debut;
+  prets.forEach(function (x) {
+    x.debut = ligne; x.fin = ligne + x.lignes.length - 1;
+    ligne += x.lignes.length;
+    x.lignes.forEach(function (l) { toutes.push(l); });
+  });
+  if (toutes.length) {
+    if (ligne - 1 > offres.getMaxRows()) offres.insertRowsAfter(offres.getMaxRows(), ligne - 1 - offres.getMaxRows());
+    offres.getRange(debut, 1, toutes.length, COLONNES.length).setValues(toutes);
+    offres.getRange(debut, COL_DATE + 1, toutes.length, 1).setNumberFormat('dd/MM/yyyy');
+  }
+
+  // 4. Registre, en un seul bloc
+  var lignesReg = prets.map(function (x) {
+    var f = x.fiche, d = f.date.split('/');
+    var remarques = f.remarques || '';
+    if (x.anciennes) {
+      remarques = (remarques ? remarques + ' ' : '') + 'Mise à jour : ' + x.anciennes + ' ancienne(s) ligne(s) ' + f.pepiniere + ' supprimée(s).';
+    }
+    var resultat = f.resultat || (/Non relevées \(erreur/.test(f.remarques || '') ? 'Partiel' : '');
+    return [x.id, f.pepiniere, new Date(Number(d[2]), Number(d[1]) - 1, Number(d[0]), 12), f.par, f.plantes.join(', '),
+      x.lignes.length ? x.debut + '-' + x.fin : '—', x.lignes.length, f.fichier + ' (branche ' + BRANCHE_PAR_DEFAUT + ')',
+      remarques, resultat, f.erreurs || ''];
+  });
+  var premiere = registre.getLastRow() + 1;
+  registre.getRange(premiere, 1, lignesReg.length, 11).setValues(lignesReg);
+  registre.getRange(premiere, 3, lignesReg.length, 1).setNumberFormat('dd/MM/yyyy');
+
+  // 5. Réservations : une ligne « Terminé » par relevé avec offres, en un seul bloc (sans bloquer l'import si elle échoue)
+  try { marquerTermineLot_(prets.filter(function (x) { return x.lignes.length; })); }
+  catch (e) { console.error('Réservations non mises à jour : ' + e.message); }
+}
+
+/** Comme marquerTermine_, pour plusieurs relevés : un seul accès à la Sheet de coordination. */
+function marquerTermineLot_(prets) {
+  if (!prets.length) return;
+  var onglet = SpreadsheetApp.openById(COORDINATION_ID).getSheetByName(ONGLET_RESERVATIONS);
+  if (!onglet) throw new Error('onglet ' + ONGLET_RESERVATIONS + ' introuvable');
+  var n = onglet.getLastRow(), lignes = n > 1 ? onglet.getRange(2, 1, n - 1, 6).getDisplayValues() : [];
+  var date = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy');
+  var ajout = prets.map(function (x) {
+    var pepiniere = x.fiche.pepiniere, plantes = '';
+    for (var i = lignes.length - 1; i >= 0; i--) {
+      if (lignes[i][5].indexOf(x.id) >= 0) { pepiniere = lignes[i][2]; plantes = lignes[i][3]; break; }
+    }
+    if (!plantes) {
+      var ps = x.fiche.plantes.slice().sort();
+      plantes = ps.length > 1 ? ps[0] + ' à ' + ps[ps.length - 1] : ps.join('');
+    }
+    return [date, x.fiche.par, pepiniere, plantes, 'Terminé', 'Offres ' + x.debut + '-' + x.fin + ' (' + x.id + '), importé par le bouton'];
+  });
+  var premiere = onglet.getLastRow() + 1;
+  onglet.getRange(premiere, 1, ajout.length, 1).setNumberFormat('@');
+  onglet.getRange(premiere, 1, ajout.length, 6).setValues(ajout);
 }

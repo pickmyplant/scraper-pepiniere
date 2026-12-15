@@ -11,8 +11,8 @@ git config user.email "actions@users.noreply.github.com"
 for essai in 1 2 3 4 5; do
   git fetch -q origin "$BRANCHE" && git reset -q --hard "origin/$BRANCHE"
   cp "$DOSSIER"/*.tsv "$DOSSIER"/*.json releves/ 2>/dev/null
-  # La liste garde les 600 derniers relevés (lots de 100 plantes) : la Sheet n'importe que ceux absents de son registre.
-  { cat releves/a_importer.txt 2>/dev/null; ls "$DOSSIER"/*.json | xargs -n1 basename -s .json; } | awk '!vu[$0]++' | tail -600 > liste.tmp
+  # La liste garde les 2000 derniers relevés (lots de 100 plantes ; 15/12/2026 : 734 relevés en un run, 134 perdus avec 600) : la Sheet n'importe que ceux absents de son registre.
+  { cat releves/a_importer.txt 2>/dev/null; ls "$DOSSIER"/*.json | xargs -n1 basename -s .json; } | awk '!vu[$0]++' | tail -2000 > liste.tmp
   mv liste.tmp releves/a_importer.txt
   git add releves
   if git diff --cached --quiet; then echo "Rien de nouveau à publier."; break; fi
