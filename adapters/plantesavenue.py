@@ -215,8 +215,15 @@ class Adaptateur:
                 notes.append(f"Promotion (prix barré {prix_fr(v['barre'])} €)")
             # « Pot de 3L - Echelle bambou 60/120 cm » : le tuteur n'est pas une hauteur de plante
             h = hauteur(brut) or forme(brut) or ""
-            if re.search(r"tuteur|[ée]chelle|bambou", brut, re.I):
+            tuteur = re.search(r"tuteur|[ée]chelle|bambou", brut, re.I)
+            if tuteur:
                 notes.append(re.sub(r"^.*?[-_]\s*", "", brut, count=1).strip() or brut)
+            else:
+                # « Pot de 15L - 120/150 cm » : la hauteur suit le pot, sans le mot « hauteur » (sinon deux tailles
+                # d'un même pot ressortaient identiques : doublons à deux prix du comparateur, 16/12/2026)
+                mh = re.search(r"[-–]\s*(\d+)\s*/\s*(\d+)\s*(cm|m)\b", brut, re.I)
+                if mh and not hauteur(brut):
+                    h = f"{mh.group(1)}-{mh.group(2)} {mh.group(3).lower()}"
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(v["prix"]),
                       "EUR", cont, "En stock" if v["dispo"] else "Rupture", "", aujourdhui, "", "À vérifier",
                       " ; ".join(notes), nom_latin, h)
