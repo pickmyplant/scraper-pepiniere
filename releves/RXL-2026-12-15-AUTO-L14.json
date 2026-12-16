@@ -1,9 +1,13 @@
 {
  "releve": "RXL-2026-12-15-AUTO-L14",
  "pepiniere": "Pépinières Rouxel",
- "date": "15/12/2026",
+ "date": "16/12/2026",
  "par": "Automatique",
  "plantes": [
+  "P1374",
+  "P1375",
+  "P1376",
+  "P1377",
   "P1378",
   "P1379",
   "P982",
@@ -85,7 +89,7 @@
   "P1078",
   "P1079"
  ],
- "nb_lignes": 82,
+ "nb_lignes": 86,
  "fichier": "releves/RXL-2026-12-15-AUTO-L14.tsv",
  "branche": "claude/vibrant-keller-jibr76",
  "remarques": "",

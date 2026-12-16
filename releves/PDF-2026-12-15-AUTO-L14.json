@@ -1,9 +1,13 @@
 {
  "releve": "PDF-2026-12-15-AUTO-L14",
  "pepiniere": "Promesse de Fleurs",
- "date": "15/12/2026",
+ "date": "16/12/2026",
  "par": "Automatique",
  "plantes": [
+  "P1374",
+  "P1375",
+  "P1376",
+  "P1377",
   "P1378",
   "P1379",
   "P982",
@@ -85,7 +89,7 @@
   "P1078",
   "P1079"
  ],
- "nb_lignes": 339,
+ "nb_lignes": 352,
  "fichier": "releves/PDF-2026-12-15-AUTO-L14.tsv",
  "branche": "claude/vibrant-keller-jibr76",
  "remarques": "",
