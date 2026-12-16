@@ -167,6 +167,11 @@ class Adaptateur:
                 notes.append(f"Forme : {f}")
             if not cont:
                 notes.append(f"Format non reconnu : « {fmt} »")
+            # « Lot de 20 pots 3 L … soit la plante à 9,99 € » : le prix est celui du lot ; « lot de N » dans Notes
+            # permet à core/lots.py de le ramener au prix d'un plant (consignes BDD, section 7)
+            ml = re.search(r"\blots? de (\d+)\b", fmt, re.I)
+            if ml and int(ml.group(1)) > 1:
+                notes.append(f"lot de {ml.group(1)}")
             dispo = "En stock" if str(o.get("availability", "")).endswith("InStock") else "Rupture"
             lien = o.get("url") or url
             ligne = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, lien, prix_fr(o.get("price")),
