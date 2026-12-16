@@ -4,6 +4,10 @@
  "date": "15/12/2026",
  "par": "Automatique",
  "plantes": [
+  "P1374",
+  "P1375",
+  "P1376",
+  "P1377",
   "P1378",
   "P1379",
   "P982",
@@ -85,7 +89,7 @@
   "P1078",
   "P1079"
  ],
- "nb_lignes": 80,
+ "nb_lignes": 84,
  "fichier": "releves/AQS-2026-12-15-AUTO-L14.tsv",
  "branche": "claude/vibrant-keller-jibr76",
  "remarques": "",

@@ -1,7 +1,7 @@
 {
  "releve": "RXL-2026-12-15-AUTO-L11",
  "pepiniere": "Pépinières Rouxel",
- "date": "15/12/2026",
+ "date": "16/12/2026",
  "par": "Automatique",
  "plantes": [
   "P1114",
@@ -103,7 +103,7 @@
   "P1197",
   "P1198",
   "P1199",
-  "P1200"
+  "P1382"
  ],
  "nb_lignes": 119,
  "fichier": "releves/RXL-2026-12-15-AUTO-L11.tsv",
