@@ -164,8 +164,11 @@ class Adaptateur:
             elif typ == "arbres fruitiers":
                 notes.append("scion" if re.search(r"\bscion\b", p["desc"], re.I) else "arbre fruitier")
         if brut:
-            if re.search(r"\d\s*(?:g|grammes?|kg)\b", brut, re.I):
+            mp = re.search(r"(\d+(?:[.,]\d+)?)\s*(g|grammes?|kg)\b", brut, re.I)
+            if mp:
                 notes.append(f"sachet de {brut}")
+                if cont == "Sachet de graines":  # le poids distingue les sachets (10 g, 80 g) dans le comparateur
+                    cont = f"Sachet de graines {mp.group(1).replace('.', ',')} {'kg' if mp.group(2).lower() == 'kg' else 'g'}"
             else:
                 m = NB_BULBES.search(brut) or re.fullmatch(r"\s*(\d+)\s*", brut)
                 if m and int(m.group(1)) > 1:
