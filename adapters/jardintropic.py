@@ -30,8 +30,19 @@ CDATA = r"(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?"
 EN_STOCK = {"available", "last_remaining_items"}
 
 
+def _repare(t):
+    """Texte déjà mal encodé dans les données du site (UTF-8 lu comme du Windows-1252 : « Ã˜ » pour « Ø »,
+    « dâ€™intÃ©rieur » pour « d'intérieur »), rendu tel quel dans les notes et les formats."""
+    if re.search(r"Ã|â€|Â", t):
+        try:
+            return t.encode("cp1252").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            return t
+    return t
+
+
 def _txt(x):
-    t = html.unescape(html.unescape(re.sub(r"<[^>]+>", " ", x or "")))
+    t = _repare(html.unescape(html.unescape(re.sub(r"<[^>]+>", " ", x or ""))))
     return re.sub(r"\s+", " ", t).replace("\xa0", " ").strip()
 
 
@@ -45,6 +56,21 @@ def _format(desc):
     d = re.sub(r"(\d+)\s*/\s*(\d+)\s*cm", r"hauteur \1-\2 cm", d, flags=re.I)
     if "hauteur" not in d.lower():
         d = re.sub(r"(\d+)\s*-\s*(\d+)\s*cm", r"hauteur \1-\2 cm", d, count=1, flags=re.I)
+    return d
+
+
+def _format_titre(nom):
+    """Fiche sans déclinaison : la taille est dans le titre (« Ficus Lyrata - Ø27 cm - H. 100 cm », « … - 80Cm »,
+    « … - 50 cm - 70 cm - Ø19 », « Ø14cm - ↕120cm »). Diamètre du pot -> « Pot N cm », hauteur -> « hauteur N cm »
+    (sans cela, 704 offres du site restaient sans contenant ni hauteur : « Plusieurs prix sans taille » du comparateur)."""
+    d = re.sub(r"Ø\s*(\d+(?:[.,]\d+)?)\s*(?:cm)?", r"Pot \1 cm", nom)
+    d = re.sub(r"↕\s*(\d+)\s*(?:cm)?", r"hauteur \1 cm", d)
+    d = re.sub(r"\bH\.?\s*(\d+)\s*cm", r"hauteur \1 cm", d, flags=re.I)
+    if "hauteur" not in d.lower():
+        d2 = re.sub(r"(?<!Pot )(?<![\d.,])(\d{2,3})\s*cm\s*-\s*(\d{2,3})\s*cm\b", r"hauteur \1-\2 cm", d, count=1, flags=re.I)
+        if d2 == d:
+            d2 = re.sub(r"(?<!Pot )(?<![\d.,])(\d{2,3})\s*cm\b", r"hauteur \1 cm", d, count=1, flags=re.I)
+        d = d2
     return d
 
 
@@ -190,6 +216,8 @@ class Adaptateur:
         h1 = _txt(" ".join(re.findall(r"<h1[^>]*>(.*?)</h1>", page, re.S)[:3]))
         sci = re.search(r"Nom scientifique\s*:?\s*</strong>(.*?)</p>", html.unescape(d.get("description") or ""), re.S)
         textes = [nom, h1, _txt(d.get("description_short", "")), _txt(sci.group(1)) if sci else ""]
+        if re.search(r"artificiel|artificial|kunst", f"{nom} {url}", re.I):
+            return [], [(url, f"Plante artificielle (« {nom} ») : aucun prix relevé")]
         notes_prod = []
 
         var_fiches = M.variete_fiches(plante, nom)
@@ -248,7 +276,7 @@ class Adaptateur:
             fmt = " - ".join(a.get("name", "") for a in attrs if not re.search(r"couleur", a.get("group", ""), re.I))
             couleurs = [a.get("name", "") for a in attrs if re.search(r"couleur", a.get("group", ""), re.I)]
             if not fmt.strip():  # fiche sans déclinaison : format écrit dans le titre
-                fmt = re.sub(r"Ø\s*", "Pot ", re.sub(r"↕\s*", "hauteur ", nom))
+                fmt = _format_titre(nom)
             dispo = "En stock" if x.get("availability") in EN_STOCK and (x.get("quantity") or 0) > 0 else "Rupture"
             notes = list(notes_prod)
             tronc = re.search(r"p[ée]rim[eè]tre de tronc\s*([\d/ -]+)\s*cm", fmt, re.I)
