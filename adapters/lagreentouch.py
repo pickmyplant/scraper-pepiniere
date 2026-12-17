@@ -104,7 +104,9 @@ def _format_titre(titre, handle):
     m = (re.search(r"pot\s*Ø?\s*(\d+)\s*cm", titre, re.I) or re.search(r"[Øø]\s?(\d{2})\b", titre)
          or re.search(r"(?:^|-)pot-?(\d+)-?cm", handle) or re.search(r"(?:^|-)[oø](\d{2})(?:cm)?(?:-|$)", handle))
     cont = f"Pot {m.group(1)} cm" if m else ""
-    m = re.search(r"\bH\s*(\d+)\s*cm", titre) or re.search(r"pot-\d+-?cm-(?:hauteur-)?(\d+)-?cm", handle)
+    m = (re.search(r"\bH\s*(\d+)\s*cm", titre) or re.search(r"pot-\d+-?cm-(?:hauteur-)?(\d+)-?cm", handle)
+         or re.search(r"(?:^|-)h(\d{2,3})(?:-|$)", handle)
+         or re.search(r"(?<!pot)(?<!pot-)(?:^|-)(\d{2,3})-?cm(?:-|$)", handle))
     return cont, (f"{m.group(1)} cm" if m else "")
 
 
@@ -138,6 +140,8 @@ def _hauteur(desc):
     if not m:
         m = re.search(r"(?:plants?|plante|mesure|livrée?s?)[^.\d]{0,40}?environ ([\d,]+)\s*(?:(?:/|à|-)\s*([\d,]+)\s*)?(cm|m)\b",
                       d, re.I)
+    if not m:
+        m = re.search(r"environ ([\d,]+)\s*(?:(?:/|à|-)\s*([\d,]+)\s*)?(cm|m) de (?:haut|hauteur)", d, re.I)
     if not m:
         return ""
     return f"{m.group(1)}-{m.group(2)} {m.group(3)}" if m.group(2) else f"{m.group(1)} {m.group(3)}"

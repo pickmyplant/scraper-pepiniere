@@ -238,6 +238,13 @@ class Adaptateur:
         for attrs, prix, regulier, stock in formats:
             notes = list(notes_page)
             haut = re.sub(r"(\d)\.(\d)", r"\1,\2", next((attrs.pop(a) for a in ATTR_HAUTEUR if a in attrs), ""))
+            if not haut:
+                # pas de hauteur : le diamètre (ou la circonférence) de la plante tient lieu de taille
+                for a in ("diametre", "diamètre", "circonférence"):
+                    if a in attrs:
+                        v = re.sub(r"(\d)\.(\d)", r"\1,\2", attrs.pop(a))
+                        haut = f"{a.replace('diametre', 'diamètre')} {v}"
+                        break
             cont = ""
             for a in list(attrs):
                 c = contenant(f"{a} {attrs[a]}")
