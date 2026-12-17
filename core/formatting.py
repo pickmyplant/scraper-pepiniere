@@ -180,3 +180,15 @@ def repartis(offres, plafond):
         return [tri[0]], True
     idx = sorted({round(i * (len(tri) - 1) / (plafond - 1)) for i in range(plafond)})
     return [tri[i] for i in idx], True
+
+
+def noter_references(lignes):
+    """Deux lignes que rien ne distingue (même lien, variété, contenant, hauteur ou forme) mais de références (SKU)
+    différentes : la référence va dans Notes (« Réf. 1028474 »), pour que deux offres réelles ne passent pas pour un
+    doublon dans le comparateur. Les lignes portent leur référence dans l'attribut sku (vide = rien à noter)."""
+    from collections import Counter
+    cle = lambda o: (o.ligne()[4], o.ligne()[2], o.ligne()[7], o.ligne()[15])
+    n = Counter(cle(o) for o in lignes)
+    for o in lignes:
+        if n[cle(o)] > 1 and getattr(o, "sku", ""):
+            o.notes = " ; ".join(x for x in [o.notes, f"Réf. {o.sku}"] if x)

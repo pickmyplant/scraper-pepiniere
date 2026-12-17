@@ -22,7 +22,7 @@ from urllib.parse import unquote
 
 import config
 from core import matching as M
-from core.formatting import Offre, forme, prix_fr, repartis, taille_contenant
+from core.formatting import Offre, forme, noter_references, prix_fr, repartis, taille_contenant
 from core.http import InterditParRobots, ClientPoli
 
 log = logging.getLogger("scraper")
@@ -291,12 +291,7 @@ class Adaptateur:
             lignes.append(o)
         if not lignes:
             return [], [(url, "Aucun format sur la fiche")]
-        # Deux variantes que le site ne distingue par rien (même lien, contenant, taille), seules leurs références
-        # (SKU) diffèrent : la référence va dans Notes, pour que deux offres réelles ne passent pas pour un doublon
-        memes = Counter((o.ligne()[4], o.ligne()[7], o.ligne()[15], o.ligne()[2]) for o in lignes)
-        for o in lignes:
-            if memes[(o.ligne()[4], o.ligne()[7], o.ligne()[15], o.ligne()[2])] > 1 and o.sku:
-                o.notes = " ; ".join(x for x in [o.notes, f"Réf. {o.sku}"] if x)
+        noter_references(lignes)  # deux variantes identiques, seules leurs références (SKU) diffèrent
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:
             return [Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, "", "EUR", "",

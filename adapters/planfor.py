@@ -12,7 +12,7 @@ from urllib.parse import quote_plus, urljoin
 
 import config
 from core import matching as M
-from core.formatting import Offre, contenant, forme, hauteur, prix_fr, repartis, taille_contenant
+from core.formatting import Offre, contenant, forme, hauteur, noter_references, prix_fr, repartis, taille_contenant
 from core.http import ClientPoli, InterditParRobots
 
 log = logging.getLogger("scraper")
@@ -227,10 +227,12 @@ class Adaptateur:
                       "EUR", cont, dispo, "", aujourdhui, "", "À vérifier", " ; ".join(notes), nom_latin,
                       h or f or forme_sp)
             o.tri = taille_contenant(cont) * 1000 + float(of.get("price") or 0)
+            o.sku = str(of.get("sku") or "").strip()
             lignes.append(o)
 
         if not lignes:
             return [], [(url, "Aucune offre dans les données produit")]
+        noter_references(lignes)  # une page, plusieurs produits ou tailles que rien ne distingue : la référence (SKU)
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:
             o = lignes[0]
