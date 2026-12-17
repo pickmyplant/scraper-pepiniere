@@ -209,6 +209,8 @@ class Adaptateur:
             if variete and not connue:
                 notes.append(f"Variété trouvée : {variete} (absente de l'onglet Fiches)")
             cont = contenant(fmt)
+            if re.search(r"micro-?motte", fmt, re.I):  # « micromotte de 5 cm » ≠ « motte » (prix différents)
+                cont = "Micromotte"
             h, f = hauteur(fmt), forme(fmt)
             if h and f:
                 notes.append(f"Forme : {f}")

@@ -14,7 +14,7 @@ import re
 import config
 from core import matching as M
 from core.formatting import (Offre, contenant, forme, hauteur, lot, prix_fr, repartis,
-                             taille_contenant)
+                             taille_contenant, noter_references)
 from core.http import ClientPoli, InterditParRobots
 
 log = logging.getLogger("scraper")
@@ -192,7 +192,9 @@ class Adaptateur:
                           dispo, "", aujourdhui, "", "À vérifier", " ; ".join(notes), nom_latin,
                           h or f or "")
                 o.tri = taille_contenant(cont) * 1000 + float(prix or 0)
+                o.sku = str(of.get("sku") or v.get("sku") or "").strip()
                 lignes.append(o)
+        noter_references(lignes)  # variantes que rien ne distingue : la référence (SKU)
 
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:
