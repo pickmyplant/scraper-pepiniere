@@ -144,9 +144,9 @@
    "core_formatting_nombre",
    "core_formatting_prix_fr",
    "core_formatting_rationale_1",
-   "core_formatting_rationale_132",
-   "core_formatting_rationale_144",
-   "core_formatting_rationale_175",
+   "core_formatting_rationale_137",
+   "core_formatting_rationale_149",
+   "core_formatting_rationale_180",
    "core_formatting_rationale_95",
    "core_formatting_repartis",
    "core_formatting_taille_contenant",
@@ -527,7 +527,7 @@
    "adapters_heijnen_rationale_42",
    "adapters_heijnen_slug",
    "core_formatting_noter_references",
-   "core_formatting_rationale_186"
+   "core_formatting_rationale_191"
   ],
   "13": [
    "adapters_aatreeshop",

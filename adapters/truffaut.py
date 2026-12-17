@@ -54,7 +54,7 @@ def _port(prix, marketplace):
         if float(prix) < plafond:
             return prix_fr(port)
     return "0,00"
-EXCLUS = re.compile(r"artificiel|housse|cache-pot|poster|tableau|coussin|bougie|peluche|sticker|decor", re.I)
+EXCLUS = re.compile(r"artificiel|lingette|litiere|croquette|chien|chat\b|housse|cache-pot|poster|tableau|coussin|bougie|peluche|sticker|decor", re.I)
 
 
 def _texte(x):

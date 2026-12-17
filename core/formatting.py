@@ -100,6 +100,11 @@ def contenant(desc):
     if m:
         a, b = m.group(1), m.group(2)
         return f"Pot {_fr(_nombre(a))} à {_fr(_nombre(b))} L" if b else f"Pot {_fr(_nombre(a))} L"
+    # « ctr 4 L », « ctr 3/4L », « C.7,5L », « C3L » (conteneur de pépinière, notation Truffaut)
+    m = re.search(r"\b(?:ctr|c)\.?\s*(?=\d)([\d.,]+)\s*(?:(?:/|à|-)\s*([\d.,]+)\s*)?l\b", dl)
+    if m:
+        a, b = m.group(1), m.group(2)
+        return f"Pot {_fr(_nombre(a))} à {_fr(_nombre(b))} L" if b else f"Pot {_fr(_nombre(a))} L"
     m = re.search(r"diam[eè]tre du pot\s*:?\s*([\d.,]+)\s*cm", dl)
     if m:
         return f"Pot {m.group(1)} cm"

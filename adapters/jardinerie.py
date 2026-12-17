@@ -212,6 +212,11 @@ class Adaptateur:
                 else:
                     notes.append(f"Format non reconnu : « {fmt} »" if fmt else "Format non indiqué")
             h = f"{m.group(1)}-{m.group(2)} cm" if m else ""
+            if not cont and not h and fmt:
+                # « 30 cm », « 45 cm et 20 cm » (plusieurs troncs), « 40 cm (+/- 20 cm hauteur du tronc) » : hauteur la plus grande
+                cms = [float(x.replace(",", ".")) for x in re.findall(r"(\d+(?:[.,]\d+)?)\s*cm\b", fmt)]
+                if cms and not re.search(r"\bpot\b|\bl\b|litre", fmt, re.I):
+                    h = f"{max(cms):g} cm"
             if v["barre"] and v["barre"] > v["prix"] + 0.005:
                 notes.append(f"Promotion (prix barré {prix_fr(v['barre'])} €)")
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(v["prix"]),

@@ -235,9 +235,12 @@ class Adaptateur:
             notes = list(notes_page)
             brut = "" if v["titre"] == "Default Title" else v["titre"]
             m_pot = re.fullmatch(r"\s*(\d+(?:[.,]\d+)?)\s*cm\s*", brut)
-            cont_v = f"Pot {m_pot.group(1)} cm" if m_pot else cont
+            m_deb = None if m_pot else re.match(r"\s*(\d+(?:[.,]\d+)?)\s*cm\b\s*(?:[-/]\s*)?", brut)
+            cont_v = f"Pot {(m_pot or m_deb).group(1)} cm" if (m_pot or m_deb) else cont
             if m_pot:
                 brut = ""
+            elif m_deb:  # « 6cm / Sans sticker fleur » : pot en tête, le reste est une option
+                brut = re.sub(r"^[\s/-]+", "", brut[m_deb.end():])
             nb = _nb(brut) or nb_titre
             if nb:
                 notes.append(f"lot de {nb}")
