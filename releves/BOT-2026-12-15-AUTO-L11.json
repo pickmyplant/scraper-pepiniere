@@ -1,7 +1,7 @@
 {
  "releve": "BOT-2026-12-15-AUTO-L11",
  "pepiniere": "Botanic",
- "date": "15/12/2026",
+ "date": "16/12/2026",
  "par": "Automatique",
  "plantes": [
   "P1114",
@@ -71,6 +71,7 @@
   "P969",
   "P1171",
   "P1172",
+  "P1412",
   "P1173",
   "P1174",
   "P1175",
@@ -102,8 +103,7 @@
   "P1196",
   "P1197",
   "P1198",
-  "P1199",
-  "P1200"
+  "P1199"
  ],
  "nb_lignes": 207,
  "fichier": "releves/BOT-2026-12-15-AUTO-L11.tsv",
