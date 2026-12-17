@@ -265,20 +265,38 @@ class Adaptateur:
             f = forme(re.sub(r"(?i)hauteur (?:de|du) (?:tige|tronc)", "", nom))
             if re.search(r"(?i)baliveau", nom):
                 f = ", ".join(x for x in [f, "Baliveau"] if x)
-            m = re.search(r"(?i)hauteur (?:de |du )(?:tige|tronc)\s*(\d+)", nom)
-            if m:
-                h = f"tronc {m.group(1)} cm" + (f", {h}" if h and h != f"{m.group(1)} cm" else "")
-            m = re.search(r"(?i)circonf[ée]rence (?:du )?(?:tronc|tige)\s*(\d+(?:-\d+)?)", nom)
-            if m:
-                h = ", ".join(x for x in [f"circonférence {m.group(1)} cm", h] if x)
+            # Le site coupe le nom des variantes à 100 caractères (« …circonférence du tronc 10- ») : la circonférence et
+            # la hauteur du tronc se lisent d'abord dans les propriétés de la variante, puis dans le nom (deux variantes
+            # de même circonférence, tronc de 180 ou de 220 cm, ressortaient identiques : doublons à deux prix du
+            # comparateur, 17/12/2026)
+            plage = r"^\d+(?:[.,]\d+)?(?:-\d+(?:[.,]\d+)?)?$"
+            tronc = _prop(it, "Hauteur tige/stipe/tronc (cm)").replace(" ", "")
+            if not re.match(plage, tronc):
+                m = re.search(r"(?i)hauteur (?:de |du )(?:tige|tronc)\s*(\d+)", nom)
+                tronc = m.group(1) if m else ""
+            circ = _prop(it, "Circonférence tige/stipe/tronc (cm)").replace(" ", "")
+            if not re.match(plage, circ):
+                m = re.search(r"(?i)circonf[ée]rence (?:du )?(?:tronc|tige)\s*(\d+(?:-\d+)?)", nom)
+                circ = m.group(1) if m else ""
+            if tronc:
+                h = f"tronc {tronc} cm" + (f", {h}" if h and h != f"{tronc} cm" else "")
+            if circ:
+                h = ", ".join(x for x in [f"circonférence {circ} cm", h] if x)
             dispo = "En stock" if "InStock" in (of.get("availability") or "") else "Rupture"
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, lien, prix_fr(prix),
                       "EUR", cont, dispo, "", aujourdhui, "", "À vérifier",
                       " ; ".join(notes), nom_latin, ", ".join(x for x in [f, h] if x))
             o.tri = taille_contenant(cont) * 1000 + float(prix)
+            o.sku = str(it.get("sku") or "").strip()
             lignes.append(o)
         if not lignes:
             return [], [(url, "Aucun format sur la fiche")]
+        # Deux variantes que le site ne distingue par rien (même lien, contenant, taille), seules leurs références
+        # (SKU) diffèrent : la référence va dans Notes, pour que deux offres réelles ne passent pas pour un doublon
+        memes = Counter((o.ligne()[4], o.ligne()[7], o.ligne()[15], o.ligne()[2]) for o in lignes)
+        for o in lignes:
+            if memes[(o.ligne()[4], o.ligne()[7], o.ligne()[15], o.ligne()[2])] > 1 and o.sku:
+                o.notes = " ; ".join(x for x in [o.notes, f"Réf. {o.sku}"] if x)
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:
             return [Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, "", "EUR", "",
