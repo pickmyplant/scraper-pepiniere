@@ -212,6 +212,14 @@ class Adaptateur:
                 else:
                     notes.append(f"Format non reconnu : « {fmt} »" if fmt else "Format non indiqué")
             h = f"{m.group(1)}-{m.group(2)} cm" if m else ""
+            if not h and re.search(r"\b(?:en|in) pot\s*$", fmt, re.I) and not re.search(r"\d\s*(?:l|litres?)\b|Ø|diam", fmt, re.I):
+                # « 25 cm en pot », « 3 tronc: 60 cm, 30 cm et 10 cm in pot » : taille de la plante (la plus grande), pot non précisé
+                cms = [float(x.replace(",", ".")) for x in re.findall(r"(\d+(?:[.,]\d+)?)\s*cm\b", fmt)]
+                if cms:
+                    h = f"{max(cms):g} cm"
+                    mt = re.match(r"\s*(\d+) tronc", fmt, re.I)
+                    if mt:
+                        notes.append(f"{mt.group(1)} troncs")
             if not cont and not h and fmt:
                 # « 30 cm », « 45 cm et 20 cm » (plusieurs troncs), « 40 cm (+/- 20 cm hauteur du tronc) » : hauteur la plus grande
                 cms = [float(x.replace(",", ".")) for x in re.findall(r"(\d+(?:[.,]\d+)?)\s*cm\b", fmt)]
