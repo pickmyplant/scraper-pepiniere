@@ -1,0 +1,9 @@
+# Les Jardins d'Hautière : échantillon de départ (BDD non lue : BDD_EXPORT_URL absente), à compléter
+P256  # Acanthus mollis (vivace, godet)
+P130  # Buxus sempervirens
+P462  # Fagus sylvatica
+P298  # Thymus vulgaris
+P575  # Hydrangea macrophylla (variétés)
+P657  # Actinidia deliciosa
+P047  # Lagerstroemia indica
+P045  # Santolina chamaecyparissus
