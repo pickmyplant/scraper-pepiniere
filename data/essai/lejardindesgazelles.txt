@@ -1,0 +1,11 @@
+# Essai Le Jardin des Gazelles (JDG) : plantes que le site vend (relevé local du 20/12/2026)
+P116  # Laurier-cerise (godets, pots, conteneurs C, variétés)
+P296  # Lavande vraie (godets, une variété en rupture)
+P635  # Myrtillier (pots de 2 L)
+P640  # Hibiscus de Syrie (pots de 3 L)
+P652  # Charme commun (racines nues, surtout en rupture en hiver)
+P1262 # Cyprès de Sawara
+P575  # Hortensia macrophylla
+P759  # Hortensia arborescens
+P226  # Figuier
+P843  # Achillée millefeuille
