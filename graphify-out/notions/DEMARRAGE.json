@@ -1,6 +1,6 @@
 {
  "fichier": "DEMARRAGE.md",
- "empreinte": "e0400c7dda4ed73ac1c4ce80f5ebeaa92765c289dd0e7ad3533c4546b630dce9",
+ "empreinte": "0af1e574d75252bca9ce936d61e674a364c8331e15442701bc8ec0ce67e4984e",
  "notions": [
   {
    "nom": "Scraper des pépinières : dépôt scraper-pepiniere, branche commune claude/vibrant-keller-jibr76",
@@ -313,8 +313,24 @@
     "où poser une question à l'utilisatrice ?",
     "quel identifiant de relevé prendre ?"
    ]
+  },
+  {
+   "nom": "Quantité et type de produit des offres (colonnes S et T d'Offres, 20/12/2026)",
+   "sorte": "decision",
+   "pourquoi": "le comparateur du site sépare plants, graines et « Bulbes, racines et lots » ; la quantité (nombre de graines ou poids) permet un prix unitaire, jamais devinée si la page ne la donne pas",
+   "sections": [
+    "État"
+   ],
+   "code": [
+    "core/formatting.py"
+   ],
+   "liees": [],
+   "questions": [
+    "quantité de graines d'un sachet",
+    "type de produit d'une offre"
+   ]
   }
  ],
- "lu_le": "15/12/2026",
- "lignes_lues": 115
+ "lu_le": "20/12/2026",
+ "lignes_lues": 116
 }

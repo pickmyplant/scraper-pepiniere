@@ -24,8 +24,61 @@ def frais_port(pepiniere):
 COLONNES = [
     "ID", "Plante", "Variété", "Pépinière", "Lien du produit", "Prix", "Devise", "Contenant",
     "Disponibilité", "Frais de port", "Relevé le", "Lien affilié", "Statut", "Notes", "Nom latin",
-    "Hauteur ou forme", "Lot", "Expédié de",
+    "Hauteur ou forme", "Lot", "Expédié de", "Quantité", "Type de produit",
 ]
+
+# Type de produit (colonne T, 20/12/2026, décision du propriétaire : le comparateur sépare les plants, les graines
+# et « Bulbes, racines et lots ») ; Quantité (colonne S) : nombre de graines (« 100 graines ») ou poids (« 10 g »)
+# quand la page de la pépinière le donne, sinon vide (jamais devinée).
+TYPE_PLANTS, TYPE_GRAINES, TYPE_BULBES = "Plants", "Graines", "Bulbes, racines et lots"
+_RE_GRAINES = re.compile(r"graine|semence", re.I)
+_RE_BULBES = re.compile(r"\b(?:bulbes?|bulbilles?|ca[iï]eux?|tubercules?|rhizomes?|griffes?|oignons?)\b", re.I)
+_RE_CONTENANT_PLANT = re.compile(r"pot|godet|motte|racines? nues?|conteneur|plug", re.I)
+_RE_URL_GRAINES = re.compile(r"/(?:graines?|semences?)(?:[-/])", re.I)
+_RE_NB_GRAINES = re.compile(r"(\d[\d .\u202f\xa0]*?)\s*(?:graines?|semences?)\b", re.I)
+_RE_NB_PAQUET = re.compile(r"(?:paquet|sachet|pochette)s?\s+(?:de|d')\s*(?:environ\s+|±\s*|~\s*)?(\d{1,5})\b(?!\s*(?:[.,]\d|g\b|kg\b|cm\b|l\b|€|sachets?|pots?|plants?|pi[eè]ces?))", re.I)
+_RE_POIDS = re.compile(r"(?<![\d,.])(\d+(?:[.,]\d+)?)\s*(kg|g|gr|grammes?)\b", re.I)
+_RE_NB_BULBES = re.compile(r"(\d+)\s*(bulbes?|bulbilles?|ca[iï]eux)\b", re.I)
+
+
+def type_produit_de(contenant_, notes="", variete="", lien=""):
+    """Plants, Graines ou « Bulbes, racines et lots » d'après le contenant (d'abord), puis les mots de Notes et de
+    Variété (bulbe, bulbille, caïeu, tubercule, rhizome, griffe, oignon) hors pot, godet, motte et racines nues
+    (« racines nues » reste un plant), enfin le lien de produit quand le contenant est vide (« /graines/… »)."""
+    c = contenant_ or ""
+    if _RE_GRAINES.search(c):
+        return TYPE_GRAINES
+    if _RE_BULBES.search(c):
+        return TYPE_BULBES
+    if not _RE_CONTENANT_PLANT.search(c):
+        if _RE_BULBES.search(f"{notes} {variete}"):
+            return TYPE_BULBES
+        if not c and _RE_URL_GRAINES.search(lien or ""):
+            return TYPE_GRAINES
+    return TYPE_PLANTS
+
+
+def quantite_de(type_, *textes):
+    """« 100 graines » ou « 10 g » pour un sachet ; « 10 bulbes » pour des bulbes ; vide si le texte ne le dit pas."""
+    t = " ; ".join(x for x in textes if x)
+    if type_ == TYPE_GRAINES:
+        m = _RE_NB_GRAINES.search(t)
+        if m:
+            n = re.sub(r"[^\d]", "", m.group(1))
+            if n and int(n) > 0:
+                return f"{int(n)} graines" if int(n) > 1 else "1 graine"
+        m = _RE_NB_PAQUET.search(t)  # « paquet de 25 » : au moins 5, sinon c'est un nombre de sachets
+        if m and int(m.group(1)) >= 5:
+            return f"{int(m.group(1))} graines"
+        m = _RE_POIDS.search(t)
+        if m:
+            u = m.group(2).lower()
+            return f"{m.group(1).replace('.', ',')} {'kg' if u == 'kg' else 'g'}"
+    elif type_ == TYPE_BULBES:
+        m = _RE_NB_BULBES.search(t)
+        if m and int(m.group(1)) > 1:
+            return f"{int(m.group(1))} {m.group(2).lower()}"
+    return ""
 
 FORMES = [  # (motif, libellé) — du plus précis au plus général
     (r"1/4\s*de\s*tige|quart\s*de\s*tige", "1/4 de tige"),
@@ -66,11 +119,18 @@ class Offre:
     # Lieu d'expédition (colonne R, 20/11/2026) : Plantes Avenue expédie depuis plusieurs pépinières partenaires
     # (« Angers (49) », « Orleans (45) »…) et compte un port par lieu ; vide pour les autres pépinières.
     expedie_de: str = ""
+    # Quantité et type de produit (colonnes S et T, 20/12/2026) : déduits à l'export si l'adaptateur ne les donne pas
+    quantite: str = ""
+    type_produit: str = ""
     tri: float = field(default=0.0, repr=False)  # clé de tri interne (taille), non exportée
 
     def ligne(self):
         d = asdict(self)
         d.pop("tri")
+        if not d["type_produit"]:
+            d["type_produit"] = type_produit_de(self.contenant, self.notes, self.variete, self.lien)
+        if not d["quantite"]:
+            d["quantite"] = quantite_de(d["type_produit"], self.contenant, self.notes, self.variete)
         if not d["frais_port"] and d["prix"]:  # port minimum de la pépinière ; pas sur les lignes « Non trouvé »
             d["frais_port"] = frais_port(self.pepiniere)
         return list(d.values())

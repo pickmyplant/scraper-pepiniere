@@ -13,8 +13,8 @@ import re
 
 import config
 from core import matching as M
-from core.formatting import (Offre, contenant, forme, hauteur, lot, prix_fr, repartis,
-                             taille_contenant, noter_references)
+from core.formatting import (Offre, TYPE_GRAINES, contenant, forme, hauteur, lot, prix_fr, repartis,
+                             taille_contenant, noter_references, quantite_de, type_produit_de)
 from core.http import ClientPoli, InterditParRobots
 
 log = logging.getLogger("scraper")
@@ -192,6 +192,8 @@ class Adaptateur:
                           dispo, "", aujourdhui, "", "À vérifier", " ; ".join(notes), nom_latin,
                           h or f or "")
                 o.tri = taille_contenant(cont) * 1000 + float(prix or 0)
+                if type_produit_de(cont) == TYPE_GRAINES:  # nombre de graines ou poids, s'il est écrit sur la variante
+                    o.quantite = quantite_de(TYPE_GRAINES, desc, nom)
                 o.sku = str(of.get("sku") or v.get("sku") or "").strip()
                 lignes.append(o)
         noter_references(lignes)  # variantes que rien ne distingue : la référence (SKU)

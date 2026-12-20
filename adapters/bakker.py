@@ -20,7 +20,8 @@ import re
 
 import config
 from core import matching as M
-from core.formatting import Offre, contenant, forme, hauteur, prix_fr, repartis, taille_contenant
+from core.formatting import (Offre, TYPE_GRAINES, contenant, forme, hauteur, prix_fr, quantite_de, repartis,
+                            taille_contenant, type_produit_de)
 from core.http import InterditParRobots, ClientPoli
 
 log = logging.getLogger("scraper")
@@ -222,6 +223,8 @@ class Adaptateur:
                       "EUR", cont, "En stock" if v["dispo"] else "Rupture", port, aujourdhui, "", "À vérifier",
                       " ; ".join(notes), nom_latin, h or f or "")
             o.tri = taille_contenant(cont) * 1000 + float(v["prix"] or 0)
+            if type_produit_de(cont) == TYPE_GRAINES:  # nombre de graines ou poids, s'il est écrit sur la déclinaison
+                o.quantite = quantite_de(TYPE_GRAINES, v["titre"], titre)
             lignes.append(o)
         if not lignes:
             return [], [(url, "Aucun format sur la fiche")]

@@ -11,7 +11,7 @@ regroupe ces lignes à l'export de chaque relevé (et à nouveau dans outils/cor
 import collections
 import re
 
-NB_COLONNES = 18          # ID … Hauteur ou forme, Lot, Expédié de
+NB_COLONNES = 20          # ID … Hauteur ou forme, Lot, Expédié de, Quantité, Type de produit
 COL_NOTES, COL_LOT = 13, 16
 # « lot de N » noté par l'adaptateur ; pas « lot de N : … € (… € le plant) », déjà écrit par ce module sur une
 # ligne à l'unité (sinon le second passage, outils/corriger_offres.py --releve, la prenait pour un lot)
@@ -69,7 +69,7 @@ def reparer(r):
 
 
 def regrouper_lots(lignes):
-    """lignes : rangées d'Offres sans l'en-tête (16 à 18 colonnes). Rend (lignes à 18 colonnes, nb retirées)."""
+    """lignes : rangées d'Offres sans l'en-tête (16 à 20 colonnes). Rend (lignes à 20 colonnes, nb retirées)."""
     lignes = [reparer(completer(r)) for r in lignes]
     groupes = collections.OrderedDict()
     for i, r in enumerate(lignes):
