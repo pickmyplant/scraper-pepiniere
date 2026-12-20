@@ -39,6 +39,7 @@ CATEGORIES_EXCLUES = {"pruniers-hybrides"}  # hybrides (pluots, abricot x prune)
 # (texte normalisé par M.norm) ; « Prunier X ‘Splash’ » = pluot (hybride), « Pommier pollinisateur » = Malus d'ornement
 AUTRE_ESPECE = re.compile(r"^(?:japonais|du japon|de chine|de virginie|du canada|a fleurs?|d ?ornement|"
                           r"sauvage|des osages|a miel|pollinisateur|rustique|x)\b")
+PRIX_MAX_SANS_RUBRIQUE = 150  # fiche simple sans rubrique au-dessus : ligne de facturation (« APPLE » 2 074,85 €)
 LOT = re.compile(r"^(?:\d+\s|lot|pack|collection|ensemble|remise)\b|\blot de\b|^\d+\s", re.I)
 
 
@@ -88,6 +89,14 @@ def _format(txt):
     if not cont and re.search(r"(?i)\b(scion|tige|baliveau)\b", txt):
         cont, defaut = "Racines nues", True
     return cont, _hauteur(txt), f, defaut
+
+
+def facturation(p):
+    """Fiche simple sans rubrique et très chère (essai du 20/12/2026 : APPLE 2 074,85 €, QUINCE, ALMOND, PERSIMMON)."""
+    try:
+        return not p["categories"] and not p["variable"] and float(p["prix"][0] or 0) > PRIX_MAX_SANS_RUBRIQUE
+    except (TypeError, ValueError):
+        return False
 
 
 class Adaptateur:
@@ -229,6 +238,8 @@ class Adaptateur:
             return [], [(url, f"Nom « {titre} » sans le nom commun de {plante.nom_latin} : non relevé")]
         if LOT.search(titre) or M.est_melange(titre):
             return [], [(url, f"Lot ou collection (« {titre} ») : aucun prix relevé")]
+        if facturation(p):
+            return [], [(url, f"Fiche sans rubrique à {p['prix'][0]} € (ligne de facturation, « {titre} ») : non relevé")]
         for n in noms:
             r = M._apres(titre, n)
             if r is not None and (AUTRE_ESPECE.search(M.norm(r)) or re.match(r"(?i)x\b", r)):
