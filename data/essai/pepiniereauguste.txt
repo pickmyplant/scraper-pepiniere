@@ -1,0 +1,12 @@
+# Essai Pépinière Auguste (AUG) : arbres fruitiers que le site vend (relevé local du 20/12/2026)
+P470  # Pommier (29 fiches, scions racines nues x porte-greffes)
+P390  # Poirier
+P388  # Prunier
+P387  # Pêcher (brugnons, pêches de vigne)
+P471  # Cerisier
+P386  # Abricotier
+P389  # Cognassier
+P226  # Figuier (pots 2,5 L)
+P349  # Kaki (porte-greffe Diospyros)
+P662  # Châtaignier
+P661  # Noyer

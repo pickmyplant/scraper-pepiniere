@@ -1,0 +1,10 @@
+# Essai Jardin écologique (JEC) : plantes que le site vend (relevé du 20/12/2026)
+P226  # Figuier (nombreuses variétés)
+P236  # Ciste ladanifère
+P256  # Acanthe à feuilles molles
+P095  # Grenadier
+P109  # Olivier
+P295  # Romarin
+P296  # Lavande vraie
+P298  # Thym commun
+P096  # Sauge officinale
