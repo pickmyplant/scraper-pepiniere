@@ -31,7 +31,7 @@ BASE = "https://www.pepinieres-huchet.com"
 SITEMAP = BASE + "/sitemap-4-google.xml"
 CACHE = os.path.join("cache", "index_huc_sitemap.json")
 CACHE_JOURS = 7
-CARTE = re.compile(r'<label class="bigradio[^"]*">(.*?)</label>', re.S)
+CARTE = re.compile(r'<label\s+class="bigradio[^"]*">(.*?)</label>', re.S)
 
 
 def _texte(x):
@@ -88,11 +88,13 @@ class Adaptateur:
             cond = re.search(r'class="condi">(.*?)</span>', corps, re.S)
             prix = re.search(r'class="tarifUnitaire">(.*?)</span>', corps, re.S)
             dim = re.search(r'class="dim">(.*?)</p>', corps, re.S)
+            degr = re.search(r'tarifDegressif">\s*Tarif\s*([^<:]*):\s*<span class="tarif">(.*?)</span>', corps, re.S)
             stock = re.search(r'<div class="stock([^"]*)">(.*?)</div>', corps, re.S)
             ind = bool(stock) and ("no" in stock.group(1).split() or "indisponible" in stock.group(2).lower())
             decls.append({"cond": _texte(cond.group(1)) if cond else "", "dim": _texte(dim.group(1)) if dim else "",
                           "prix": _nombre(_texte(prix.group(1))) if prix else None, "dispo": not ind,
-                          "stock": _texte(stock.group(2)) if stock else ""})
+                          "stock": _texte(stock.group(2)) if stock else "",
+                          "degr": f"Tarif {_texte(degr.group(1))}: {_texte(degr.group(2))}" if degr else ""})
         return {"nom": nom, "commun": _texte(commun.group(1)) if commun else "", "decls": decls,
                 "retiree": not h1}
 
@@ -176,6 +178,8 @@ class Adaptateur:
             nb = lot(lib)
             if nb:
                 notes.append(f"lot de {nb}")
+            if d.get("degr"):
+                notes.append(d["degr"])
             if not cont:
                 notes.append(f"Format non reconnu : « {lib} »")
             h = ", ".join(x for x in [forme(lib), hauteur(d["dim"]) or (d["dim"] if re.search(r"\d", d["dim"]) else "")] if x)

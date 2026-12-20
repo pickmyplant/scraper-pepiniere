@@ -26,8 +26,20 @@ class InterditParRobots(Exception):
     pass
 
 
+def jeton_robot():
+    """Jeton produit du robot : début de USER_AGENT avant l'espace ou la barre oblique (« scraper-pepiniere »)."""
+    return re.split(r"[\s/]", config.USER_AGENT.strip(), maxsplit=1)[0].lower()
+
+
+def _vise_notre_robot(val):
+    """Une ligne « User-agent: <val> » vise-t-elle notre robot ? Comparaison du jeton produit, insensible à la casse
+    (lecture standard) ; non par sous-chaîne de toute la signature (« oBot » ne vise pas « …robot de test »)."""
+    val = val.strip().lower()
+    return bool(val) and jeton_robot().startswith(val)
+
+
 class Robots:
-    """Lecture de robots.txt pour le groupe « * » (jokers * et $ gérés)."""
+    """Lecture de robots.txt pour les groupes « * » et du jeton du robot (jokers * et $ gérés)."""
 
     def __init__(self, texte):
         self.regles = []  # (allow: bool, regex, longueur)
@@ -44,7 +56,7 @@ class Robots:
                 if not dans_agents:
                     groupe_actif = False
                 dans_agents = True
-                if val == "*" or val.lower() in config.USER_AGENT.lower():
+                if val == "*" or _vise_notre_robot(val):
                     groupe_actif = True
                 continue
             dans_agents = False

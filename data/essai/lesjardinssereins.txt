@@ -1,0 +1,11 @@
+# Essai Les Jardins Sereins (LJS) : plantes que le site vend (fiches avec prix, 20/12/2026)
+P109  # Olivier (variétés, Pot 1 L et 3 L, certaines en culture)
+P659  # Cassissier (prix en racines nues, sur demande)
+P226  # Figuier (prix sur devis)
+P634  # Framboisier (prix sur devis, racines nues et pot)
+P635  # Myrtillier
+P095  # Grenadier
+P350  # Feijoa
+P713  # Groseillier à maquereaux
+P658  # Groseillier à grappes
+P714  # Mûrier
