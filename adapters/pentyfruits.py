@@ -24,7 +24,7 @@ from core.http import ClientPoli
 log = logging.getLogger("scraper")
 
 NOM = "Penty Fruits"
-MISE_EN_SERVICE = "essai"
+MISE_EN_SERVICE = "rodage"
 PREFIXE = "PNT"  # préfixe des identifiants de relevé (outils/lot.sh)
 BASE = "https://penty-fruits.fr"
 CATALOGUE = BASE + "/products.json?limit=250&page={n}"

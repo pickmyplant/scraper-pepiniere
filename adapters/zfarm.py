@@ -31,7 +31,7 @@ from core.http import InterditParRobots, ClientPoli
 log = logging.getLogger("scraper")
 
 NOM = "ZFarm"
-MISE_EN_SERVICE = "essai"
+MISE_EN_SERVICE = "rodage"
 PREFIXE = "ZFA"  # préfixe des identifiants de relevé (outils/lot.sh)
 BASE = "https://zfarm.fr"
 API = BASE + "/wp-json/wc/store/v1/products?per_page=100&page=%d"

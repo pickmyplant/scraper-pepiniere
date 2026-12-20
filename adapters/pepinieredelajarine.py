@@ -21,7 +21,7 @@ from core.http import ClientPoli, InterditParRobots
 log = logging.getLogger("scraper")
 
 NOM = "Pépinière de la Jarine"
-MISE_EN_SERVICE = "essai"
+MISE_EN_SERVICE = "rodage"
 PREFIXE = "JAR"  # préfixe des identifiants de relevé (outils/lot.sh)
 BASE = "https://www.pepinieredelajarine.fr"
 SITEMAP = BASE + "/sitemap.xml"

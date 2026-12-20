@@ -26,7 +26,7 @@ from core.http import ClientPoli, InterditParRobots
 log = logging.getLogger("scraper")
 
 NOM = "Asimine & Compagnie"
-MISE_EN_SERVICE = "essai"
+MISE_EN_SERVICE = "rodage"
 PREFIXE = "ASI"  # préfixe des identifiants de relevé (outils/lot.sh)
 BASE = "https://asimine-compagnie.com"
 API = BASE + "/wp-json/wc/store/v1/products"

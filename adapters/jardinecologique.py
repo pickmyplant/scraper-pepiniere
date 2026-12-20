@@ -23,7 +23,7 @@ from core.http import ClientPoli, InterditParRobots
 log = logging.getLogger("scraper")
 
 NOM = "Jardin écologique"
-MISE_EN_SERVICE = "essai"
+MISE_EN_SERVICE = "rodage"
 PREFIXE = "JEC"  # préfixe des identifiants de relevé (outils/lot.sh)
 BASE = "https://www.jardin-ecologique.fr"
 API = BASE + "/wp-json/wc/store/v1/products?per_page=100&page=%d"
