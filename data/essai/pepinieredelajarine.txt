@@ -1,0 +1,10 @@
+P052  # Gattilier (godet)
+P126  # Argousier
+P226  # Figuier (plusieurs variétés)
+P499  # Érable champêtre (1 à 3 ans)
+P296  # Lavande vraie
+P128  # Prunellier (plant et pot)
+P219  # Arbousier
+P228  # Arbre de Judée
+P507  # Sureau noir
+P471  # Cerisier
