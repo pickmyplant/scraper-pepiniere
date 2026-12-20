@@ -1,0 +1,23 @@
+{
+ "releve": "JEC-2026-12-20-ESSAI",
+ "pepiniere": "Jardin écologique",
+ "date": "20/12/2026",
+ "par": "Automatique",
+ "plantes": [
+  "P095",
+  "P096",
+  "P109",
+  "P226",
+  "P236",
+  "P256",
+  "P295",
+  "P296",
+  "P298"
+ ],
+ "nb_lignes": 289,
+ "fichier": "releves/JEC-2026-12-20-ESSAI.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}

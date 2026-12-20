@@ -1,0 +1,19 @@
+{
+ "releve": "ARZ-2026-12-20-ESSAI",
+ "pepiniere": "Pépinière de l'Arz",
+ "date": "20/12/2026",
+ "par": "Automatique",
+ "plantes": [
+  "P226",
+  "P634",
+  "P658",
+  "P659",
+  "P713"
+ ],
+ "nb_lignes": 55,
+ "fichier": "releves/ARZ-2026-12-20-ESSAI.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}

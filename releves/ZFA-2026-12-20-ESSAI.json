@@ -1,0 +1,25 @@
+{
+ "releve": "ZFA-2026-12-20-ESSAI",
+ "pepiniere": "ZFarm",
+ "date": "20/12/2026",
+ "par": "Automatique",
+ "plantes": [
+  "P085",
+  "P126",
+  "P387",
+  "P432",
+  "P504",
+  "P628",
+  "P659",
+  "P727",
+  "P728",
+  "P1182",
+  "P971"
+ ],
+ "nb_lignes": 41,
+ "fichier": "releves/ZFA-2026-12-20-ESSAI.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}

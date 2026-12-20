@@ -1,0 +1,24 @@
+{
+ "releve": "ASI-2026-12-20-ESSAI",
+ "pepiniere": "Asimine & Compagnie",
+ "date": "20/12/2026",
+ "par": "Automatique",
+ "plantes": [
+  "P095",
+  "P226",
+  "P246",
+  "P390",
+  "P470",
+  "P640",
+  "P717",
+  "P722",
+  "P727",
+  "P976"
+ ],
+ "nb_lignes": 84,
+ "fichier": "releves/ASI-2026-12-20-ESSAI.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}

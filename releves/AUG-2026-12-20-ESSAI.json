@@ -1,0 +1,26 @@
+{
+ "releve": "AUG-2026-12-20-ESSAI",
+ "pepiniere": "Pépinière Auguste",
+ "date": "20/12/2026",
+ "par": "Automatique",
+ "plantes": [
+  "P226",
+  "P349",
+  "P386",
+  "P387",
+  "P388",
+  "P389",
+  "P390",
+  "P470",
+  "P471",
+  "P661",
+  "P662",
+  "P606"
+ ],
+ "nb_lignes": 197,
+ "fichier": "releves/AUG-2026-12-20-ESSAI.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}

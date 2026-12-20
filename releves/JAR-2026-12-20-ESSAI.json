@@ -1,0 +1,24 @@
+{
+ "releve": "JAR-2026-12-20-ESSAI",
+ "pepiniere": "Pépinière de la Jarine",
+ "date": "20/12/2026",
+ "par": "Automatique",
+ "plantes": [
+  "P052",
+  "P126",
+  "P128",
+  "P219",
+  "P226",
+  "P228",
+  "P296",
+  "P471",
+  "P499",
+  "P507"
+ ],
+ "nb_lignes": 68,
+ "fichier": "releves/JAR-2026-12-20-ESSAI.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}

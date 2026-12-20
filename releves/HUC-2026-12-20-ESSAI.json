@@ -1,0 +1,24 @@
+{
+ "releve": "HUC-2026-12-20-ESSAI",
+ "pepiniere": "Pépinières Huchet",
+ "date": "20/12/2026",
+ "par": "Automatique",
+ "plantes": [
+  "P045",
+  "P052",
+  "P084",
+  "P095",
+  "P109",
+  "P115",
+  "P116",
+  "P117",
+  "P130",
+  "P219"
+ ],
+ "nb_lignes": 104,
+ "fichier": "releves/HUC-2026-12-20-ESSAI.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}

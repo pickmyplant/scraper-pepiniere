@@ -1,0 +1,24 @@
+{
+ "releve": "JDG-2026-12-20-ESSAI",
+ "pepiniere": "Le Jardin des Gazelles",
+ "date": "20/12/2026",
+ "par": "Automatique",
+ "plantes": [
+  "P116",
+  "P226",
+  "P296",
+  "P575",
+  "P635",
+  "P640",
+  "P652",
+  "P759",
+  "P843",
+  "P1262"
+ ],
+ "nb_lignes": 59,
+ "fichier": "releves/JDG-2026-12-20-ESSAI.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}

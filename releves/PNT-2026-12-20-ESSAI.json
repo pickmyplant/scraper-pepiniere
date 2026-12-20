@@ -1,0 +1,26 @@
+{
+ "releve": "PNT-2026-12-20-ESSAI",
+ "pepiniere": "Penty Fruits",
+ "date": "20/12/2026",
+ "par": "Automatique",
+ "plantes": [
+  "P219",
+  "P224",
+  "P225",
+  "P226",
+  "P246",
+  "P295",
+  "P388",
+  "P470",
+  "P507",
+  "P657",
+  "P660",
+  "P662"
+ ],
+ "nb_lignes": 23,
+ "fichier": "releves/PNT-2026-12-20-ESSAI.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "",
+ "resultat": "Complet",
+ "erreurs": ""
+}
