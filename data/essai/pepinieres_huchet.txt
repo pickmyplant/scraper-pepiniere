@@ -1,0 +1,11 @@
+# Essai Pépinières Huchet (HUC) : plantes dont le slug du sitemap cite le nom latin (20/12/2026)
+P109  # Olivier
+P115  # Laurier-sauce
+P130  # Buis commun (9 fiches, variétés)
+P116  # Laurier-cerise (9 fiches, variétés)
+P219  # Arbousier
+P045  # Santoline petit-cyprès
+P084  # Laurier-rose (14 fiches)
+P117  # Laurier-tin
+P052  # Gattilier
+P095  # Grenadier
