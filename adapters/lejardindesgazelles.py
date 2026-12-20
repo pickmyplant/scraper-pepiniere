@@ -30,7 +30,7 @@ from core.http import Bloque, ClientPoli, InterditParRobots
 log = logging.getLogger("scraper")
 
 NOM = "Le Jardin des Gazelles"
-MISE_EN_SERVICE = "rodage"
+MISE_EN_SERVICE = "auto"
 PREFIXE = "JDG"  # préfixe des identifiants de relevé (outils/lot.sh)
 BASE = "https://www.jardindesgazelles.fr"
 SITEMAP = BASE + "/siteMapsFRProduit1.xml"

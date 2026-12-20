@@ -27,7 +27,7 @@ from core.http import ClientPoli, InterditParRobots
 log = logging.getLogger("scraper")
 
 NOM = "Pépinière de l'Arz"
-MISE_EN_SERVICE = "rodage"
+MISE_EN_SERVICE = "auto"
 PREFIXE = "ARZ"  # préfixe des identifiants de relevé (outils/lot.sh)
 BASE = "https://www.pepinieredelarz.fr"
 API = BASE + "/wp-json/wc/store/v1/products?per_page=100&page=%d"

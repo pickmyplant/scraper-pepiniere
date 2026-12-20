@@ -28,7 +28,7 @@ from core.http import ClientPoli, InterditParRobots
 log = logging.getLogger("scraper")
 
 NOM = "Pépinière Auguste"
-MISE_EN_SERVICE = "rodage"  # essai -> rodage -> auto (compétence nouvel-adaptateur)
+MISE_EN_SERVICE = "auto"  # essai -> rodage -> auto (compétence nouvel-adaptateur)
 PREFIXE = "AUG"  # préfixe des identifiants de relevé (outils/lot.sh)
 BASE = "https://www.pepiniereauguste.com"
 API = BASE + "/wp-json/wc/store/v1/products"

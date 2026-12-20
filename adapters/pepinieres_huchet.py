@@ -25,7 +25,7 @@ from core.http import ClientPoli, InterditParRobots
 log = logging.getLogger("scraper")
 
 NOM = "Pépinières Huchet"
-MISE_EN_SERVICE = "rodage"
+MISE_EN_SERVICE = "auto"
 PREFIXE = "HUC"  # préfixe des identifiants de relevé (outils/lot.sh)
 BASE = "https://www.pepinieres-huchet.com"
 SITEMAP = BASE + "/sitemap-4-google.xml"
