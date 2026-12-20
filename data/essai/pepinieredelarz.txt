@@ -1,0 +1,6 @@
+# Essai Pépinière de l'Arz
+P659  # Cassissier
+P658  # Groseillier rouge
+P713  # Groseillier à maquereau
+P634  # Framboisier
+P226  # Figuier
