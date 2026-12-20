@@ -1,0 +1,11 @@
+# Essai Asimine & Compagnie (ASI), relevé du 20/12/2026 : catalogue saisonnier (21 fiches sur 178 en stock en décembre)
+P226  # Figuier (Brown Turkey, Ronde de Bordeaux en stock ; Madeleine, Salviotte en rupture)
+P095  # Grenadier (4 variétés en stock, 2 en rupture)
+P246  # Vigne (Himrod, Opaline en stock)
+P722  # Yuzu (Doux 30 en stock, greffé sur Poncirus, sans contenant ; autres en rupture)
+P640  # Hibiscus de Syrie (fiche « Mauve en arbre »)
+P976  # Chalef d'automne
+P727  # Asiminier (19 variétés, toutes en rupture)
+P717  # Mandarinier (satsumas, toutes en rupture)
+P470  # Pommier (25 variétés, toutes en rupture)
+P390  # Poirier (9 variétés, toutes en rupture)
