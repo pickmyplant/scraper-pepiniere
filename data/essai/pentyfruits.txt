@@ -1,0 +1,12 @@
+P226  # Figuier (plusieurs variétés, plusieurs formats)
+P224  # Amandier
+P219  # Arbousier
+P246  # Vigne
+P388  # Prunier
+P470  # Pommier
+P657  # Kiwi (mâle / femelle)
+P660  # Noisetier commun
+P662  # Châtaignier commun
+P225  # Néflier du Japon
+P507  # Sureau noir
+P295  # Romarin
