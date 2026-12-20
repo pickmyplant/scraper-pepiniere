@@ -34,6 +34,16 @@ CACHE_JOURS = 7
 CARTE = re.compile(r'<label\s+class="bigradio[^"]*">(.*?)</label>', re.S)
 
 
+def note_format_sans_contenant(lib):
+    """Note d'un format sans contenant : « Bonsai » (olivier-bonsaï en bac, 261 à 1 674 €) et « Plateau » sont des
+    formats connus, mais ce ne sont pas des plants ordinaires : seule la note les distingue (pas de nouvelle valeur de
+    colonne ; la catégorie « Bonsaï et topiaires » sera décidée plus tard)."""
+    n = re.sub(r"[^a-z]", "", M.norm(lib or ""))
+    if n in ("bonsai", "plateau"):
+        return f"Format « {lib} » (bonsaï ou plateau, pas un plant ordinaire)"
+    return f"Format non reconnu : « {lib} »"
+
+
 def _texte(x):
     return re.sub(r"\s+", " ", html.unescape(html.unescape(re.sub(r"<[^>]+>", " ", x or "")))).replace("\xa0", " ").strip()
 
@@ -181,7 +191,7 @@ class Adaptateur:
             if d.get("degr"):
                 notes.append(d["degr"])
             if not cont:
-                notes.append(f"Format non reconnu : « {lib} »")
+                notes.append(note_format_sans_contenant(lib))
             h = ", ".join(x for x in [forme(lib), hauteur(d["dim"]) or (d["dim"] if re.search(r"\d", d["dim"]) else "")] if x)
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(d["prix"]),
                       "EUR", cont or "", "En stock" if d["dispo"] else "Rupture", "", aujourdhui, "", "À vérifier",
