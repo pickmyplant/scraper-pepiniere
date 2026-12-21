@@ -105,7 +105,7 @@
   "P199",
   "P200"
  ],
- "nb_lignes": 100,
+ "nb_lignes": 106,
  "fichier": "releves/HIP-2026-12-20-AUTO-L2.tsv",
  "branche": "claude/vibrant-keller-jibr76",
  "remarques": "",

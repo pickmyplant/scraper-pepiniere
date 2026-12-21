@@ -1,0 +1,115 @@
+ID	Plante	Variété	Pépinière	Lien du produit	Prix	Devise	Contenant	Disponibilité	Frais de port	Relevé le	Lien affilié	Statut	Notes	Nom latin	Hauteur ou forme	Lot	Expédié de	Quantité	Type de produit
+P001	Grenadille		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Passiflora edulis					Plants
+P002	Barbadine	Espèce type	La Pépinière des Fruitiers	https://www.pepinieredesfruitiers.com/product-page/pommier-grenadine		EUR		Rupture		20/12/2026		Actif	Nom latin absent de la fiche ; rapproché par le nom commun ; Aucun format en stock ; Vendu sous : Grenadine	Passiflora quadrangularis					Plants
+P003	Avocatier		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Persea americana					Plants
+P004	Bananier	Blue Banana	La Pépinière des Fruitiers	https://www.pepinieredesfruitiers.com/product-page/baie-de-mai-blue-banana		EUR		Rupture		20/12/2026		Actif	Nom latin absent de la fiche ; rapproché par le nom commun ; Variété trouvée : Blue Banana (absente de l'onglet Fiches) ; Aucun format en stock	Musa acuminata 'Blue Banana'					Plants
+P004	Bananier	Winter Banana	La Pépinière des Fruitiers	https://www.pepinieredesfruitiers.com/product-page/pommier-winter-banana	16,00	EUR	Racines nues	En stock	19,00	20/12/2026		Actif	Nom latin absent de la fiche ; rapproché par le nom commun ; Variété trouvée : Winter Banana (absente de l'onglet Fiches) ; Forme : Scion ; âge 1-2 ans ; Porte-Greffe : MM106 (taille adulte 4/5m)	Musa acuminata 'Winter Banana'	100-200 cm				Plants
+P004	Bananier	Winter Banana	La Pépinière des Fruitiers	https://www.pepinieredesfruitiers.com/product-page/pommier-winter-banana	23,00	EUR		En stock	19,00	20/12/2026		Actif	Nom latin absent de la fiche ; rapproché par le nom commun ; Variété trouvée : Winter Banana (absente de l'onglet Fiches) ; Format : « Arbre formé 2-3 ans (hauteur tronc 80-120cm) » ; hauteur du tronc 80-120cm ; âge 2-3 ans ; Porte-Greffe : MM106 (taille adulte 4/5m)	Musa acuminata 'Winter Banana'	80-120 cm				Plants
+P005	Manguier		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Mangifera indica					Plants
+P006	Corète du Japon		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Kerria japonica					Plants
+P007	Pommier du Japon		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Malus × floribunda					Plants
+P008	Aglaonema		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Aglaonema commutatum					Plants
+P009	Gingembre rouge		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Alpinia purpurata					Plants
+P010	Gingembre coquillage		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Alpinia zerumbet					Plants
+P011	Lis araignée		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Hymenocallis littoralis					Plants
+P012	Bégonia corallina		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Begonia corallina					Plants
+P013	Balisier		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Canna indica					Plants
+P014	Pervenche de Madagascar		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Catharanthus roseus					Plants
+P015	Figuier lyre		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Ficus lyrata					Plants
+P016	Dieffenbachia		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Dieffenbachia seguine					Plants
+P017	Cordyline		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Cordyline fruticosa					Plants
+P018	Taro		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Colocasia esculenta					Plants
+P019	Croton		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Codiaeum variegatum					Plants
+P020	Plante araignée		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Chlorophytum comosum					Plants
+P021	Gazania		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Gazania rigens					Plants
+P022	Hédychium blanc		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Hedychium coronarium					Plants
+P023	Amaryllis reginae		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Hippeastrum reginae					Plants
+P024	Liriope rampant		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Liriope spicata					Plants
+P025	Coléus		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Coleus scutellarioides					Plants
+P026	Rhapis		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Rhapis excelsa					Plants
+P027	Oiseau de paradis		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Strelitzia reginae					Plants
+P028	Syngonium		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Syngonium podophyllum					Plants
+P029	Philodendron Xanadu		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Thaumatophyllum xanadu					Plants
+P030	Misère		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Tradescantia zebrina					Plants
+P031	Zamioculcas		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Zamioculcas zamiifolia					Plants
+P032	Gingembre		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Zingiber officinale					Plants
+P033	Cocotier		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Cocos nucifera					Plants
+P034	Dragonnier		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Dracaena draco					Plants
+P035	Hibiscus de Chine		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Hibiscus rosa-sinensis					Plants
+P036	Icaquier		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Chrysobalanus icaco					Plants
+P037	Pandanus		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Pandanus tectorius					Plants
+P038	Mimosa résineux		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Acacia retinodes					Plants
+P039	Frangipanier		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Plumeria rubra					Plants
+P040	Goyavier fraise		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Psidium cattleyanum					Plants
+P041	Goyavier		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Psidium guajava					Plants
+P042	Palmier chou		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Sabal palmetto					Plants
+P043	Strelitzia géant		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Strelitzia nicolai					Plants
+P044	Yucca géant		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Yucca gigantea					Plants
+P045	Santoline petit-cyprès		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Santolina chamaecyparissus					Plants
+P046	Capucine naine		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Tropaeolum minus					Plants
+P047	Lilas des Indes		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Lagerstroemia indica					Plants
+P048	Asparagus plumeux		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Asparagus setaceus					Plants
+P049	Vipérine stricte		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Echium strictum					Plants
+P050	Laurier jaune des Indes		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Cascabela thevetia					Plants
+P051	Morelle bleue		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Lycianthes rantonnetii					Plants
+P052	Gattilier		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Vitex agnus-castus					Plants
+P053	Lilas de Perse		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Melia azedarach					Plants
+P054	Polygala à feuilles de myrte		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Polygala myrtifolia					Plants
+P055	Frangipanier blanc		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Plumeria alba					Plants
+P056	Érythrine crête-de-coq		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Erythrina crista-galli					Plants
+P057	Oiseau de paradis jaune		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Erythrostemon gilliesii					Plants
+P058	Cordyline		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Cordyline australis					Plants
+P059	Lippia		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Phyla nodiflora					Plants
+P060	Jasmin d'Arabie		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Jasminum sambac					Plants
+P061	Wédélia		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Sphagneticola trilobata					Plants
+P062	Séné pop-corn		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Senna didymobotrya					Plants
+P063	Agapanthe		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Agapanthus praecox					Plants
+P064	Gaura		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Oenothera lindheimeri					Plants
+P065	Petit flamboyant		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Caesalpinia pulcherrima					Plants
+P066	Flamboyant		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Delonix regia					Plants
+P067	Papyrus		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Cyperus papyrus					Plants
+P068	Pin de Norfolk		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Araucaria heterophylla					Plants
+P069	Immortelle d'Italie		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Helichrysum italicum					Plants
+P070	Belle-de-nuit		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Mirabilis jalapa					Plants
+P071	Kumquat	Nameïwa	La Pépinière des Fruitiers	https://www.pepinieredesfruitiers.com/product-page/kumquat-meïwa-1		EUR		Rupture		20/12/2026		Actif	Nom latin absent de la fiche ; rapproché par le nom commun ; Variété trouvée : Nameïwa (absente de l'onglet Fiches) ; Aucun format en stock	Citrus japonica 'Nameïwa'					Plants
+P071	Kumquat	Meiwa	La Pépinière des Fruitiers	https://www.pepinieredesfruitiers.com/product-page/kumquat-meïwa		EUR		Rupture		20/12/2026		Actif	Nom latin absent de la fiche ; rapproché par le nom commun ; Aucun format en stock	Citrus japonica 'Meiwa'					Plants
+P071	Kumquat	Fukushu	La Pépinière des Fruitiers	https://www.pepinieredesfruitiers.com/product-page/kumquat-fukushu		EUR		Rupture		20/12/2026		Actif	Nom latin absent de la fiche ; rapproché par le nom commun ; Variété trouvée : Fukushu (absente de l'onglet Fiches) ; Aucun format en stock	Citrus japonica 'Fukushu'					Plants
+P072	Verveine citronnelle		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Aloysia citrodora					Plants
+P073	Poireau		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Allium porrum					Plants
+P074	Pavot somnifère		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Papaver somniferum					Plants
+P075	Cycas du Japon		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Cycas revoluta					Plants
+P076	Épiaire de Byzance		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Stachys byzantina					Plants
+P077	Papayer		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Carica papaya					Plants
+P078	Séné de Noël		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Senna bicapsularis					Plants
+P079	Chêne vert à glands doux		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Quercus rotundifolia					Plants
+P080	Ipomée du Caire		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Ipomoea cairica					Plants
+P081	Tamaris d'Afrique		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Tamarix africana					Plants
+P082	Arganier		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Sideroxylon spinosum					Plants
+P083	Orpin de Nice		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Petrosedum sediforme					Plants
+P084	Laurier-rose		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Nerium oleander					Plants
+P085	Mûrier blanc	Full seasons ou four seasons	La Pépinière des Fruitiers	https://www.pepinieredesfruitiers.com/product-page/mûrier-full-seasons-ou-four-seasons		EUR		Rupture		20/12/2026		Actif	Nom latin absent de la fiche ; rapproché par le nom commun ; Variété trouvée : Full seasons ou four seasons (absente de l'onglet Fiches) ; Aucun format en stock	Morus alba 'Full seasons ou four seasons'					Plants
+P085	Mûrier blanc	Illinois everbearing	La Pépinière des Fruitiers	https://www.pepinieredesfruitiers.com/product-page/mûrier-illinois-everbearing		EUR		Rupture		20/12/2026		Actif	Variété trouvée : Illinois everbearing (absente de l'onglet Fiches) ; Aucun format en stock	Morus alba 'Illinois everbearing'					Plants
+P085	Mûrier blanc	Wellington	La Pépinière des Fruitiers	https://www.pepinieredesfruitiers.com/product-page/mûrier-wellington		EUR		Rupture		20/12/2026		Actif	Nom latin absent de la fiche ; rapproché par le nom commun ; Variété trouvée : Wellington (absente de l'onglet Fiches) ; Aucun format en stock	Morus alba 'Wellington'					Plants
+P085	Mûrier blanc	King's white	La Pépinière des Fruitiers	https://www.pepinieredesfruitiers.com/product-page/mûrier-king-s-white		EUR		Rupture		20/12/2026		Actif	Variété trouvée : King's white (absente de l'onglet Fiches) ; Aucun format en stock	Morus alba 'King's white'					Plants
+P086	Palmier nain		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Chamaerops humilis					Plants
+P087	Canne de Provence		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Arundo donax					Plants
+P088	Persil		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Petroselinum crispum					Plants
+P089	Piment		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Capsicum annuum					Plants
+P090	Caroubier		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Ceratonia siliqua					Plants
+P091	Oreilles de lapin		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Opuntia microdasys					Plants
+P092	Palmier dattier		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Phoenix dactylifera					Plants
+P093	Géranium des jardins		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Pelargonium × hybridum					Plants
+P094	Basilic américain		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Ocimum americanum					Plants
+P095	Grenadier	Fina Tendral	La Pépinière des Fruitiers	https://www.pepinieredesfruitiers.com/product-page/grenadier-fina-tendral-1		EUR		Rupture		20/12/2026		Actif	Nom latin absent de la fiche ; rapproché par le nom commun ; Aucun format en stock	Punica granatum 'Fina Tendral'					Plants
+P095	Grenadier	Dente di Leone	La Pépinière des Fruitiers	https://www.pepinieredesfruitiers.com/product-page/grenadier-dente-di-leone	16,00	EUR	Pot 2 à 3 L	En stock	19,00	20/12/2026		Actif	Nom latin absent de la fiche ; rapproché par le nom commun ; Variété trouvée : Dente di Leone (absente de l'onglet Fiches)	Punica granatum 'Dente di Leone'					Plants
+P095	Grenadier	Provence	La Pépinière des Fruitiers	https://www.pepinieredesfruitiers.com/product-page/grenadier-provence		EUR		Rupture		20/12/2026		Actif	Nom latin absent de la fiche ; rapproché par le nom commun ; Aucun format en stock	Punica granatum 'Provence'					Plants
+P095	Grenadier	Mollar del Elche	La Pépinière des Fruitiers	https://www.pepinieredesfruitiers.com/product-page/grenadier-mollar-del-elche	16,00	EUR	Pot 2 à 3 L	En stock	19,00	20/12/2026		Actif	Nom latin absent de la fiche ; rapproché par le nom commun ; Variété trouvée : Mollar del Elche (absente de l'onglet Fiches)	Punica granatum 'Mollar del Elche'					Plants
+P095	Grenadier	Parfianka	La Pépinière des Fruitiers	https://www.pepinieredesfruitiers.com/product-page/grenadier-parfianka		EUR		Rupture		20/12/2026		Actif	Nom latin absent de la fiche ; rapproché par le nom commun ; Aucun format en stock	Punica granatum 'Parfianka'					Plants
+P095	Grenadier	Wonderful	La Pépinière des Fruitiers	https://www.pepinieredesfruitiers.com/product-page/grenadier-wonderful	16,00	EUR	Pot 2 à 3 L	En stock	19,00	20/12/2026		Actif	Nom latin absent de la fiche ; rapproché par le nom commun	Punica granatum 'Wonderful'					Plants
+P095	Grenadier	Acco	La Pépinière des Fruitiers	https://www.pepinieredesfruitiers.com/product-page/grenadier-acco		EUR		Rupture		20/12/2026		Actif	Nom latin absent de la fiche ; rapproché par le nom commun ; Aucun format en stock	Punica granatum 'Acco'					Plants
+P095	Grenadier	Fleishman	La Pépinière des Fruitiers	https://www.pepinieredesfruitiers.com/product-page/grenadier-fleishman		EUR		Rupture		20/12/2026		Actif	Nom latin absent de la fiche ; rapproché par le nom commun ; Variété trouvée : Fleishman (absente de l'onglet Fiches) ; Aucun format en stock	Punica granatum 'Fleishman'					Plants
+P096	Sauge officinale		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Salvia officinalis					Plants
+P097	Géranium rosat		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Pelargonium graveolens					Plants
+P098	Aeonium arborescent		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Aeonium arboreum					Plants
+P099	Liane de Madère		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Anredera cordifolia					Plants
+P100	Aloès de Delaet		La Pépinière des Fruitiers			EUR				20/12/2026		Actif	Non trouvé	Aloe × delaetii					Plants

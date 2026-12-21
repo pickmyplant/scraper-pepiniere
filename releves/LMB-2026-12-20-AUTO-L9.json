@@ -1,0 +1,13 @@
+{
+ "releve": "LMB-2026-12-20-AUTO-L9",
+ "pepiniere": "La Maison du Bananier",
+ "date": "21/12/2026",
+ "par": "Automatique",
+ "plantes": [],
+ "nb_lignes": 0,
+ "fichier": "releves/LMB-2026-12-20-AUTO-L9.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "Lot arrêté : le site bloque l'accès.",
+ "resultat": "Échec",
+ "erreurs": "HTTP 403 sur https://www.lamaisondubananier.com/les-exotiques/1020-adenium-obesum-baobab-chacal-rose-du-desert.html ; lot arrêté, 100 plante(s) non relevée(s) (P801 à P900)"
+}

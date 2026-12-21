@@ -1,0 +1,116 @@
+ID	Plante	Variété	Pépinière	Lien du produit	Prix	Devise	Contenant	Disponibilité	Frais de port	Relevé le	Lien affilié	Statut	Notes	Nom latin	Hauteur ou forme	Lot	Expédié de	Quantité	Type de produit
+P101	Griffe de sorcière		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Carpobrotus edulis					Plants
+P102	Arroche halime		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Atriplex halimus					Plants
+P103	Palmier royal		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Roystonea regia					Plants
+P104	Liane griffe de chat		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Dolichandra unguis-cati					Plants
+P105	Kalanchoé de Daigremont		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Kalanchoe daigremontiana					Plants
+P106	Séné d'Argentine		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Senna corymbosa					Plants
+P107	Chêne d'argent		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Grevillea robusta					Plants
+P108	Armoise arborescente		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Artemisia arborescens					Plants
+P109	Olivier		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Olea europaea					Plants
+P110	Thé des bois		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Gaultheria procumbens					Plants
+P111	Chèvrefeuille arbustif		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Lonicera ligustrina					Plants
+P112	Andromède du Japon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Pieris japonica					Plants
+P113	Sapin d'Espagne		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Abies pinsapo					Plants
+P114	Muscari d'Arménie		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Muscari armeniacum					Plants
+P115	Laurier-sauce		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Laurus nobilis					Plants
+P116	Laurier-cerise		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Prunus laurocerasus					Plants
+P117	Laurier-tin		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Viburnum tinus					Plants
+P118	Bruyère de Darley		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Erica × darleyensis					Plants
+P119	Bruyère des neiges		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Erica carnea					Plants
+P120	Mahonia à feuilles de houx		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Berberis aquifolium					Plants
+P121	Fittonia		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Fittonia albivenis					Plants
+P122	Filaire à feuilles étroites		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Phillyrea angustifolia					Plants
+P123	Cognassier du Japon	Cido	ZFarm	https://zfarm.fr/produit/cognassier-du-japon-cido-citron-du-nord/	30,00	EUR	Pot 2 L	Rupture	20,00	21/12/2026		Actif	Nom latin non écrit (« Cognassier du Japon ‘Cido’ – Citron du Nord ») : rapproché par le nom commun ; Variété trouvée : Cido (absente de l'onglet Fiches)	Chaenomeles speciosa 'Cido'	40-60 cm				Plants
+P124	Pétasite hybride		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Petasites hybridus					Plants
+P125	Germandrée arbustive		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Teucrium fruticans					Plants
+P126	Argousier	Botaniczeskaja	ZFarm	https://zfarm.fr/produit/argousier-botaniczeskaja/	14,90	EUR	Pot 1 L	En stock	20,00	21/12/2026		Actif	Variété trouvée : Botaniczeskaja (absente de l'onglet Fiches)	Hippophae rhamnoides 'Botaniczeskaja'	40-60 cm				Plants
+P126	Argousier	Luchistaja	ZFarm	https://zfarm.fr/produit/argousier-luchistaja/	14,90	EUR	Pot 1 L	Rupture	20,00	21/12/2026		Actif	Variété trouvée : Luchistaja (absente de l'onglet Fiches)	Hippophae rhamnoides 'Luchistaja'	40-60 cm				Plants
+P126	Argousier	Aromatnaja	ZFarm	https://zfarm.fr/produit/argousier-aromatnaja-hippophae-rhamnoides-aromatnaja/	14,90	EUR	Pot 1 L	Rupture	20,00	21/12/2026		Actif	Variété trouvée : Aromatnaja (absente de l'onglet Fiches)	Hippophae rhamnoides 'Aromatnaja'	40-60 cm				Plants
+P126	Argousier	Espèce type	ZFarm	https://zfarm.fr/produit/argousier-botanica/	14,90	EUR	Pot 1 L	Rupture	20,00	21/12/2026		Actif	Vendu sous : Botanica	Hippophae rhamnoides	60-80 cm				Plants
+P126	Argousier	Garden Gift	ZFarm	https://zfarm.fr/produit/argousier-garden-gift/	14,90	EUR	Pot 1 L	Rupture	20,00	21/12/2026		Actif	Variété trouvée : Garden Gift (absente de l'onglet Fiches)	Hippophae rhamnoides 'Garden Gift'	60-80 cm				Plants
+P126	Argousier	Espèce type	ZFarm	https://zfarm.fr/produit/argousier-hippophae-rhamnoides/	7,50	EUR	Racines nues	En stock	20,00	21/12/2026		Actif	Tarif dégressif au panier, prix TTC par plant : 1 à 9 à 7,50 € · 10 à 24 à 6,50 € · 25 à 99 à 3,50 € · dès 100 à 3,20 € ; Prix de la fiche (l'API indique 4,50 €)	Hippophae rhamnoides	30-60 cm				Plants
+P126	Argousier	Pollmix	ZFarm	https://zfarm.fr/produit/argousier-pollmix-s5-hippophae-rhamnoides-pollmix-s5-bio/	10,90	EUR	Pot 1 L	Rupture	20,00	21/12/2026		Actif		Hippophae rhamnoides 'Pollmix'	40-60 cm				Plants
+P126	Argousier	Pollmix	ZFarm	https://zfarm.fr/produit/argousier-pollmix-4-hippophae-rhamnoides-pollmix-4-bio/	10,90	EUR	Pot 1 L	Rupture	20,00	21/12/2026		Actif		Hippophae rhamnoides 'Pollmix'	40-60 cm				Plants
+P126	Argousier	Pollmix	ZFarm	https://zfarm.fr/produit/argousier-pollmix-3-hippophae-rhamnoides-pollmix-3-bio/	10,90	EUR	Pot 1 L	Rupture	20,00	21/12/2026		Actif		Hippophae rhamnoides 'Pollmix'	40-60 cm				Plants
+P126	Argousier	Leikora	ZFarm	https://zfarm.fr/produit/argousier-leikora-hippophae-rhamnoides-leikora-bio/	10,90	EUR	Pot 1 L	Rupture	20,00	21/12/2026		Actif		Hippophae rhamnoides 'Leikora'	40-60 cm				Plants
+P126	Argousier	Pollmix	ZFarm	https://zfarm.fr/produit/argousier-pollmix-2-hippophae-rhamnoides-pollmix-2-bio/	10,90	EUR	Pot 1 L	En stock	20,00	21/12/2026		Actif		Hippophae rhamnoides 'Pollmix'	20-40 cm				Plants
+P126	Argousier	Pollmix	ZFarm	https://zfarm.fr/produit/argousier-pollmix-1-hippophae-rhamnoides-pollmix-1-bio/	10,90	EUR	Pot 1 L	Rupture	20,00	21/12/2026		Actif		Hippophae rhamnoides 'Pollmix'	40-60 cm				Plants
+P126	Argousier	Sirola	ZFarm	https://zfarm.fr/produit/argousier-sirola-hippophae-rhamnoides-sirola-bio/	10,90	EUR	Pot 1 L	En stock	20,00	21/12/2026		Actif	Variété trouvée : Sirola (absente de l'onglet Fiches)	Hippophae rhamnoides 'Sirola'	20-40 cm				Plants
+P126	Argousier	Orange Energy	ZFarm	https://zfarm.fr/produit/argousier-orange-energy-hippophae-rhamnoides-orange-energy-bio/	10,90	EUR	Pot 1 L	Rupture	20,00	21/12/2026		Actif	Variété trouvée : Orange Energy (absente de l'onglet Fiches)	Hippophae rhamnoides 'Orange Energy'	40-60 cm				Plants
+P126	Argousier	Hergo	ZFarm	https://zfarm.fr/produit/argousier-hergo-hippophae-rhamnoides-hergo-bio/	10,90	EUR	Pot 1 L	Rupture	20,00	21/12/2026		Actif		Hippophae rhamnoides 'Hergo'	40-60 cm				Plants
+P126	Argousier	Askola	ZFarm	https://zfarm.fr/produit/argousier-askola-hippophae-rhamnoides-askola/	10,90	EUR	Pot 1 L	Rupture	20,00	21/12/2026		Actif		Hippophae rhamnoides 'Askola'	40-60 cm				Plants
+P127	Osmanthe de Burkwood		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Osmanthus × burkwoodii					Plants
+P128	Prunellier	Espèce type	ZFarm	https://zfarm.fr/produit/prunellier-prunus-spinosa/	7,50	EUR	Racines nues	En stock	20,00	21/12/2026		Actif	Tarif dégressif au panier, prix TTC par plant : 1 à 9 à 7,50 € · 10 à 24 à 6,50 € · 25 à 99 à 3,50 € · dès 100 à 3,20 €	Prunus spinosa	30-60 cm				Plants
+P129	Coronille de Valence		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Coronilla valentina					Plants
+P130	Buis commun		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Buxus sempervirens					Plants
+P131	Rhododendron de Corée		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Rhododendron mucronulatum					Plants
+P132	Mimosa d'hiver		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Acacia dealbata					Plants
+P133	Chalef d'Ebbinge		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Elaeagnus × submacrophylla					Plants
+P134	Arbre de Judée du Yunnan		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Cercis glabra					Plants
+P135	Bambou sacré		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Nandina domestica					Plants
+P136	Euphorbe characias		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Euphorbia characias					Plants
+P137	Aralia du Japon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Fatsia japonica					Plants
+P138	Callitriche des marais		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Callitriche palustris					Plants
+P139	Élodée du Canada		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Elodea canadensis					Plants
+P140	Pesse d'eau		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Hippuris vulgaris					Plants
+P141	Hottonie des marais		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Hottonia palustris					Plants
+P142	Myriophylle verticillé		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Myriophyllum verticillatum					Plants
+P143	Potamot crépu		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Potamogeton crispus					Plants
+P144	Renoncule aquatique		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Ranunculus aquatilis					Plants
+P145	Petite lentille d'eau		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Lemna minor					Plants
+P146	Hydrocharis		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Hydrocharis morsus-ranae					Plants
+P147	Stratiote faux-aloès		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Stratiotes aloides					Plants
+P148	Châtaigne d'eau		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Trapa natans					Plants
+P149	Azolla		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Azolla caroliniana					Plants
+P150	Jacinthe d'eau		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Pontederia crassipes					Plants
+P151	Laitue d'eau		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Pistia stratiotes					Plants
+P152	Salvinie nageante		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Salvinia natans					Plants
+P153	Aponogeton		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Aponogeton distachyos					Plants
+P154	Lotus jaune		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Nelumbo lutea					Plants
+P155	Lotus sacré		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Nelumbo nucifera					Plants
+P156	Nymphéa nain		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Nymphaea tetragona					Plants
+P157	Nénuphar jaune		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Nuphar lutea					Plants
+P158	Nymphéa hybride rustique		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Nymphaea Hybrides rustiques					Plants
+P159	Faux nénuphar		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Nymphoides peltata					Plants
+P160	Potamot nageant		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Potamogeton natans					Plants
+P161	Acore odorant		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Acorus calamus					Plants
+P162	Acore graminée		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Acorus gramineus					Plants
+P163	Plantain d'eau		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Alisma plantago-aquatica					Plants
+P164	Jonc fleuri		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Butomus umbellatus					Plants
+P165	Populage des marais		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Caltha palustris					Plants
+P166	Laîche raide dorée		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Carex elata					Plants
+P167	Laîche palmier		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Carex muskingumensis					Plants
+P168	Laîche du Japon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Carex morrowii					Plants
+P169	Laîche pendante		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Carex pendula					Plants
+P170	Laîche des rives		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Carex riparia					Plants
+P171	Souchet long		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Cyperus longus					Plants
+P172	Glycérie aquatique		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Glyceria maxima					Plants
+P173	Gunnera		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Gunnera manicata					Plants
+P174	Iris lisse		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Iris laevigata					Plants
+P175	Iris des marais		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Iris pseudacorus					Plants
+P176	Iris de Sibérie		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Iris sibirica					Plants
+P177	Lysichiton jaune		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Lysichiton americanus					Plants
+P178	Lysichiton blanc		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Lysichiton camtschatcensis					Plants
+P179	Menthe aquatique		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Mentha aquatica					Plants
+P180	Trèfle d'eau		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Menyanthes trifoliata					Plants
+P181	Myosotis des marais		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Myosotis scorpioides					Plants
+P182	Orontium		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Orontium aquaticum					Plants
+P183	Roseau commun		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Phragmites australis					Plants
+P184	Pontédérie		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Pontederia cordata					Plants
+P185	Sagittaire du Japon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Sagittaria trifolia					Plants
+P186	Thalia		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Thalia dealbata					Plants
+P187	Massette à larges feuilles		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Typha latifolia					Plants
+P188	Astilbe de Chine		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Astilbe chinensis					Plants
+P189	Astilboides		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Astilboides tabularis					Plants
+P190	Actée à grappes		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Actaea racemosa					Plants
+P191	Actée simple		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Actaea simplex					Plants
+P192	Euphorbe des marais		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Euphorbia palustris					Plants
+P193	Reine-des-prés rouge		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Filipendula rubra					Plants
+P194	Osmonde royale		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Osmunda regalis					Plants
+P195	Miscanthus		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Miscanthus sinensis					Plants
+P196	Hosta bleu		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Hosta sieboldiana					Plants
+P197	Pétasite du Japon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Petasites japonicus					Plants
+P198	Acacia bleuâtre		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Acacia saligna					Plants
+P199	Marronnier d'Inde	Espèce type	ZFarm	https://zfarm.fr/produit/marronnier-inde-commun-aesculus-hippocastanum/	7,50	EUR	Racines nues	En stock	20,00	21/12/2026		Actif	Tarif dégressif au panier, prix TTC par plant : 1 à 9 à 7,50 € · 10 à 24 à 6,50 € · 25 à 99 à 3,50 € · dès 100 à 3,20 € ; Prix de la fiche (l'API indique 10,00 €) ; Vendu sous : commun	Aesculus hippocastanum	30-60 cm				Plants
+P200	Ricinelle		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Acalypha wilkesiana					Plants

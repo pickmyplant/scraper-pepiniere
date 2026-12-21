@@ -1,0 +1,109 @@
+ID	Plante	Variété	Pépinière	Lien du produit	Prix	Devise	Contenant	Disponibilité	Frais de port	Relevé le	Lien affilié	Statut	Notes	Nom latin	Hauteur ou forme	Lot	Expédié de	Quantité	Type de produit
+P401	Armérie maritime		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Armeria maritima					Plants
+P402	Jonquille		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Narcissus jonquilla					Plants
+P403	Ail triquètre		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Allium triquetrum					Plants
+P404	Camomille allemande		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Matricaria chamomilla					Plants
+P405	Lupin à feuilles étroites		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Lupinus angustifolius					Plants
+P406	Tournesol		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Helianthus annuus					Plants
+P407	Rosier des chiens	Espèce type	ZFarm	https://zfarm.fr/produit/rosier-des-chiens-eglantier-rosa-canina/	7,50	EUR	Racines nues	En stock	20,00	21/12/2026		Actif	Tarif dégressif au panier, prix TTC par plant : 1 à 9 à 7,50 € · 10 à 24 à 6,50 € · 25 à 99 à 3,50 € · dès 100 à 3,20 € ; Vendu sous : / Eglantier	Rosa canina	30-60 cm				Plants
+P408	Lierre grimpant	Espèce type	ZFarm	https://zfarm.fr/produit/lierre-hedera-helix/	7,50	EUR	Racines nues	En stock	20,00	21/12/2026		Actif	Tarif dégressif au panier, prix TTC par plant : 1 à 9 à 7,50 € · 10 à 24 à 6,50 € · 25 à 99 à 3,50 € · dès 100 à 3,20 € ; Prix de la fiche (l'API indique 4,50 €)	Hedera helix	30-60 cm				Plants
+P409	Liriope		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Liriope muscari					Plants
+P410	Chrysocephalum		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Chrysocephalum apiculatum					Plants
+P411	Violette d'Australie		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Viola hederacea					Plants
+P412	Oxalis pourpre		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Oxalis triangularis					Plants
+P413	Pothos		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Epipremnum aureum					Plants
+P414	Dragonnier parfumé		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Dracaena fragrans					Plants
+P415	Palmier mazari		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Nannorrhops ritchieana					Plants
+P416	Palmier de Floride		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Serenoa repens					Plants
+P417	Palmier à sucre de l'Inde		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Caryota urens					Plants
+P418	Aréca		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Chrysalidocarpus lutescens					Plants
+P419	Cycas de l'Inde		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Cycas circinalis					Plants
+P420	Kaloupilé		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Murraya koenigii					Plants
+P421	Badamier		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Terminalia catappa					Plants
+P422	Mûrier à papier		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Broussonetia papyrifera					Plants
+P423	Fougère de Boston		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Nephrolepis exaltata					Plants
+P424	Fougère bouton		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Pellaea rotundifolia					Plants
+P425	Ricin		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Ricinus communis					Plants
+P426	Oxalis des Bermudes		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Oxalis pes-caprae					Plants
+P427	Herbe aux écouvillons pourpres		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Cenchrus setaceus					Plants
+P428	Bambou doré		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Phyllostachys aurea					Plants
+P429	Tagète des décombres		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Tagetes minuta					Plants
+P430	Liseron des champs		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Convolvulus arvensis					Plants
+P431	Rhododendron pontique		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Rhododendron ponticum					Plants
+P432	Tilleul à petites feuilles	Espèce type	ZFarm	https://zfarm.fr/produit/tilleul-a-petites-feuilles-tilia-cordata/	7,50	EUR	Racines nues	Rupture	20,00	21/12/2026		Actif	Tarif dégressif au panier, prix TTC par plant : 1 à 9 à 7,50 € · 10 à 24 à 6,50 € · 25 à 99 à 3,50 € · dès 100 à 3,20 €	Tilia cordata	30-60 cm				Plants
+P433	Pin noir		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Pinus nigra					Plants
+P434	Épicéa		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Picea abies					Plants
+P435	Peuplier baumier		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Populus balsamifera					Plants
+P436	Bambou noir du Japon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Phyllostachys nigra					Plants
+P437	Phellodendron		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Phellodendron amurense					Plants
+P438	Cryptomeria		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Cryptomeria japonica					Plants
+P439	Katsura		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Cercidiphyllum japonicum					Plants
+P440	Sorbier des oiseleurs	Espèce type	ZFarm	https://zfarm.fr/produit/sorbier-hybride-a-gros-fruits-sorbier-titan/	25,90	EUR	Pot 2 L	En stock	20,00	21/12/2026		Actif	Promotion (prix barré 39,00 €)	Sorbus aucuparia	80-100 cm				Plants
+P440	Sorbier des oiseleurs	Espèce type	ZFarm	https://zfarm.fr/produit/sorbier-des-oiseleurs-sorbus-aucuparia/	7,50	EUR	Racines nues	En stock	20,00	21/12/2026		Actif	Tarif dégressif au panier, prix TTC par plant : 1 à 9 à 7,50 € · 10 à 24 à 6,50 € · 25 à 99 à 3,50 € · dès 100 à 3,20 €	Sorbus aucuparia	30-60 cm				Plants
+P441	Saule pleureur		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Salix babylonica					Plants
+P442	Chêne chevelu		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Quercus cerris					Plants
+P443	Sapin de Nikko		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Abies homolepis					Plants
+P444	Ginkgo		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Ginkgo biloba					Plants
+P445	Noyer du Japon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Juglans ailantifolia					Plants
+P446	Mélèze du Japon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Larix kaempferi					Plants
+P447	Ostrya		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Ostrya japonica					Plants
+P448	Épicéa de Koyama		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Picea koyamae					Plants
+P449	Érable à feuilles rondes		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Acer circinatum					Plants
+P450	Pavier de l'Ohio		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Aesculus glabra					Plants
+P451	Catalpa		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Catalpa bignonioides					Plants
+P452	Copalme d'Amérique		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Liquidambar styraciflua					Plants
+P453	Épinette d'Engelmann		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Picea engelmannii					Plants
+P454	Chêne rouge d'Amérique	Espèce type	ZFarm	https://zfarm.fr/produit/chene-rouge-damerique-quercus-rubra/	7,50	EUR	Racines nues	En stock	20,00	21/12/2026		Actif	Tarif dégressif au panier, prix TTC par plant : 1 à 9 à 7,50 € · 10 à 24 à 6,50 € · 25 à 99 à 3,50 € · dès 100 à 3,20 € ; Prix de la fiche (l'API indique 6,50 €) ; Vendu sous : d Amérique	Quercus rubra	30-60 cm				Plants
+P455	Tilleul américain		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Tilia americana					Plants
+P456	Pin de Weymouth		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Pinus strobus					Plants
+P457	Platane d'Occident		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Platanus occidentalis					Plants
+P458	Bouleau merisier		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Betula lenta					Plants
+P459	Bouleau gris		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Betula populifolia					Plants
+P460	Pacanier		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Carya illinoinensis					Plants
+P461	Cyprès de Lawson		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Chamaecyparis lawsoniana					Plants
+P462	Hêtre commun		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Fagus sylvatica					Plants
+P463	Épicéa du Colorado		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Picea pungens					Plants
+P464	Pin mugo		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Pinus mugo					Plants
+P465	Platane commun		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Platanus × hispanica					Plants
+P466	Peuplier noir		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Populus nigra					Plants
+P467	Laurier sassafras		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Sassafras albidum					Plants
+P468	If commun		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Taxus baccata					Plants
+P469	Thuya géant		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Thuja plicata					Plants
+P470	Pommier	Reinette Hernaut	ZFarm	https://zfarm.fr/produit/pommier-reinette-hernaut/	24,90	EUR	Racines nues	En stock	20,00	21/12/2026		Actif	Nom latin non écrit (« Pommier Reinette Hernaut – Variété ancienne ») : rapproché par le nom commun ; Promotion (prix barré 30,00 €) ; Variété trouvée : Reinette Hernaut (absente de l'onglet Fiches)	Malus domestica 'Reinette Hernaut'	50-70 cm				Plants
+P470	Pommier	Baguette d Hiver	ZFarm	https://zfarm.fr/produit/pommier-baguette-dhiver/	35,00	EUR		Rupture	20,00	21/12/2026		Actif	Nom latin non écrit (« Pommier Baguette d’Hiver ») : rapproché par le nom commun ; Variété trouvée : Baguette d Hiver (absente de l'onglet Fiches) ; Contenant non précisé	Malus domestica 'Baguette d Hiver'					Plants
+P470	Pommier	Reinette du Canada	ZFarm	https://zfarm.fr/produit/pommier-reinette-du-canada/	35,00	EUR		Rupture	20,00	21/12/2026		Actif	Nom latin non écrit (« Pommier Reinette du Canada ») : rapproché par le nom commun ; Variété trouvée : Reinette du Canada (absente de l'onglet Fiches) ; Contenant non précisé	Malus domestica 'Reinette du Canada'					Plants
+P470	Pommier	Espèce type	ZFarm	https://zfarm.fr/produit/pommier-cultive-malus-communis/	7,50	EUR	Racines nues	En stock	20,00	21/12/2026		Actif	Tarif dégressif au panier, prix TTC par plant : 1 à 9 à 7,50 € · 10 à 24 à 6,50 € · 25 à 99 à 3,50 € · dès 100 à 3,20 € ; Prix de la fiche (l'API indique 4,50 €)	Malus domestica	30-60 cm				Plants
+P470	Pommier	Espèce type	ZFarm	https://zfarm.fr/produit/pommier-sauvage-malus-sylvestris/	7,50	EUR	Racines nues	En stock	20,00	21/12/2026		Actif	Nom latin non écrit (« Pommier sauvage (Malus sylvestris) – Végétal Local Nord Est (zone 3) ») : rapproché par le nom commun ; Tarif dégressif au panier, prix TTC par plant : 1 à 9 à 7,50 € · 10 à 24 à 6,50 € · 25 à 99 à 3,50 € · dès 100 à 3,20 € ; Vendu sous : sylvestris)	Malus domestica	30-60 cm				Plants
+P470	Pommier	Mm106	ZFarm	https://zfarm.fr/produit/porte-greffe-pommier-mm106-malus-mm106/	4,90	EUR		Rupture	20,00	21/12/2026		Actif	Nom latin non écrit (« Porte-greffe Pommier MM106 bio – Malus MM106 ») : rapproché par le nom commun ; Promotion (prix barré 5,90 €) ; Variété trouvée : MM106 (absente de l'onglet Fiches) ; Contenant non précisé	Malus domestica 'Mm106'					Plants
+P470	Pommier	Red Belle de Boskoop	ZFarm	https://zfarm.fr/produit/malus-domestica-boskoop-rouge-pommier-rouge-de-boskoop/	35,00	EUR		Rupture	20,00	21/12/2026		Actif	Contenant non précisé	Malus domestica 'Red Belle de Boskoop'					Plants
+P471	Cerisier	Espèce type	ZFarm	https://zfarm.fr/produit/merisier-prunus-avium/	7,50	EUR	Racines nues	En stock	20,00	21/12/2026		Actif	Tarif dégressif au panier, prix TTC par plant : 1 à 9 à 7,50 € · 10 à 24 à 6,50 € · 25 à 99 à 3,50 € · dès 100 à 3,20 €	Prunus avium	30-60 cm				Plants
+P471	Cerisier	Burlat	ZFarm	https://zfarm.fr/produit/cerisier-burlat-bio/	24,90	EUR		Rupture	20,00	21/12/2026		Actif	Nom latin non écrit (« Cerisier Burlat bio ») : rapproché par le nom commun ; Contenant non précisé	Prunus avium 'Burlat'					Plants
+P472	Scirpe-jonc		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Scirpoides holoschoenus					Plants
+P473	Cytise faux-ébénier	Espèce type	ZFarm	https://zfarm.fr/produit/cytise-laburnum-anagyroides/	7,50	EUR	Racines nues	En stock	20,00	21/12/2026		Actif	Tarif dégressif au panier, prix TTC par plant : 1 à 9 à 7,50 € · 10 à 24 à 6,50 € · 25 à 99 à 3,50 € · dès 100 à 3,20 € ; Prix de la fiche (l'API indique 4,50 €)	Laburnum anagyroides	30-60 cm				Plants
+P474	Chêne pédonculé	Espèce type	ZFarm	https://zfarm.fr/produit/chene-pedoncule-quercus-robur/	7,50	EUR	Racines nues	En stock	20,00	21/12/2026		Actif	Tarif dégressif au panier, prix TTC par plant : 1 à 9 à 7,50 € · 10 à 24 à 6,50 € · 25 à 99 à 3,50 € · dès 100 à 3,20 €	Quercus robur	30-60 cm				Plants
+P475	Parrotie de Perse		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Parrotia persica					Plants
+P476	Manglier		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Rhizophora mucronata					Plants
+P477	Flamme de forêt		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Butea monosperma					Plants
+P478	Saraca		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Saraca asoca					Plants
+P479	Érable de Nikko		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Acer maximowiczianum					Plants
+P480	Érable du Japon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Acer palmatum					Plants
+P481	Faux cyprès hinoki du Japon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Chamaecyparis obtusa					Plants
+P482	Nezu		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Juniperus rigida					Plants
+P483	Magnolia de Soulange-Bodin		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Magnolia × soulangeana					Plants
+P484	Pin blanc du Japon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Pinus parviflora					Plants
+P485	Cerisier de Yedo		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Prunus × yedoensis					Plants
+P486	Kometsuga		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Tsuga diversifolia					Plants
+P487	Faux-orme du Japon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Zelkova serrata					Plants
+P488	Kaori blanc		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Agathis moorei					Plants
+P489	Mamaku		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Sphaeropteris medullaris					Plants
+P490	Fougère arborescente		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Dicksonia antarctica					Plants
+P491	Kānuka		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Kunzea ericoides					Plants
+P492	ʻŌhiʻa lehua		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Metrosideros polymorpha					Plants
+P493	Noni		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Morinda citrifolia					Plants
+P494	Tōtara		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Podocarpus totara					Plants
+P495	Canna hybride à fleurs		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Canna × generalis					Plants
+P496	Loulu		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Pritchardia remota					Plants
+P497	Anacardier		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Anacardium occidentale					Plants
+P498	Arbre à pain		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Artocarpus altilis					Plants
+P499	Érable champêtre	Espèce type	ZFarm	https://zfarm.fr/produit/erable-champetre-acer-campestre/	7,50	EUR	Conteneur	En stock	20,00	21/12/2026		Actif	Tarif dégressif au panier, prix TTC par plant : 1 à 9 à 7,50 € · 10 à 24 à 6,50 € · 25 à 99 à 3,50 € · dès 100 à 3,20 €	Acer campestre	30-60 cm				Plants
+P500	Érable de Montpellier		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Acer monspessulanum					Plants

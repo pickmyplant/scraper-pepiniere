@@ -1,0 +1,106 @@
+ID	Plante	Variété	Pépinière	Lien du produit	Prix	Devise	Contenant	Disponibilité	Frais de port	Relevé le	Lien affilié	Statut	Notes	Nom latin	Hauteur ou forme	Lot	Expédié de	Quantité	Type de produit
+P701	Laitue		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Lactuca sativa					Plants
+P702	Melon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Cucumis melo					Plants
+P703	Pastèque		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Citrullus lanatus					Plants
+P704	Coriandre		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Coriandrum sativum					Plants
+P705	Ciboulette		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Allium schoenoprasum					Plants
+P706	Ail		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Allium sativum					Plants
+P707	Oignon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Allium cepa					Plants
+P708	Menthe à feuilles rondes		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Mentha suaveolens					Plants
+P709	Mélisse		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Melissa officinalis					Plants
+P710	Citronnelle		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Cymbopogon citratus					Plants
+P711	Stévia		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Stevia rebaudiana					Plants
+P712	Goji	Espèce type	ZFarm	https://zfarm.fr/produit/lycium-barbarum-baie-de-goji/	6,90	EUR	Racines nues	En stock	20,00	21/12/2026		Actif	Promotion (prix barré 9,90 €) ; Vendu sous : Lycium barbarum	Lycium barbarum	40-50 cm				Plants
+P713	Groseillier à maquereau	Invicta	ZFarm	https://zfarm.fr/produit/groseillier-a-maquereaux-invicta-ribes-uva-crispa-invicta/	14,90	EUR	Pot 2 L	Rupture	20,00	21/12/2026		Actif	Variété trouvée : Invicta (absente de l'onglet Fiches)	Ribes uva-crispa 'Invicta'	40-60 cm				Plants
+P713	Groseillier à maquereau	Hinnonmäki rouge	ZFarm	https://zfarm.fr/produit/ribes-uva-crispa-hinnonmaki-rouge-groseillier-a-maquereaux-hinnonmaki-rouge/	15,90	EUR	Pot 4 L	Rupture	20,00	21/12/2026		Actif	Variété trouvée : Hinnonmäki rouge (absente de l'onglet Fiches)	Ribes uva-crispa 'Hinnonmäki rouge'	30-50 cm				Plants
+P714	Ronce commune	Espèce type	ZFarm	https://zfarm.fr/produit/rubus-fruticosus-ronce-sans-epine-geante-bio/	11,50	EUR	Pot 1 L	Rupture	20,00	21/12/2026		Actif		Rubus fruticosus	15-25 cm				Plants
+P715	Canneberge		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Vaccinium macrocarpon					Plants
+P716	Fraisier des bois	Litchi	ZFarm	https://zfarm.fr/produit/vigne-noah-bio-raisin-fraise-des-bois-litchi/	14,90	EUR	Pot 2 L	Rupture	20,00	21/12/2026		Actif	Nom latin non écrit (« Vigne Noah (raisin fraise des bois litchi) ») : rapproché par le nom commun ; Variété trouvée : litchi) (absente de l'onglet Fiches)	Fragaria vesca 'Litchi'	40-60 cm				Plants
+P717	Mandarinier		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Citrus reticulata					Plants
+P718	Pomélo		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Citrus × paradisi					Plants
+P719	Clémentinier		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Citrus × clementina					Plants
+P720	Calamondin		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Citrus × microcarpa					Plants
+P721	Limettier de Tahiti		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Citrus × latifolia					Plants
+P722	Yuzu		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Citrus × junos					Plants
+P723	Bergamotier		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Citrus bergamia					Plants
+P724	Pamplemoussier vrai		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Citrus maxima					Plants
+P725	Physalis		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Physalis peruviana					Plants
+P726	Néflier		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Mespilus germanica					Plants
+P727	Asiminier	Espèce type	ZFarm	https://zfarm.fr/produit/asimina-triloba-asiminier-trilobe-paw-paw/	14,90	EUR		Rupture	20,00	21/12/2026		Actif	Contenant non précisé	Asimina triloba	20-40 cm				Plants
+P728	Aronia noir	Nero	ZFarm	https://zfarm.fr/produit/aronia-nero-aronia-melanocarpa-nero/	14,90	EUR		En stock	20,00	21/12/2026		Actif	Contenant non précisé	Aronia melanocarpa 'Nero'					Plants
+P728	Aronia noir	Espèce type	ZFarm	https://zfarm.fr/produit/sorbier-hybride-a-gros-fruits-sorbier-titan/	25,90	EUR	Pot 2 L	En stock	20,00	21/12/2026		Actif	Promotion (prix barré 39,00 €)	Aronia melanocarpa	80-100 cm				Plants
+P729	Amélanchier de Lamarck		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Amelanchier × lamarckii					Plants
+P730	Camérisier bleu		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Lonicera caerulea					Plants
+P731	Cornouiller mâle	Espèce type	ZFarm	https://zfarm.fr/produit/cornouiller-male-cornus-mas/	7,50	EUR	Racines nues	En stock	20,00	21/12/2026		Actif	Tarif dégressif au panier, prix TTC par plant : 1 à 9 à 7,50 € · 10 à 24 à 6,50 € · 25 à 99 à 3,50 € · dès 100 à 3,20 €	Cornus mas	30-60 cm				Plants
+P732	Pitaya		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Selenicereus undatus					Plants
+P733	Chérimolier		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Annona cherimola					Plants
+P734	Litchi	Espèce type	ZFarm	https://zfarm.fr/produit/vigne-noah-bio-raisin-fraise-des-bois-litchi/	14,90	EUR	Pot 2 L	Rupture	20,00	21/12/2026		Actif	Nom latin non écrit (« Vigne Noah (raisin fraise des bois litchi) ») : rapproché par le nom commun	Litchi chinensis	40-60 cm				Plants
+P735	Cyprès de Leyland		ZFarm			EUR				21/12/2026		Actif	Non trouvé	× Cuprocyparis leylandii					Plants
+P736	Troène commun	Espèce type	ZFarm	https://zfarm.fr/produit/troene-commun-ligustrum-vulgare/	7,50	EUR	Conteneur	En stock	20,00	21/12/2026		Actif	Tarif dégressif au panier, prix TTC par plant : 1 à 9 à 7,50 € · 10 à 24 à 6,50 € · 25 à 99 à 3,50 € · dès 100 à 3,20 €	Ligustrum vulgare	30-60 cm				Plants
+P737	Troène du Japon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Ligustrum japonicum					Plants
+P738	Laurier du Portugal		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Prunus lusitanica					Plants
+P739	Osmanthe à feuilles de houx		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Osmanthus heterophyllus					Plants
+P740	Abélia à grandes fleurs		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Abelia × grandiflora					Plants
+P741	Fusain du Japon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Euonymus japonicus					Plants
+P742	Fusain de Fortune		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Euonymus fortunei					Plants
+P743	Berbéris de Thunberg		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Berberis thunbergii					Plants
+P744	Buisson ardent		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Pyracantha coccinea					Plants
+P745	Cotoneaster horizontal		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Cotoneaster horizontalis					Plants
+P746	Viorne obier	Espèce type	ZFarm	https://zfarm.fr/produit/viorne-obier-viburnum-opulus/	7,50	EUR	Racines nues	En stock	20,00	21/12/2026		Actif	Tarif dégressif au panier, prix TTC par plant : 1 à 9 à 7,50 € · 10 à 24 à 6,50 € · 25 à 99 à 3,50 € · dès 100 à 3,20 €	Viburnum opulus	30-60 cm				Plants
+P747	Cornouiller blanc		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Cornus alba					Plants
+P748	Cornouiller kousa		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Cornus kousa					Plants
+P749	Forsythia de Paris		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Forsythia × intermedia					Plants
+P750	Weigela		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Weigela florida					Plants
+P751	Deutzia rude		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Deutzia scabra					Plants
+P752	Seringat		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Philadelphus coronarius					Plants
+P753	Spirée du Japon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Spiraea japonica					Plants
+P754	Spirée de Van Houtte		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Spiraea × vanhouttei					Plants
+P755	Caryoptéris de Clandon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Caryopteris × clandonensis					Plants
+P756	Céanothe		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Ceanothus thyrsiflorus					Plants
+P757	Oranger du Mexique		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Choisya ternata					Plants
+P758	Skimmia du Japon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Skimmia japonica					Plants
+P759	Hortensia arborescent		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Hydrangea arborescens					Plants
+P760	Hortensia à feuilles de chêne		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Hydrangea quercifolia					Plants
+P761	Rhododendron hybride		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Rhododendron Hybrides horticoles					Plants
+P762	Azalée japonaise		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Rhododendron Hybrides azalées japonaises					Plants
+P763	Camélia du Japon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Camellia japonica					Plants
+P764	Théier		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Camellia sinensis					Plants
+P765	Millepertuis à grandes fleurs		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Hypericum calycinum					Plants
+P766	Physocarpe à feuilles d'obier		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Physocarpus opulifolius					Plants
+P767	Hamamélis hybride		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Hamamelis × intermedia					Plants
+P768	Chimonanthe précoce		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Chimonanthus praecox					Plants
+P769	Sumac de Virginie		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Rhus typhina					Plants
+P770	Phormium		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Phormium tenax					Plants
+P771	Fuchsia		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Fuchsia Hybrides horticoles					Plants
+P772	Brugmansia		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Brugmansia × candida					Plants
+P773	Lantana		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Lantana camara					Plants
+P774	Clématite des montagnes		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Clematis montana					Plants
+P775	Clématite d'Armand		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Clematis armandii					Plants
+P776	Glycine du Japon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Wisteria floribunda					Plants
+P777	Chèvrefeuille des bois	Espèce type	ZFarm	https://zfarm.fr/produit/chevrefeuille-lonicera-periclymenum/	7,50	EUR	Conteneur	En stock	20,00	21/12/2026		Actif	Tarif dégressif au panier, prix TTC par plant : 1 à 9 à 7,50 € · 10 à 24 à 6,50 € · 25 à 99 à 3,50 € · dès 100 à 3,20 €	Lonicera periclymenum	30-60 cm				Plants
+P778	Chèvrefeuille du Japon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Lonicera japonica					Plants
+P779	Vigne vierge à trois pointes		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Parthenocissus tricuspidata					Plants
+P780	Bignone		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Campsis radicans					Plants
+P781	Morelle faux-jasmin		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Solanum laxum					Plants
+P782	Renouée de Boukhara		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Fallopia baldschuanica					Plants
+P783	Jasmin d'hiver		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Jasminum nudiflorum					Plants
+P784	Ipomée pourpre		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Ipomoea purpurea					Plants
+P785	Pois de senteur		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Lathyrus odoratus					Plants
+P786	Houblon		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Humulus lupulus					Plants
+P787	Kiwaï	Kokuwa	ZFarm	https://zfarm.fr/produit/kiwai-autofertile-kokuwa/	16,90	EUR	Pot 2 L	En stock	20,00	21/12/2026		Actif	Variété trouvée : Kokuwa (absente de l'onglet Fiches)	Actinidia arguta 'Kokuwa'	40-60 cm				Plants
+P787	Kiwaï	Jumbo	ZFarm	https://zfarm.fr/produit/kiwai-jumbo-femelle-actinidia-arguta-jumbo/	16,90	EUR	Pot 2 L	En stock	20,00	21/12/2026		Actif	Variété trouvée : Jumbo (absente de l'onglet Fiches)	Actinidia arguta 'Jumbo'	40-60 cm				Plants
+P787	Kiwaï	Weiki	ZFarm	https://zfarm.fr/produit/kiwai-weiki-male-actinidia-arguta-weiki/	16,90	EUR	Pot 2 L	En stock	20,00	21/12/2026		Actif	Variété trouvée : Weiki (absente de l'onglet Fiches)	Actinidia arguta 'Weiki'	40-60 cm				Plants
+P787	Kiwaï	Purpurea	ZFarm	https://zfarm.fr/produit/kiwai-hardy-red-femelle-actinidia-purpurea-hardy-red/	16,90	EUR	Pot 2 L	En stock	20,00	21/12/2026		Actif		Actinidia arguta 'Purpurea'	40-60 cm				Plants
+P788	Calathea roseopicta		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Goeppertia roseopicta					Plants
+P789	Calathea lancifolia		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Goeppertia insignis					Plants
+P790	Alocasia macrorrhizos		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Alocasia macrorrhizos					Plants
+P791	Alocasia zebrina		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Alocasia zebrina					Plants
+P792	Philodendron rougissant		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Philodendron erubescens					Plants
+P793	Philodendron hybride		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Philodendron Hybrides horticoles					Plants
+P794	Mini monstera		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Rhaphidophora tetrasperma					Plants
+P795	Scindapsus		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Scindapsus pictus					Plants
+P796	Hoya cœur		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Hoya kerrii					Plants
+P797	Pépéromia pastèque		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Peperomia argyreia					Plants
+P798	Lucky bamboo		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Dracaena sanderiana					Plants
+P799	Fougère nid d'oiseau		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Asplenium nidus					Plants
+P800	Corne de cerf		ZFarm			EUR				21/12/2026		Actif	Non trouvé	Platycerium bifurcatum					Plants

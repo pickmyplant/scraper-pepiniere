@@ -1,181 +1,181 @@
 ID	Plante	Variété	Pépinière	Lien du produit	Prix	Devise	Contenant	Disponibilité	Frais de port	Relevé le	Lien affilié	Statut	Notes	Nom latin	Hauteur ou forme	Lot	Expédié de	Quantité	Type de produit
-P001	Grenadille		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Passiflora edulis					Plants
-P002	Barbadine		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Passiflora quadrangularis					Plants
-P003	Avocatier		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Persea americana					Plants
-P004	Bananier		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Musa acuminata					Plants
-P005	Manguier		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Mangifera indica					Plants
-P006	Corète du Japon		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Kerria japonica					Plants
-P007	Pommier du Japon		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Malus × floribunda					Plants
-P008	Aglaonema		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Aglaonema commutatum					Plants
-P009	Gingembre rouge		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Alpinia purpurata					Plants
-P010	Gingembre coquillage		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Alpinia zerumbet					Plants
-P011	Lis araignée		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Hymenocallis littoralis					Plants
-P012	Bégonia corallina		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Begonia corallina					Plants
-P013	Balisier	Salmon Pink	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/canna-indica-saumon-ab		EUR		Rupture		20/12/2026		Actif	Nom latin absent de la fiche (lu dans le titre) ; Variété trouvée : Salmon Pink (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock	Canna indica 'Salmon Pink'					Plants
-P013	Balisier	Cleopatra	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/canna-indica-cleopatra-ab		EUR		Rupture		20/12/2026		Actif	Nom latin absent de la fiche (lu dans le titre) ; Variété trouvée : Cleopatra (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock	Canna indica 'Cleopatra'					Plants
-P014	Pervenche de Madagascar		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Catharanthus roseus					Plants
-P015	Figuier lyre		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Ficus lyrata					Plants
-P016	Dieffenbachia		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Dieffenbachia seguine					Plants
-P017	Cordyline		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Cordyline fruticosa					Plants
-P018	Taro		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Colocasia esculenta					Plants
-P019	Croton		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Codiaeum variegatum					Plants
-P020	Plante araignée		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Chlorophytum comosum					Plants
-P021	Gazania		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Gazania rigens					Plants
-P022	Hédychium blanc		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Hedychium coronarium					Plants
-P023	Amaryllis reginae		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Hippeastrum reginae					Plants
-P024	Liriope rampant		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Liriope spicata					Plants
-P025	Coléus		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Coleus scutellarioides					Plants
-P026	Rhapis		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Rhapis excelsa					Plants
-P027	Oiseau de paradis		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Strelitzia reginae					Plants
-P028	Syngonium		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Syngonium podophyllum					Plants
-P029	Philodendron Xanadu		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Thaumatophyllum xanadu					Plants
-P030	Misère		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Tradescantia zebrina					Plants
-P031	Zamioculcas		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Zamioculcas zamiifolia					Plants
-P032	Gingembre	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/gingembre-nt-rhizome		EUR		Rupture		20/12/2026		Actif	Aucun format en stock	Zingiber officinale					Plants
-P033	Cocotier		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Cocos nucifera					Plants
-P034	Dragonnier		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Dracaena draco					Plants
-P035	Hibiscus de Chine		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Hibiscus rosa-sinensis					Plants
-P036	Icaquier		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Chrysobalanus icaco					Plants
-P037	Pandanus		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Pandanus tectorius					Plants
-P038	Mimosa résineux		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Acacia retinodes					Plants
-P039	Frangipanier		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Plumeria rubra					Plants
-P040	Goyavier fraise	Fruits Jaunes	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/goyavier-fraise-a-fruits-jaunes-ab-plant		EUR		Rupture		20/12/2026		Actif	Variété trouvée : À Fruits Jaunes (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock ; Vendu sous : À Fruits Jaunes	Psidium cattleyanum 'Fruits Jaunes'					Plants
-P041	Goyavier		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Psidium guajava					Plants
-P042	Palmier chou		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Sabal palmetto					Plants
-P043	Strelitzia géant		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Strelitzia nicolai					Plants
-P044	Yucca géant		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Yucca gigantea					Plants
-P045	Santoline petit-cyprès	Argentée	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/santoline-argentee-ab-plant	4,90	EUR		En stock	6,90	20/12/2026		Actif	Variété trouvée : Argentée (absente de l'onglet Fiches) ; bio (AB) ; plant	Santolina chamaecyparissus 'Argentée'					Plants
-P046	Capucine naine		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Tropaeolum minus					Plants
-P047	Lilas des Indes		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Lagerstroemia indica					Plants
-P048	Asparagus plumeux		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Asparagus setaceus					Plants
-P049	Vipérine stricte		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Echium strictum					Plants
-P050	Laurier jaune des Indes		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Cascabela thevetia					Plants
-P051	Morelle bleue		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Lycianthes rantonnetii					Plants
-P052	Gattilier	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivrier-des-moines-ab-plant		EUR		Rupture		20/12/2026		Actif	bio (AB) ; Aucun format en stock	Vitex agnus-castus					Plants
-P052	Gattilier	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivre-de-moine-ou-gattilier-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Vitex agnus-castus					Graines
-P053	Lilas de Perse		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Melia azedarach					Plants
-P054	Polygala à feuilles de myrte		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Polygala myrtifolia					Plants
-P055	Frangipanier blanc		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Plumeria alba					Plants
-P056	Érythrine crête-de-coq		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Erythrina crista-galli					Plants
-P057	Oiseau de paradis jaune		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Erythrostemon gilliesii					Plants
-P058	Cordyline		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Cordyline australis					Plants
-P059	Lippia		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Phyla nodiflora					Plants
-P060	Jasmin d'Arabie		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Jasminum sambac					Plants
-P061	Wédélia		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Sphagneticola trilobata					Plants
-P062	Séné pop-corn		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Senna didymobotrya					Plants
-P063	Agapanthe	Albiflorus	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/agapanthus-africanus-albus		EUR		Rupture		20/12/2026		Actif	Nom latin absent de la fiche (lu dans le titre) ; Aucun format en stock	Agapanthus praecox 'Albiflorus'					Plants
-P064	Gaura	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/gaura-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Oenothera lindheimeri					Graines
-P065	Petit flamboyant		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Caesalpinia pulcherrima					Plants
-P066	Flamboyant		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Delonix regia					Plants
-P067	Papyrus		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Cyperus papyrus					Plants
-P068	Pin de Norfolk		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Araucaria heterophylla					Plants
-P069	Immortelle d'Italie	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/plante-curry-ou-helichryse-ab-plant	4,90	EUR		En stock	6,90	20/12/2026		Actif	bio (AB) ; plant	Helichrysum italicum					Plants
-P069	Immortelle d'Italie	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/helichryse-plante-curry-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB) ; Vendu sous : Plante Curry	Helichrysum italicum					Graines
-P070	Belle-de-nuit		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Mirabilis jalapa					Plants
-P071	Kumquat		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Citrus japonica					Plants
-P072	Verveine citronnelle	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/verveine-citronnelle-ab-plant	5,90	EUR	Pot	En stock	6,90	20/12/2026		Actif	bio (AB) ; plant	Aloysia citrodora					Plants
-P073	Poireau	Hannibal	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-hannibal-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Hannibal (absente de l'onglet Fiches) ; bio (AB)	Allium porrum 'Hannibal'					Graines
-P073	Poireau	Portura - Botte De Plants	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-portura-botte-de-50-plants		EUR		Rupture		20/12/2026		Actif	Variété trouvée : Portura - (Botte De 50 Plants (absente de l'onglet Fiches) ; Aucun format en stock ; Vendu sous : Portura - (Botte De 50 Plants	Allium porrum 'Portura - Botte De Plants'					Plants
-P073	Poireau	Hiver Saint Victor Ab Botte De Plants	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-dhiver-saint-victor-ab-botte-de-25-plants		EUR		Rupture		20/12/2026		Actif	Variété trouvée : D Hiver Saint Victor Ab (Botte De 25 Plants (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock ; Vendu sous : D Hiver Saint Victor Ab (Botte De 25 Plants	Allium porrum 'Hiver Saint Victor Ab Botte De Plants'					Plants
-P073	Poireau	Bleu de Solaise	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-bleu-de-solaise-ab-botte-de-25-plants		EUR		Rupture		20/12/2026		Actif	bio (AB) ; Aucun format en stock	Allium porrum 'Bleu de Solaise'					Plants
-P073	Poireau	Géant D Hiver	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-geant-d-hiver-2-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Allium porrum 'Géant D Hiver'					Graines
-P073	Poireau	Jaune gros du Poitou	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-jaune-gros-du-poitou-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Allium porrum 'Jaune gros du Poitou'					Graines
-P073	Poireau	Bleu de Solaise	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-bleu-de-solaise-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Allium porrum 'Bleu de Solaise'					Graines
-P073	Poireau	Monstrueux d Elbeuf	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-monstrueux-d-elbeuf-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Allium porrum 'Monstrueux d Elbeuf'					Graines
-P073	Poireau	D'hiver de Saint-Victor	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-d-hiver-de-saint-victor-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Allium porrum 'D'hiver de Saint-Victor'					Graines
-P073	Poireau	Monstrueux de Carentan	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-de-carentan-2-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Allium porrum 'Monstrueux de Carentan'					Graines
-P074	Pavot somnifère	Bowling Ball	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/pavot-bowling-ball-ab		EUR		Rupture		20/12/2026		Actif	bio (AB) ; Aucun format en stock	Papaver somniferum 'Bowling Ball'					Plants
-P074	Pavot somnifère	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/pavot-drama-queen-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Papaver somniferum					Graines
-P074	Pavot somnifère	Lauren's Grape	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/pavot-laurens-grape-ab-plant	3,90	EUR		En stock	6,90	20/12/2026		Actif	bio (AB) ; plant	Papaver somniferum 'Lauren's Grape'					Plants
-P074	Pavot somnifère	Danish Flag	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/pavot-danish-flag-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Papaver somniferum 'Danish Flag'					Graines
-P074	Pavot somnifère	Blanc	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/pavot-des-jardins-blanc-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Blanc (absente de l'onglet Fiches) ; bio (AB)	Papaver somniferum 'Blanc'					Graines
-P074	Pavot somnifère	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/pavot-black-peony-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Papaver somniferum					Graines
-P074	Pavot somnifère	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/pavot-planete-rouge-du-jura-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Papaver somniferum					Graines
-P075	Cycas du Japon		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Cycas revoluta					Plants
-P076	Épiaire de Byzance		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Stachys byzantina					Plants
-P077	Papayer		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Carica papaya					Plants
-P078	Séné de Noël		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Senna bicapsularis					Plants
-P079	Chêne vert à glands doux		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Quercus rotundifolia					Plants
-P080	Ipomée du Caire		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Ipomoea cairica					Plants
-P081	Tamaris d'Afrique		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Tamarix africana					Plants
-P082	Arganier		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Sideroxylon spinosum					Plants
-P083	Orpin de Nice		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Petrosedum sediforme					Plants
-P084	Laurier-rose		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Nerium oleander					Plants
-P085	Mûrier blanc		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Morus alba					Plants
-P086	Palmier nain		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Chamaerops humilis					Plants
-P087	Canne de Provence		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Arundo donax					Plants
-P088	Persil	Laica	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-plat-laica-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Plat Laica (absente de l'onglet Fiches) ; bio (AB) ; Vendu sous : Plat Laica	Petroselinum crispum 'Laica'					Graines
-P088	Persil	Persil frisé	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-frise-afrodite-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Petroselinum crispum 'Persil frisé'					Graines
-P088	Persil	Persil tubéreux	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-tubereux-halflange-race-hilmar-ab-antigaspi	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Petroselinum crispum 'Persil tubéreux'					Graines
-P088	Persil	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-plat-commun-2-ab-plant	3,90	EUR	Pot	En stock	6,90	20/12/2026		Actif	bio (AB) ; plant ; Vendu sous : Plat Commun 2	Petroselinum crispum					Plants
-P088	Persil	Persil frisé	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-frise-vert-fonce-ab-plant	3,90	EUR	Pot	En stock	6,90	20/12/2026		Actif	bio (AB) ; plant	Petroselinum crispum 'Persil frisé'					Plants
-P088	Persil	Persil frisé	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-frise-grune-perle-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Petroselinum crispum 'Persil frisé'					Graines
-P088	Persil	Persil frisé	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-frise-vert-fonce-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Petroselinum crispum 'Persil frisé'					Graines
-P088	Persil	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-plat-commun-2-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB) ; Vendu sous : Plat Commun 2	Petroselinum crispum					Graines
-P088	Persil	Persil tubéreux	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-tubereux-a-grosses-racines-gros-hatif-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Petroselinum crispum 'Persil tubéreux'					Graines
-P088	Persil	Géant d'Italie	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-plat-geant-ditalie-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Petroselinum crispum 'Géant d'Italie'					Graines
-P088	Persil	Géant d'Italie	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-plat-geant-ditalie-ab-plant	3,90	EUR	Pot	En stock	6,90	20/12/2026		Actif	bio (AB) ; plant	Petroselinum crispum 'Géant d'Italie'					Plants
-P088	Persil	Persil tubéreux	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-tubereux-halflange-race-hilmar-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Petroselinum crispum 'Persil tubéreux'					Graines
-P089	Piment	Mandarine	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-mandarine-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Mandarine (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Mandarine'					Graines
-P089	Piment	Lila Luzi	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-lila-luzi-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Lila Luzi (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Lila Luzi'					Graines
-P089	Piment	Fiorentino	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-fiorentino-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Fiorentino (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Fiorentino'					Graines
-P089	Piment	Tomate	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-doux-tomate-ab-plant		EUR		Rupture		20/12/2026		Actif	Variété trouvée : Doux Tomate (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock ; Vendu sous : Doux Tomate	Capsicum annuum 'Tomate'					Plants
-P089	Piment	Caviar Calabrais	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-caviar-calabrais-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Caviar Calabrais (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Caviar Calabrais'					Graines
-P089	Piment	Chocolat	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-doux-chocolat-plant-ab		EUR		Rupture		20/12/2026		Actif	Variété trouvée : Doux Chocolat (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock ; Vendu sous : Doux Chocolat	Capsicum annuum 'Chocolat'					Plants
-P089	Piment	Carré D Asti Rouge	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-carre-dasti-rouge-ab-plant		EUR		Rupture		20/12/2026		Actif	Variété trouvée : Carré D Asti Rouge (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock	Capsicum annuum 'Carré D Asti Rouge'					Plants
-P089	Piment	Padron	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-padron-ab-plant		EUR		Rupture		20/12/2026		Actif	Variété trouvée : Padron (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock	Capsicum annuum 'Padron'					Plants
-P089	Piment	Landes	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-doux-des-landes-plant-ab		EUR		Rupture		20/12/2026		Actif	Variété trouvée : Doux Des Landes (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock ; Vendu sous : Doux Des Landes	Capsicum annuum 'Landes'					Plants
-P089	Piment	California Orange Wonder	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-california-orange-wonder-plant-ab		EUR		Rupture		20/12/2026		Actif	Variété trouvée : California Orange Wonder (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock	Capsicum annuum 'California Orange Wonder'					Plants
-P089	Piment	King Of The North	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-king-of-the-north-ab		EUR		Rupture		20/12/2026		Actif	Variété trouvée : King Of The North (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock	Capsicum annuum 'King Of The North'					Plants
-P089	Piment	Jalapeño	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-jalapeno-rouge-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Capsicum annuum 'Jalapeño'					Graines
-P089	Piment	Padron	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-padron-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Padron (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Padron'					Graines
-P089	Piment	Murasaki Purple	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-murasaki-purple-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Murasaki Purple (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Murasaki Purple'					Graines
-P089	Piment	Lesia	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-lesia-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Lesia (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Lesia'					Graines
-P089	Piment	Sweet Banana	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-sweet-banana-jaune-clair-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Sweet Banana Jaune Clair (absente de l'onglet Fiches) ; bio (AB) ; Vendu sous : Sweet Banana Jaune Clair	Capsicum annuum 'Sweet Banana'					Graines
-P089	Piment	Pippin S Golden Honey	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-pippins-golden-honey-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Pippin S Golden Honey (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Pippin S Golden Honey'					Graines
-P089	Piment	Sweet Banana	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-sweet-banana-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Sweet Banana (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Sweet Banana'					Graines
-P089	Piment	Robertina	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-robertina-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Robertina (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Robertina'					Graines
-P089	Piment	Bresse	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-de-la-bresse-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : De La Bresse (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Bresse'					Graines
-P089	Piment	Pénis Rouge Ou Peter Pepper Rouge	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-penis-rouge-ou-peter-pepper-rouge-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Pénis Rouge Ou Peter Pepper Rouge (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Pénis Rouge Ou Peter Pepper Rouge'					Graines
-P089	Piment	Tomate	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-tomate-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Tomate (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Tomate'					Graines
-P089	Piment	Mini Bell Red	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-mini-bell-red-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Mini Bell Red (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Mini Bell Red'					Graines
-P089	Piment	Cuneo Jaune	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-cuneo-jaune-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Cuneo Jaune (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Cuneo Jaune'					Graines
-P089	Piment	Corno Di Toro Giallo	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-corno-di-toro-giallo-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Corno Di Toro Giallo (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Corno Di Toro Giallo'					Graines
-P089	Piment	Mini Chocolate Bell	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-mini-chocolate-bell-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Mini Chocolate Bell (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Mini Chocolate Bell'					Graines
-P089	Piment	Mini Bell Yellow	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-mini-bell-yellow-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Mini Bell Yellow (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Mini Bell Yellow'					Graines
-P089	Piment	Yolo Wonder	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-yolo-wonder-ab	3,80	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Yolo Wonder (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Yolo Wonder'					Graines
-P089	Piment	Doux d'Espagne	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-doux-despagne-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Doux D Espagne (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Doux d'Espagne'					Graines
-P089	Piment	Carré D Asti Jaune	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-carre-d-asti-jaune-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Carré D Asti Jaune (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Carré D Asti Jaune'					Graines
-P089	Piment	Tequila Sunrise	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-tequila-sunrise-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Tequila Sunrise (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Tequila Sunrise'					Graines
-P089	Piment	Cubanelle	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-cubanelle-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Cubanelle (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Cubanelle'					Graines
-P089	Piment	Chocolat	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-doux-chocolat-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Doux Chocolat (absente de l'onglet Fiches) ; bio (AB) ; Vendu sous : Doux Chocolat	Capsicum annuum 'Chocolat'					Graines
-P089	Piment	Rezha Macedonian	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-rezha-macedonian-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Rezha Macedonian (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Rezha Macedonian'					Graines
-P089	Piment	Gorria	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-gorria-type-espelette-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Capsicum annuum 'Gorria'					Graines
-P089	Piment	Carré D Asti Rouge	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-carre-d-asti-rouge-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Carré D Asti Rouge (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Carré D Asti Rouge'					Graines
-P089	Piment	Petit Marseillais	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-petit-marseillais-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Petit Marseillais (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Petit Marseillais'					Graines
-P089	Piment	Ferenc Tender	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-ferenc-tender-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Ferenc Tender (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Ferenc Tender'					Graines
-P089	Piment	California Wonder	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-california-wonder-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Capsicum annuum 'California Wonder'					Graines
-P089	Piment	California Orange Wonder	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-california-orange-wonder-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : California Orange Wonder (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'California Orange Wonder'					Graines
-P089	Piment	Sucette De Provence	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-sucette-de-provence-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Capsicum annuum 'Sucette De Provence'					Graines
-P089	Piment	Marconi Rosso	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-marconi-rosso-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Marconi Rosso (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Marconi Rosso'					Graines
-P089	Piment	Red Cherry Small	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-red-cherry-small-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Red Cherry Small (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Red Cherry Small'					Graines
-P089	Piment	très long des Landes	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-doux-tres-long-des-landes-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Capsicum annuum 'très long des Landes'					Graines
-P089	Piment	Corno Di Toro Rosso	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-corno-di-toro-rosso-ab		EUR		Rupture		20/12/2026		Actif	Variété trouvée : Corno Di Toro Rosso (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock	Capsicum annuum 'Corno Di Toro Rosso'					Plants
-P089	Piment	Cayenne	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-de-cayenne-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Capsicum annuum 'Cayenne'					Graines
-P090	Caroubier		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Ceratonia siliqua					Plants
-P091	Oreilles de lapin		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Opuntia microdasys					Plants
-P092	Palmier dattier		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Phoenix dactylifera					Plants
-P093	Géranium des jardins		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Pelargonium × hybridum					Plants
-P094	Basilic américain		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Ocimum americanum					Plants
-P095	Grenadier	Favorite	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/grenadier-favorite-ab-plant		EUR		Rupture		20/12/2026		Actif	bio (AB) ; Aucun format en stock	Punica granatum 'Favorite'					Plants
-P095	Grenadier	Fruits Jaunes	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/grenadier-a-fruits-jaunes-ab-plant		EUR		Rupture		20/12/2026		Actif	Variété trouvée : À Fruits Jaunes (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock ; Vendu sous : À Fruits Jaunes	Punica granatum 'Fruits Jaunes'					Plants
-P095	Grenadier	Fruits Rouges	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/grenadier-a-fruits-rouges-ab-plant		EUR		Rupture		20/12/2026		Actif	Variété trouvée : À Fruits Rouges (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock ; Vendu sous : À Fruits Rouges	Punica granatum 'Fruits Rouges'					Plants
-P096	Sauge officinale	Berggarten	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/sauge-officinale-a-larges-feuilles-berggarten-plant	4,90	EUR		En stock	6,90	20/12/2026		Actif	bio (AB) ; plant	Salvia officinalis 'Berggarten'					Plants
-P096	Sauge officinale	Ceres	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/sauge-officinale-ceres-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	Variété trouvée : Ceres (absente de l'onglet Fiches) ; bio (AB)	Salvia officinalis 'Ceres'					Graines
-P096	Sauge officinale	Berggarten	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/sauge-officinale-a-larges-feuilles-berggarten-nt-plant		EUR		Rupture		20/12/2026		Actif	Aucun format en stock	Salvia officinalis 'Berggarten'					Plants
-P096	Sauge officinale	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/sauge-officinale-ab-plant	4,90	EUR		En stock	6,90	20/12/2026		Actif	bio (AB) ; plant	Salvia officinalis					Plants
-P096	Sauge officinale	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/sauge-officinale-ab	4,70	EUR	Sachet de graines	En stock	6,90	20/12/2026		Actif	bio (AB)	Salvia officinalis					Graines
-P097	Géranium rosat	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/geranium-rosat-ab-plant	5,90	EUR	Pot	En stock	6,90	20/12/2026		Actif	bio (AB) ; plant	Pelargonium graveolens					Plants
-P098	Aeonium arborescent		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Aeonium arboreum					Plants
-P099	Liane de Madère	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/liane-de-madere-plant		EUR		Rupture		20/12/2026		Actif	Aucun format en stock	Anredera cordifolia					Plants
-P100	Aloès de Delaet		Ferme de Sainte Marthe			EUR				20/12/2026		Actif	Non trouvé	Aloe × delaetii					Plants
+P001	Grenadille		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Passiflora edulis					Plants
+P002	Barbadine		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Passiflora quadrangularis					Plants
+P003	Avocatier		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Persea americana					Plants
+P004	Bananier		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Musa acuminata					Plants
+P005	Manguier		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Mangifera indica					Plants
+P006	Corète du Japon		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Kerria japonica					Plants
+P007	Pommier du Japon		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Malus × floribunda					Plants
+P008	Aglaonema		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Aglaonema commutatum					Plants
+P009	Gingembre rouge		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Alpinia purpurata					Plants
+P010	Gingembre coquillage		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Alpinia zerumbet					Plants
+P011	Lis araignée		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Hymenocallis littoralis					Plants
+P012	Bégonia corallina		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Begonia corallina					Plants
+P013	Balisier	Salmon Pink	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/canna-indica-saumon-ab		EUR		Rupture		21/12/2026		Actif	Nom latin absent de la fiche (lu dans le titre) ; Variété trouvée : Salmon Pink (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock	Canna indica 'Salmon Pink'					Plants
+P013	Balisier	Cleopatra	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/canna-indica-cleopatra-ab		EUR		Rupture		21/12/2026		Actif	Nom latin absent de la fiche (lu dans le titre) ; Variété trouvée : Cleopatra (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock	Canna indica 'Cleopatra'					Plants
+P014	Pervenche de Madagascar		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Catharanthus roseus					Plants
+P015	Figuier lyre		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Ficus lyrata					Plants
+P016	Dieffenbachia		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Dieffenbachia seguine					Plants
+P017	Cordyline		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Cordyline fruticosa					Plants
+P018	Taro		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Colocasia esculenta					Plants
+P019	Croton		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Codiaeum variegatum					Plants
+P020	Plante araignée		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Chlorophytum comosum					Plants
+P021	Gazania		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Gazania rigens					Plants
+P022	Hédychium blanc		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Hedychium coronarium					Plants
+P023	Amaryllis reginae		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Hippeastrum reginae					Plants
+P024	Liriope rampant		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Liriope spicata					Plants
+P025	Coléus		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Coleus scutellarioides					Plants
+P026	Rhapis		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Rhapis excelsa					Plants
+P027	Oiseau de paradis		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Strelitzia reginae					Plants
+P028	Syngonium		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Syngonium podophyllum					Plants
+P029	Philodendron Xanadu		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Thaumatophyllum xanadu					Plants
+P030	Misère		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Tradescantia zebrina					Plants
+P031	Zamioculcas		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Zamioculcas zamiifolia					Plants
+P032	Gingembre	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/gingembre-nt-rhizome		EUR		Rupture		21/12/2026		Actif	Aucun format en stock	Zingiber officinale					Plants
+P033	Cocotier		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Cocos nucifera					Plants
+P034	Dragonnier		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Dracaena draco					Plants
+P035	Hibiscus de Chine		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Hibiscus rosa-sinensis					Plants
+P036	Icaquier		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Chrysobalanus icaco					Plants
+P037	Pandanus		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Pandanus tectorius					Plants
+P038	Mimosa résineux		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Acacia retinodes					Plants
+P039	Frangipanier		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Plumeria rubra					Plants
+P040	Goyavier fraise	Fruits Jaunes	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/goyavier-fraise-a-fruits-jaunes-ab-plant		EUR		Rupture		21/12/2026		Actif	Variété trouvée : À Fruits Jaunes (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock ; Vendu sous : À Fruits Jaunes	Psidium cattleyanum 'Fruits Jaunes'					Plants
+P041	Goyavier		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Psidium guajava					Plants
+P042	Palmier chou		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Sabal palmetto					Plants
+P043	Strelitzia géant		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Strelitzia nicolai					Plants
+P044	Yucca géant		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Yucca gigantea					Plants
+P045	Santoline petit-cyprès	Argentée	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/santoline-argentee-ab-plant	4,90	EUR		En stock	6,90	21/12/2026		Actif	Variété trouvée : Argentée (absente de l'onglet Fiches) ; bio (AB) ; plant	Santolina chamaecyparissus 'Argentée'					Plants
+P046	Capucine naine		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Tropaeolum minus					Plants
+P047	Lilas des Indes		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Lagerstroemia indica					Plants
+P048	Asparagus plumeux		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Asparagus setaceus					Plants
+P049	Vipérine stricte		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Echium strictum					Plants
+P050	Laurier jaune des Indes		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Cascabela thevetia					Plants
+P051	Morelle bleue		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Lycianthes rantonnetii					Plants
+P052	Gattilier	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivrier-des-moines-ab-plant		EUR		Rupture		21/12/2026		Actif	bio (AB) ; Aucun format en stock	Vitex agnus-castus					Plants
+P052	Gattilier	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivre-de-moine-ou-gattilier-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Vitex agnus-castus					Graines
+P053	Lilas de Perse		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Melia azedarach					Plants
+P054	Polygala à feuilles de myrte		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Polygala myrtifolia					Plants
+P055	Frangipanier blanc		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Plumeria alba					Plants
+P056	Érythrine crête-de-coq		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Erythrina crista-galli					Plants
+P057	Oiseau de paradis jaune		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Erythrostemon gilliesii					Plants
+P058	Cordyline		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Cordyline australis					Plants
+P059	Lippia		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Phyla nodiflora					Plants
+P060	Jasmin d'Arabie		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Jasminum sambac					Plants
+P061	Wédélia		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Sphagneticola trilobata					Plants
+P062	Séné pop-corn		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Senna didymobotrya					Plants
+P063	Agapanthe	Albiflorus	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/agapanthus-africanus-albus		EUR		Rupture		21/12/2026		Actif	Nom latin absent de la fiche (lu dans le titre) ; Aucun format en stock	Agapanthus praecox 'Albiflorus'					Plants
+P064	Gaura	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/gaura-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Oenothera lindheimeri					Graines
+P065	Petit flamboyant		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Caesalpinia pulcherrima					Plants
+P066	Flamboyant		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Delonix regia					Plants
+P067	Papyrus		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Cyperus papyrus					Plants
+P068	Pin de Norfolk		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Araucaria heterophylla					Plants
+P069	Immortelle d'Italie	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/plante-curry-ou-helichryse-ab-plant	4,90	EUR		En stock	6,90	21/12/2026		Actif	bio (AB) ; plant	Helichrysum italicum					Plants
+P069	Immortelle d'Italie	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/helichryse-plante-curry-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB) ; Vendu sous : Plante Curry	Helichrysum italicum					Graines
+P070	Belle-de-nuit		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Mirabilis jalapa					Plants
+P071	Kumquat		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Citrus japonica					Plants
+P072	Verveine citronnelle	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/verveine-citronnelle-ab-plant	5,90	EUR	Pot	En stock	6,90	21/12/2026		Actif	bio (AB) ; plant	Aloysia citrodora					Plants
+P073	Poireau	Hannibal	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-hannibal-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Hannibal (absente de l'onglet Fiches) ; bio (AB)	Allium porrum 'Hannibal'					Graines
+P073	Poireau	Portura - Botte De Plants	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-portura-botte-de-50-plants		EUR		Rupture		21/12/2026		Actif	Variété trouvée : Portura - (Botte De 50 Plants (absente de l'onglet Fiches) ; Aucun format en stock ; Vendu sous : Portura - (Botte De 50 Plants	Allium porrum 'Portura - Botte De Plants'					Plants
+P073	Poireau	Hiver Saint Victor Ab Botte De Plants	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-dhiver-saint-victor-ab-botte-de-25-plants		EUR		Rupture		21/12/2026		Actif	Variété trouvée : D Hiver Saint Victor Ab (Botte De 25 Plants (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock ; Vendu sous : D Hiver Saint Victor Ab (Botte De 25 Plants	Allium porrum 'Hiver Saint Victor Ab Botte De Plants'					Plants
+P073	Poireau	Bleu de Solaise	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-bleu-de-solaise-ab-botte-de-25-plants		EUR		Rupture		21/12/2026		Actif	bio (AB) ; Aucun format en stock	Allium porrum 'Bleu de Solaise'					Plants
+P073	Poireau	Géant D Hiver	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-geant-d-hiver-2-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Allium porrum 'Géant D Hiver'					Graines
+P073	Poireau	Jaune gros du Poitou	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-jaune-gros-du-poitou-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Allium porrum 'Jaune gros du Poitou'					Graines
+P073	Poireau	Bleu de Solaise	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-bleu-de-solaise-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Allium porrum 'Bleu de Solaise'					Graines
+P073	Poireau	Monstrueux d Elbeuf	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-monstrueux-d-elbeuf-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Allium porrum 'Monstrueux d Elbeuf'					Graines
+P073	Poireau	D'hiver de Saint-Victor	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-d-hiver-de-saint-victor-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Allium porrum 'D'hiver de Saint-Victor'					Graines
+P073	Poireau	Monstrueux de Carentan	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poireau-de-carentan-2-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Allium porrum 'Monstrueux de Carentan'					Graines
+P074	Pavot somnifère	Bowling Ball	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/pavot-bowling-ball-ab		EUR		Rupture		21/12/2026		Actif	bio (AB) ; Aucun format en stock	Papaver somniferum 'Bowling Ball'					Plants
+P074	Pavot somnifère	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/pavot-drama-queen-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Papaver somniferum					Graines
+P074	Pavot somnifère	Lauren's Grape	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/pavot-laurens-grape-ab-plant	3,90	EUR		En stock	6,90	21/12/2026		Actif	bio (AB) ; plant	Papaver somniferum 'Lauren's Grape'					Plants
+P074	Pavot somnifère	Danish Flag	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/pavot-danish-flag-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Papaver somniferum 'Danish Flag'					Graines
+P074	Pavot somnifère	Blanc	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/pavot-des-jardins-blanc-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Blanc (absente de l'onglet Fiches) ; bio (AB)	Papaver somniferum 'Blanc'					Graines
+P074	Pavot somnifère	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/pavot-black-peony-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Papaver somniferum					Graines
+P074	Pavot somnifère	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/pavot-planete-rouge-du-jura-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Papaver somniferum					Graines
+P075	Cycas du Japon		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Cycas revoluta					Plants
+P076	Épiaire de Byzance		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Stachys byzantina					Plants
+P077	Papayer		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Carica papaya					Plants
+P078	Séné de Noël		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Senna bicapsularis					Plants
+P079	Chêne vert à glands doux		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Quercus rotundifolia					Plants
+P080	Ipomée du Caire		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Ipomoea cairica					Plants
+P081	Tamaris d'Afrique		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Tamarix africana					Plants
+P082	Arganier		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Sideroxylon spinosum					Plants
+P083	Orpin de Nice		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Petrosedum sediforme					Plants
+P084	Laurier-rose		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Nerium oleander					Plants
+P085	Mûrier blanc		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Morus alba					Plants
+P086	Palmier nain		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Chamaerops humilis					Plants
+P087	Canne de Provence		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Arundo donax					Plants
+P088	Persil	Laica	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-plat-laica-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Plat Laica (absente de l'onglet Fiches) ; bio (AB) ; Vendu sous : Plat Laica	Petroselinum crispum 'Laica'					Graines
+P088	Persil	Persil frisé	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-frise-afrodite-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Petroselinum crispum 'Persil frisé'					Graines
+P088	Persil	Persil tubéreux	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-tubereux-halflange-race-hilmar-ab-antigaspi	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Petroselinum crispum 'Persil tubéreux'					Graines
+P088	Persil	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-plat-commun-2-ab-plant	3,90	EUR	Pot	En stock	6,90	21/12/2026		Actif	bio (AB) ; plant ; Vendu sous : Plat Commun 2	Petroselinum crispum					Plants
+P088	Persil	Persil frisé	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-frise-vert-fonce-ab-plant	3,90	EUR	Pot	En stock	6,90	21/12/2026		Actif	bio (AB) ; plant	Petroselinum crispum 'Persil frisé'					Plants
+P088	Persil	Persil frisé	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-frise-grune-perle-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Petroselinum crispum 'Persil frisé'					Graines
+P088	Persil	Persil frisé	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-frise-vert-fonce-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Petroselinum crispum 'Persil frisé'					Graines
+P088	Persil	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-plat-commun-2-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB) ; Vendu sous : Plat Commun 2	Petroselinum crispum					Graines
+P088	Persil	Persil tubéreux	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-tubereux-a-grosses-racines-gros-hatif-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Petroselinum crispum 'Persil tubéreux'					Graines
+P088	Persil	Géant d'Italie	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-plat-geant-ditalie-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Petroselinum crispum 'Géant d'Italie'					Graines
+P088	Persil	Géant d'Italie	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-plat-geant-ditalie-ab-plant	3,90	EUR	Pot	En stock	6,90	21/12/2026		Actif	bio (AB) ; plant	Petroselinum crispum 'Géant d'Italie'					Plants
+P088	Persil	Persil tubéreux	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/persil-tubereux-halflange-race-hilmar-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Petroselinum crispum 'Persil tubéreux'					Graines
+P089	Piment	Mandarine	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-mandarine-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Mandarine (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Mandarine'					Graines
+P089	Piment	Lila Luzi	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-lila-luzi-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Lila Luzi (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Lila Luzi'					Graines
+P089	Piment	Fiorentino	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-fiorentino-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Fiorentino (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Fiorentino'					Graines
+P089	Piment	Tomate	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-doux-tomate-ab-plant		EUR		Rupture		21/12/2026		Actif	Variété trouvée : Doux Tomate (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock ; Vendu sous : Doux Tomate	Capsicum annuum 'Tomate'					Plants
+P089	Piment	Caviar Calabrais	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-caviar-calabrais-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Caviar Calabrais (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Caviar Calabrais'					Graines
+P089	Piment	Chocolat	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-doux-chocolat-plant-ab		EUR		Rupture		21/12/2026		Actif	Variété trouvée : Doux Chocolat (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock ; Vendu sous : Doux Chocolat	Capsicum annuum 'Chocolat'					Plants
+P089	Piment	Carré D Asti Rouge	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-carre-dasti-rouge-ab-plant		EUR		Rupture		21/12/2026		Actif	Variété trouvée : Carré D Asti Rouge (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock	Capsicum annuum 'Carré D Asti Rouge'					Plants
+P089	Piment	Padron	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-padron-ab-plant		EUR		Rupture		21/12/2026		Actif	Variété trouvée : Padron (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock	Capsicum annuum 'Padron'					Plants
+P089	Piment	Landes	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-doux-des-landes-plant-ab		EUR		Rupture		21/12/2026		Actif	Variété trouvée : Doux Des Landes (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock ; Vendu sous : Doux Des Landes	Capsicum annuum 'Landes'					Plants
+P089	Piment	California Orange Wonder	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-california-orange-wonder-plant-ab		EUR		Rupture		21/12/2026		Actif	Variété trouvée : California Orange Wonder (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock	Capsicum annuum 'California Orange Wonder'					Plants
+P089	Piment	King Of The North	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-king-of-the-north-ab		EUR		Rupture		21/12/2026		Actif	Variété trouvée : King Of The North (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock	Capsicum annuum 'King Of The North'					Plants
+P089	Piment	Jalapeño	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-jalapeno-rouge-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Capsicum annuum 'Jalapeño'					Graines
+P089	Piment	Padron	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-padron-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Padron (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Padron'					Graines
+P089	Piment	Murasaki Purple	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-murasaki-purple-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Murasaki Purple (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Murasaki Purple'					Graines
+P089	Piment	Lesia	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-lesia-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Lesia (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Lesia'					Graines
+P089	Piment	Sweet Banana	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-sweet-banana-jaune-clair-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Sweet Banana Jaune Clair (absente de l'onglet Fiches) ; bio (AB) ; Vendu sous : Sweet Banana Jaune Clair	Capsicum annuum 'Sweet Banana'					Graines
+P089	Piment	Pippin S Golden Honey	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-pippins-golden-honey-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Pippin S Golden Honey (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Pippin S Golden Honey'					Graines
+P089	Piment	Sweet Banana	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-sweet-banana-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Sweet Banana (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Sweet Banana'					Graines
+P089	Piment	Robertina	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-robertina-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Robertina (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Robertina'					Graines
+P089	Piment	Bresse	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-de-la-bresse-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : De La Bresse (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Bresse'					Graines
+P089	Piment	Pénis Rouge Ou Peter Pepper Rouge	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-penis-rouge-ou-peter-pepper-rouge-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Pénis Rouge Ou Peter Pepper Rouge (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Pénis Rouge Ou Peter Pepper Rouge'					Graines
+P089	Piment	Tomate	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-tomate-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Tomate (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Tomate'					Graines
+P089	Piment	Mini Bell Red	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-mini-bell-red-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Mini Bell Red (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Mini Bell Red'					Graines
+P089	Piment	Cuneo Jaune	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-cuneo-jaune-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Cuneo Jaune (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Cuneo Jaune'					Graines
+P089	Piment	Corno Di Toro Giallo	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-corno-di-toro-giallo-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Corno Di Toro Giallo (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Corno Di Toro Giallo'					Graines
+P089	Piment	Mini Chocolate Bell	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-mini-chocolate-bell-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Mini Chocolate Bell (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Mini Chocolate Bell'					Graines
+P089	Piment	Mini Bell Yellow	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-mini-bell-yellow-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Mini Bell Yellow (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Mini Bell Yellow'					Graines
+P089	Piment	Yolo Wonder	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-yolo-wonder-ab	3,80	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Yolo Wonder (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Yolo Wonder'					Graines
+P089	Piment	Doux d'Espagne	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-doux-despagne-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Doux D Espagne (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Doux d'Espagne'					Graines
+P089	Piment	Carré D Asti Jaune	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-carre-d-asti-jaune-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Carré D Asti Jaune (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Carré D Asti Jaune'					Graines
+P089	Piment	Tequila Sunrise	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-tequila-sunrise-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Tequila Sunrise (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Tequila Sunrise'					Graines
+P089	Piment	Cubanelle	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-cubanelle-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Cubanelle (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Cubanelle'					Graines
+P089	Piment	Chocolat	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-doux-chocolat-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Doux Chocolat (absente de l'onglet Fiches) ; bio (AB) ; Vendu sous : Doux Chocolat	Capsicum annuum 'Chocolat'					Graines
+P089	Piment	Rezha Macedonian	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-rezha-macedonian-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Rezha Macedonian (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Rezha Macedonian'					Graines
+P089	Piment	Gorria	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-gorria-type-espelette-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Capsicum annuum 'Gorria'					Graines
+P089	Piment	Carré D Asti Rouge	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-carre-d-asti-rouge-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Carré D Asti Rouge (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Carré D Asti Rouge'					Graines
+P089	Piment	Petit Marseillais	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-petit-marseillais-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Petit Marseillais (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Petit Marseillais'					Graines
+P089	Piment	Ferenc Tender	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-ferenc-tender-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Ferenc Tender (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Ferenc Tender'					Graines
+P089	Piment	California Wonder	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-california-wonder-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Capsicum annuum 'California Wonder'					Graines
+P089	Piment	California Orange Wonder	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-california-orange-wonder-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : California Orange Wonder (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'California Orange Wonder'					Graines
+P089	Piment	Sucette De Provence	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-sucette-de-provence-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Capsicum annuum 'Sucette De Provence'					Graines
+P089	Piment	Marconi Rosso	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-marconi-rosso-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Marconi Rosso (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Marconi Rosso'					Graines
+P089	Piment	Red Cherry Small	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-red-cherry-small-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Red Cherry Small (absente de l'onglet Fiches) ; bio (AB)	Capsicum annuum 'Red Cherry Small'					Graines
+P089	Piment	très long des Landes	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-doux-tres-long-des-landes-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Capsicum annuum 'très long des Landes'					Graines
+P089	Piment	Corno Di Toro Rosso	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/poivron-corno-di-toro-rosso-ab		EUR		Rupture		21/12/2026		Actif	Variété trouvée : Corno Di Toro Rosso (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock	Capsicum annuum 'Corno Di Toro Rosso'					Plants
+P089	Piment	Cayenne	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/piment-de-cayenne-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Capsicum annuum 'Cayenne'					Graines
+P090	Caroubier		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Ceratonia siliqua					Plants
+P091	Oreilles de lapin		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Opuntia microdasys					Plants
+P092	Palmier dattier		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Phoenix dactylifera					Plants
+P093	Géranium des jardins		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Pelargonium × hybridum					Plants
+P094	Basilic américain		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Ocimum americanum					Plants
+P095	Grenadier	Favorite	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/grenadier-favorite-ab-plant		EUR		Rupture		21/12/2026		Actif	bio (AB) ; Aucun format en stock	Punica granatum 'Favorite'					Plants
+P095	Grenadier	Fruits Jaunes	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/grenadier-a-fruits-jaunes-ab-plant		EUR		Rupture		21/12/2026		Actif	Variété trouvée : À Fruits Jaunes (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock ; Vendu sous : À Fruits Jaunes	Punica granatum 'Fruits Jaunes'					Plants
+P095	Grenadier	Fruits Rouges	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/grenadier-a-fruits-rouges-ab-plant		EUR		Rupture		21/12/2026		Actif	Variété trouvée : À Fruits Rouges (absente de l'onglet Fiches) ; bio (AB) ; Aucun format en stock ; Vendu sous : À Fruits Rouges	Punica granatum 'Fruits Rouges'					Plants
+P096	Sauge officinale	Berggarten	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/sauge-officinale-a-larges-feuilles-berggarten-plant	4,90	EUR		En stock	6,90	21/12/2026		Actif	bio (AB) ; plant	Salvia officinalis 'Berggarten'					Plants
+P096	Sauge officinale	Ceres	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/sauge-officinale-ceres-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	Variété trouvée : Ceres (absente de l'onglet Fiches) ; bio (AB)	Salvia officinalis 'Ceres'					Graines
+P096	Sauge officinale	Berggarten	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/sauge-officinale-a-larges-feuilles-berggarten-nt-plant		EUR		Rupture		21/12/2026		Actif	Aucun format en stock	Salvia officinalis 'Berggarten'					Plants
+P096	Sauge officinale	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/sauge-officinale-ab-plant	4,90	EUR		En stock	6,90	21/12/2026		Actif	bio (AB) ; plant	Salvia officinalis					Plants
+P096	Sauge officinale	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/sauge-officinale-ab	4,70	EUR	Sachet de graines	En stock	6,90	21/12/2026		Actif	bio (AB)	Salvia officinalis					Graines
+P097	Géranium rosat	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/geranium-rosat-ab-plant	5,90	EUR	Pot	En stock	6,90	21/12/2026		Actif	bio (AB) ; plant	Pelargonium graveolens					Plants
+P098	Aeonium arborescent		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Aeonium arboreum					Plants
+P099	Liane de Madère	Espèce type	Ferme de Sainte Marthe	https://www.fermedesaintemarthe.com/products/liane-de-madere-plant		EUR		Rupture		21/12/2026		Actif	Aucun format en stock	Anredera cordifolia					Plants
+P100	Aloès de Delaet		Ferme de Sainte Marthe			EUR				21/12/2026		Actif	Non trouvé	Aloe × delaetii					Plants

@@ -1,0 +1,13 @@
+{
+ "releve": "LMB-2026-12-20-AUTO-L11",
+ "pepiniere": "La Maison du Bananier",
+ "date": "21/12/2026",
+ "par": "Automatique",
+ "plantes": [],
+ "nb_lignes": 0,
+ "fichier": "releves/LMB-2026-12-20-AUTO-L11.tsv",
+ "branche": "",
+ "remarques": "Lot non lancé : site bloqué.",
+ "resultat": "Échec",
+ "erreurs": "Non lancé, site bloqué sur un lot précédent : P1114 à P1199 non relevées"
+}
