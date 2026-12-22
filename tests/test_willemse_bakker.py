@@ -71,11 +71,19 @@ class DeuxSites(unittest.TestCase):
             self.assertIn("Réf. 029622", r[1][13])
         self.pour_chaque(f)
 
+    def test_un_seul_arbre_greffe(self):
+        def f(m):
+            r = releve(m, "Pommier sur tige 3 variétés en 1", "Malus domestica Jonagored, Golden Delicious, Elstar",
+                       [("Le pot / 2L / hauteur livrée 60-100cm", "30.99", "1")], "Malus", "domestica")
+            self.assertEqual([(x[2], x[5], x[16]) for x in r], [("Jonagored, Golden Delicious, Elstar", "30,99", "")])
+            self.assertIn("Un seul arbre greffé de 3 variétés", r[0][13])
+        self.pour_chaque(f)
+
     def test_groupes(self):
         g = lambda m, t, latin, f, h="x": m.groupe_de_varietes(t, latin, h, [f])
         for t, latin, f, h in [
             ("Collection de 2 Jasmin étoilé rose et blanc", "Trachelospermum jasminoides", "Les 2 pots / 9cm", "x"),
-            ("Pommier sur tige 3 variétés en 1", "Malus domestica Jonagored, Golden Delicious, Elstar", "Le pot / 2L", "x"),
+            ("Arbre à papillons tricolore", "Buddleja davidii Empire Blue, Pink Delight, White Profusion", "Le pot / 2L", "x"),
             ("Tulipe Van Eijk & Narcisse Bridal Crown", "Tulipa Van Eijk Darwin Hybrid, Narcissus Bridal Crown", "Le sachet de 10 bulbes", "x"),
             ("Collection de 12 Jacinthes (3 roses + 3 bleues)", "Hyacinthus orientalis", "Le sachet de 12 bulbes / circ. 14-16cm", "x"),
             ("3 bruyères d'été blanche, rouge, rose en mélange", "Calluna vulgaris", "Les 3 pots / 8cm", "trio-de-bruyeres-blanche-rouge-rose-en-melange"),

@@ -71,12 +71,15 @@ def _format(titre):
     return cont, hauteur(t), nb
 
 
+_GREFFE = re.compile(r"\b(\d+) variétés en 1\b", re.I)   # « Pommier sur tige 3 variétés en 1 » : un seul arbre greffé, gardé
 _GROUPE = re.compile(r"^(?:\d+ )?(?:collections?|coll\.|duo|trio|quatuor|assortiments?)(?:\s|$)", re.I)
 
 
 def groupe_de_varietes(titre, latin, handle, formats):
     """Groupe de plantes ou de variétés différentes : plusieurs noms sous le titre (« Malus domestica Jonagored, Golden
     Delicious, Elstar »), ou titre de collection, sauf un seul sachet de graines mélangées."""
+    if _GREFFE.search(titre):
+        return False
     if re.search(r",\s|\s\+\s", latin):
         return True
     if not (_GROUPE.search(titre) or re.match(r"(?:duo|trio)-de-", handle)):
@@ -209,6 +212,11 @@ class Adaptateur:
             variete, connue = "", True
         else:
             variete, connue = self._variete(plante, latin, titre)
+        greffe = _GREFFE.search(titre)
+        if greffe:   # toutes les variétés de l'arbre dans Variété, et non la première connue de Fiches
+            notes_page.append(f"Un seul arbre greffé de {greffe.group(1)} variétés")
+            reste = next((x for x in (M._apres(latin, n) for n in M.noms_latins(plante)) if x), "")
+            variete, connue = reste.strip(" '\"‘’()®"), True
         if variete and variete == variete.lower():
             variete = variete.title()
         if variete and not connue:
