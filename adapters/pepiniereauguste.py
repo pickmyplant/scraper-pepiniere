@@ -81,6 +81,10 @@ def _format(txt):
     if m and not cont.startswith("Pot "):
         cont = f"Pot {m.group(1).replace('.', ',')} L"
     f = forme(txt) or ""
+    # « Scion », « Scion fort » et « Scion préformé » : trois choix à trois prix sur la même fiche (23, 28,50 et 34 €)
+    m = re.search(r"(?i)\bscion\s+(fort|préformé)\b", txt)
+    if m and "Scion" in f:
+        f = f.replace("Scion", f"Scion {m.group(1).lower()}")
     if not f and re.search(r"(?i)\bbaliveau\b", txt):
         f = "Baliveau"
     if not f and re.search(r"(?i)\btouffe\b", txt):
