@@ -38,6 +38,11 @@ class EstEcarte(unittest.TestCase):
     def test_tibetan_mix(self):
         self.assertIsNone(M.est_ecarte("Clématite - Clematis tangutica Tibetan Mix"))
 
+    def test_noms_de_variete_gardes_par_jardin_tropic(self):   # titre, variété et fin d'adresse (filet de run.py)
+        for t in ("Dahlia 'Mix Max' - Ø12 cm", "dahlia-mix-max-o12-cm", "Rosa 'Magic Mix' - Ø17 cm", "rosa-magic-mix-o17-cm"):
+            self.assertIsNone(M.est_ecarte(t), t)
+        self.assertEqual(M.est_ecarte("Dahlia mix"), "mix")
+
     def test_arbre_greffe(self):
         self.assertIsNone(M.est_ecarte("Pommier sur tige 3 variétés en 1", "Jonagored, Golden Delicious, Elstar"))
 

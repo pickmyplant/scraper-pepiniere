@@ -48,7 +48,7 @@ FORMES_SPECIALES = [("nuage", "Nuage"), ("specimen", "Spécimen")]
 
 # Kits et collections de plantes ou de variétés différentes, écartés (décision du propriétaire, 22/12/2026) : le prix
 # n'est celui d'aucune des plantes. « Lot de 20 plants » d'une même variété et « Collection Prêt à offrir Bébé Olivier »
-# (une plante dans un pochon) sont gardés ; un mélange de coloris d'une même plante (« Crocus … en mélange ») aussi.
+# (une plante dans un pochon) sont gardés. Un mélange de coloris (« Crocus … en mélange ») est écarté par run.py (M.est_ecarte).
 GROUPE = re.compile(r"^\s*(?:kits?|packs?|collections?(?! prêt à offrir)|assortiments?|duos?|trios?)\b", re.I)
 
 

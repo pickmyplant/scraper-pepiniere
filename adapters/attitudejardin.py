@@ -32,7 +32,7 @@ API = BASE + "/wp-json/wc/store/v1/products"
 DUREE_CACHE_JOURS = 1
 ATTR_CACHE_POT = "cache-pot"
 # Plantes ou variétés différentes vendues ensemble : écartées (décision du propriétaire, 22/12/2026). « Mélange » et
-# « coloris variés » d'une même plante, pas tranchés, restent relevés avec une note ; « Composition » : orchidées seules
+# « coloris variés » d'une même plante : écartés par run.py (M.est_ecarte) ; « Composition » : orchidées seules
 GROUPE = re.compile(r"\b(?:duo|trio|collection|assortiment|kit)\b|\bpacks?\b(?!\s+de\s+\d)|\bvari[ée]t[ée]s\b"
                     r"|\b(?:lot|coffret|ensemble)\b[^:]*:[^:]*(?:,| et |\+)", re.I)
 FRUITS_GARANTIS = "Option fructification : Fruits garantis"

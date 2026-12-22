@@ -177,10 +177,10 @@ def est_melange(titre):
 
 # Mélanges de couleurs ou de variétés d'une même plante, écartés du comparateur (décision du propriétaire, 22/12/2026).
 # Texte normalisé (sans accents). Ne sont pas des mélanges : ciboulette « Mixed One », pin « Marie Brégeon » (mix 2),
-# clématite « Tibetan Mix », mélange de terreau, pot assorti, arbre greffé de 3 variétés.
+# clématite « Tibetan Mix », dahlia « Mix Max », rosier « Magic Mix », mélange de terreau, pot assorti, arbre greffé de 3 variétés.
 _ECARTE = re.compile(
     r"\b(?:(?<!terreau )(?<!terreau en )melange(?:e?s|e)?(?! (?:de |pour |a )?(?:terreau|terre|substrat))"
-    r"|(?<!tibetan )mix(?! \d+\b(?! couleurs))|mixed(?! one\b)|mixture|variee?s|(?<!pot )(?<!pots )assortie?s"
+    r"|(?<!tibetan )(?<!magic )mix(?! max\b)(?! \d+\b(?! couleurs))|mixed(?! one\b)|mixture|variee?s|(?<!pot )(?<!pots )assortie?s"
     r"|plumes du kansas mauves et blanches|bourrache bleue? et blanche)\b")
 # « Varié » au singulier : mélange pour des graines ; pour une plante, souvent un feuillage panaché (« Chlorophytum varié »,
 # « Pittosporum tenuifolium varié ») ou un coloris non précisé : gardé, dans le doute.
