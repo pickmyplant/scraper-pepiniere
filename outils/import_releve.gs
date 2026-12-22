@@ -25,15 +25,17 @@ var ONGLET_OFFRES = 'Offres';
 var ONGLET_REGISTRE = 'Relevés';
 var COLONNES = ['ID', 'Plante', 'Variété', 'Pépinière', 'Lien du produit', 'Prix', 'Devise', 'Contenant',
   'Disponibilité', 'Frais de port', 'Relevé le', 'Lien affilié', 'Statut', 'Notes', 'Nom latin',
-  'Hauteur ou forme', 'Lot', 'Expédié de', 'Quantité', 'Type de produit', 'Circonférence du tronc', 'Âge'];   // Lot (Q, 19/11/2026) : « N ; prix du lot » si vendu seulement par lot ;
+  'Hauteur ou forme', 'Lot', 'Expédié de', 'Quantité', 'Type de produit', 'Circonférence du tronc', 'Âge', 'Couleur'];   // Lot (Q, 19/11/2026) : « N ; prix du lot » si vendu seulement par lot ;
   // Expédié de (R, 20/11/2026) : lieu d'expédition (Plantes Avenue, un port par lieu)
   // Quantité (S) et Type de produit (T) (20/12/2026) : « 100 graines » ou « 10 g » ; Plants, Graines ou
   // « Bulbes, racines et lots ». Ajouter ces deux titres en S1 et T1 de l'onglet Offres avant d'importer.
   // Circonférence du tronc (U) et Âge (V) (22/12/2026) : « 12-14 cm », « 2 ans », vides si la page ne le dit pas.
-  // Ajouter ces deux titres en U1 et V1 de l'onglet Offres avant d'importer.
+  // Couleur (W) (22/12/2026) : couleur vendue sans être une variété (« Blanc », la Variété reste « Espèce type »).
+  // Les titres de la ligne 1 d'Offres doivent être ceux de COLONNES, sinon rien n'est importé ni effacé (verifierTitres_).
 var COL_PRIX = 5;   // index 0 dans COLONNES
 var COL_DATE = 10;
 var COL_NOTES = 13;
+var COL_COULEUR = 22;
 var COL_FRAIS = 9;  // J, voir ci-dessous
 // Frais de port (J) : écrits depuis le relevé (port de l'offre achetée seule) depuis le 23/11/2026 ; J1 = simple
 // en-tête (l'ancienne formule ARRAYFORMULA de J1, qui lisait Pépinières!K, est retirée). Règles complètes : onglet Livraison.
@@ -124,6 +126,10 @@ function onOpen() {
     .addItem('Arrêter l\'import automatique', 'arreterImportAuto')
     .addItem('Configurer le jeton GitHub…', 'configurerJeton')
     .addToUi();
+  try {   // l'import automatique n'a pas d'écran : le message s'affiche à l'ouverture de la Sheet
+    var faux = titresFaux_(SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ONGLET_OFFRES));
+    if (faux) SpreadsheetApp.getActiveSpreadsheet().toast(faux, 'Import en attente : titres de l\'onglet Offres', -1);
+  } catch (e) { /* onglet absent */ }
 }
 
 function configurerJeton() {
@@ -146,10 +152,21 @@ function lireGithub_(chemin, branche) {
   return rep.getContentText('UTF-8');
 }
 
-/** Assez de colonnes dans la grille AVANT de supprimer les anciennes lignes (22/12/2026) : sinon l'écriture échouerait après. */
-function assurerColonnes_(onglet) {
-  var manque = COLONNES.length - onglet.getMaxColumns();
-  if (manque > 0) onglet.insertColumnsAfter(onglet.getMaxColumns(), manque);
+/** Titres de l'onglet Offres qui ne sont pas ceux de COLONNES : « U1 : « Âge » au lieu de « … » » ; '' si tout est bon. */
+function titresFaux_(onglet) {
+  var lire = function (x) { return String(x == null ? '' : x).split('\n')[0].replace(/[\s\u00a0]+/g, ' ').trim(); };
+  var vus = onglet.getRange(1, 1, 1, Math.min(COLONNES.length, onglet.getMaxColumns())).getValues()[0].map(lire);
+  return COLONNES.map(function (t, i) {
+    if ((vus[i] || '').toLowerCase() === t.toLowerCase()) return '';
+    return String.fromCharCode(65 + i) + '1 : écrire « ' + t + ' »' + (vus[i] ? ' (aujourd\'hui « ' + vus[i] + ' »)' : ' (vide aujourd\'hui)');
+  }).filter(String).join(' ; ');
+}
+
+/** Refuse l'import AVANT de lire ou d'effacer quoi que ce soit si les titres ne correspondent pas (22/12/2026). Le relevé n'est
+ *  pas noté dans l'onglet Relevés : il est importé tout seul à l'exécution qui suit la correction des titres. */
+function verifierTitres_(onglet) {
+  var faux = titresFaux_(onglet);
+  if (faux) throw new Error('Titres de l\'onglet Offres à corriger, rien n\'a été importé ni effacé. ' + faux);
 }
 
 function convertirLigne_(cellules) {
@@ -167,8 +184,8 @@ function convertirLigne_(cellules) {
 function lireTsv_(texte) {
   var lignes = texte.replace(/\r/g, '').split('\n').filter(function (l) { return l.length > 0; });
   var entete = lignes[0].split('\t');
-  // les relevés d'avant les colonnes Lot et Expédié de (16 à 20 colonnes) restent importables : colonnes vides
-  if ([0, 1, 2, 3, 4, 5, 6].every(function (k) { return entete.join('|') !== COLONNES.slice(0, COLONNES.length - k).join('|'); })) {
+  // les relevés d'avant les colonnes Lot et Expédié de (16 à 22 colonnes) restent importables : colonnes vides
+  if ([0, 1, 2, 3, 4, 5, 6, 7].every(function (k) { return entete.join('|') !== COLONNES.slice(0, COLONNES.length - k).join('|'); })) {
     throw new Error('En-tête du TSV inattendu : ' + entete.join(', '));
   }
   return lignes.slice(1).map(function (l) { return convertirLigne_(l.split('\t')); });
@@ -259,6 +276,7 @@ function importerUn_(id, brancheForcee, ui) {
     var classeur = SpreadsheetApp.getActiveSpreadsheet();
     var offres = classeur.getSheetByName(ONGLET_OFFRES);
     var registre = classeur.getSheetByName(ONGLET_REGISTRE);
+    verifierTitres_(offres);
 
     var trouve = brancheForcee
       ? {branche: brancheForcee, fiche: JSON.parse(lireGithub_('releves/' + id + '.json', brancheForcee))}
@@ -299,7 +317,6 @@ function importerUn_(id, brancheForcee, ui) {
     }
     if (ui && ui.alert('Confirmer l\'import', message + '\n\nContinuer ?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return 'annulé';
 
-    assurerColonnes_(offres);
     plages_(anciennes).forEach(function (p) { offres.deleteRows(p[0], p[1]); });
 
     // 3. Ajout en un seul bloc (rien à ajouter pour un relevé « Échec » : site bloqué, aucune offre)
@@ -379,11 +396,13 @@ function appliquerCorrections() {
     corr.forEach(function (c) { while (c.length < 15) c.push(''); table[c.slice(0, 5).join('\u0001')] = c; });
     var classeur = SpreadsheetApp.getActive();
     var offres = classeur.getSheetByName(ONGLET_OFFRES);
+    verifierTitres_(offres);
     var n = derniereLigne_(offres) - 1;
     var plage = offres.getRange(2, 1, n, COLONNES.length);
     var vues = plage.getDisplayValues();
     var gauche = offres.getRange(2, 1, n, 3), droite = offres.getRange(2, 13, n, 4);
     var g = gauche.getValues(), d = droite.getValues();
+    var plageCouleur = offres.getRange(2, COL_COULEUR + 1, n, 1), w = plageCouleur.getValues();
     var modifs = 0, aSupprimer = [];
     for (var i = 0; i < n; i++) {
       var v = vues[i];
@@ -395,7 +414,10 @@ function appliquerCorrections() {
         return x && !(c[13] === 'oui' && x.indexOf('Variété trouvée') === 0) &&
           !(c[6] !== v[0] && x.indexOf('Autre plante') === 0);
       });
-      c[10].split(' ; ').forEach(function (x) { if (x && notes.indexOf(x) < 0) notes.push(x); });
+      c[10].split(' ; ').forEach(function (x) {
+        if (x.indexOf('Couleur : ') === 0) { w[i] = [x.slice(10)]; return; }   // couleur vendue : colonne W, pas Notes
+        if (x && notes.indexOf(x) < 0) notes.push(x);
+      });
       d[i] = [c[9] || d[i][0], notes.join(' ; '), c[11], c[12]];
       modifs++;
     }
@@ -405,6 +427,7 @@ function appliquerCorrections() {
     offres.getRange(2, 16, n, 1).setNumberFormat('@');
     gauche.setValues(g);
     droite.setValues(d);
+    plageCouleur.setValues(w);
     for (var k = aSupprimer.length - 1; k >= 0; k--) offres.deleteRow(aSupprimer[k]);
     var creees = creerFiches_(id);
     PropertiesService.getScriptProperties().setProperty('CORR_' + id, 'oui');
@@ -537,6 +560,8 @@ function importerNouveauxReleves() {
   var verrou = LockService.getDocumentLock();
   if (!verrou.tryLock(5000)) return;   // un import (manuel ou précédent) est en cours : la prochaine fois
   try {
+    try { verifierTitres_(SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ONGLET_OFFRES)); }
+    catch (e) { console.error(e.message); return; }   // réessayé dans 10 minutes : rien n'est perdu
     try { liste = lireGithub_('releves/a_importer.txt', BRANCHE_PAR_DEFAUT); } catch (e) { return; }
     var registre = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ONGLET_REGISTRE);
     var n = registre.getLastRow();
@@ -560,6 +585,7 @@ function importerNouveauxReleves() {
  * anciennes lignes de la pépinière pour les plantes du relevé supprimées, lignes ajoutées en bloc, registre. Un relevé illisible (GitHub, nombre de lignes) est sauté et réessayé à la prochaine exécution.
  */
 function importerLot_(ids) {
+  verifierTitres_(SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ONGLET_OFFRES));
   var entetes = enTetes_(), base = 'https://api.github.com/repos/' + DEPOT + '/contents/';
   var url = function (chemin) { return base + encodeURI(chemin) + '?ref=' + encodeURIComponent(BRANCHE_PAR_DEFAUT); };
   var requete = function (chemin) { return {url: url(chemin), headers: entetes, muteHttpExceptions: true}; };
@@ -628,7 +654,6 @@ function importerLot_(ids) {
   // Place dans la grille de l'onglet Relevés AVANT de toucher à Offres : sinon des offres resteraient sans registre
   var manqueReg = registre.getLastRow() + prets.length - registre.getMaxRows();
   if (manqueReg > 0) registre.insertRowsAfter(registre.getMaxRows(), manqueReg);
-  assurerColonnes_(offres);
   plages_(aSupprimer).forEach(function (p) { offres.deleteRows(p[0], p[1]); });
 
   // 3. Ajout en un seul bloc, relevé après relevé dans l'ordre de la liste

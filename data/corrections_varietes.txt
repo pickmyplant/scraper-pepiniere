@@ -4,21 +4,15 @@
 #             =ET  = espèce type (pas une variété) ; =ERR:raison = autre plante, à vérifier ; =SUPPR:raison = ligne à supprimer
 #             motif « lien:texte » = offre reconnue par un bout de son lien (toute décision : =SUPPR, >P123:Nom, Nom, =ET ; prioritaire)
 #             >P123 ou >P123:Nom = offre à déplacer vers une autre fiche
+#             >!P123:Nom = même chose, prioritaire même si le nom est décrit dans la fiche de départ (« - » : espèce type)
 # ID « * » = toutes les plantes.
 *|extra;kalmoes;vari[e ]+e?s?;assorti.*;surprise.*;mysteres?.*;plants?;graines?;greffe;fruits?;forme;en;on;pour;son;h;i;a2;cm;ans;pieds?;deux pieds;2pp;p\d+ 2pp;coupe;select|=ET
 *|fleurs? simples?;simple|Simple
 *|fleurs? doubles?;double;flore pleno;plena;pleniflora|Flore Pleno
 *|panachee?;variegata;variegatum;variegated|Variegata
 *|nain;naine;nana;nanum;nano;nanus;dwarf|Nana
-*|blanc;blanche;white;alba;albus;album;albiflorus|Blanc
-*|rose;pink;rosea;roseum;roseus|Rose
-*|rouge;red;rubra|Rouge
-*|jaune;yellow;lutea|Jaune
-*|violet;violette;violace;violacea|Violet
-*|orange|Orange
-*|mauve;lila|Mauve
-*|fuchsia|Fuchsia
-*|saumon|Saumon
+# Couleurs (22/12/2026, règle du propriétaire) : plus de traduction ici (« Alba » devenait « Blanc »). Chaque couple plante et
+# couleur est vérifié auprès de la RHS puis de Kew : data/couleurs_varietes.csv (outils/verifier_couleurs.py).
 P015|benghalensis( joy)?;joy|>P397:Joy
 P015|buissonnant;struik;vertakt|=ET
 P027|nicolai|>P043
@@ -84,7 +78,6 @@ P064|baby butterfly dark pink.*|Baby Butterfly Dark Pink
 P064|white sparkle|Sparkle White
 P064|steffie? dark rose|Steffi Dark Rose
 P064|siskiyou.*|Siskiyou Pink
-P064|rouge a feuillage pourpre|Rouge
 P067|profiler little prince.*|Little Prince
 P069|weiss wonder|Weisses Wunder
 P069|odeur de curry|=ET
@@ -98,14 +91,8 @@ P073|geant precoce.*|Géant Précoce
 P075|.*|=ET
 P076|byzantine|=ET
 P081|tetrandra|>P589:-
-P084|on with pink flower|Rose
-P084|on with red flower|Rouge
-P084|(on|shrub) with white flower|Blanc
 P084|shrub;bicolore|=ET
 P084|docteur ragioneri;dr ragioneri|Docteur Ragioneri
-P084|rouge simple|Rouge
-P084|rouge double|Rouge double
-P084|saumon double|Saumon double
 P084|double roseum plenum|Roseum Plenum
 P084|belle helene|Belle Hélène
 P085|reversion de papers doll|Paper Dolls
@@ -131,7 +118,7 @@ P098|schwarzkopf;zwartkop|Zwartkop
 P098|velour.*|Velour
 P098|rozzen|Du Rozzen
 P098|purpureum|Atropurpureum
-P109|pyramidalis;pompon;tronc.*;vieux tronc;cultivo;grand sujet persistant;arbuste d ornement.*|=ET
+P109|lh;demi;vieilli;pyramidalis;pompon;tronc.*;vieux tronc;cultivo;grand sujet persistant;arbuste d ornement.*|=ET
 P111|baggeson gold|Baggesen's Gold
 P111|parmin;panmin|Panmin
 P111|scoop.*|Scoop
@@ -151,7 +138,6 @@ P118|george rendall.*|George Rendall
 P118|ghost hills.*|Ghost Hills
 P118|marie helen|Mary Helen
 P118|winter belles (\w+)|\1
-P118|fleurs roses|Rose
 P126|friesdorfer.*|Friesdorfer Orange
 P126|masculi;botanica|=ET
 P127|houx|=ET
@@ -918,3 +904,32 @@ P387|lien:sanguine-vineuse|Sanguine Vineuse
 P387|lien:sanguine-d-aout|Sanguine d'Août
 P387|lien:sanguine-ferlay|Sanguine Ferlay
 P387|lien:sanguine-tardive|Sanguine Tardive
+# Restes de nom commun (22/12/2026) : « ou <autre nom de la plante> » dans le titre du vendeur, jamais une variété
+P1163|bleu|=ET
+P137|sieboldii|=ET
+P656|viridis|=ET
+P987|jersey|=ET
+P261|russie|=ET
+P429|menthe noire peruvienne|=ET
+P552|jambon du jardinier|=ET
+P1104|moissons|=ET
+P791|oreille d elephant|=ET
+P1212|cheveux de venus|=ET
+P1224|rampant|=ET
+P442|lombard|=ET
+P442|lombard curly head|Curly Head
+P926|persistant a grandes fleurs|=ET
+P334|palmer bleu du mexique|=ET
+P086|mediterraneen|=ET
+P741|variete bravo vert|Bravo
+P329|violace|=ET
+# Rangements entre fiches validés par le propriétaire (22/12/2026)
+P408|hibernica|>!P1038:-
+P1081|coccineus|>!P1080:Coccineus
+P1081|purple beauty|>!P1080:Purple Beauty
+P840|mainacht( violette)?|>!P1370:Mainacht
+P063|northern star|>!P583:Northern Star
+P063|queen mum|>!P583:Queen Mum
+P441|alba tristis|>!P505:Tristis
+P302|lien:bergam|=SUPPR:bergamotier, relevé dans sa fiche P723
+P570|lady in blue|>!P858:Lady in Blue

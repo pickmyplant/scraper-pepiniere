@@ -24,7 +24,7 @@ def frais_port(pepiniere):
 COLONNES = [
     "ID", "Plante", "Variété", "Pépinière", "Lien du produit", "Prix", "Devise", "Contenant",
     "Disponibilité", "Frais de port", "Relevé le", "Lien affilié", "Statut", "Notes", "Nom latin",
-    "Hauteur ou forme", "Lot", "Expédié de", "Quantité", "Type de produit", "Circonférence du tronc", "Âge",
+    "Hauteur ou forme", "Lot", "Expédié de", "Quantité", "Type de produit", "Circonférence du tronc", "Âge", "Couleur",
 ]
 
 # Type de produit (colonne T, 20/12/2026, décision du propriétaire : le comparateur sépare les plants, les graines
@@ -169,6 +169,8 @@ class Offre:
     # Circonférence du tronc et âge (colonnes U et V, 22/12/2026) : lus dans Notes et Hauteur ou forme à l'export
     circonference: str = ""
     age: str = ""
+    # Couleur vendue sans être une variété (colonne W, 22/12/2026) : remplie par outils/corriger_offres.py (COULEURS.md)
+    couleur: str = ""
     tri: float = field(default=0.0, repr=False)  # clé de tri interne (taille), non exportée
 
     def ligne(self):
@@ -301,7 +303,7 @@ def noter_references(lignes):
     différentes : la référence va dans Notes (« Réf. 1028474 »), pour que deux offres réelles ne passent pas pour un
     doublon dans le comparateur. Les lignes portent leur référence dans l'attribut sku (vide = rien à noter)."""
     from collections import Counter
-    cle = lambda o: (o.ligne()[4], o.ligne()[2], o.ligne()[7], o.ligne()[15], *o.ligne()[20:22])
+    cle = lambda o: (o.ligne()[4], o.ligne()[2], o.ligne()[7], o.ligne()[15], *o.ligne()[20:23])
     n = Counter(cle(o) for o in lignes)
     for o in lignes:
         if n[cle(o)] > 1 and getattr(o, "sku", ""):

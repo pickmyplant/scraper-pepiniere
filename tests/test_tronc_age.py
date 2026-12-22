@@ -58,9 +58,9 @@ class Lecture(unittest.TestCase):
 
 class Chaine(unittest.TestCase):
     def test_colonnes(self):
-        self.assertEqual(COLONNES[20:], ["Circonférence du tronc", "Âge"])
+        self.assertEqual(COLONNES[20:], ["Circonférence du tronc", "Âge", "Couleur"])
         l = lignes(offre("Circonférence du tronc 8/10 cm ; Âge : 3 ans"))[0]
-        self.assertEqual((len(l), l[20:], l[13]), (22, ["8-10 cm", "3 ans"], "Circonférence du tronc 8/10 cm ; Âge : 3 ans"))
+        self.assertEqual((len(l), l[20:], l[13]), (23, ["8-10 cm", "3 ans", ""], "Circonférence du tronc 8/10 cm ; Âge : 3 ans"))
 
     def test_lots_separes_par_le_tronc(self):
         l, n = regrouper_lots(lignes(offre("Circonférence du tronc 8/10 cm"), offre("Circonférence du tronc 10/12 cm ; lot de 2", "300,00")))
@@ -69,9 +69,9 @@ class Chaine(unittest.TestCase):
         self.assertEqual((n, len(l)), (1, 1))
 
     def test_anciens_releves(self):
-        for k in (16, 17, 18, 20):
+        for k in (16, 17, 18, 20, 22):
             l, _ = regrouper_lots([lignes(offre("Âge : 2 ans"))[0][:k]])
-            self.assertEqual(len(l[0]), 22)
+            self.assertEqual(len(l[0]), 23)
 
     def precedents(self, colonnes, *offres):
         with tempfile.TemporaryDirectory() as d:
@@ -92,6 +92,22 @@ class Chaine(unittest.TestCase):
         anciens = self.precedents(20, offre("Couleur : Vert", "544,07"))
         self.assertEqual(len(baisses.suspectes([offre("Circonférence du tronc 50/60 cm", "200,00")], anciens)), 1)
 
+    def test_baisse_par_couleur(self):
+        """Relevé précédent corrigé (« Espèce type », couleur à part, « Vendu sous : Alba ») ; l'adaptateur redonne « Alba »."""
+        with tempfile.TemporaryDirectory() as d:
+            blanc, rose = lignes(offre("Vendu sous : Alba", "10,00"), offre("Vendu sous : Rosea", "100,00"))
+            for l, v, c in ((blanc, "Espèce type", "Blanc"), (rose, "Espèce type", "Rose")):
+                l[2], l[22] = v, c
+            with open(os.path.join(d, "ESS-2026-12-01-AUTO-L1.tsv"), "w", encoding="utf-8", newline="") as f:
+                csv.writer(f, delimiter="\t").writerows([COLONNES, blanc, rose])
+            anciens = baisses.precedents("ESS", dossier=d)
+        a, r = offre("", "10,00"), offre("", "40,00")
+        a.variete, r.variete = "Alba", "Rosea"
+        self.assertEqual([x[1] for x in baisses.suspectes([a, r], anciens)], [100.0])
+        a.variete = r.variete = "Espèce type"
+        a.couleur, r.couleur = "Blanc", "Rose"
+        self.assertEqual([x[1] for x in baisses.suspectes([a, r], anciens)], [100.0])
+
     def test_relecture_du_bon_tronc(self):
         anciens = self.precedents(22, offre("Circonférence du tronc 8/10 cm", "500,00"), offre("Circonférence du tronc 20/25 cm", "900,00"))
         o = [offre("Circonférence du tronc 8/10 cm", "200,00"), offre("Circonférence du tronc 20/25 cm", "900,00")]
@@ -104,10 +120,10 @@ class Chaine(unittest.TestCase):
 @unittest.skipUnless(shutil.which("node"), "node absent")
 class ScriptImport(unittest.TestCase):
     def test_entetes_acceptes(self):
-        """lireTsv_ de outils/import_releve.gs : 16 à 20 et 22 colonnes acceptées, toujours complétées à 22."""
+        """lireTsv_ de outils/import_releve.gs : 16 à 23 colonnes acceptées, toujours complétées à 23."""
         gs = open(os.path.join(RACINE, "outils", "import_releve.gs"), encoding="utf-8").read()
         l = lignes(offre("Âge : 2 ans"))[0]
-        cas = {k: "\t".join(COLONNES[:k]) + "\n" + "\t".join(l[:k]) + "\n" for k in (15, 16, 17, 18, 19, 20, 22)}
+        cas = {k: "\t".join(COLONNES[:k]) + "\n" + "\t".join(l[:k]) + "\n" for k in (15, 16, 17, 18, 19, 20, 22, 23)}
         js = gs + "\nvar cas = " + json.dumps(cas) + """;var r = {};
         Object.keys(cas).forEach(function (k) { try { r[k] = lireTsv_(cas[k])[0].map(String); } catch (e) { r[k] = 'refus'; } });
         console.log(JSON.stringify([COLONNES, r]));"""
@@ -118,7 +134,7 @@ class ScriptImport(unittest.TestCase):
         self.assertEqual(colonnes, COLONNES)
         self.assertEqual(r.pop("15"), "refus")
         for k, v in r.items():
-            self.assertEqual((len(v), v[20:]), (22, ["", "2 ans"] if k == "22" else ["", ""]), k)
+            self.assertEqual((len(v), v[20:]), (23, ["", "2 ans", ""] if k in ("22", "23") else ["", "", ""]), k)
 
 
 if __name__ == "__main__":

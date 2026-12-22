@@ -1,6 +1,6 @@
 {
  "fichier": "DEMARRAGE.md",
- "empreinte": "1d72c4e28c59c55358bbef9d29beb8e084f2ad9193a11590c99727784d8fad9c",
+ "empreinte": "75e10b05230fc634ef192c92a08f53044c26fdce5b88822e13bbdacd29929ba5",
  "notions": [
   {
    "nom": "Scraper des pépinières : dépôt scraper-pepiniere, branche commune claude/vibrant-keller-jibr76",
@@ -329,8 +329,49 @@
     "quantité de graines d'un sachet",
     "type de produit d'une offre"
    ]
+  },
+  {
+   "nom": "Couleurs notées comme variétés : décision vérifiée plante par plante (RHS, puis Kew)",
+   "sorte": "concept",
+   "pourquoi": "« Rosea » est une vraie variété pour une plante et une simple couleur pour une autre ; un couple inconnu est signalé, jamais décidé",
+   "sections": [
+    "État"
+   ],
+   "code": [
+    "core/couleurs.py:Liste",
+    "outils/verifier_couleurs.py:verifier",
+    "outils/corriger_offres.py"
+   ],
+   "questions": [
+    "couleur notée comme variété",
+    "colonne Couleur d'Offres"
+   ]
+  },
+  {
+   "nom": "Import : un relevé n'efface que les lignes des plantes qu'il a relevées (Déplacé depuis)",
+   "sorte": "rationale",
+   "pourquoi": "un lot effaçait les offres rangées dans la même fiche par un autre lot",
+   "sections": [
+    "Actualisation automatique"
+   ],
+   "code": [
+    "outils/import_releve.gs",
+    "tests/import_releve.js"
+   ]
+  },
+  {
+   "nom": "Espèce ou genre d'une autre fiche refusé : latin_approche et autre_genre",
+   "sorte": "rationale",
+   "pourquoi": "Prunus serrulata n'est pas une faute de frappe de Prunus serrula ; Pommier Winter Banana n'est pas un bananier",
+   "sections": [
+    "Corriger les variétés"
+   ],
+   "code": [
+    "core/matching.py:latin_approche",
+    "core/matching.py:autre_genre"
+   ]
   }
  ],
  "lu_le": "22/12/2026",
- "lignes_lues": 117
+ "lignes_lues": 127
 }
