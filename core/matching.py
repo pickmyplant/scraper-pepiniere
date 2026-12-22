@@ -297,15 +297,26 @@ def _distance(a, b):
     return prec[-1]
 
 
+def _espece_d_une_autre_fiche(plante, genre, epithete):
+    """Vrai si « genre épithète » est l'espèce d'une autre fiche de la BDD (data/especes_bdd.csv), sauf si la plante
+    porte exactement ce nom (synonyme latin ou équivalence validée) : « Citrus limon var. limonia » ne suffit pas."""
+    pid, _ = especes_bdd().get(genre, {}).get(epithete, (None, None))
+    return (pid is not None and pid != plante.id
+            and not any(norm(n) == f"{genre} {epithete}" for n in noms_latins(plante)))
+
+
 def latin_approche(plante, textes, tolerance=2):
     """Nom latin écrit un peu autrement sur la fiche (même genre, épithète à 1 ou 2 lettres près).
-    Renvoie le nom tel qu'écrit sur la fiche, ou None."""
+    Renvoie le nom tel qu'écrit sur la fiche, ou None.
+    Règle du 22/12/2026 : l'épithète d'une autre fiche de la BDD n'est pas une faute de frappe
+    (« Prunus serrulata », P614, n'est plus accepté pour Prunus serrula, P625 ; « Olea europea » l'est toujours)."""
     genre = norm(plante.genre)
     espece = norm(plante.espece)
     if not genre or len(espece) < 5:
         return None
     mots = norm(" ".join(textes)).split()
     for i in range(len(mots) - 1):
-        if mots[i] == genre and 0 < _distance(mots[i + 1], espece) <= tolerance:
+        if (mots[i] == genre and 0 < _distance(mots[i + 1], espece) <= tolerance
+                and not _espece_d_une_autre_fiche(plante, genre, mots[i + 1])):
             return f"{plante.genre} {mots[i + 1]}"
     return None

@@ -68,6 +68,8 @@ adaptateur, onglets Pépinières et Livraison de la BDD, essai sur GitHub, rodag
    Autre espèce rapprochée par la variété (10/12/2026, remarque 190 : Cornus mas 'Aurea' sous Cornus alba 'Aurea') :
    `M.autre_espece` refuse le produit quand le texte nomme l'espèce d'une autre fiche de la BDD (`data/especes_bdd.csv`,
    réécrit par `extraire_lot.py`) et qu'une variété la relie ; tests : `python -m unittest tests.test_autre_espece`.
+   Nom latin à 1 ou 2 lettres près (22/12/2026) : `M.latin_approche` garde les fautes de frappe (« Olea europea ») mais refuse
+   l'espèce exacte d'une autre fiche (« Prunus serrulata » pour Prunus serrula) ; tests : `tests.test_latin_approche`.
    Nouvelle fiche : `NOUVELLES` (et `COMPLEMENTS` : autres noms, synonymes) en tête de `corriger_offres.py` ; colonnes 6-7 de `<ID>_plantes.tsv`.
 2. `python outils/decrire_varietes.py <ID> <cache.json>` : une page vendeur par variété absente de Fiches, pour le petit texte et la source
    (`corrections/<ID>_onglet_varietes.tsv`, aux colonnes de l'onglet Variétés). Depuis le 07/12/2026 (chantier « Variétés cherchables »
