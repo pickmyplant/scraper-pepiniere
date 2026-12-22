@@ -7,7 +7,8 @@ catalogue en 3 requêtes (index mis en cache 1 jour). Titres « Pommier Barlique
 « Louise Bonne » (poires, sans nom commun) ; pas de nom latin ni de description : rapprochement par le nom commun.
 Déclinaisons (forme : scion, scion fort, scion préformé, demi-tige, pot 2,5 L / 3,5 L x porte-greffe) : lues par
 lots de 40 fiches avec ?type=variation&parent[]=… (prix, stock et poids de chaque combinaison), sans ouvrir les pages.
-Une ligne par déclinaison en stock ; le porte-greffe va en note. Les arbres sans contenant sont vendus en
+Une ligne par déclinaison en stock ; le porte-greffe va en note, et dans « Hauteur ou forme » quand une même forme est
+vendue sur plusieurs porte-greffes (distinguer_greffes). Les arbres sans contenant sont vendus en
 racines nues (expédition du 20 novembre au 1er mars, page « Transport et conditionnement »).
 Catégories vides (sans rubrique) = prestations, lots, remises : écartées (sauf fiches simples à nom d'arbre).
 Panier de visiteur (API Store, POST) refusé par la protection anti-robot de l'hébergeur (307) : non contourné.
@@ -81,6 +82,10 @@ def _format(txt):
     if m and not cont.startswith("Pot "):
         cont = f"Pot {m.group(1).replace('.', ',')} L"
     f = forme(txt) or ""
+    # « Scion », « Scion fort » et « Scion préformé » : trois choix à trois prix sur la même fiche (23, 28,50 et 34 €)
+    m = re.search(r"(?i)\bscion\s+(fort|préformé)\b", txt)
+    if m and "Scion" in f:
+        f = f.replace("Scion", f"Scion {m.group(1).lower()}")
     if not f and re.search(r"(?i)\bbaliveau\b", txt):
         f = "Baliveau"
     if not f and re.search(r"(?i)\btouffe\b", txt):
@@ -89,6 +94,25 @@ def _format(txt):
     if not cont and re.search(r"(?i)\b(scion|tige|baliveau)\b", txt):
         cont, defaut = "Racines nues", True
     return cont, _hauteur(txt), f, defaut
+
+
+def _nom_greffe(valeur):
+    """« Franc Bittenfelder » ; « Scion racine nue greffé sur D. lotus » -> « D. lotus »."""
+    v = re.sub(r"(?i)^.*\bgreff[ée]e?\s+sur\s+", "", valeur or "")
+    return re.split(r"\s*[,(]", v.strip(), maxsplit=1)[0].strip(" .")
+
+
+def distinguer_greffes(lignes):
+    """lignes : [(offre, porte-greffe)] de toutes les déclinaisons d'une fiche, ruptures comprises (le libellé ne change
+    donc pas quand l'une passe en rupture). Même contenant, même forme, plusieurs porte-greffes : « Scion, greffé sur
+    MM106 » (décision du propriétaire, 22/12/2026 ; même règle que lapepinieredufruitier.py)."""
+    formats = [(o.contenant, o.hauteur_forme) for o, _ in lignes]
+    greffes = {}
+    for f, (_, g) in zip(formats, lignes):
+        greffes.setdefault(f, set()).add(g)
+    for f, (o, g) in zip(formats, lignes):
+        if g and len(greffes[f]) > 1:
+            o.hauteur_forme = f"{o.hauteur_forme}, greffé sur {g}" if o.hauteur_forme else f"Greffé sur {g}"
 
 
 def facturation(p):
@@ -265,7 +289,7 @@ class Adaptateur:
         if not decl:
             decl = [{"libelle": "", "prix": p["prix"], "stock": p["stock"] and p["achetable"]}]
 
-        lignes = []
+        lignes, greffes = [], []
         for d in decl:
             notes = list(notes_page)
             parts = [x.split(":", 1) for x in re.split(r",\s*(?=[A-ZÉ][^,:]{2,60}:)", d["libelle"]) if x]
@@ -303,6 +327,8 @@ class Adaptateur:
                       " ; ".join(notes), nom_latin, h or f)
             o.tri = taille_contenant(cont) * 1000 + float(prix or 0)
             lignes.append(o)
+            greffes.append(_nom_greffe(greffe[0][1]) if greffe else "")
+        distinguer_greffes(list(zip(lignes, greffes)))
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:
             return [Offre(plante.id, plante.nom_commun, variete_col, NOM, url, "", "EUR", "", "Rupture", "",

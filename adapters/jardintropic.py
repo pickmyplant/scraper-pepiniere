@@ -139,6 +139,11 @@ def lot_jardintropic(fmt, nom, url):
     return None
 
 
+# Coloris variés d'une même plante, écartés partout (décision du propriétaire, 22/12/2026) : « Tulipa Ballade en mélange »,
+# « Narcissus Double Mix - … », « Assortiment de Fritillaria ». Un nom de variété qui contient « Mix » ('Mix Max') est gardé.
+MELANGE = re.compile(r"\ben m[ée]lange\b|\bassortiment de\b|\bvari[ée]e?s\b|\bmix\b(?=\s*(?:-|$))", re.I)
+
+
 def kit_jardintropic(nom):
     """Terrarium à monter ou assortiment de plantes DIFFÉRENTES (écartés, décision du propriétaire du 22/12/2026) : le
     prix n'est celui d'aucune des plantes. Gardés : lots d'une même plante, « Assortiment de Thunbergia », plante seule
@@ -302,6 +307,8 @@ class Adaptateur:
             return [], [(url, f"Plante artificielle (« {nom} ») : aucun prix relevé")]
         if kit_jardintropic(nom):
             return [], [(url, f"Terrarium ou kit de plantes différentes (« {nom} ») : aucun prix relevé")]
+        if MELANGE.search(nom):
+            return [], [(url, f"Coloris ou variétés en mélange (« {nom} ») : aucun prix relevé")]
         notes_prod = []
 
         var_fiches = M.variete_fiches(plante, nom)

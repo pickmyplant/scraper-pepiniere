@@ -2,13 +2,14 @@
 
 Méthode : l'index du catalogue vient de /products.json (pages de 250 produits, autorisé par
 robots.txt ; la recherche /search est interdite), mis en cache 7 jours dans cache/. Il donne titre,
-description, formats (variantes), prix, prix barré et disponibilité ; aucune page produit n'est ouverte
-(le site n'affiche pas de champ « nom latin » à part).
+description, formats (variantes), prix, prix barré et disponibilité (le site n'affiche pas de champ « nom latin » à part).
+La page produit n'est ouverte que pour une plante en stock dont le catalogue ne dit pas le pot (22/12/2026) : la page
+l'écrit à côté du prix (« Ø17 cm · ↨70 cm ») et parfois le nombre de plants dans son titre (« lot de 24 »).
 Le nom latin est dans le titre (« Nom commun (Genre espèce) 'Cultivar' » ou « Nom commun – Genre espèce »)
 ou dans la description ; le pot et la hauteur livrés sont écrits dans la description
 (« pot de culture Ø19 cm, hauteur totale d'environ 80 cm », « diamètre de 27.0 cm et sa hauteur de 80.0 cm »).
-Variantes : seules les « Sans cache-pot » sont relevées quand elles existent ; « Lot de N » / « N plantes »
-notés en lot. Exclus : compositions (BUNDLE, coffrets), artificielles, accessoires, terrariums,
+Variantes : quand seul le cache-pot ou le panier change, seule la moins chère en stock est relevée (autres choix et prix
+en Notes) ; « Lot de N » / « N plantes » notés en lot. Exclus : compositions (BUNDLE, coffrets), artificielles, accessoires, terrariums,
 et les plantes vendues seulement avec un kit terrarium (étiquette addon-kit).
 Frais de port (politique d'expédition, confirmés au panier le 22/11/2026) : un colis par producteur, barème
 sur ses seuls produits : moins de 35 € → 12,50 ; de 35 à moins de 60 € → 7,50 ; dès 60 € → offert (seuil
@@ -24,10 +25,12 @@ import logging
 import os
 import re
 
+import requests
+
 import config
 from core import matching as M
 from core.formatting import Offre, contenant, prix_fr, repartis, taille_contenant
-from core.http import ClientPoli
+from core.http import ClientPoli, InterditParRobots
 
 log = logging.getLogger("scraper")
 
@@ -43,6 +46,7 @@ CACHE_POT = re.compile(r"cache-pot|panier|pot (?:blanc|gris|noir|terre|beige|ros
 SANS_CACHE_POT = re.compile(r"sans cache-pot", re.I)
 NB = re.compile(r"\b(?:lot|pack) de (\d+)\b|\b(\d+) (?:plantes|plants|bulbes|pieds|godets)\b", re.I)
 FORMAT_VARIANTE = re.compile(r"Ø\s*(\d+)\s*cm(?:\s*-\s*↕\s*([\d-]+)\s*cm)?", re.I)
+POT_VARIANTE = re.compile(r"(?:^(\d+)\s*-\s*|[–-]\s*)pot Ø?\s*(\d+(?:[.,]\d+)?)(?:\s*cm)?$", re.I)
 # Artificielles, coffrets et compositions de plusieurs plantes (« Kentia, Strelitzia et Areca », « Baby Paradise - A, B et C »)
 EXCLUS_TITRE = re.compile(r"artificiel|coffret|carte[- ]cadeau|,[^,]*\bet\b", re.I)
 # Barème du port par producteur : (seuil exclu, port) ; au-delà du dernier seuil, offert
@@ -56,6 +60,8 @@ PRODUCTEURS = {"La Green Touch 🌱": "La Green Touch", "Everyplants 🌿": "Eve
 # Code de colis (étiquette « lgt-colis-NN ») → producteur, d'après les produits portant les deux étiquettes (22/11/2026)
 COLIS = {"49": "La Maison du cactus", "55": "Everyplants", "56": "La Green Touch", "68": "Green boutiQ",
          "71": "Garden Basics"}
+# Taille à côté du prix sur la page produit : « Ø17 cm · ↨70 cm », « Pot inclus · Ø21 cm · ↨120 cm », « Ø15cm »
+META_PRIX = re.compile(r'class="lgt-pm__price-meta">([^<]*)')
 CULTIVAR = M._CITE  # apostrophe intérieure gardée (« Rambour d'Hiver ») : core/matching.py, 19/11/2026
 
 
@@ -97,6 +103,104 @@ def _nb(texte):
         if n > 1:
             return n
     return None
+
+
+NOTE_ADRESSE = "nombre de plants lu dans l'adresse de la fiche"
+CHIFFRES = {"deux": 2, "trois": 3, "quatre": 4, "six": 6}
+
+
+def _nb_fiche(titre, handle, desc=""):
+    """Nombre de plants d'une fiche à un seul format, écrit dans le titre (« — 2 Trachycarpus », « … - 3 plants »),
+    l'adresse (« …-lot-6 », « …-24x-ilex… », « set-3-plantes-… », « …-2-plants ») ou la description (« Ce lot de deux
+    plants ») : le prix est celui du lot."""
+    m = re.search(r"\s—\s(\d+) [A-Z]", titre)
+    n = _nb(titre) or (int(m.group(1)) if m else 0)
+    if not n:
+        m = re.search(r"(?:^|-)(?:lot-(?:de-)?(\d{1,3})|(\d{1,3})x|set-(\d{1,2})-plantes|(\d{1,2})-plants)(?=-|$)", handle)
+        n = int(next(g for g in m.groups() if g)) if m else 0
+    if not n:
+        m = re.search(r"\b(?:(?:ce|le|du) lot de|coffret de(?= \d+ bulbes)) (\d{1,2}|deux|trois|quatre|six)\b", desc, re.I)
+        n = int(CHIFFRES.get(m.group(1).lower(), 0) or m.group(1)) if m else 0
+    return n if n > 1 else None
+
+
+def _decor(brut, avec_pot):
+    """Décor choisi dans une option : « » (plante seule), « panier en jonc de mer », « cache-pot blanc », « pot rose »
+    (plante vendue avec son pot) ; None si la nature du choix n'est pas certaine (« Pot de culture », « Pot en bois »)."""
+    b = FORMAT_VARIANTE.sub("", "" if brut == "Default Title" else brut)
+    b = POT_VARIANTE.sub("", b)
+    b = re.sub(r"\b(?:lot|pack) de \d+(?: plantes)?\b|\b(?:\d+|une) (?:plantes?|plants?|bulbes?|pieds?|godets?|sapins?)\b|^\d+$"
+               r"|à l'unité|\bunité\b|\bsans cache-pot\b", "", b, flags=re.I).strip(" /-–")
+    if not b:
+        return ""
+    m = re.fullmatch(r"(?:avec )?((?:panier|cache-pot)\b.*)", b, re.I)
+    if m:
+        return m.group(1)[0].lower() + m.group(1)[1:]
+    return f"pot {b[0].lower() + b[1:]}" if avec_pot else None
+
+
+def _moins_chere_par_decor(lignes):
+    """[(offre, décor, nombre de plants, en stock, prix)] -> une offre par pot, hauteur et nombre de plants : la moins
+    chère en stock (sinon la moins chère), les autres décors et leurs prix en Notes (décision du propriétaire,
+    22/12/2026). À prix égal, la plante seule."""
+    groupes = {}
+    for x in lignes:
+        groupes.setdefault((x[0].contenant, x[0].hauteur_forme, x[2]), []).append(x)
+    res = []
+    for g in groupes.values():
+        g.sort(key=lambda x: (not x[3], x[4], x[1] != ""))
+        o, decor = g[0][0], g[0][1]
+        autres = {}
+        for x in g[1:]:
+            if x[1] != decor:
+                autres.setdefault((x[4], x[3]), []).append(x[1])
+        if decor or autres:
+            notes = [f"Prix avec {decor}" if decor else "Prix sans cache-pot"]
+            for (prix, stock), noms in sorted(autres.items()):
+                noms = [f"avec {n}" if n else "sans cache-pot" for n in dict.fromkeys(noms)]
+                notes.append(f"{' ou '.join(noms)} : {prix_fr(prix)} €" + ("" if stock else " (rupture)"))
+            o.notes = " ; ".join([x for x in [o.notes] if x] + notes)
+        res.append(o)
+    return res
+
+
+def _varietes_differentes(titre, desc):
+    """Variétés DIFFÉRENTES d'une même plante vendues ensemble (« Dahlia 'Pompon Splash, Little Robert & Ralphie' »,
+    « Skimmia 'Rubella & Finchy' » décrite comme un duo, « Baby Alocasia Tricolour ») : écartées aussi (décision du
+    propriétaire, 22/12/2026). 'Lemon & Lime' et 'Forever & Ever' sont le nom d'une seule variété."""
+    if re.search(r"variétés assorties|\bbaby alocasia tricolour\b.*\blot de 3\b", titre, re.I):
+        return True
+    m = re.search(r"\)\s*'(.+)'", titre)
+    noms = m.group(1) if m else ""
+    return "," in noms or bool(re.search(r"\w & \w", noms) and re.search(r"\bduo\b|\bassortiment\b|\bdeux variétés\b", desc, re.I))
+
+
+def _assortiment(titre, tags):
+    """Plantes DIFFÉRENTES vendues ensemble (« Ficus lyrata et Strelitzia nicolai », « Plantes Fruitières (Rubus Idaeus,
+    Vaccinium Corymbosum…) », « 1 Hoya kerrii et 2 caféiers », « Coin Kentia ») : écartées, le prix n'est celui d'aucune
+    d'elles. Gardés : plusieurs pieds d'une même plante (« — 2 Trachycarpus »), plante « et son pot », « et panier »."""
+    genres = M.especes_bdd()
+    if re.search(r"\d .+ et \d", titre) or any(M.norm(g) in genres for g in re.findall(r"\bet (?:\d+ )?(\w+)", titre)):
+        return True
+    for liste in re.findall(r"\(([^)]*,[^)]*)\)", titre):
+        if sum(M.norm(x.split()[0]) in genres for x in liste.split(",") if x.strip()) > 1:
+            return True
+    return "bundle" in tags and any(re.fullmatch(r"\d+-plantes", t) for t in tags) and not re.search(r"— \d+ \w+(?: \w+)?$", titre)
+
+
+def _lire_page(page):
+    """(contenant, hauteur, nombre de plants) de la page produit, vides si elle ne les donne pas."""
+    m = META_PRIX.search(page)
+    meta = html.unescape(m.group(1)) if m else ""
+    t = re.search(r"<title>(.*?)</title>", page, re.S)
+    t = _texte(t.group(1)) if t else ""
+    pot = re.search(r"Ø\s*(\d+(?:[.,]\d+)?)\s*cm", meta) or re.search(r"pot Ø\s*(\d+(?:[.,]\d+)?)\s*cm", t)
+    haut = re.search(r"↨\s*(\d+)\s*cm", meta)
+    h = int(haut.group(1)) if haut else 0
+    if h < 5 or (pot and h > 15 * float(pot.group(1).replace(",", "."))):   # « ↨0 cm », « 250 cm · pot Ø12 » : erreurs du site
+        h = 0
+    lot = re.search(r"\blot de (\d+)\b", t, re.I)
+    return (f"Pot {pot.group(1)} cm" if pot else ""), (f"{h} cm" if h else ""), (int(lot.group(1)) if lot else None)
 
 
 def _format_titre(titre, handle):
@@ -152,6 +256,20 @@ class Adaptateur:
         dmin, dmax = config.DELAIS_PAR_SITE.get("lagreentouch", (None, None))
         self.http = ClientPoli(BASE, dmin, dmax)
         self.produits = None
+        self.pages = {}   # adresse -> (contenant, hauteur, lot) lus sur la page produit
+
+    def _page(self, url):
+        """Taille lue sur la page produit ; rien si elle est interdite par robots.txt ou retirée."""
+        if url not in self.pages:
+            try:
+                self.pages[url] = _lire_page(self.http.get(url).text)
+            except InterditParRobots:
+                self.pages[url] = ("", "", None)
+            except requests.HTTPError as e:
+                if e.response is None or e.response.status_code not in (404, 410):
+                    raise
+                self.pages[url] = ("", "", None)
+        return self.pages[url]
 
     # ---------- index du catalogue ----------
     def _index(self):
@@ -259,7 +377,7 @@ class Adaptateur:
                 notes_page.append("Espèce absente de la fiche ; rapproché par la variété de l'onglet Fiches")
             else:
                 return [], [(url, f"Fiche « {titre} » : {plante.nom_latin} absent du titre et de la description")]
-        if M.est_melange(titre):
+        if M.est_melange(titre) or _assortiment(titre, p["tags"]) or _varietes_differentes(titre, p["texte"]):
             return [], [(url, f"Composition ou collection (« {titre} ») : aucun prix relevé")]
         variete, connue = self._variete(plante, titre, p["handle"])
         if variete and variete == variete.lower():
@@ -272,26 +390,49 @@ class Adaptateur:
         cont_t, h_t = _format_titre(titre, p["handle"])
         cont = cont_t or _contenant(p["texte"])
         h = h_t or _hauteur(p["texte"])
-        nb_titre = _nb(titre)
-
         variantes = p["variantes"]
+        unique = len(variantes) == 1 and variantes[0]["titre"] == "Default Title"
+        nb_titre = _nb_fiche(titre, p["handle"], p["texte"]) if unique else _nb(titre)
+        if unique and variantes[0]["dispo"] and nb_titre and not _nb_fiche(titre, "", p["texte"]):
+            # la page dit au mieux « lot », sans chiffre : signalé, sauf si son titre donne le nombre (_page)
+            notes_page.append(NOTE_ADRESSE)
+        pot_variante = any(POT_VARIANTE.search(v["titre"]) or FORMAT_VARIANTE.search(v["titre"]) for v in variantes)
+        if not cont and not pot_variante and any(v["dispo"] for v in variantes):
+            cont, h_page, nb_page = self._page(url)
+            h = h or h_page
+            if unique and nb_page:
+                nb_titre = nb_titre or nb_page
+                if nb_page == nb_titre and NOTE_ADRESSE in notes_page:
+                    notes_page.remove(NOTE_ADRESSE)
+        avec_pot = p["type"].upper() == "PLANTES + POT"
+        decors = [_decor(v["titre"], avec_pot) for v in variantes]
+        # choix du décor certain pour toutes les options : comparées ensemble, la moins chère est gardée
+        regrouper = None not in decors and any(decors)
         sans_cp = [v for v in variantes if SANS_CACHE_POT.search(v["titre"])]
-        if sans_cp:
+        if regrouper:
+            garde_v = variantes
+        elif sans_cp:
             garde_v = sans_cp
             notes_page.append("aussi vendu avec cache-pot")
         else:
             garde_v = [v for v in variantes if not CACHE_POT.search(v["titre"])] or variantes
-        lignes = []
+        lignes, choix = [], []
         for v in garde_v:
             notes = list(notes_page)
             brut = "" if v["titre"] == "Default Title" else v["titre"]
             fv = FORMAT_VARIANTE.search(brut)
             cont_v = f"Pot {fv.group(1)} cm" if fv else cont
             h_v = f"{fv.group(2)} cm" if fv and fv.group(2) else h
-            nb = None if fv else (_nb(brut) or nb_titre)
+            # « Avec panier – Pot 19 cm », « 3 - pot Ø9 » (3 plants en pot de 9 cm)
+            pv = None if fv else POT_VARIANTE.search(brut)
+            if pv:
+                cont_v = f"Pot {pv.group(2)} cm"
+            nb = None if fv else (int(pv.group(1)) if pv and pv.group(1) and int(pv.group(1)) > 1 else _nb(brut) or nb_titre)
             if nb:
                 notes.append(f"lot de {nb}")
-            if brut and not nb and not fv and not re.fullmatch(r"(?:1|1 plante|unit[ée]|Sans cache-pot)", brut.strip(), re.I) \
+            if nb and not regrouper and CACHE_POT.search(brut):   # le cache-pot choisi explique l'écart de prix
+                notes.append(f"Format : « {brut} »")
+            if brut and not regrouper and not nb and not fv and not re.fullmatch(r"(?:1|1 plante|unit[ée]|Sans cache-pot)", brut.strip(), re.I) \
                     and not SANS_CACHE_POT.search(brut):
                 notes.append(f"Format : « {brut} »")
             if not cont_v:
@@ -310,6 +451,10 @@ class Adaptateur:
                       " ; ".join(notes), nom_latin, h_v, expedie_de=_producteur(p["tags"]))
             o.tri = taille_contenant(cont_v) * 1000 + (nb or 1) * 10 + float(v["prix"] or 0) / 1000
             lignes.append(o)
+            if regrouper:
+                choix.append((o, _decor(v["titre"], avec_pot), nb or 1, v["dispo"], float(v["prix"] or 0)))
+        if regrouper:
+            lignes = _moins_chere_par_decor(choix)
         if not lignes:
             return [], [(url, "Aucun format sur la fiche")]
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
