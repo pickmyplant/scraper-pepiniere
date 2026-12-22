@@ -84,11 +84,6 @@ class Lots(unittest.TestCase):
         self.assertNotIn(G.NOTE_ADRESSE, lot("taxus-lot-6", META.format(m="Ø12 cm", t="Taxus – lot de 6")))
         self.assertNotIn(G.NOTE_ADRESSE, lot("taxus", page))
 
-    def test_cache_pot_lisible(self):
-        o = analyse(adaptateur(), "Taxus media", produit("If (Taxus media) | Pot 12 cm", "if", ("Panier / 1 plante", "28.00", True),
-                    ("Cache-pot blanc / 1 plante", "30.00", True), ("Cache-pot blanc / Lot de 2", "31.00", True)))[0]
-        self.assertTrue(all("Format : « " in x.notes for x in o))
-
     def test_variantes(self):
         o = analyse(adaptateur(), "Ribes rubrum", produit("Groseillier (Ribes Rubrum) 'Jonkheer Van Tets'", "groseillier-lot-de-3",
                     ("3 - pot Ø9", "31.00", True), ("6 - pot Ø9", "47.00", True)))[0]
@@ -96,6 +91,54 @@ class Lots(unittest.TestCase):
         o = analyse(adaptateur(), "Howea forsteriana", produit("Kentia - Howea forsteriana", "kentia",
                     ("Avec panier – Pot 19 cm", "55.00", True), ("Avec panier – Pot 21 cm", "82.00", True)))[0]
         self.assertEqual([(x.contenant, "lot de" in x.notes) for x in o], [("Pot 19 cm", False), ("Pot 21 cm", False)])
+
+
+class CachePot(unittest.TestCase):
+    """Seul le décor change : la moins chère en stock, les autres en Notes (décision du 22/12/2026)."""
+
+    def lire(self, *variantes, type_="PLANTES"):
+        p = produit("Chlorophytum comosum | Pot 12 cm", "chlorophytum", *variantes)
+        p["type"] = type_
+        return analyse(adaptateur(), "Chlorophytum comosum", p)[0]
+
+    def test_moins_chere_en_stock(self):
+        o = self.lire(("Cache-pot blanc / 1 plante", "30.00", True), ("Panier en jonc de mer / 1 plante", "28.00", True),
+                      ("Cache-pot gris / 1 plante", "30.00", True))
+        self.assertEqual([x.prix for x in o], ["28,00"])
+        self.assertIn("Prix avec panier en jonc de mer ; avec cache-pot blanc ou avec cache-pot gris : 30,00 €", o[0].notes)
+
+    def test_sans_cache_pot_comparee(self):
+        o = self.lire(("1 plante / Sans cache-pot", "17.00", True), ("1 plante / Cache-pot blanc", "29.00", True))
+        self.assertEqual([(x.prix, "Prix sans cache-pot ; avec cache-pot blanc : 29,00 €" in x.notes) for x in o], [("17,00", True)])
+        o = self.lire(("Cache-pot blanc", "17.00", True), ("Sans cache-pot", "17.00", True))
+        self.assertIn("Prix sans cache-pot", o[0].notes)
+
+    def test_rupture(self):
+        o = self.lire(("Sans cache-pot", "17.00", False), ("Cache-pot blanc", "29.00", True))
+        self.assertEqual([(x.prix, x.disponibilite) for x in o], [("29,00", "En stock")])
+        self.assertIn("sans cache-pot : 17,00 € (rupture)", o[0].notes)
+        o = self.lire(("Sans cache-pot", "17.00", False), ("Cache-pot blanc", "29.00", False))
+        self.assertEqual([x.disponibilite for x in o], ["Rupture"])
+        x = lambda d, prix: (G.Offre("P1", "", "", "", "", "", "EUR", "Pot 12 cm", "Rupture", "", "", "", "", "", "", ""), d, 1, False, prix)
+        self.assertIn("Prix avec panier", G._moins_chere_par_decor([x("cache-pot blanc", 29.0), x("panier", 28.0)])[0].notes)
+
+    def test_tailles_et_lots_non_regroupes(self):
+        o = self.lire(("Avec panier – Pot 19 cm", "55.00", True), ("Cache-pot gris – Pot 19 cm", "65.00", True),
+                      ("Avec panier – Pot 21 cm", "82.00", True), ("Cache-pot gris – Pot 21 cm", "83.00", True))
+        self.assertEqual([(x.contenant, x.prix) for x in o], [("Pot 19 cm", "55,00"), ("Pot 21 cm", "82,00")])
+        o = self.lire(("Panier / 1 plante", "28.00", True), ("Panier / Lot de 2", "29.00", True), ("Cache-pot blanc / Lot de 2", "31.00", True))
+        self.assertEqual([(x.prix, "lot de 2" in x.notes) for x in o], [("28,00", False), ("29,00", True)])
+
+    def test_couleur_du_pot_compris(self):
+        o = self.lire(("Blanc + Reservoir", "112.00", True), ("Rose", "139.00", True), type_="PLANTES + POT")
+        self.assertEqual([x.prix for x in o], ["112,00"])
+        self.assertIn("Prix avec pot blanc + Reservoir ; avec pot rose : 139,00 €", o[0].notes)
+
+    def test_choix_incertain_garde(self):
+        o = self.lire(("Rouge", "10.00", True), ("Blanc", "12.00", True))   # couleur de fleur ?
+        self.assertEqual([x.prix for x in o], ["10,00", "12,00"])
+        self.assertIsNone(G._decor("Pot de culture", False))
+        self.assertEqual(self.lire(("1", "41.00", True), ("2", "74.00", True))[0].notes.count("Prix"), 0)
 
 
 class Assortiments(unittest.TestCase):

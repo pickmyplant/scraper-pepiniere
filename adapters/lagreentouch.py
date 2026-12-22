@@ -8,8 +8,8 @@ l'écrit à côté du prix (« Ø17 cm · ↨70 cm ») et parfois le nombre de p
 Le nom latin est dans le titre (« Nom commun (Genre espèce) 'Cultivar' » ou « Nom commun – Genre espèce »)
 ou dans la description ; le pot et la hauteur livrés sont écrits dans la description
 (« pot de culture Ø19 cm, hauteur totale d'environ 80 cm », « diamètre de 27.0 cm et sa hauteur de 80.0 cm »).
-Variantes : seules les « Sans cache-pot » sont relevées quand elles existent ; « Lot de N » / « N plantes »
-notés en lot. Exclus : compositions (BUNDLE, coffrets), artificielles, accessoires, terrariums,
+Variantes : quand seul le cache-pot ou le panier change, seule la moins chère en stock est relevée (autres choix et prix
+en Notes) ; « Lot de N » / « N plantes » notés en lot. Exclus : compositions (BUNDLE, coffrets), artificielles, accessoires, terrariums,
 et les plantes vendues seulement avec un kit terrarium (étiquette addon-kit).
 Frais de port (politique d'expédition, confirmés au panier le 22/11/2026) : un colis par producteur, barème
 sur ses seuls produits : moins de 35 € → 12,50 ; de 35 à moins de 60 € → 7,50 ; dès 60 € → offert (seuil
@@ -122,6 +122,46 @@ def _nb_fiche(titre, handle, desc=""):
         m = re.search(r"\b(?:ce|le|du) lot de (\d{1,2}|deux|trois|quatre|six)\b", desc, re.I)
         n = int(CHIFFRES.get(m.group(1).lower(), 0) or m.group(1)) if m else 0
     return n if n > 1 else None
+
+
+def _decor(brut, avec_pot):
+    """Décor choisi dans une option : « » (plante seule), « panier en jonc de mer », « cache-pot blanc », « pot rose »
+    (plante vendue avec son pot) ; None si la nature du choix n'est pas certaine (« Pot de culture », « Pot en bois »)."""
+    b = FORMAT_VARIANTE.sub("", "" if brut == "Default Title" else brut)
+    b = POT_VARIANTE.sub("", b)
+    b = re.sub(r"\b(?:lot|pack) de \d+(?: plantes)?\b|\b(?:\d+|une) (?:plantes?|plants?|bulbes?|pieds?|godets?|sapins?)\b|^\d+$"
+               r"|à l'unité|\bunité\b|\bsans cache-pot\b", "", b, flags=re.I).strip(" /-–")
+    if not b:
+        return ""
+    m = re.fullmatch(r"(?:avec )?((?:panier|cache-pot)\b.*)", b, re.I)
+    if m:
+        return m.group(1)[0].lower() + m.group(1)[1:]
+    return f"pot {b[0].lower() + b[1:]}" if avec_pot else None
+
+
+def _moins_chere_par_decor(lignes):
+    """[(offre, décor, nombre de plants, en stock, prix)] -> une offre par pot, hauteur et nombre de plants : la moins
+    chère en stock (sinon la moins chère), les autres décors et leurs prix en Notes (décision du propriétaire,
+    22/12/2026). À prix égal, la plante seule."""
+    groupes = {}
+    for x in lignes:
+        groupes.setdefault((x[0].contenant, x[0].hauteur_forme, x[2]), []).append(x)
+    res = []
+    for g in groupes.values():
+        g.sort(key=lambda x: (not x[3], x[4], x[1] != ""))
+        o, decor = g[0][0], g[0][1]
+        autres = {}
+        for x in g[1:]:
+            if x[1] != decor:
+                autres.setdefault((x[4], x[3]), []).append(x[1])
+        if decor or autres:
+            notes = [f"Prix avec {decor}" if decor else "Prix sans cache-pot"]
+            for (prix, stock), noms in sorted(autres.items()):
+                noms = [f"avec {n}" if n else "sans cache-pot" for n in dict.fromkeys(noms)]
+                notes.append(f"{' ou '.join(noms)} : {prix_fr(prix)} €" + ("" if stock else " (rupture)"))
+            o.notes = " ; ".join([x for x in [o.notes] if x] + notes)
+        res.append(o)
+    return res
 
 
 def _assortiment(titre, tags):
@@ -353,13 +393,19 @@ class Adaptateur:
                 nb_titre = nb_titre or nb_page
                 if nb_page == nb_titre and NOTE_ADRESSE in notes_page:
                     notes_page.remove(NOTE_ADRESSE)
+        avec_pot = p["type"].upper() == "PLANTES + POT"
+        decors = [_decor(v["titre"], avec_pot) for v in variantes]
+        # choix du décor certain pour toutes les options : comparées ensemble, la moins chère est gardée
+        regrouper = None not in decors and any(decors)
         sans_cp = [v for v in variantes if SANS_CACHE_POT.search(v["titre"])]
-        if sans_cp:
+        if regrouper:
+            garde_v = variantes
+        elif sans_cp:
             garde_v = sans_cp
             notes_page.append("aussi vendu avec cache-pot")
         else:
             garde_v = [v for v in variantes if not CACHE_POT.search(v["titre"])] or variantes
-        lignes = []
+        lignes, choix = [], []
         for v in garde_v:
             notes = list(notes_page)
             brut = "" if v["titre"] == "Default Title" else v["titre"]
@@ -373,9 +419,9 @@ class Adaptateur:
             nb = None if fv else (int(pv.group(1)) if pv and pv.group(1) and int(pv.group(1)) > 1 else _nb(brut) or nb_titre)
             if nb:
                 notes.append(f"lot de {nb}")
-            if nb and CACHE_POT.search(brut):   # le cache-pot choisi explique l'écart de prix
+            if nb and not regrouper and CACHE_POT.search(brut):   # le cache-pot choisi explique l'écart de prix
                 notes.append(f"Format : « {brut} »")
-            if brut and not nb and not fv and not re.fullmatch(r"(?:1|1 plante|unit[ée]|Sans cache-pot)", brut.strip(), re.I) \
+            if brut and not regrouper and not nb and not fv and not re.fullmatch(r"(?:1|1 plante|unit[ée]|Sans cache-pot)", brut.strip(), re.I) \
                     and not SANS_CACHE_POT.search(brut):
                 notes.append(f"Format : « {brut} »")
             if not cont_v:
@@ -394,6 +440,10 @@ class Adaptateur:
                       " ; ".join(notes), nom_latin, h_v, expedie_de=_producteur(p["tags"]))
             o.tri = taille_contenant(cont_v) * 1000 + (nb or 1) * 10 + float(v["prix"] or 0) / 1000
             lignes.append(o)
+            if regrouper:
+                choix.append((o, _decor(v["titre"], avec_pot), nb or 1, v["dispo"], float(v["prix"] or 0)))
+        if regrouper:
+            lignes = _moins_chere_par_decor(choix)
         if not lignes:
             return [], [(url, "Aucun format sur la fiche")]
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
