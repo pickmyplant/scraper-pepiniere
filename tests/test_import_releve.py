@@ -1,4 +1,4 @@
-"""Import dans la Sheet (outils/import_releve.gs) : choix des lignes à effacer, essai à blanc, relevé retenu (22/12/2026).
+"""Import dans la Sheet (outils/import_releve.gs) : un relevé n'efface que les lignes des plantes qu'il a relevées (22/12/2026).
 Les essais sont dans tests/import_releve.js (fausse Sheet). Lancer : python -m unittest tests.test_import_releve"""
 import os
 import shutil

@@ -107,9 +107,10 @@ adaptateur, onglets Pépinières et Livraison de la BDD, essai sur GitHub, rodag
   d'import les écrit dans les colonnes J et K de l'onglet Relevés de la BDD, lues par la page /admin/comparateur/ du site.
   Site bloqué : le lot arrêté et les lots non lancés deviennent des relevés « Échec » sans offre (rien de remplacé dans Offres).
   Après changement de `outils/import_releve.gs`, le recoller dans la Sheet (Extensions > Apps Script).
-- Import, proposition du 22/12/2026 (désactivée : `SUPPRESSION_PAR_ORIGINE = false`) : une ligne « Déplacé depuis Pxxx » est remplacée
-  avec le relevé de Pxxx, plus avec celui de sa fiche d'arrivée (un lot effaçait les offres déplacées par un autre lot) ; relevé perdant
-  plus de la moitié des offres « (retenu) » ; menu Relevés > Essai à blanc d'un import… ; essais : `node tests/import_releve.js`.
+- Import, correctif du 22/12/2026 (à recoller) : un relevé n'efface que les lignes des plantes qu'il a vraiment relevées ; une ligne
+  « Déplacé depuis Pxxx » part avec le relevé de Pxxx, pas avec celui de sa fiche d'arrivée. Avant, un lot effaçait les offres rangées
+  par un autre lot (liste : `corrections/import-2026-12-22_offres_perdues.tsv`). Essais : `node tests/import_releve.js`.
+  `outils/import_releve_22_colonnes.gs` : même correctif avec les colonnes tronc et âge, à mettre en service avec elles.
 
 ## Règles ajoutées le 19/11/2026 (contrôle des offres des 10 plantes les plus vendues)
 - Variété : `core/matching.variete_fiches` retient le nom de Fiches cité le plus tôt dans le texte, puis le plus long
