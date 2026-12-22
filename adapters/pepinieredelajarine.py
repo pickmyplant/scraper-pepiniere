@@ -52,10 +52,9 @@ def _nom(titre):
 
 
 def _greffe_multiple(titre):
-    """« Pommier 3 variétés anciennes : Double Rose, Court Pendu, Reinette d'Armorique, Gobelet sur Franc » -> (3, « Double
-    Rose, Court Pendu, Reinette d'Armorique ») : un seul arbre, gardé et signalé (décision du propriétaire, 22/12/2026)."""
-    m = re.search(r"(?i)\b(\d+) vari[ée]t[ée]s(?: anciennes)?\s*:?\s*(.+)$", _nom(titre))
-    return (int(m.group(1)), re.sub(r"\s*/\s*", " / ", m.group(2)).strip(" ,.:")) if m else (0, "")
+    """« Pommier 3 variétés anciennes : Double Rose, Court Pendu, Reinette d'Armorique, Gobelet sur Franc » : un arbre greffé
+    de plusieurs variétés, écarté comme les duos et trios (décision du propriétaire, 22/12/2026)."""
+    return bool(re.search(r"(?i)\b[2-9] vari[ée]t[ée]s\b", titre))
 
 
 def _morceaux(nom):
@@ -216,9 +215,6 @@ class Adaptateur:
         """Variété écrite dans le titre : connue de Fiches, sinon ce qui suit le nom latin ou le nom commun
         (« Framboisier Paris, la canne », « Pommier Melrose, Quenouille… ») ; vide = espèce type."""
         nom = _nom(titre)
-        n, reunies = _greffe_multiple(titre)
-        if n:
-            return reunies, False
         v = M.variete_fiches(plante, nom)
         if v:
             return v, True
@@ -259,6 +255,8 @@ class Adaptateur:
                 return [], [(url, f"Autre plante (« {titre} » : {autre}) : non relevé")]
         if LOT.search(titre) or M.est_melange(titre):
             return [], [(url, f"Lot ou mélange (« {titre} ») : aucun prix relevé")]
+        if _greffe_multiple(titre):
+            return [], [(url, f"Arbre greffé de plusieurs variétés (« {titre} ») : aucun prix relevé")]
         if M.autre_espece(plante, titre):
             return [], [(url, f"Autre espèce citée sur la fiche « {titre} » : non relevé")]
         if not d["prix"]:
@@ -266,9 +264,6 @@ class Adaptateur:
         notes = [] if par_latin else ["Nom latin absent du titre ; rapproché par le nom commun"]
         notes.append("Stock non publié (fiche commandable)")
         variete, connue = self._variete(plante, titre, noms)
-        n_var = _greffe_multiple(titre)[0]
-        if n_var:
-            notes.append(f"Un seul arbre greffé de {n_var} variétés")
         if variete and not connue:
             notes.append(f"Variété trouvée : {variete} (absente de l'onglet Fiches)")
         m = re.search(r"(?i)\b(\d+)\s*ans?\b", titre)

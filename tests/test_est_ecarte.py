@@ -52,7 +52,12 @@ class EstEcarte(unittest.TestCase):
         self.assertEqual(M.est_ecarte("Dahlia mix"), "mix")
 
     def test_arbre_greffe(self):
-        self.assertIsNone(M.est_ecarte("Pommier sur tige 3 variétés en 1", "Jonagored, Golden Delicious, Elstar"))
+        for t in ("Pommier sur tige 3 variétés en 1", "pommier-sur-tige-3-varietes-en-1", "Pommier 5 variétes anciennes: Croque de l'Ain",
+                  "pommier-2-varietes-anciennes-cusset-la-nationale-gobelet-sur-franc-p114487"):
+            self.assertIsNotNone(M.est_ecarte(t), t)
+        for t in ("oliviers-varietes-de-production", "Acer palmatum nain : C10L - Variétés variables", "ficus-benjamina-figuier-pleureur-3-varietes",
+                  "Clématite integrifolia SAPHYRA Duo Rose 'Cleminov29'", "Peperomia Duo Rosso", "Pommier, 3 variétés anciennes au choix"):
+            self.assertIsNone(M.est_ecarte(t), t)
 
     def test_terreau(self):
         for t in ("Ficus avec mélange de terreau offert", "Mélange pour terreau", "Pothos et son terreau en mélange",

@@ -62,16 +62,11 @@ class Varietes(unittest.TestCase):
         ronce = Plante("P714", "Ronce commune", ["Mûre"], [], "Rubus", "fruticosus", [])
         self.assertEqual(ligne(ronce, "Mûre sans épine, Triple Crown, ronce fruitière, Gros Plant 50/100cm")[0], "Triple Crown")
 
-    def test_deux_varietes_sur_un_arbre(self):
-        self.assertEqual(ligne(POMMIER, "Pommier 2 variétés anciennes : Reinette Clochard et Mignonnette d'Herbassy, Quenouille sur M106")[0],
-                         "Reinette Clochard et Mignonnette d'Herbassy")
-
-    def test_arbre_de_plusieurs_varietes_garde_et_signale(self):
-        o = releve(POMMIER, "Pommier 3 variétés anciennes : Double Rose, Melrose, Reinette d'Armorique, Gobelet sur Franc")[0]
-        self.assertEqual(o.variete, "Double Rose, Melrose, Reinette d'Armorique")   # pas la seule 'Melrose'
-        self.assertIn("Un seul arbre greffé de 3 variétés", o.notes)
-        self.assertEqual(ligne(POMMIER, "Pommier 5 variétes anciennes: Croque de l'Ain / Melrose/ Court Pendu Gris, Gobelet sur Franc")[0],
-                         "Croque de l'Ain / Melrose / Court Pendu Gris")
+    def test_arbre_de_plusieurs_varietes_ecarte(self):
+        for t in ("Pommier 2 variétés anciennes : Reinette Clochard et Mignonnette d'Herbassy, Quenouille sur M106",
+                  "Pommier 3 variétés anciennes : Double Rose, Melrose, Reinette d'Armorique, Gobelet sur Franc",
+                  "Pommier 5 variétes anciennes: Croque de l'Ain / Melrose/ Court Pendu Gris, Gobelet sur Franc"):
+            self.assertIsNone(ligne(POMMIER, t), t)
 
     def test_espece_type(self):
         self.assertEqual(ligne(FRAMBOISIER, "Framboisier Rouge, la canne")[0], "Espèce type")  # une couleur, pas une variété

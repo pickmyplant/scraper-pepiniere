@@ -177,10 +177,14 @@ def est_melange(titre):
 
 # Mélanges de couleurs ou de variétés d'une même plante, écartés du comparateur (décision du propriétaire, 22/12/2026).
 # Texte normalisé (sans accents). Ne sont pas des mélanges : ciboulette « Mixed One », pin « Marie Brégeon » (mix 2),
-# clématite « Tibetan Mix », dahlia « Mix Max », rosier « Magic Mix », mélange de terreau, pot assorti, arbre greffé de 3 variétés.
+# clématite « Tibetan Mix », dahlia « Mix Max », rosier « Magic Mix », mélange de terreau, pot assorti,
+# page de plusieurs variétés au choix (« Oliviers variétés de production »). Un arbre greffé de plusieurs variétés est écarté aussi
+# (« Pommier 3 variétés anciennes », « Pommier sur tige 3 variétés en 1 » ; décision du propriétaire, 22/12/2026).
 _ECARTE = re.compile(
     r"\b(?:(?<!terreau )(?<!terreau en )melange(?:e?s|e)?(?! (?:de |pour |a )?(?:terreau|terre|substrat))"
     r"|(?<!tibetan )(?<!magic )mix(?! max\b)(?! \d+\b(?! couleurs))|mixed(?! one\b)|mixture|variee?s|(?<!pot )(?<!pots )assortie?s"
+    r""
+    r"|(?:[2-9]|deux|trois|quatre|cinq|six) varietes (?:en 1|en un|anciennes)(?! au choix)"   # arbre greffé de plusieurs variétés
     r"|plumes du kansas mauves et blanches|bourrache bleue? et blanche)\b")
 # « Varié » au singulier : mélange pour des graines et pour un plant à fleurs (« Pensée variée », « Laurier-rose varié » ;
 # décision de l'utilisatrice, 22/12/2026), sauf si une couleur suit (« varié rose »). Pour les autres plantes, c'est souvent
