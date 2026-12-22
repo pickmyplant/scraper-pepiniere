@@ -1,5 +1,6 @@
 """Auguste : les lignes de facturation sans rubrique (APPLE 2 074,85 €) ne sont pas des plants."""
-from adapters.pepiniereauguste import _format, facturation
+from adapters.pepiniereauguste import Adaptateur, _format, facturation
+from core.bdd import Plante
 
 
 def test_facturation():
@@ -16,3 +17,21 @@ def test_scion_fort_et_preforme():
     assert _format("Demi-tige")[2] == "Demi-tige"
     assert _format("Pot 3,5L")[::2] == ("Pot 3,5 L", "")
     assert _format("Racine nue")[2] == ""
+
+
+def _formes(*declinaisons):
+    """[(forme, porte-greffe, prix, en stock)] d'une fiche, sans visiter le site."""
+    a = Adaptateur.__new__(Adaptateur)
+    a.declinaisons = {1: [{"libelle": f"Forme: {f}, Porte Greffe: {g}", "prix": (p, ""), "stock": s} for f, g, p, s in declinaisons]}
+    fiche = {"id": 1, "url": "https://www.pepiniereauguste.com/produit/x/", "titre": "Pommier Akane", "court": "", "texte": "",
+             "categories": ["pommiers"], "rubriques": [], "prix": ("", ""), "stock": True, "achetable": True, "variable": True}
+    o = a._analyser(Plante("P470", "Pommier", [], [], "Malus", "domestica", []), fiche, "22/12/2026")[0]
+    return sorted((x.prix, x.hauteur_forme) for x in o)
+
+
+def test_porte_greffe_quand_il_distingue():
+    assert _formes(("Scion", "MM106", "23.00", True), ("Scion", "Franc Bittenfelder", "23.00", True), ("Scion fort", "MM106", "28.50", True)) == [
+        ("23,00", "Scion, greffé sur Franc Bittenfelder"), ("23,00", "Scion, greffé sur MM106"), ("28,50", "Scion fort")]
+    # le libellé ne change pas quand l'autre porte-greffe est en rupture
+    assert _formes(("Scion", "MM106", "23.00", True), ("Scion", "Franc", "23.00", False)) == [("23,00", "Scion, greffé sur MM106")]
+    assert _formes(("Scion", "Franc", "23.00", True)) == [("23,00", "Scion")]
