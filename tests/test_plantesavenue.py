@@ -58,8 +58,17 @@ def test_plusieurs_varietes_ecartees():
     page = lambda nom: {"nom": nom, "car": {"Genre": "Ocimum", "Espèce": "basilicum"}, "lieu": "x",
                         "lignes": [{"titre": "Sachet", "prix": 4.2, "barre": None, "dispo": True}]}
     assert a._analyser(p, ARBRE, page("Graines de Basilic Tapis de 3 variétés - Vilmorin"), "22/12/2026")[0] == []
-    # « variés » (coloris d'une même plante) : pas tranché, gardé
-    assert len(a._analyser(p, ARBRE, page("Graines de Basilic variés"), "22/12/2026")[0]) == 1
+
+
+def test_coloris_varies_ecartes():
+    for t in ("Bulbe de Muscari Variés", "Bulbe d'Iris de Hollande Variés", "Graines de pensée géante variée", "Violette cornue variée",
+              "Graines de pâquerette Tapis varié - Vilmorin", "Rose d'inde variés", "Bruyère d'été Beauty Lady® Variée, Calluna",
+              "Graines de Pois de senteur Heirloom Mixed - Thompson & Morgan"):
+        assert A.MELANGE.search(t), t
+    # vraies variétés multicolores ou panachées
+    for t in ("Bugle rampante Multicolor, Ajuga", "Chlorophytum varié", "Ciboulette Mixed One", "Pervenche major variegata",
+              "Weigela Ebony & ivory®", "Graines de Pois de senteur Bicolour Purple", "Saule crevette Hakuro Nishiki tricolore"):
+        assert not A.MELANGE.search(t), t
 
 
 def test_nom_commun_et_espece():

@@ -33,6 +33,10 @@ DUREE_CACHE_JOURS = 7
 # Rubriques sans plante
 RUBRIQUES_EXCLUES = {"engrais", "arrosage", "accessoires", "outillage", "terreaux", "paillages", "soins-des-plantes",
                      "cheques-cadeaux", "gazon", "livre", "coachings-amenagement"}
+# Écartés (décisions du propriétaire, 22/12/2026) : variétés différentes ensemble (« Tapis de 3 variétés ») et coloris
+# variés d'une même plante (« Bulbe de Muscari Variés », « Pois de senteur Heirloom Mixed »). « Chlorophytum varié » est
+# la plante panachée (feuilles rayées), « Ciboulette Mixed One » un nom de variété : gardés.
+MELANGE = re.compile(r"\b\d+ variétés\b|^(?!.*chlorophytum).*\bvari[ée]e?s?\b|\bheirloom mixed\b", re.I)
 DATA_PRODUIT = re.compile(r'id="product-details" data-product="([^"]*)"')
 LIGNE = re.compile(r'<tr class="product-combinations-line">(.*?)</tr>', re.S)
 
@@ -231,8 +235,7 @@ class Adaptateur:
             else:
                 ecrit = f"{latin} {var_site}".strip()
                 return [], [(url, f"Nom latin « {ecrit} » (fiche « {titre} ») différent de {plante.nom_latin}")]
-        # « Graines de Basilic Tapis de 3 variétés » : variétés différentes ensemble (décision du propriétaire, 22/12/2026)
-        if M.est_melange(titre) or re.search(r"\b\d+ variétés\b", titre, re.I):
+        if M.est_melange(titre) or MELANGE.search(titre):
             return [], [(url, f"Collection ou mélange (« {titre} ») : aucun prix relevé")]
         variete = M.variete_fiches(plante, var_site) or M.variete_fiches(plante, titre)
         if not variete and var_site:
