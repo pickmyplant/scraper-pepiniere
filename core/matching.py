@@ -182,20 +182,34 @@ _ECARTE = re.compile(
     r"\b(?:(?<!terreau )(?<!terreau en )melange(?:e?s|e)?(?! (?:de |pour |a )?(?:terreau|terre|substrat))"
     r"|(?<!tibetan )(?<!magic )mix(?! max\b)(?! \d+\b(?! couleurs))|mixed(?! one\b)|mixture|variee?s|(?<!pot )(?<!pots )assortie?s"
     r"|plumes du kansas mauves et blanches|bourrache bleue? et blanche)\b")
-# « Varié » au singulier : mélange pour des graines ; pour une plante, souvent un feuillage panaché (« Chlorophytum varié »,
-# « Pittosporum tenuifolium varié ») ou un coloris non précisé : gardé, dans le doute.
-_VARIE = re.compile(r"\bvariee?\b")
+# « Varié » au singulier : mélange pour des graines et pour un plant à fleurs (« Pensée variée », « Laurier-rose varié » ;
+# décision de l'utilisatrice, 22/12/2026), sauf si une couleur suit (« varié rose »). Pour les autres plantes, c'est souvent
+# un feuillage panaché (« Chlorophytum varié », « Pittosporum tenuifolium varié ») : gardé, comme une plante hors de la liste.
+_VARIE = re.compile(r"\bvariee?\b(?! (?:a fleurs? )?(?:roses?|oranges?|rouges?|blanc|blanche?s?|jaunes?|bleue?s?|mauves?|violet|violette?s?|vert|verte?s?)\b)")
+_A_FLEURS = re.compile(
+    r"\b(?:laurier rose|nerium|bruyere|erica|calluna|azalees?|azalea|althea|hibiscus|hortensias?|hydrangea|lilas|syringa|"
+    r"lagerstroemia|lavandes?|lavandula|cytisus|genet|rosiers?|rosa|bougainvillee?a?|camelias?|camellia|clematites?|clematis|"
+    r"rose tremiere|alcea|rose d inde|oeillets?|dianthus|tagetes?|pensees?|violettes?|viola|giroflees?|matthiola|campanules?|"
+    r"campanula|phlox|anemones?|begonias?|geraniums?|pelargoniums?|jacinthes?|hyacinthus|tulipes?|tulipa|narcisses?|narcissus|"
+    r"crocus|glaieuls?|gladiolus|dahlias?|iris|lis|lilium|muscaris?|renoncules?|ranunculus|freesias?|paquerettes?|bellis|"
+    r"primeveres?|primula|cyclamens?|petunias?|verveines?|verbena|impatiens|balsamines?|lobelias?|lobelie|mufliers?|antirrhinum|"
+    r"zinnias?|cosmos|capucines?|tropaeolum|belle de nuit|mirabilis|pavots?|papaver|coquelicots?|soucis?|calendula|"
+    r"centaurees?|centaurea|bleuets?|asters?|chrysanthemes?|chrysanthemum|marguerites?|gerberas?|gazanias?|lupins?|lupinus|"
+    r"digitales?|digitalis|ancolies?|aquilegia|pivoines?|paeonia|delphiniums?|gaillardes?|gaillardia|lantanas?|fuchsias?|"
+    r"portulaca|pourpiers?|celosies?|celosia|statices?|limonium|kalanchoes?|anthuriums?|orchidees?|phalaenopsis)\b")
 _GRAINES = re.compile(r"\bgraines?\b")
 
 
-def est_ecarte(*textes, graines=False):
+def est_ecarte(*textes, graines=False, plante=""):
     """Mot qui fait d'un produit un mélange à écarter (« melange », « mix », « varies »…), sinon None.
     textes : titre du produit, variété, fin de l'adresse ; chacun est lu séparément. graines : produit vendu en graines
-    (déduit aussi du mot « graines » dans un des textes)."""
+    (déduit aussi du mot « graines » dans un des textes). plante : nom commun et nom latin, pour reconnaître une plante à
+    fleurs quand les textes ne la nomment pas."""
     normes = [norm(t) for t in textes]
     graines = graines or any(_GRAINES.search(t) for t in normes)
+    varie_ecarte = graines or any(_A_FLEURS.search(t) for t in normes + [norm(plante)])
     for t in normes:
-        m = _ECARTE.search(t) or (graines and _VARIE.search(t))
+        m = _ECARTE.search(t) or (varie_ecarte and _VARIE.search(t))
         if m:
             return m.group(0)
     return None

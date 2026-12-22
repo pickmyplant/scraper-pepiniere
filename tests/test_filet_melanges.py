@@ -44,8 +44,11 @@ class Filet(unittest.TestCase):
         self.assertEqual(run.hors_plante(P, [o], adresse=False)[0], [o])
         self.assertNotEqual(run.hors_plante(P, [o])[0], [o])
 
-    def test_graines_variees(self):
-        self.assertIsNone(run.melange_ecarte(offre("pittosporum-tenuifolium-varie")))
+    def test_varie_au_singulier(self):
+        self.assertEqual(run.melange_ecarte(offre("4-tige-", notes="Vendu sous : VARIE")), "varie")   # plante à fleurs
+        o = offre("pittosporum-tenuifolium-varie")
+        o.plante, o.nom_latin = "Pittospore à petites feuilles", "Pittosporum tenuifolium"
+        self.assertIsNone(run.melange_ecarte(o))
         self.assertEqual(run.melange_ecarte(offre("cosmos-sensation-varie-ab", contenant="Sachet de graines")), "varie")
 
 
