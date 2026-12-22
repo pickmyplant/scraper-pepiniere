@@ -32,6 +32,8 @@ var COLONNES = ['ID', 'Plante', 'Variété', 'Pépinière', 'Lien du produit', '
   // Circonférence du tronc (U) et Âge (V) (22/12/2026) : « 12-14 cm », « 2 ans », vides si la page ne le dit pas.
   // Ajouter ces deux titres en U1 et V1 de l'onglet Offres avant d'importer.
 var COL_PRIX = 5;   // index 0 dans COLONNES
+var COL_LIEN = 4;
+var COL_NOTES = 13;
 var COL_DATE = 10;
 var COL_FRAIS = 9;  // J, voir ci-dessous
 // Frais de port (J) : écrits depuis le relevé (port de l'offre achetée seule) depuis le 23/11/2026 ; J1 = simple
@@ -47,6 +49,191 @@ var COL_FRAIS = 9;  // J, voir ci-dessous
  * Botanic note « Botanic - La Bambouseraie » pour les plantes livrées par un fournisseur ; ces lignes sont
  * remplacées avec le relevé Botanic).
  */
+/* PROPOSITION DU 22/12/2026, DÉSACTIVÉE (false = import inchangé) : « Même produit rangé dans deux fiches ».
+ * Aujourd'hui un relevé efface TOUTES les lignes de la pépinière pour les plantes de sa fiche, y compris les fiches
+ * d'arrivée des offres « Déplacé depuis Pxxx ». Un lot efface donc les offres déplacées par un autre lot (Ma Pépinière :
+ * cerisiers rangés en P1041 par le lot L7, effacés par le lot L15 qui relève P1041), et une offre dont la fiche
+ * d'arrivée n'est plus relevée reste pour toujours.
+ * Avec true : une ligne déplacée suit la plante du relevé d'où elle vient, et non sa fiche d'arrivée ; une ligne est
+ * aussi remplacée quand le relevé apporte le même produit (lien) dans la même fiche. Un relevé qui ferait perdre plus
+ * de la moitié des offres de ses plantes est retenu (rien d'effacé, ligne « (retenu) » dans Relevés) au lieu d'être importé seul.
+ * Avant d'activer : menu Relevés > Essai à blanc d'un import… (liste des lignes, rien d'effacé). */
+var SUPPRESSION_PAR_ORIGINE = false;
+var SEUIL_RETENUE_LIGNES = 20;   // pas de retenue si les plantes du relevé avaient moins de 20 offres
+var RETENU = ' (retenu)';        // suffixe dans l'onglet Relevés : pas réessayé seul, importable à la main
+var ONGLET_ESSAI = 'Essai import';
+
+/** Plante du relevé d'où vient une ligne : « Déplacé depuis P614 » -> P614 (le premier déplacement), sinon son ID. */
+function origine_(id, notes) {
+  var m = String(notes || '').match(/Déplacé depuis (P\d+)/);
+  return m ? m[1] : String(id).trim();
+}
+
+/** Plantes vraiment relevées : sans les fiches d'arrivée ajoutées à la fin de fiche.plantes par corriger_offres.py
+ *  (toutes leurs lignes sont « Déplacé depuis » ; une plante relevée sans offre a sa ligne « Non trouvé »). */
+function plantesRelevees_(plantes, lignes) {
+  var toutesDeplacees = {};
+  lignes.forEach(function (l) {
+    var id = String(l[0]).trim(), venue = origine_(id, l[COL_NOTES]) !== id;
+    toutesDeplacees[id] = venue && toutesDeplacees[id] !== false;
+  });
+  var fin = plantes.length;
+  while (fin > 0 && toutesDeplacees[plantes[fin - 1]]) fin--;
+  return plantes.slice(0, fin);
+}
+
+/**
+ * Lignes d'Offres à effacer avant d'ajouter des relevés. Ne touche pas à la Sheet (essai à blanc et tests).
+ * existantes : [{ligne, id, pep, lien, notes}] ; releves : [{id, fiche, lignes}] ; parOrigine : nouvelle règle.
+ * dejaRetenus : [{pep, plantes}] de l'onglet Relevés ; une baisse revue par un second relevé est acceptée (sauf 0 offre).
+ * sansRetenue : l'utilisatrice a confirmé un relevé qui fait perdre plus de la moitié des offres.
+ * Renvoie {effacer: [{ligne, id, pep, lien, releve}], retenus: [{id, avant, apres}]} ; un relevé retenu n'efface rien.
+ */
+function choisirSuppressions_(existantes, releves, parOrigine, sansRetenue, dejaRetenus) {
+  var retenus = [], actifs = releves;
+  function choisir() {
+    var parPlante = {}, parProduit = {}, effacer = [];
+    actifs.forEach(function (x) {
+      (parOrigine ? plantesRelevees_(x.fiche.plantes, x.lignes) : x.fiche.plantes).forEach(function (p) {
+        (parPlante[p] = parPlante[p] || []).push(x);
+      });
+      if (parOrigine) {
+        x.lignes.forEach(function (l) {
+          if (!l[COL_LIEN]) return;
+          var k = l[0] + '\t' + l[COL_LIEN];
+          parProduit[k] = parProduit[k] || [];
+          if (parProduit[k].indexOf(x) < 0) parProduit[k].push(x);
+        });
+      }
+    });
+    existantes.forEach(function (e) {
+      var candidats = parPlante[parOrigine ? origine_(e.id, e.notes) : e.id] || [];
+      if (parOrigine && e.lien) candidats = candidats.concat(parProduit[e.id + '\t' + e.lien] || []);
+      for (var c = 0; c < candidats.length; c++) {
+        if (memePepiniere_(e.pep, candidats[c].fiche.pepiniere)) {
+          effacer.push({ligne: e.ligne, id: e.id, pep: e.pep, lien: e.lien, releve: candidats[c].id});
+          return;
+        }
+      }
+    });
+    return effacer;
+  }
+  var effacer = choisir();
+  if (parOrigine && !sansRetenue) {
+    var avant = {};
+    effacer.forEach(function (e) { if (e.lien) avant[e.releve] = (avant[e.releve] || 0) + 1; });
+    actifs = releves.filter(function (x) {
+      var a = avant[x.id] || 0, n = x.lignes.filter(function (l) { return l[COL_LIEN]; }).length;
+      if (a < SEUIL_RETENUE_LIGNES || n * 2 >= a) return true;
+      if (n > 0 && (dejaRetenus || []).some(function (r) {
+        return r.pep === x.fiche.pepiniere &&
+          x.fiche.plantes.filter(function (p) { return r.plantes.indexOf(p) >= 0; }).length * 2 >= x.fiche.plantes.length;
+      })) return true;
+      retenus.push({id: x.id, avant: a, apres: n});
+      return false;
+    });
+    if (retenus.length) effacer = choisir();
+  }
+  return {effacer: effacer, retenus: retenus};
+}
+
+/** Relevés déjà retenus, d'après l'onglet Relevés (A = identifiant, B = pépinière, E = plantes). */
+function lireRetenus_(registre) {
+  var n = registre.getLastRow() - 1;
+  if (n < 1) return [];
+  return registre.getRange(2, 1, n, 5).getValues().filter(function (l) { return String(l[0]).indexOf(RETENU) > 0; })
+    .map(function (l) { return {pep: String(l[1]), plantes: String(l[4]).split(', ')}; });
+}
+
+/** Même produit (lien) dans la même fiche apporté par deux relevés importés ensemble (l'un l'a déplacé, l'autre l'a trouvé
+ *  directement) : gardé dans le dernier seulement, comme s'ils étaient importés l'un après l'autre. */
+function sansDoublons_(releves) {
+  var vus = {};
+  for (var k = releves.length - 1; k >= 0; k--) {
+    var ici = {};
+    releves[k].lignes = releves[k].lignes.filter(function (l) {
+      if (!l[COL_LIEN]) return true;
+      var cle = [releves[k].fiche.pepiniere, l[0], l[COL_LIEN]].join('\t');
+      if (vus[cle]) return false;
+      ici[cle] = true;
+      return true;
+    });
+    Object.keys(ici).forEach(function (c) { vus[c] = true; });
+  }
+}
+
+/**
+ * Essai à blanc : compare, pour un ou plusieurs relevés, les lignes d'Offres effacées par la règle actuelle et par la
+ * nouvelle (SUPPRESSION_PAR_ORIGINE), et les écrit dans l'onglet « Essai import ». Ne touche ni à Offres ni à Relevés.
+ */
+function essaiABlanc() {
+  var ui = SpreadsheetApp.getUi();
+  var r = ui.prompt('Essai à blanc', 'Identifiant(s) du ou des relevés, séparés par des virgules. Rien n\'est effacé ni importé.',
+    ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  try {
+    var releves = r.getResponseText().split(/[,\s]+/).filter(String).map(function (id) {
+      var t = trouverReleve_(id);
+      return {id: id, fiche: t.fiche, lignes: lireTsv_(lireGithub_(t.fiche.fichier, t.branche))};
+    });
+    var classeur = SpreadsheetApp.getActiveSpreadsheet();
+    var res = comparerRegles_(lireExistantes_(classeur.getSheetByName(ONGLET_OFFRES), true), releves);
+    var onglet = classeur.getSheetByName(ONGLET_ESSAI) || classeur.insertSheet(ONGLET_ESSAI);
+    onglet.clearContents();
+    onglet.getRange(1, 1, res.lignes.length, res.lignes[0].length).setValues(res.lignes);
+    ui.alert('Essai à blanc (rien n\'a été effacé) : ' + res.resume + ' Détail dans l\'onglet « ' + ONGLET_ESSAI + ' ».');
+  } catch (e) {
+    ui.alert('Essai à blanc interrompu : ' + e.message);
+  }
+}
+
+/** Tableau de l'essai à blanc : une ligne par ligne d'Offres concernée, d'abord celles où les deux règles diffèrent. */
+function comparerRegles_(existantes, releves) {
+  var actuelle = choisirSuppressions_(existantes, releves, false), nouvelle = choisirSuppressions_(existantes, releves, true);
+  var parLigne = {};
+  actuelle.effacer.forEach(function (e) { parLigne[e.ligne] = {e: e, a: true}; });
+  nouvelle.effacer.forEach(function (e) { (parLigne[e.ligne] = parLigne[e.ligne] || {e: e}).n = true; });
+  var groupes = {seule: [], gardee: [], deux: []};
+  Object.keys(parLigne).map(Number).sort(function (a, b) { return a - b; }).forEach(function (k) {
+    var x = parLigne[k], g = x.a && x.n ? 'deux' : x.n ? 'seule' : 'gardee';
+    groupes[g].push([{seule: 'Effacée par la nouvelle règle seulement', gardee: 'Gardée par la nouvelle règle',
+      deux: 'Effacée par les deux règles'}[g], k, x.e.id, x.e.pep, x.e.lien, x.e.releve]);
+  });
+  var lignes = [['Décision', 'Ligne d\'Offres', 'ID', 'Pépinière', 'Lien du produit', 'Relevé']];
+  nouvelle.retenus.forEach(function (r) {
+    lignes.push(['RELEVÉ RETENU (partiel ?) : ' + r.avant + ' offres avant, ' + r.apres + ' après', '', '', '', '', r.id]);
+  });
+  // Même produit rangé ailleurs par ce relevé : seulement signalé. L'ancienne ligne est souvent la bonne (Le Jardin du
+  // Pic Vert, 22/12/2026 : 7 fois sur 10), et sa fiche sera relevée par un autre lot.
+  var ailleurs = {}, surveiller = [], page = function (u) { return String(u).replace(/[?#].*/, ''); };
+  releves.forEach(function (x) {
+    x.lignes.forEach(function (l) {
+      if (l[COL_LIEN]) (ailleurs[page(l[COL_LIEN])] = ailleurs[page(l[COL_LIEN])] || []).push({id: l[0], x: x});
+    });
+  });
+  existantes.forEach(function (e) {
+    if (!e.lien || (parLigne[e.ligne] && parLigne[e.ligne].n)) return;
+    var a = (ailleurs[page(e.lien)] || []).filter(function (y) { return y.id !== e.id && memePepiniere_(e.pep, y.x.fiche.pepiniere); })[0];
+    if (a) surveiller.push(['À VÉRIFIER, non effacée : ce relevé range aussi ce produit en ' + a.id, e.ligne, e.id, e.pep, e.lien, a.x.id]);
+  });
+  return {lignes: lignes.concat(surveiller, groupes.seule, groupes.gardee, groupes.deux),
+          resume: groupes.deux.length + ' ligne(s) effacée(s) par les deux règles, ' + groupes.seule.length +
+            ' par la nouvelle seulement, ' + groupes.gardee.length + ' gardée(s) par la nouvelle ; ' +
+            nouvelle.retenus.length + ' relevé(s) retenu(s), ' + surveiller.length + ' produit(s) aussi dans une autre fiche.'};
+}
+
+/** Lignes d'Offres utiles au choix : colonnes ID, Pépinière, Lien, Notes (les deux dernières seulement si besoin). */
+function lireExistantes_(offres, avecNotes) {
+  var n = derniereLigne_(offres) - 1;
+  if (n < 1) return [];
+  var col = function (c) { return offres.getRange(2, c + 1, n, 1).getValues(); };
+  var ids = col(0), peps = col(3), liens = avecNotes ? col(COL_LIEN) : null, notes = avecNotes ? col(COL_NOTES) : null;
+  return ids.map(function (x, i) {
+    return {ligne: i + 2, id: String(x[0]).trim(), pep: String(peps[i][0]).trim(),
+            lien: liens ? String(liens[i][0]).trim() : '', notes: notes ? String(notes[i][0]) : ''};
+  });
+}
+
 function memePepiniere_(nom, pepiniere) {
   return nom === pepiniere || nom.indexOf(pepiniere + ' - ') === 0;
 }
@@ -63,6 +250,7 @@ function derniereLigne_(onglet) {
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Relevés')
     .addItem('Importer un relevé…', 'importerReleve')
+    .addItem('Essai à blanc d\'un import…', 'essaiABlanc')
     .addItem('Appliquer des corrections d\'offres…', 'appliquerCorrections')
     .addItem('Ajouter des variétés aux fiches…', 'ajouterVarietes')
     .addItem('Activer l\'import automatique', 'activerImportAuto')
@@ -223,24 +411,22 @@ function importerUn_(id, brancheForcee, ui) {
     }
 
     // 2. Mise à jour : anciennes lignes de cette pépinière pour ces plantes
-    var plantes = {};
-    fiche.plantes.forEach(function (p) { plantes[p] = true; });
-    var nbOff = derniereLigne_(offres);
-    var anciennes = [];
-    if (nbOff > 1) {
-      var colA = offres.getRange(2, 1, nbOff - 1, 1).getValues();
-      var colD = offres.getRange(2, 4, nbOff - 1, 1).getValues();
-      for (var i = 0; i < colA.length; i++) {
-        if (plantes[String(colA[i][0]).trim()] && memePepiniere_(String(colD[i][0]).trim(), fiche.pepiniere)) {
-          anciennes.push(i + 2);
-        }
-      }
+    var existantes = lireExistantes_(offres, SUPPRESSION_PAR_ORIGINE);
+    var choix = choisirSuppressions_(existantes, [{id: id, fiche: fiche, lignes: lignes}], SUPPRESSION_PAR_ORIGINE);
+    var alerte = '';
+    if (choix.retenus.length) {   // à la main : l'utilisatrice décide, après l'avertissement
+      alerte = '\n\nATTENTION : ' + choix.retenus[0].avant + ' offre(s) avant, ' + choix.retenus[0].apres +
+        ' dans ce relevé (relevé partiel ?). Faire d\'abord un essai à blanc.';
+      if (!ui) return 'retenu';
+      choix = choisirSuppressions_(existantes, [{id: id, fiche: fiche, lignes: lignes}], SUPPRESSION_PAR_ORIGINE, true);
     }
+    var anciennes = choix.effacer.map(function (e) { return e.ligne; });
     var message = lignes.length + ' ligne(s) ' + fiche.pepiniere + ' à ajouter (relevé ' + id + ').';
     if (anciennes.length) {
       message += '\n\nMISE À JOUR : ' + anciennes.length + ' ancienne(s) ligne(s) ' + fiche.pepiniere +
         ' pour ces plantes seront supprimées et remplacées.';
     }
+    message += alerte;
     if (ui && ui.alert('Confirmer l\'import', message + '\n\nContinuer ?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return 'annulé';
 
     assurerColonnes_(offres);
@@ -485,7 +671,7 @@ function importerNouveauxReleves() {
     var registre = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ONGLET_REGISTRE);
     var n = registre.getLastRow();
     var faits = {};
-    if (n > 1) registre.getRange(2, 1, n - 1, 1).getValues().forEach(function (x) { faits[String(x[0])] = true; });
+    if (n > 1) registre.getRange(2, 1, n - 1, 1).getValues().forEach(function (x) { faits[String(x[0]).replace(RETENU, '')] = true; });
     var ids = liste.split('\n').map(function (x) { return x.trim(); }).filter(function (x) { return x && !faits[x]; });
     for (var i = 0; i < ids.length; i += TAILLE_LOT_IMPORT) {
       if (Date.now() - debut > TEMPS_MAX_IMPORT_MS) return;   // la suite à la prochaine exécution
@@ -531,24 +717,16 @@ function importerLot_(ids) {
   // 2. Anciennes lignes : une seule lecture d'Offres pour tout le lot
   var classeur = SpreadsheetApp.getActiveSpreadsheet();
   var offres = classeur.getSheetByName(ONGLET_OFFRES), registre = classeur.getSheetByName(ONGLET_REGISTRE);
-  var parPlante = {};
+  var choix = choisirSuppressions_(lireExistantes_(offres, SUPPRESSION_PAR_ORIGINE), prets, SUPPRESSION_PAR_ORIGINE,
+    false, SUPPRESSION_PAR_ORIGINE ? lireRetenus_(registre) : []);
+  var parId = {}, retenus = {};
+  choix.retenus.forEach(function (r) { retenus[r.id] = r; });
   prets.forEach(function (x) {
-    x.anciennes = 0;
-    x.fiche.plantes.forEach(function (p) { (parPlante[p] = parPlante[p] || []).push(x); });
+    x.anciennes = 0; parId[x.id] = x;
+    if (retenus[x.id]) { x.retenu = retenus[x.id]; x.lignes = []; }   // rien d'effacé, rien d'ajouté : à importer à la main
   });
-  var nbOff = derniereLigne_(offres), aSupprimer = [];
-  if (nbOff > 1) {
-    var colA = offres.getRange(2, 1, nbOff - 1, 1).getValues();
-    var colD = offres.getRange(2, 4, nbOff - 1, 1).getValues();
-    for (var i = 0; i < colA.length; i++) {
-      var candidats = parPlante[String(colA[i][0]).trim()];
-      if (!candidats) continue;
-      var pep = String(colD[i][0]).trim();
-      for (var c = 0; c < candidats.length; c++) {
-        if (memePepiniere_(pep, candidats[c].fiche.pepiniere)) { aSupprimer.push(i + 2); candidats[c].anciennes++; break; }
-      }
-    }
-  }
+  if (SUPPRESSION_PAR_ORIGINE) sansDoublons_(prets);
+  var aSupprimer = choix.effacer.map(function (e) { parId[e.releve].anciennes++; return e.ligne; });
   assurerColonnes_(offres);
   plages_(aSupprimer).forEach(function (p) { offres.deleteRows(p[0], p[1]); });
 
@@ -573,10 +751,15 @@ function importerLot_(ids) {
     if (x.anciennes) {
       remarques = (remarques ? remarques + ' ' : '') + 'Mise à jour : ' + x.anciennes + ' ancienne(s) ligne(s) ' + f.pepiniere + ' supprimée(s).';
     }
-    var resultat = f.resultat || (/Non relevées \(erreur/.test(f.remarques || '') ? 'Partiel' : '');
-    return [x.id, f.pepiniere, new Date(Number(d[2]), Number(d[1]) - 1, Number(d[0]), 12), f.par, f.plantes.join(', '),
+    var resultat = f.resultat || (/Non relevées \(erreur/.test(f.remarques || '') ? 'Partiel' : ''), erreurs = f.erreurs || '';
+    if (x.retenu) {
+      resultat = 'Partiel';
+      erreurs = (erreurs ? erreurs + ' ; ' : '') + 'Non importé : ' + x.retenu.apres + ' offre(s) au lieu de ' + x.retenu.avant +
+        ', anciennes offres gardées. À vérifier, puis importer à la main (Relevés > Importer un relevé).';
+    }
+    return [x.retenu ? x.id + RETENU : x.id, f.pepiniere, new Date(Number(d[2]), Number(d[1]) - 1, Number(d[0]), 12), f.par, f.plantes.join(', '),
       x.lignes.length ? x.debut + '-' + x.fin : '—', x.lignes.length, f.fichier + ' (branche ' + BRANCHE_PAR_DEFAUT + ')',
-      remarques, resultat, f.erreurs || ''];
+      remarques, resultat, erreurs];
   });
   var premiere = registre.getLastRow() + 1;
   registre.getRange(premiere, 1, lignesReg.length, 11).setValues(lignesReg);
