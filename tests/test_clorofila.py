@@ -64,6 +64,14 @@ class AutreEspece(unittest.TestCase):
         self.assertEqual(nommee(plante("P301", "Pittospore du Japon", "Pittosporum", "tobira"), "Pittosporum tenuifolum"),
                          "pittosporum tenuifolum")
 
+    def test_melange_ecarte(self):
+        t = '<script type="application/ld+json">%s</script>' % json.dumps(
+            {"@type": "Product", "name": "Petunia en mélange", "description": "", "offers": {"price": "9", "availability": "InStock"}})
+        offres, anomalies = object.__new__(C.Adaptateur)._analyser(
+            plante("P1087", "Pétunia", "Petunia", "× atkinsiana"), C.BASE + "/produit/petunia/", t, "22/12/2026")
+        self.assertEqual(offres, [])
+        self.assertIn("Groupe", anomalies[0][1])
+
     def test_aucun_prix_releve(self):
         t = '<script type="application/ld+json">%s</script>' % json.dumps(
             {"@type": "Product", "name": "Citrus hystrix (Citronnier combava)", "description": "",

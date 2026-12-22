@@ -7,7 +7,7 @@ du site est interdite par robots.txt et n'est donc pas utilisée.
 Collections, duos et trios (page « page-product-bundle », 22/12/2026) : le JSON-LD donne le prix de chaque plante vendue
 seule, pas celui de la collection. Décision du propriétaire (22/12/2026) : tout groupe de plantes ou de variétés
 différentes est écarté du comparateur. Seul un lot de plantes identiques est gardé, au prix du lot (« optionConfig » ;
-absent = lot non commandable). Mélange vendu en un seul sachet : gardé, non tranché.
+absent = lot non commandable). Mélanges de couleurs ou de variétés d'une même plante écartés aussi.
 """
 import datetime as dt
 import html
@@ -79,12 +79,18 @@ def lire_collection(page):
     return (prix, plantes) if prix > 0 and plantes else None
 
 
+# Mélange de couleurs ou de variétés d'une même plante, écarté comme les groupes (décision du propriétaire, 22/12/2026) ;
+# cherché dans le titre seulement (l'adresse garde parfois l'ancien nom), jamais pour un terreau.
+_MELANGE = re.compile(r"\bm[ée]lang(?:es?|ée?s?)\b(?!\s+(?:de\s+)?terreau)|\bmix(?:ed|ture)?\b|\bvariée?s?\b|\bassorti(?:e?s)?\b", re.I)
+_NOM_DE_VARIETE = re.compile(r"\bTibetan Mix\b", re.I)   # clématite vendue en pot sous ce nom : gardée, dans le doute
 _GROUPE = re.compile(r"^\s*(?:collections?|duo|trio|quatuor|assortiments?)\b|\btrio\b", re.I)
 
 
 def groupe_de_varietes(nom, plantes=None):
     """Groupe de plantes ou de variétés différentes : d'après la liste des plantes de la collection si elle est connue,
-    sinon d'après le titre (« Collection de 3… », « Duo… », « … Trio »). Un sachet de graines n'est pas un groupe."""
+    sinon d'après le titre (« Collection de 3… », « Duo… », « … Trio »), ou mélange (« en mélange », « Mix », « Mixed »)."""
+    if _MELANGE.search(_NOM_DE_VARIETE.sub("", nom)):
+        return True
     if plantes:
         return len({M.norm(n) for _, n in plantes}) > 1
     return bool(_GROUPE.search(nom)) and not re.match(r"\s*graines?\b", nom, re.I)

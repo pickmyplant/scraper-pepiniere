@@ -59,6 +59,9 @@ def _nom_attr(cle):
     return {"circonference": "circonférence"}.get(n, n)
 
 
+# Mélange de couleurs ou de variétés d'une même plante, écarté comme les groupes (décision du propriétaire, 22/12/2026) ;
+# cherché dans le titre seulement (l'adresse garde parfois l'ancien nom), jamais pour un terreau.
+_MELANGE = re.compile(r"\bm[ée]lang(?:es?|ée?s?)\b(?!\s+(?:de\s+)?terreau)|\bmix(?:ed|ture)?\b|\bvariée?s?\b|\bassorti(?:e?s)?\b", re.I)
 _FIN_LATINE = re.compile(r"(?:a|us|um|is|ii|ae|ens|ides)$")
 
 
@@ -235,7 +238,7 @@ class Adaptateur:
                                   f"titre « {nom} ») : à confirmer")
             else:
                 return [], [(url, f"Nom latin {plante.nom_latin} absent de la fiche « {nom} » : aucun prix relevé")]
-        if re.match(r"\s*(?:collection|duo|trio|quatuor|assortiment)s?\b", nom, re.I):   # décision du 22/12/2026
+        if _MELANGE.search(nom) or re.match(r"\s*(?:collection|duo|trio|quatuor|assortiment)s?\b", nom, re.I):   # décision du 22/12/2026
             return [], [(url, f"Groupe de plantes ou de variétés différentes « {nom} » : aucun prix relevé")]
         if M.est_melange(nom):
             notes_page.append(f"Lot/mélange de la même espèce (« {nom} »)")

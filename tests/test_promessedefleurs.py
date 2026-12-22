@@ -79,10 +79,16 @@ class Groupes(unittest.TestCase):
             "Geranium nodosum par 5", [("7958", GODET, 4.9, True)], [(5, "Géranium vivace nodosum Godet de 8/9 cm")], 20))
         self.assertEqual([(r[5], r[7], r[16]) for r in lignes], [("4,00", "Godet 8/9 cm", "5 ; 20,00")])
 
+    def test_melanges(self):
+        for nom in ("Graines de Canna indica  - Balisier en mélange", "Graines de Pétunia hybrida Duo Mixed F1",
+                    "Graines de Zinnia elegans Cresto! Citrus Mixture", "Graines de Souci des jardins varié - Calendula officinalis",
+                    "Radis variétés rond en mélange - Raphanus sativus", "Chicorées Mélange Italien - Cichorium intybus"):
+            self.assertTrue(D.groupe_de_varietes(nom), nom)
+
     def test_pas_un_groupe(self):
         for nom in ("Hortensia - Hydrangea macrophylla Red Reggae (Music Collection)", "Nepeta Kit Cat - Chataire",
-                    "Graines de Pétunia hybrida Duo Mixed F1", "Hortensia - Hydrangea serrata Impératrice Eugénie (Collection 1900)",
-                    "Graines de Canna indica  - Balisier en mélange"):
+                    "Clématite - Clematis tangutica Tibetan Mix", "Hibiscus syriacus Tricolor - Althéa tricolore", "Hortensia - Hydrangea serrata Impératrice Eugénie (Collection 1900)",
+                    "Graines de Cosmos Capriola - Cosmos bipinnatus", "Ciste - Cistus varius", "Canna Striped Beauty"):
             self.assertFalse(D.groupe_de_varietes(nom), nom)
 
 

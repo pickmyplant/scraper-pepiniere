@@ -12,7 +12,7 @@ Sachets (22/12/2026) : « sachet de 3g / ±900 graines » est un sachet (Quantit
 Même format vendu deux fois (« Le pot / 9cm » et « Le pot / 9cm #1 ») : deux références du site, à deux prix ; les deux
 sont gardées, avec leur référence dans Notes.
 Groupes (décision du propriétaire, 22/12/2026) : collection, duo, trio, assortiment ou massif de plantes ou de variétés
-différentes, écarté. Lot de plantes identiques gardé ; mélange vendu en un seul sachet gardé, non tranché.
+différentes, et mélange de couleurs ou de variétés d'une même plante, écartés. Lot de plantes identiques gardé.
 Colis volumineux : formats pesant 1 000 kg dans products.json (repère du site, confirmé au panier le 05/12/2026) :
 port 11,90 à domicile au lieu de 6,90, inscrit dans Frais de port et dans Notes.
 """
@@ -72,19 +72,20 @@ def _format(titre):
 
 
 _GREFFE = re.compile(r"\b(\d+) variétés en 1\b", re.I)   # « Pommier sur tige 3 variétés en 1 » : un seul arbre greffé, gardé
+# Mélange de couleurs ou de variétés d'une même plante, écarté comme les groupes (décision du propriétaire, 22/12/2026) ;
+# cherché dans le titre seulement (l'adresse garde parfois l'ancien nom), jamais pour un terreau.
+_MELANGE = re.compile(r"\bm[ée]lang(?:es?|ée?s?)\b(?!\s+(?:de\s+)?terreau)|\bmix(?:ed|ture)?\b|\bvariée?s?\b|\bassorti(?:e?s)?\b", re.I)
 _GROUPE = re.compile(r"^(?:\d+ )?(?:collections?|coll\.|duo|trio|quatuor|assortiments?)(?:\s|$)", re.I)
 
 
-def groupe_de_varietes(titre, latin, handle, formats):
+def groupe_de_varietes(titre, latin, handle):
     """Groupe de plantes ou de variétés différentes : plusieurs noms sous le titre (« Malus domestica Jonagored, Golden
-    Delicious, Elstar »), ou titre de collection, sauf un seul sachet de graines mélangées."""
+    Delicious, Elstar »), titre de collection ou mélange (« en mélange », « mix », « variés »)."""
     if _GREFFE.search(titre):
         return False
     if re.search(r",\s|\s\+\s", latin):
         return True
-    if not (_GROUPE.search(titre) or re.match(r"(?:duo|trio)-de-", handle)):
-        return False
-    return not all(re.match(r"Le sachet\b(?!.*\bbulbes?\b)", f, re.I) for f in formats)
+    return bool(_MELANGE.search(titre) or _GROUPE.search(titre) or re.match(r"(?:duo|trio)-de-", handle))
 
 
 class Adaptateur:
@@ -201,7 +202,7 @@ class Adaptateur:
                 notes_page.append(f"Espèce absente de la fiche (« {latin} ») ; rapproché par la variété de l'onglet Fiches")
             else:
                 return [], [(url, f"Nom latin « {latin} » (fiche « {titre} ») différent de {plante.nom_latin}")]
-        if groupe_de_varietes(titre, latin, p["handle"], [v["titre"] for v in p["variantes"]]):
+        if groupe_de_varietes(titre, latin, p["handle"]):
             return [], [(url, f"Groupe de plantes ou de variétés différentes « {titre} » (« {latin} ») : aucun prix relevé")]
         collection = M.est_melange(titre)
         if collection and re.search(r"[,+]| et ", latin):
