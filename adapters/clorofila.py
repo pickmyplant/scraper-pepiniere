@@ -235,6 +235,8 @@ class Adaptateur:
                                   f"titre « {nom} ») : à confirmer")
             else:
                 return [], [(url, f"Nom latin {plante.nom_latin} absent de la fiche « {nom} » : aucun prix relevé")]
+        if re.match(r"\s*(?:collection|duo|trio|quatuor|assortiment)s?\b", nom, re.I):   # décision du 22/12/2026
+            return [], [(url, f"Groupe de plantes ou de variétés différentes « {nom} » : aucun prix relevé")]
         if M.est_melange(nom):
             notes_page.append(f"Lot/mélange de la même espèce (« {nom} »)")
 

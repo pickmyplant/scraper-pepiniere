@@ -46,58 +46,44 @@ def releve(pl, t):
 GODET = "Godet de 8/9 cm"
 
 
-class Collections(unittest.TestCase):
-    def test_prix_de_la_collection(self):
-        # collection-geranim-nodosum.html : 17,50 € les 3, et non 4,90 / 7,92 / 10,90 € (plantes vendues seules)
-        t = page("Collection Geranium nodosum",
-                 [("7958", GODET, 4.9, True), ("8275", GODET, 7.92, True), ("80237", GODET, 10.9, True)],
-                 [(1, "Géranium vivace nodosum  Godet de 8/9 cm"),
-                  (1, "Géranium vivace nodosum Clos du Coudray Godet de 8/9 cm"),
-                  (1, "Géranium vivace nodosum Silverwood Godet de 8/9 cm")], 17.5)
-        lignes, _ = releve(plante("Geranium", "nodosum"), t)
-        self.assertEqual([(r[5], r[7], r[8], r[16]) for r in lignes],
-                         [("5,83", "Godet 8/9 cm", "En stock", "3 ; 17,50")])
+class Groupes(unittest.TestCase):
+    """Décision du propriétaire (22/12/2026) : plantes ou variétés différentes vendues ensemble = écartées."""
 
-    def test_quantites(self):   # duo-arabis-caucasica : 2 + 3 plants, 14,90 €
-        t = page("Duo Arabis caucasica rose et blanc pour rocaille",
-                 [("85315", GODET, 5.9, True), ("87564", GODET, 4.9, True)],
-                 [(2, "Arabis caucasia Rosea - Arabette du Caucase Godet de 8/9 cm"),
-                  (3, "Arabis caucasica Snowcap (Schneehaube) Godet de 8/9 cm")], 14.9)
-        lignes, _ = releve(plante("Arabis", "caucasica"), t)
-        self.assertEqual([(r[5], r[16]) for r in lignes], [("2,98", "5 ; 14,90")])
+    def ecarte(self, pl, t):
+        lignes, anomalies = releve(pl, t)
+        self.assertEqual(lignes, [])
+        self.assertIn("Groupe de plantes ou de variétés différentes", anomalies[0][1])
 
-    def test_pots_differents(self):   # collection-3-hibiscus-syriacus : pas un seul contenant
-        t = page("Collection 3 Hibiscus syriacus à fleurs doubles", [("1", "Pot de 2L/3L", 26.9, True)],
-                 [(1, "Hibiscus syriacus White Chiffon - Althéa blanc  Pot de 2L/3L"),
-                  (1, "Hibiscus syriacus Lavender Chiffon - Althéa rose Pot de 3L/4L")], 44.9)
-        lignes, _ = releve(plante("Hibiscus", "syriacus"), t)
-        self.assertEqual([(r[7], r[16]) for r in lignes], [("", "2 ; 44,90")])
-        self.assertIn("Pot de 3L/4L", lignes[0][13])
-
-    def test_une_plante_manque(self):   # collection-de-3-phlox-paniculata-nains.html : plus commandable
-        t = page("Collection de 3 Phlox paniculata nains",
-                 [("81098", GODET, 6.9, False), ("81099", GODET, 6.9, True), ("81100", GODET, 5.9, True)], [])
-        lignes, _ = releve(plante("Phlox", "paniculata"), t)
-        self.assertEqual([(r[5], r[8]) for r in lignes], [("", "Rupture")])
+    def test_varietes_differentes(self):   # collection-geranim-nodosum.html
+        self.ecarte(plante("Geranium", "nodosum"), page(
+            "Collection Geranium nodosum", [("7958", GODET, 4.9, True), ("80237", GODET, 10.9, True)],
+            [(1, "Géranium vivace nodosum Clos du Coudray Godet de 8/9 cm"),
+             (1, "Géranium vivace nodosum Silverwood Godet de 8/9 cm")], 17.5))
 
     def test_plantes_differentes(self):   # duo-alternatives-au-gazon.html
-        t = page("Duo alternatives au gazon 5 Lippia nodiflora et 5 Achillea crithmifolia",
-                 [("84954", GODET, 7.9, True), ("80964", GODET, 4.13, True)],
-                 [(5, "Achillée - Achillea crithmifolia Godet de 8/9 cm"),
-                  (5, "Phyla ou Lippia nodiflora - Verveine nodulaire Godet de 8/9 cm")], 45)
-        for pl in (plante("Achillea", "crithmifolia", "Achillée à feuilles de criste"),
-                   plante("Phyla", "nodiflora", "Verveine nodiflore", synonymes=["Lippia nodiflora"])):
-            lignes, anomalies = releve(pl, t)
-            self.assertEqual(lignes, [])
-            self.assertIn("Collection de plantes différentes", anomalies[0][1])
+        self.ecarte(plante("Achillea", "crithmifolia"), page(
+            "Duo alternatives au gazon 5 Lippia nodiflora et 5 Achillea crithmifolia", [("84954", GODET, 7.9, True)],
+            [(5, "Achillée - Achillea crithmifolia Godet de 8/9 cm"),
+             (5, "Phyla ou Lippia nodiflora - Verveine nodulaire Godet de 8/9 cm")], 45))
 
-    def test_nom_francais_accepte(self):
-        self.assertEqual(D.autres_genres(plante("Tropaeolum", "majus", "Capucine"), ["Capucine Alaska Godet"]), [])
+    def test_collection_non_commandable(self):   # collection-de-3-phlox-paniculata-nains.html
+        self.ecarte(plante("Phlox", "paniculata"), page(
+            "Collection de 3 Phlox paniculata nains", [("81098", GODET, 6.9, False), ("81099", GODET, 6.9, True)], []))
 
-    def test_plante_seule_inchangee(self):   # « trio » : trois variétés dans un même pot, page normale
-        t = page("Buddleja davidii Butterfly Candy Trio Little Purple", [("1", "Pot de 4L/5L", 32.9, True)])
-        lignes, _ = releve(plante("Buddleja", "davidii"), t)
-        self.assertEqual([(r[5], r[7], r[16]) for r in lignes], [("32,90", "Pot 4 à 5 L", "")])
+    def test_trio_dans_un_pot(self):   # buddleja-davidii-butterfly-candy-trio… : trois variétés, page normale
+        self.ecarte(plante("Buddleja", "davidii"), page(
+            "Buddleja davidii Butterfly Candy Trio Little Purple, Litttle Pink, Little Lila", [("1", "Pot de 4L/5L", 32.9, True)]))
+
+    def test_plantes_identiques_gardees(self):
+        lignes, _ = releve(plante("Geranium", "nodosum"), page(
+            "Geranium nodosum par 5", [("7958", GODET, 4.9, True)], [(5, "Géranium vivace nodosum Godet de 8/9 cm")], 20))
+        self.assertEqual([(r[5], r[7], r[16]) for r in lignes], [("4,00", "Godet 8/9 cm", "5 ; 20,00")])
+
+    def test_pas_un_groupe(self):
+        for nom in ("Hortensia - Hydrangea macrophylla Red Reggae (Music Collection)", "Nepeta Kit Cat - Chataire",
+                    "Graines de Pétunia hybrida Duo Mixed F1", "Hortensia - Hydrangea serrata Impératrice Eugénie (Collection 1900)",
+                    "Graines de Canna indica  - Balisier en mélange"):
+            self.assertFalse(D.groupe_de_varietes(nom), nom)
 
 
 class Formats(unittest.TestCase):

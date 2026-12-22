@@ -5,8 +5,9 @@ JSON-LD schema.org (ProductGroup / hasVariant / offers) de chaque fiche. La rech
 du site est interdite par robots.txt et n'est donc pas utilisée.
 
 Collections, duos et trios (page « page-product-bundle », 22/12/2026) : le JSON-LD donne le prix de chaque plante vendue
-seule, pas celui de la collection. Prix et nombre de plantes lus dans « optionConfig » (absent = une plante manque, la
-collection est en rupture) ; collection de plantes de genres différents écartée.
+seule, pas celui de la collection. Décision du propriétaire (22/12/2026) : tout groupe de plantes ou de variétés
+différentes est écarté du comparateur. Seul un lot de plantes identiques est gardé, au prix du lot (« optionConfig » ;
+absent = lot non commandable). Mélange vendu en un seul sachet : gardé, non tranché.
 """
 import datetime as dt
 import html
@@ -78,11 +79,15 @@ def lire_collection(page):
     return (prix, plantes) if prix > 0 and plantes else None
 
 
-def autres_genres(plante, noms):
-    """Plantes d'une collection qui ne sont pas du genre de la plante relevée (ni nommées par son nom commun)."""
-    mots = {n.split()[0] for n in [plante.genre] + M.noms_latins(plante) if n.split()}
-    mots |= {n.split()[0] for n in [plante.nom_commun] + plante.autres_noms if n.split() and len(n.split()[0]) > 3}
-    return [n for n in noms if not any(M.contient(M.norm(n), m) for m in mots)]
+_GROUPE = re.compile(r"^\s*(?:collections?|duo|trio|quatuor|assortiments?)\b|\btrio\b", re.I)
+
+
+def groupe_de_varietes(nom, plantes=None):
+    """Groupe de plantes ou de variétés différentes : d'après la liste des plantes de la collection si elle est connue,
+    sinon d'après le titre (« Collection de 3… », « Duo… », « … Trio »). Un sachet de graines n'est pas un groupe."""
+    if plantes:
+        return len({M.norm(n) for _, n in plantes}) > 1
+    return bool(_GROUPE.search(nom)) and not re.match(r"\s*graines?\b", nom, re.I)
 
 
 class Adaptateur:
@@ -203,7 +208,10 @@ class Adaptateur:
         variete_col = variete or "Espèce type"
 
         variantes = p.get("hasVariant") or [p]
-        if est_collection(page):
+        bundle = est_collection(page)
+        if groupe_de_varietes(nom, (lire_collection(page) or (0, None))[1] if bundle else None):
+            return [], [(url, f"Groupe de plantes ou de variétés différentes « {nom} » : aucun prix relevé")]
+        if bundle:
             return self._collection(plante, url, page, nom, variantes, notes_prod, variete_col, nom_latin, aujourdhui)
         lignes = []
         for v in variantes:
@@ -263,7 +271,7 @@ class Adaptateur:
 
     @staticmethod
     def _collection(plante, url, page, nom, variantes, notes, variete, nom_latin, aujourdhui):
-        """Une seule ligne au prix de la collection, notée « lot de N » : core/lots.py en tire le prix d'une plante."""
+        """Lot de plantes identiques : une seule ligne au prix du lot, notée « lot de N » : core/lots.py en tire le prix d'une plante."""
         def offre(prix, cont, dispo, n):
             return Offre(plante.id, plante.nom_commun, variete, NOM, url, prix, "EUR", cont, dispo, "", aujourdhui, "",
                          "À vérifier", " ; ".join(n), nom_latin, "")
@@ -271,15 +279,11 @@ class Adaptateur:
         if not lu:
             return [offre("", "", "Rupture", notes + ["Aucun format en stock"])], []
         prix, plantes = lu
-        autres = autres_genres(plante, [n for _, n in plantes])
-        if autres:
-            return [], [(url, f"Collection de plantes différentes « {nom} » (avec {', '.join(autres)}) : aucun prix relevé")]
         en_stock = all(str(o.get("availability", "")).endswith("InStock") for v in variantes
                        for o in (v["offers"] if isinstance(v.get("offers"), list) else [v.get("offers") or {}]))
         if not en_stock:
             return [offre("", "", "Rupture", notes + ["Aucun format en stock"])], []
         formats = list(dict.fromkeys(contenant_pdf(n) for _, n in plantes))
-        detail = "Collection : " + ", ".join(f"{q} x {n}" for q, n in plantes)
         n = sum(q for q, _ in plantes)
         return [offre(prix_fr(prix), formats[0] if len(formats) == 1 else "", "En stock",
-                      notes + [detail] + ([f"lot de {n}"] if n > 1 else []))], []
+                      notes + ([f"lot de {n}"] if n > 1 else []))], []
