@@ -3,6 +3,11 @@
 Méthode : sitemap public (titres « Nom – Nom latin ») pour trouver les fiches, puis
 JSON-LD schema.org (ProductGroup / hasVariant / offers) de chaque fiche. La recherche
 du site est interdite par robots.txt et n'est donc pas utilisée.
+
+Collections, duos et trios (page « page-product-bundle », 22/12/2026) : le JSON-LD donne le prix de chaque plante vendue
+seule, pas celui de la collection. Décision du propriétaire (22/12/2026) : tout groupe de plantes ou de variétés
+différentes est écarté du comparateur. Seul un lot de plantes identiques est gardé, au prix du lot (« optionConfig » ;
+absent = lot non commandable). Mélanges de couleurs ou de variétés d'une même plante écartés aussi.
 """
 import datetime as dt
 import html
@@ -21,6 +26,7 @@ log = logging.getLogger("scraper")
 
 NOM = "Promesse de Fleurs"
 PREFIXE = "PDF"  # préfixe des identifiants de relevé (outils/lot.sh)
+TITRE_CONTROLE = True  # mélanges jugés sur le vrai titre (M.est_ecarte) : run.py ne relit pas l'adresse
 BASE = "https://www.promessedefleurs.com"
 SITEMAP = BASE + "/media/sitemap/fr/sitemap.xml"
 EXCLUS = ("/conseil-plantes-jardin/",)
@@ -37,9 +43,59 @@ def _fiches_validees():
         return set()
 
 
+def contenant_pdf(desc):
+    """« Racines nues en motte » (racines nues mises en motte, plus cher) n'est pas « Racines nues » : les deux sont
+    vendus sur la même fiche de rosier."""
+    if re.search(r"racines?\s+nues?\s+en\s+motte", desc or "", re.I):
+        return "Racines nues en motte"
+    return contenant(desc)
+
+
+def tronc(desc):
+    """« Racines nues, Tige, Tige 6/8 » -> « 6/8 » : circonférence du tronc en cm d'un arbre sur tige, sinon vide."""
+    m = re.search(r"\btige\s+(\d{1,2}\s*/\s*\d{1,2})(?!\s*(?:/|\d|cm|m\b|l\b))", desc or "", re.I)
+    return m.group(1).replace(" ", "") if m else ""
+
+
+def est_collection(page):
+    """Page d'une collection (produit « bundle » de Magento) : plusieurs plantes vendues ensemble, à un seul prix."""
+    m = re.search(r"<body[^>]*>", page)
+    return bool(m and "page-product-bundle" in m.group(0))
+
+
+def lire_collection(page):
+    """(prix de la collection, [(quantité, nom de la plante)]), ou None si la collection n'est pas commandable."""
+    m = re.search(r"optionConfig:\s*(?={)", page)
+    if not m:
+        return None
+    try:
+        d = json.JSONDecoder().raw_decode(page, m.end())[0]
+        choisies = d.get("selected") or {}
+        plantes = [(int(float(s["qty"])), " ".join(html.unescape(s["name"]).split()))
+                   for i, o in d["options"].items() for k, s in o["selections"].items()
+                   if k in [str(x) for x in choisies.get(i, [])]]
+        prix = float(d["prices"]["finalPrice"]["amount"])
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return None
+    return (prix, plantes) if prix > 0 and plantes else None
+
+
+_GROUPE = re.compile(r"^\s*(?:collections?|duo|trio|quatuor|assortiments?)\b|\btrio\b", re.I)
+
+
+def groupe_de_varietes(nom, plantes=None):
+    """Groupe de plantes ou de variétés différentes : d'après la liste des plantes de la collection si elle est connue,
+    sinon d'après le titre (« Collection de 3… », « Duo… », « … Trio »), ou mélange (« en mélange », « Mix », « Mixed »)."""
+    if M.est_ecarte(nom):
+        return True
+    if plantes:
+        return len({M.norm(n) for _, n in plantes}) > 1
+    return bool(_GROUPE.search(nom)) and not re.match(r"\s*graines?\b", nom, re.I)
+
+
 class Adaptateur:
     def __init__(self):
-        self.http = ClientPoli(BASE)
+        self.http = ClientPoli(BASE, *config.DELAIS_PAR_SITE.get("promessedefleurs", (None, None)))   # 6 à 9 s
         self.entrees = None
 
     # ---------- sitemap ----------
@@ -155,6 +211,11 @@ class Adaptateur:
         variete_col = variete or "Espèce type"
 
         variantes = p.get("hasVariant") or [p]
+        bundle = est_collection(page)
+        if groupe_de_varietes(nom, (lire_collection(page) or (0, None))[1] if bundle else None):
+            return [], [(url, f"Groupe de plantes ou de variétés différentes « {nom} » : aucun prix relevé")]
+        if bundle:
+            return self._collection(plante, url, page, nom, variantes, notes_prod, variete_col, nom_latin, aujourdhui)
         lignes = []
         for v in variantes:
             desc = html.unescape(v.get("disambiguatingDescription") or "")
@@ -165,10 +226,12 @@ class Adaptateur:
             for of in offres_v:
                 dispo = "En stock" if str(of.get("availability", "")).endswith("InStock") else "Rupture"
                 notes = list(notes_prod)
-                cont = contenant(desc) or ("Sachet de graines" if "graine" in M.norm(nom) else "")
+                cont = contenant_pdf(desc) or ("Sachet de graines" if "graine" in M.norm(nom) else "")
                 h, f = hauteur(desc), forme(desc)
                 if h and f:
                     notes.append(f"Forme : {f}")
+                if tronc(desc):
+                    notes.append(f"Circonférence du tronc : {tronc(desc)} cm")
                 n_lot = lot(desc) or lot(nom)
                 if n_lot:
                     notes.append(f"lot de {n_lot}")
@@ -208,3 +271,22 @@ class Adaptateur:
         if coupe:
             garde[-1].notes = " ; ".join(x for x in [garde[-1].notes, "autres formats disponibles"] if x)
         return garde, []
+
+    @staticmethod
+    def _collection(plante, url, page, nom, variantes, notes, variete, nom_latin, aujourdhui):
+        """Lot de plantes identiques : une seule ligne au prix du lot, notée « lot de N » : core/lots.py en tire le prix d'une plante."""
+        def offre(prix, cont, dispo, n):
+            return Offre(plante.id, plante.nom_commun, variete, NOM, url, prix, "EUR", cont, dispo, "", aujourdhui, "",
+                         "À vérifier", " ; ".join(n), nom_latin, "")
+        lu = lire_collection(page)
+        if not lu:
+            return [offre("", "", "Rupture", notes + ["Aucun format en stock"])], []
+        prix, plantes = lu
+        en_stock = all(str(o.get("availability", "")).endswith("InStock") for v in variantes
+                       for o in (v["offers"] if isinstance(v.get("offers"), list) else [v.get("offers") or {}]))
+        if not en_stock:
+            return [offre("", "", "Rupture", notes + ["Aucun format en stock"])], []
+        formats = list(dict.fromkeys(contenant_pdf(n) for _, n in plantes))
+        n = sum(q for q, _ in plantes)
+        return [offre(prix_fr(prix), formats[0] if len(formats) == 1 else "", "En stock",
+                      notes + ([f"lot de {n}"] if n > 1 else []))], []

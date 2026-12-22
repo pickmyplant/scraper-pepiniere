@@ -175,6 +175,32 @@ def est_melange(titre):
     return any(contient(tn, m) for m in MOTS_MELANGE)
 
 
+# Mélanges de couleurs ou de variétés d'une même plante, écartés du comparateur (décision du propriétaire, 22/12/2026).
+# Texte normalisé (sans accents). Ne sont pas des mélanges : ciboulette « Mixed One », pin « Marie Brégeon » (mix 2),
+# clématite « Tibetan Mix », mélange de terreau, pot assorti, arbre greffé de 3 variétés.
+_ECARTE = re.compile(
+    r"\b(?:(?<!terreau )(?<!terreau en )melange(?:e?s|e)?(?! (?:de |pour |a )?(?:terreau|terre|substrat))"
+    r"|(?<!tibetan )mix(?! \d+\b(?! couleurs))|mixed(?! one\b)|mixture|variee?s|(?<!pot )(?<!pots )assortie?s"
+    r"|plumes du kansas mauves et blanches|bourrache bleue? et blanche)\b")
+# « Varié » au singulier : mélange pour des graines ; pour une plante, souvent un feuillage panaché (« Chlorophytum varié »,
+# « Pittosporum tenuifolium varié ») ou un coloris non précisé : gardé, dans le doute.
+_VARIE = re.compile(r"\bvariee?\b")
+_GRAINES = re.compile(r"\bgraines?\b")
+
+
+def est_ecarte(*textes, graines=False):
+    """Mot qui fait d'un produit un mélange à écarter (« melange », « mix », « varies »…), sinon None.
+    textes : titre du produit, variété, fin de l'adresse ; chacun est lu séparément. graines : produit vendu en graines
+    (déduit aussi du mot « graines » dans un des textes)."""
+    normes = [norm(t) for t in textes]
+    graines = graines or any(_GRAINES.search(t) for t in normes)
+    for t in normes:
+        m = _ECARTE.search(t) or (graines and _VARIE.search(t))
+        if m:
+            return m.group(0)
+    return None
+
+
 def _tokens(texte):
     return [t for t in re.split(r"\s+", texte.replace("'", " ").replace("’", " ")) if t]
 

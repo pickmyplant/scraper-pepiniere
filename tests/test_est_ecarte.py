@@ -1,0 +1,56 @@
+"""Mélanges de couleurs ou de variétés écartés partout (décision du propriétaire, 22/12/2026) : vrais titres et adresses."""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from core import matching as M
+
+
+class EstEcarte(unittest.TestCase):
+    def test_melanges(self):
+        for t in ("Graines de Canna indica  - Balisier en mélange", "Graines de Pétunia hybrida Duo Mixed F1",
+                  "Graines de Zinnia elegans Cresto! Citrus Mixture", "Graines de Souci des jardins varié - Calendula officinalis",
+                  "Bégonia double Mix 8 couleurs - Begonia Grandiflora", "Collection 3 cosmos doubles variés",
+                  "rose-tremiere-halo-mixed", "ficus-elastica-mix-pot-d-21cm-1114315", "allium-en-melange",
+                  "528500 cordyline-australis-variees-en-pot-de-2-l-vert", "Variétés Assorties",
+                  "12 Plumes du Kansas mauves et blanches", "Bourrache Bleu et Blanche"):
+            self.assertTrue(M.est_ecarte(t), t)
+        self.assertEqual(M.est_ecarte("Halo", "24455-rose-tremiere-halo-mixed"), "mixed")
+
+    def test_ciboulette_mixed_one(self):
+        self.assertIsNone(M.est_ecarte("100002999-ciboulette-mixed-one-3565421235846", "Mixed One"))
+
+    def test_pin_marie_bregeon(self):
+        self.assertIsNone(M.est_ecarte("Pin noir (Pinus nigra) 'Marie Brégéon': pot 3L (mix 2)"))
+
+    def test_chlorophytum_varie(self):
+        self.assertIsNone(M.est_ecarte("Chlorophytum varié", "chlorophytum-comosum-varie"))
+
+    def test_varie_au_singulier(self):
+        for t in ("pittosporum-tenuifolium-varie-le-pot-de-3-litres", "Rhododendron ponticum varié : H 40/50 cm, ctr 7 litres",
+                  "nerium-oleander-varie-pot-de-20l"):
+            self.assertIsNone(M.est_ecarte(t), t)
+        self.assertEqual(M.est_ecarte("cosmos-sensation-varie-ab", graines=True), "varie")
+        self.assertEqual(M.est_ecarte("Géante variée", "99998900-graines-de-pensee-geante-variee"), "variee")
+
+    def test_tibetan_mix(self):
+        self.assertIsNone(M.est_ecarte("Clématite - Clematis tangutica Tibetan Mix"))
+
+    def test_arbre_greffe(self):
+        self.assertIsNone(M.est_ecarte("Pommier sur tige 3 variétés en 1", "Jonagored, Golden Delicious, Elstar"))
+
+    def test_terreau(self):
+        for t in ("Ficus avec mélange de terreau offert", "Mélange pour terreau", "Pothos et son terreau en mélange",
+                  "Orchidée et son cache-pot assorti", "3 cactus et pots assortis"):
+            self.assertIsNone(M.est_ecarte(t), t)
+
+    def test_autres_gardes(self):
+        for t in ("Hortensia tricolore", "Hibiscus tricolore sur tige", "Galïeul ou Gladiolus Tricolore", "Camélia bicolore",
+                  "Osmanthe à feuilles variables", "Monstera Deliciosa Variegata", "Ciste - Cistus varius", "", None):
+            self.assertIsNone(M.est_ecarte(t), t)
+
+
+if __name__ == "__main__":
+    unittest.main()

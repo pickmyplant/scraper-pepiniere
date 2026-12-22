@@ -8,7 +8,8 @@ L'API Store de WooCommerce (/wp-json/wc/store/…) répond 403 : elle n'est pas 
 
 Particularités :
 - certaines fiches ne donnent que le genre (« Bananier (musa) », « Nom scientifique : Musa ») : gardées
-  si le nom commun de la plante est dans le titre, avec une mention dans Notes ;
+  si le nom commun de la plante est dans le titre, avec une mention dans Notes ; refusées si le titre ou l'adresse
+  nomme une autre espèce (« Citrus hystrix (Citronnier combava) » n'est pas un citronnier, 22/12/2026) ;
 - le contenant n'est presque jamais indiqué ; la hauteur vient de l'attribut « hauteur ».
 """
 import datetime as dt
@@ -58,6 +59,34 @@ def _nom_attr(cle):
     return {"circonference": "circonférence"}.get(n, n)
 
 
+_FIN_LATINE = re.compile(r"(?:a|us|um|is|ii|ae|ens|ides)$")
+
+
+def autre_espece_nommee(plante, nom, slug):
+    """Nom d'une autre espèce écrit dans le titre ou l'adresse (« Citrus hystrix » pour le citronnier, « Yucca gloriosa »
+    pour le genre Gloriosa), sinon None. Un nom commercial (« Cordyline tango ») n'est pas une espèce."""
+    especes, genre = M.especes_bdd(), M.norm(plante.genre)
+    if M.latin_approche(plante, [nom, slug]):
+        return None
+    epithetes = {m for n in M.noms_latins(plante) for m in M.norm(n).split()[1:]}
+    varietes = {m for v in plante.varietes for n in [v.nom] + v.synonymes for m in M.norm(n).split()}
+    groupe = M.norm(plante.espece).split()[:1] in (["hybrides"], ["hybride"], ["groupe"])
+    for texte in (nom, slug):
+        mots = M.norm(texte).split()
+        for avant, mot in zip(mots, mots[1:]):
+            if mot == genre and avant != genre and avant in especes:
+                return f"{avant} {mot}"
+            if avant != genre or mot in epithetes:
+                continue
+            if especes.get(genre, {}).get(mot, (plante.id,))[0] != plante.id:   # espèce d'une autre fiche de la BDD
+                return f"{avant} {mot}"
+            if groupe or len(mot) < 5 or not _FIN_LATINE.search(mot) or mot in M._PAS_UNE_ESPECE:
+                continue
+            if not any(M._distance(mot, e) <= 2 for e in epithetes) and not any(M._distance(mot, v) <= 1 for v in varietes):
+                return f"{avant} {mot}"
+    return None
+
+
 class Adaptateur:
     def __init__(self):
         self.http = ClientPoli(BASE)
@@ -89,6 +118,8 @@ class Adaptateur:
             mode = M.est_candidat(plante, "", url.rstrip("/"))
             if not mode and M.candidat_nom_commun(plante, _slug(url)):
                 mode = "nom commun"
+            if not mode and M.latin_approche(plante, [_slug(url)], 1):   # « pittosporum-tenuifolum » (une lettre manque)
+                mode = "latin approché"
             if mode and url not in vus:
                 vus.add(url)
                 res.append((url, mode))
@@ -197,10 +228,15 @@ class Adaptateur:
                 notes_page.append(f"Nom latin absent de la fiche « {nom} » ; fiche validée par l'utilisatrice "
                                   "(data/fiches_validees.csv)")
             elif M.contient(tn, plante.genre) and M.candidat_nom_commun(plante, nom):
+                autre = autre_espece_nommee(plante, nom, _slug(url))
+                if autre:
+                    return [], [(url, f"Autre espèce sur la fiche « {nom} » ({autre}) : aucun prix relevé")]
                 notes_page.append(f"Espèce non précisée sur la fiche (genre {plante.genre} seul, "
                                   f"titre « {nom} ») : à confirmer")
             else:
                 return [], [(url, f"Nom latin {plante.nom_latin} absent de la fiche « {nom} » : aucun prix relevé")]
+        if M.est_ecarte(nom) or re.match(r"\s*(?:collection|duo|trio|quatuor|assortiment)s?\b", nom, re.I):   # décision du 22/12/2026
+            return [], [(url, f"Groupe de plantes ou de variétés différentes « {nom} » : aucun prix relevé")]
         if M.est_melange(nom):
             notes_page.append(f"Lot/mélange de la même espèce (« {nom} »)")
 
