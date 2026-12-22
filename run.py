@@ -83,7 +83,7 @@ def main():
         for p in plantes:
             try:
                 o, a = ad.releve(p, aujourdhui)
-                o, a2 = hors_plante(p, o)
+                o, a2 = hors_plante(p, o, adresse=not getattr(module, "TITRE_CONTROLE", False))
                 a = a + a2
                 o, n = baisses.verifier(o, anciens, lambda: relire(p))
                 nb_baisses += n
@@ -138,9 +138,26 @@ def main():
                             erreurs=erreurs_texte(en_erreur))
 
 
-def hors_plante(plante, offres):
+def melange_ecarte(o, adresse=True):
+    """Mot qui fait de l'offre un mélange de couleurs ou de variétés (M.est_ecarte), d'après la variété, les titres notés par
+    l'adaptateur (« … », Vendu sous, Variété trouvée) et la fin de l'adresse, sinon None. « Mélange » seul comme variété
+    ne suffit pas : des adaptateurs l'écrivent aussi pour un kit ou un nom de gamme."""
+    import re
+    from core import matching as M
+    from core.formatting import TYPE_GRAINES, type_produit_de
+    textes = [o.variete] + re.findall(r"« (.*?) »", o.notes) + \
+        re.findall(r"(?:Vendu sous|Variété trouvée) : ([^;(]*)", o.notes)
+    textes = [t for t in textes if M.norm(t) != "melange"]
+    if adresse:
+        textes.append(re.sub(r"\.html?$", "", re.sub(r"[?#].*$", "", o.lien).rstrip("/").rsplit("/", 1)[-1]))
+    return M.est_ecarte(*textes, graines=type_produit_de(o.contenant, o.notes, o.variete, o.lien) == TYPE_GRAINES)
+
+
+def hors_plante(plante, offres, adresse=True):
     """Filet (04/12/2026) : retire les offres qu'une règle de data/hors_plante.csv range dans une autre plante
-    (nom latin faux sur le site de la pépinière), quel que soit le chemin pris par l'adaptateur."""
+    (nom latin faux sur le site de la pépinière), quel que soit le chemin pris par l'adaptateur.
+    Retire aussi les mélanges de couleurs ou de variétés (décision du propriétaire, 22/12/2026). adresse=False : l'adaptateur
+    (TITRE_CONTROLE = True) a déjà jugé le vrai titre du produit, l'adresse, parfois ancienne, n'est pas relue."""
     from dataclasses import replace
     from core import matching as M
     garde, anomalies = [], []
@@ -149,13 +166,17 @@ def hors_plante(plante, offres):
         if r:
             vers, _, raison = r
             anomalies.append((o.lien, f"Écarté de {plante.id} ({raison})" + (f" : relevé sous {vers}" if vers else "")))
+            continue
+        m = melange_ecarte(o, adresse) if o.lien else None
+        if m:
+            anomalies.append((o.lien, f"Mélange de couleurs ou de variétés (« {m} ») : aucun prix relevé"))
         else:
             garde.append(o)
     if offres and not garde:   # plus aucune offre : ligne « Non trouvé », comme l'adaptateur
         o = offres[0]
         garde = [replace(o, variete="", lien="", prix="", contenant="", disponibilite="", frais_port="",
                          lien_affilie="", statut="À vérifier", notes="Non trouvé", nom_latin=plante.nom_latin,
-                         hauteur_forme="", lot="", expedie_de="")]
+                         hauteur_forme="", lot="", expedie_de="", quantite="", type_produit="")]
     return garde, anomalies
 
 

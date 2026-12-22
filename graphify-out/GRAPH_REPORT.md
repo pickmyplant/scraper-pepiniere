@@ -1,139 +1,132 @@
 # Graph Report - scraper-pepiniere  (2026-12-22)
 
 ## Corpus Check
-- 114 files · ~119,146 words
+- 115 files · ~119,545 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .gs 1)
 
 ## Summary
-- 1789 nodes · 5300 edges · 115 communities (97 shown, 18 thin omitted)
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 398 edges (avg confidence: 0.9)
+- 1801 nodes · 5335 edges · 108 communities (93 shown, 15 thin omitted)
+- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 398 edges (avg confidence: 0.9)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3083a8e`
+- Built from commit: `3f1743a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- formatting.py + run.py
-- etape.yml
+- formatting.py
 - matching.py + DEMARRAGE.md
+- heijnen.py + bakker.py
+- etape.yml
 - actualiser_mac.yml
-- heijnen.py + planfor.py
+- lejardindesgazelles.py + jardinerie.py
 - jardintropic.py
-- aatreeshop.py + asimine.py
+- lots.py + test_type_quantite.py
+- bdd.py + extraire_lot.py
+- test_jardintropic.py
 - notions.py
-- test_autre_espece.py + test_clorofila.py
+- run.py + test_filet_melanges.py
+- pepiniereauguste.py + test_pepiniereauguste.py
+- test_refus_temporaire.py + http.py
 - pepinierejardinforet.py
 - corriger_offres.py
-- bdd.py + extraire_lot.py
 - botanic.py
-- pepiniereauguste.py + test_pepiniereauguste.py
 - promessedefleurs.py
-- lots.py + export.py
 - alsagarden.py
 - clorofila.py
-- hippuris.py + truffaut.py
+- aatreeshop.py
+- asimine.py
+- pepinieredesfruitiers.py + lesjardinssereins.py
 - pepinieresrouxel.py
-- gammvert.py + truffaut.py
 - lagreentouch.py
 - zfarm.py
-- test_jardintropic.py
 - test_promessedefleurs.py
-- lejardindesgazelles.py
-- arboriverse.py + lesjardinssereins.py
-- asimine.py
+- gaujard.py + lesjardinssereins.py
+- gammvert.py
 - lapepinieredufruitier.py
 - leaderplant.py
-- plantearomatique.py
 - etape.yml
 - test_willemse_bakker.py
 - arborescence.py
+- arboriverse.py + http.py
 - aucoindufruit.py
-- jardinecologique.py
-- plantesshopping.py
+- georgesdelbard.py
+- lamaisondubananier.py
+- plantearomatique.py
 - rosesandreeve.py
 - verdiagarden.py
 - baisses.py
-- http.py + test_robots.py
 - attitudejardin.py
 - fermedesaintemarthe.py
 - jabouin.py
-- plantandstories.py
+- planfor.py
 - serreodelices.py
+- test_autre_espece.py + bdd.py
 - aromaticulture.py
-- georgesdelbard.py
+- chateldesvivaces.py
 - jardindupicvert.py
-- lamaisondubananier.py
+- jardinecologique.py
+- plantesshopping.py + http.py
 - santonine.py
+- vegetaleo.py
 - actualiser.yml
+- remplacement.py + resume.py
 - aquastore.py
-- aromatiques.py
 - gaujard.py
-- jardinerie.py
 - lejardindeau.py
 - lejardindepascal.py
 - lesjardinsdhautiere.py
 - naudet.py
+- plantandstories.py
 - decrire_varietes.py
-- test_refus_temporaire.py
-- test_est_ecarte.py
-- bakker.py
+- etape.yml + actualiser.sh
 - croux.py
 - foudebassin.py
-- test_zfarm.py + test_type_quantite.py
 - jardinnelumbo.py
 - lafermedemargaux.py
 - meillandrichardier.py
-- pentyfruits.py
 - promofleur.py
 - ripaud.py
-- vegetaleo.py
-- willemse.py
 - DEMARRAGE.md + verdict_essai.py
 - COORDINATION.md
-- remplacement.py + resume.py
 - PASSATION.md
-- test_jardintropic.py
-- chateldesvivaces.py
-- pepinieredesfruitiers.py
+- test_clorofila.py
+- aromatiques.py
 - pepinieres_huchet.py
 - rouepepinieres.py
 - senteursduquercy.py
-- http.py
+- truffaut.py
+- test_zfarm.py + test_type_quantite.py
 - DEMARRAGE.md + lot.sh
-- DEMARRAGE.md
 - actualiser.yml
-- etape.yml + actualiser.sh
+- test_est_ecarte.py
+- hippuris.py
 - mapepiniere.py
+- pentyfruits.py
 - pepinieredelajarine.py
 - rayondeserre.py
 - SKILL.md
 - actualiser.yml
-- aatreeshop.py
 - plantesavenue.py
 - COORDINATION.md
 - actualiser.yml
 - README.md
 - pepinieredelarz.py
-- test_type_quantite.py + formatting.py
 - DEMARRAGE.md
 - test_huchet.py + pepinieres_huchet.py
 - actualiser.yml
-- bilan_run.py
 - actualiser.yml
 - actualiser.yml
 - actualiser.yml
 - actualiser.yml
-- lapepinieredufruitier.py
-- pepiniereauguste.py
 - actualiser.yml
 - actualiser.yml
 - CLAUDE.md
 
 ## God Nodes (most connected - your core abstractions)
-1. `Offre` - 280 edges
+1. `Offre` - 282 edges
 2. `ClientPoli` - 213 edges
 3. `prix_fr()` - 142 edges
 4. `contenant()` - 128 edges
@@ -159,131 +152,131 @@
 ## Import Cycles
 - None detected.
 
-## Communities (115 total, 18 thin omitted)
+## Communities (108 total, 15 thin omitted)
 
-### Community 0 - "formatting.py + run.py"
+### Community 0 - "formatting.py"
 Cohesion: 0.06
-Nodes (30): _format(), _format(), _port(), _port(), _skus(), _texte(), _texte(), _format() (+22 more)
+Nodes (28): _format(), _format(), _port(), _contenant(), _format(), _texte(), _contenant(), _format() (+20 more)
 
-### Community 1 - "etape.yml"
+### Community 1 - "matching.py + DEMARRAGE.md"
+Cohesion: 0.07
+Nodes (28): _apres(), autre_espece(), candidat_nom_commun(), contient(), cultivar_cite(), _distance(), equivalence_utilisee(), especes_bdd() (+20 more)
+
+### Community 2 - "heijnen.py + bakker.py"
+Cohesion: 0.08
+Nodes (14): Adaptateur, groupe_de_varietes(), _texte(), Adaptateur, _contenant(), _hauteur(), _jsonld(), _n() (+6 more)
+
+### Community 3 - "etape.yml"
 Cohesion: 0.05
 Nodes (42): BDD_EXPORT_URL, DATE_RELEVE, ESSAI, ETAPE, GH_TOKEN, LOTS_CHOISIS, MATRICE, TEMPS_MAX_S (+34 more)
 
-### Community 2 - "matching.py + DEMARRAGE.md"
-Cohesion: 0.07
-Nodes (24): _apres(), autre_espece(), candidat_nom_commun(), contient(), cultivar_cite(), _distance(), equivalence_utilisee(), especes_bdd() (+16 more)
-
-### Community 3 - "actualiser_mac.yml"
+### Community 4 - "actualiser_mac.yml"
 Cohesion: 0.05
 Nodes (37): env, BDD_EXPORT_URL, BRANCHE, CHOIX, ESSAI, REPRENDRE, default, description (+29 more)
 
-### Community 4 - "heijnen.py + planfor.py"
+### Community 5 - "lejardindesgazelles.py + jardinerie.py"
 Cohesion: 0.09
-Nodes (11): Adaptateur, _contenant(), _hauteur(), _jsonld(), _n(), _prop(), _slug(), Adaptateur (+3 more)
+Nodes (10): Adaptateur, _latin(), _prix(), _texte(), Adaptateur, _fmt_contenant(), _hauteur(), _slug() (+2 more)
 
-### Community 5 - "jardintropic.py"
+### Community 6 - "jardintropic.py"
 Cohesion: 0.08
 Nodes (11): Adaptateur, _est_bulbe(), _format(), _format_option(), _format_titre(), kit_jardintropic(), lot_jardintropic(), _nettoie_latin() (+3 more)
 
-### Community 6 - "aatreeshop.py + asimine.py"
-Cohesion: 0.12
-Nodes (16): contenant(), declinaisons(), hauteur_de(), latin_de_page(), lot_de(), _prix(), _texte(), _format() (+8 more)
+### Community 7 - "lots.py + test_type_quantite.py"
+Cohesion: 0.11
+Nodes (9): ecrire_tsv(), quantite_de(), completer(), _fr(), n_lot(), _nombre(), regrouper_lots(), reparer() (+1 more)
 
-### Community 7 - "notions.py"
+### Community 8 - "bdd.py + extraire_lot.py"
+Cohesion: 0.12
+Nodes (15): _appliquer_equivalences(), lire_equivalences(), lire_equivalences_latin(), lire_plantes(), lire_varietes(), _liste(), Plante, frais_port() (+7 more)
+
+### Community 9 - "test_jardintropic.py"
+Cohesion: 0.13
+Nodes (8): Fiche, fiche(), Kits, Lots, option(), plante(), Tailles, titre()
+
+### Community 10 - "notions.py"
 Cohesion: 0.11
 Nodes (7): nom_du_groupe(), charger(), empreinte(), _formes(), ident(), signer(), _simple()
 
-### Community 8 - "test_autre_espece.py + test_clorofila.py"
-Cohesion: 0.13
-Nodes (8): Plante, Variete, AutreEspece, HorsPlante, plante(), AutreEspece, nommee(), plante()
+### Community 11 - "run.py + test_filet_melanges.py"
+Cohesion: 0.12
+Nodes (10): _adaptateurs(), ecrire_fiche_releve(), erreurs_texte(), hors_plante(), journal(), main(), melange_ecarte(), nature_erreur() (+2 more)
 
-### Community 9 - "pepinierejardinforet.py"
+### Community 12 - "pepiniereauguste.py + test_pepiniereauguste.py"
+Cohesion: 0.11
+Nodes (7): Adaptateur, facturation(), _format(), _hauteur(), _prix(), _texte(), test_facturation()
+
+### Community 13 - "test_refus_temporaire.py + http.py"
+Cohesion: 0.13
+Nodes (15): jeton_robot(), Robots, _vise_notre_robot(), client(), Rep, test_403_arret_immediat(), test_pause_puis_succes(), test_refus_persistant_est_temporaire() (+7 more)
+
+### Community 14 - "pepinierejardinforet.py"
 Cohesion: 0.14
 Nodes (7): Adaptateur, _graphie(), _latin(), _prix(), _sans_greffe(), _sep(), _texte()
 
-### Community 10 - "corriger_offres.py"
+### Community 15 - "corriger_offres.py"
 Cohesion: 0.17
 Nodes (5): Analyse, cle(), corriger_releve(), lire(), norm()
 
-### Community 11 - "bdd.py + extraire_lot.py"
-Cohesion: 0.14
-Nodes (11): _appliquer_equivalences(), lire_equivalences(), lire_equivalences_latin(), lire_plantes(), lire_varietes(), _liste(), frais_port(), _frais_port() (+3 more)
-
-### Community 12 - "botanic.py"
+### Community 16 - "botanic.py"
 Cohesion: 0.12
 Nodes (7): Adaptateur, _attribut(), _contenant(), fournisseur(), _hauteur(), _slug(), _texte()
 
-### Community 13 - "pepiniereauguste.py + test_pepiniereauguste.py"
-Cohesion: 0.14
-Nodes (5): Adaptateur, facturation(), _prix(), _texte(), test_facturation()
-
-### Community 14 - "promessedefleurs.py"
+### Community 17 - "promessedefleurs.py"
 Cohesion: 0.11
 Nodes (8): Adaptateur, offre(), contenant_pdf(), est_collection(), _fiches_validees(), groupe_de_varietes(), lire_collection(), tronc()
 
-### Community 15 - "lots.py + export.py"
-Cohesion: 0.15
-Nodes (7): ecrire_tsv(), completer(), _fr(), n_lot(), _nombre(), regrouper_lots(), reparer()
-
-### Community 16 - "alsagarden.py"
+### Community 18 - "alsagarden.py"
 Cohesion: 0.17
 Nodes (6): Adaptateur, _attribut(), _declinaison(), _prix(), _texte(), _titre_court()
 
-### Community 17 - "clorofila.py"
+### Community 19 - "clorofila.py"
 Cohesion: 0.14
 Nodes (6): Adaptateur, autre_espece_nommee(), _fiches_validees(), _nom_attr(), _slug(), _texte()
 
-### Community 18 - "hippuris.py + truffaut.py"
-Cohesion: 0.19
-Nodes (5): Adaptateur, nom_corrige(), _texte(), Adaptateur, _texte()
+### Community 20 - "aatreeshop.py"
+Cohesion: 0.18
+Nodes (9): Adaptateur, contenant(), declinaisons(), hauteur_de(), latin_de_page(), lot_de(), _n(), _prix() (+1 more)
 
-### Community 19 - "pepinieresrouxel.py"
+### Community 21 - "asimine.py"
+Cohesion: 0.16
+Nodes (5): Adaptateur, _format(), _hauteur(), _prix(), _texte()
+
+### Community 22 - "pepinieredesfruitiers.py + lesjardinssereins.py"
+Cohesion: 0.18
+Nodes (5): Adaptateur, Adaptateur, _texte(), Offre, Export
+
+### Community 23 - "pepinieresrouxel.py"
 Cohesion: 0.16
 Nodes (4): Adaptateur, _nom_site(), _pot(), _texte()
 
-### Community 20 - "gammvert.py + truffaut.py"
-Cohesion: 0.18
-Nodes (7): Adaptateur, parcourir(), _contenant(), _hauteur(), _slug(), _texte(), ClientPoli
-
-### Community 21 - "lagreentouch.py"
+### Community 24 - "lagreentouch.py"
 Cohesion: 0.14
 Nodes (8): Adaptateur, _contenant(), _format_titre(), _hauteur(), _nb(), _port(), _producteur(), _texte()
 
-### Community 22 - "zfarm.py"
+### Community 25 - "zfarm.py"
 Cohesion: 0.20
 Nodes (8): Adaptateur, bareme(), conditionnement(), hauteur_de(), _nombre(), _prix_api(), prix_fiche(), _texte()
 
-### Community 23 - "test_jardintropic.py"
-Cohesion: 0.22
-Nodes (5): Fiche, fiche(), Kits, Lots, plante()
-
-### Community 24 - "test_promessedefleurs.py"
+### Community 26 - "test_promessedefleurs.py"
 Cohesion: 0.23
 Nodes (5): Formats, Groupes, page(), plante(), releve()
 
-### Community 25 - "lejardindesgazelles.py"
-Cohesion: 0.18
-Nodes (5): Adaptateur, _fmt_contenant(), _hauteur(), _slug(), _texte()
+### Community 27 - "gaujard.py + lesjardinssereins.py"
+Cohesion: 0.15
+Nodes (9): _format(), lire_fiche(), _prix(), _texte(), _hauteur(), _sans_zeros(), _lire(), _texte() (+1 more)
 
-### Community 26 - "arboriverse.py + lesjardinssereins.py"
-Cohesion: 0.23
-Nodes (5): Adaptateur, _texte(), Adaptateur, Offre, Export
+### Community 28 - "gammvert.py"
+Cohesion: 0.19
+Nodes (6): Adaptateur, parcourir(), _contenant(), _hauteur(), _slug(), _texte()
 
-### Community 27 - "asimine.py"
+### Community 29 - "lapepinieredufruitier.py"
 Cohesion: 0.22
 Nodes (3): Adaptateur, _prix(), _texte()
 
-### Community 28 - "lapepinieredufruitier.py"
-Cohesion: 0.22
-Nodes (3): Adaptateur, _prix(), _texte()
-
-### Community 29 - "leaderplant.py"
+### Community 30 - "leaderplant.py"
 Cohesion: 0.17
 Nodes (5): Adaptateur, ligne(), _hauteur(), _port(), _texte()
-
-### Community 30 - "plantearomatique.py"
-Cohesion: 0.22
-Nodes (3): Adaptateur, _donnees(), _texte()
 
 ### Community 31 - "etape.yml"
 Cohesion: 0.12
@@ -297,277 +290,261 @@ Nodes (7): DeuxSites, f(), f(), f(), f(), f(), releve()
 Cohesion: 0.17
 Nodes (6): Adaptateur, contenant_arbo(), _deplier(), _litres(), taille_arbo(), _texte()
 
-### Community 34 - "aucoindufruit.py"
+### Community 34 - "arboriverse.py + http.py"
+Cohesion: 0.20
+Nodes (4): Adaptateur, _texte(), ClientPoli, pause_refus()
+
+### Community 35 - "aucoindufruit.py"
 Cohesion: 0.19
 Nodes (5): Adaptateur, _charge_next(), hauteur_taille(), _objet(), _texte()
 
-### Community 35 - "jardinecologique.py"
+### Community 36 - "georgesdelbard.py"
 Cohesion: 0.19
-Nodes (5): Adaptateur, _contenant(), _pot(), _prix(), _texte()
+Nodes (4): Adaptateur, lire_fiche(), _skus(), _texte()
 
-### Community 36 - "plantesshopping.py"
-Cohesion: 0.18
-Nodes (5): Adaptateur, _latin(), _port(), _prix(), _texte()
+### Community 37 - "lamaisondubananier.py"
+Cohesion: 0.21
+Nodes (5): Adaptateur, noter(), _fiches_validees(), _sans_ancre(), _texte()
 
-### Community 37 - "rosesandreeve.py"
+### Community 39 - "rosesandreeve.py"
 Cohesion: 0.21
 Nodes (5): Adaptateur, _formats(), _produit(), _rosa(), _texte()
 
-### Community 38 - "verdiagarden.py"
+### Community 40 - "verdiagarden.py"
 Cohesion: 0.24
 Nodes (5): Adaptateur, _cm(), _hauteur_titre(), _nom_seul(), _texte()
 
-### Community 39 - "baisses.py"
+### Community 41 - "baisses.py"
 Cohesion: 0.24
 Nodes (9): _ajoute(), cle(), cle_offre(), _fr(), _nombre(), _ordre(), precedents(), suspectes() (+1 more)
 
-### Community 40 - "http.py + test_robots.py"
-Cohesion: 0.23
-Nodes (8): jeton_robot(), Robots, _vise_notre_robot(), test_autre_robot_ne_nous_bloque_pas(), test_groupe_etoile(), test_groupe_specifique_nous_bloque(), test_jeton(), test_obot_ne_nous_vise_pas()
-
-### Community 41 - "attitudejardin.py"
+### Community 42 - "attitudejardin.py"
 Cohesion: 0.21
 Nodes (5): Adaptateur, _contenant(), _hauteur(), _prix(), _texte()
 
-### Community 42 - "fermedesaintemarthe.py"
+### Community 43 - "fermedesaintemarthe.py"
 Cohesion: 0.20
 Nodes (4): Adaptateur, _latin(), _nettoyer_titre(), _texte()
 
-### Community 43 - "jabouin.py"
+### Community 44 - "jabouin.py"
 Cohesion: 0.24
 Nodes (6): Adaptateur, _cle(), _grille(), _num(), _texte(), _variete()
 
-### Community 44 - "plantandstories.py"
-Cohesion: 0.19
-Nodes (6): Adaptateur, _contenant(), _format_titre(), _hauteur(), _nb(), _texte()
+### Community 45 - "planfor.py"
+Cohesion: 0.21
+Nodes (3): Adaptateur, _decoller(), _texte()
 
-### Community 45 - "serreodelices.py"
+### Community 46 - "serreodelices.py"
 Cohesion: 0.21
 Nodes (4): Adaptateur, _attribut(), _prix(), _texte()
 
-### Community 47 - "georgesdelbard.py"
-Cohesion: 0.23
-Nodes (3): Adaptateur, lire_fiche(), _texte()
+### Community 47 - "test_autre_espece.py + bdd.py"
+Cohesion: 0.22
+Nodes (4): Variete, AutreEspece, HorsPlante, plante()
 
-### Community 48 - "jardindupicvert.py"
+### Community 49 - "chateldesvivaces.py"
+Cohesion: 0.23
+Nodes (4): Adaptateur, _port(), _prix(), _texte()
+
+### Community 50 - "jardindupicvert.py"
 Cohesion: 0.22
 Nodes (3): Adaptateur, _slug(), _texte()
 
-### Community 49 - "lamaisondubananier.py"
-Cohesion: 0.19
-Nodes (4): Adaptateur, noter(), _fiches_validees(), _sans_ancre()
+### Community 51 - "jardinecologique.py"
+Cohesion: 0.23
+Nodes (4): Adaptateur, _pot(), _prix(), _texte()
 
-### Community 50 - "santonine.py"
+### Community 52 - "plantesshopping.py + http.py"
+Cohesion: 0.24
+Nodes (4): Adaptateur, _latin(), _prix(), _texte()
+
+### Community 53 - "santonine.py"
 Cohesion: 0.24
 Nodes (4): Adaptateur, _num(), _texte(), _var()
 
-### Community 51 - "actualiser.yml"
+### Community 54 - "vegetaleo.py"
+Cohesion: 0.22
+Nodes (4): Adaptateur, _latin(), _port(), _texte()
+
+### Community 55 - "actualiser.yml"
 Cohesion: 0.18
 Nodes (13): steps, CHOIX, ESSAI, steps, continue-on-error, env, id, run (+5 more)
 
-### Community 52 - "aquastore.py"
+### Community 56 - "remplacement.py + resume.py"
+Cohesion: 0.22
+Nodes (5): main(), plages(), valeurs(), lire(), main()
+
+### Community 57 - "aquastore.py"
 Cohesion: 0.26
 Nodes (4): Adaptateur, _num(), _texte(), _var()
 
-### Community 53 - "aromatiques.py"
-Cohesion: 0.26
-Nodes (3): Adaptateur, _format(), _texte()
-
-### Community 55 - "jardinerie.py"
-Cohesion: 0.27
-Nodes (4): Adaptateur, _latin(), _prix(), _texte()
-
-### Community 56 - "lejardindeau.py"
+### Community 59 - "lejardindeau.py"
 Cohesion: 0.24
 Nodes (4): Adaptateur, _lire_format(), _produit_ld(), _texte()
 
-### Community 57 - "lejardindepascal.py"
+### Community 60 - "lejardindepascal.py"
 Cohesion: 0.23
 Nodes (4): Adaptateur, option_grisee(), _prix(), _texte()
 
-### Community 60 - "decrire_varietes.py"
+### Community 63 - "plantandstories.py"
+Cohesion: 0.23
+Nodes (5): Adaptateur, _format_titre(), _hauteur(), _nb(), _texte()
+
+### Community 64 - "decrire_varietes.py"
 Cohesion: 0.27
 Nodes (6): extraire(), lire_site(), main(), metres(), simple(), texte()
 
-### Community 61 - "test_refus_temporaire.py"
-Cohesion: 0.32
-Nodes (7): client(), Rep, test_403_arret_immediat(), test_pause_puis_succes(), test_refus_persistant_est_temporaire(), test_retry_after_plafonne(), test_retry_after_plus_long()
+### Community 65 - "etape.yml + actualiser.sh"
+Cohesion: 0.21
+Nodes (9): env, BRANCHE, name, Actualisation automatique des prix le 1er et le 15 du mois (GitHub Actions, étapes de 5 h 30), Fraîcheur des prix : relevé toutes les 1 à 2 semaines, 30 jours au plus, echec_non_lance(), lancer_lot(), actualiser.sh script (+1 more)
 
-### Community 63 - "bakker.py"
-Cohesion: 0.29
-Nodes (3): Adaptateur, groupe_de_varietes(), _texte()
-
-### Community 65 - "foudebassin.py"
+### Community 67 - "foudebassin.py"
 Cohesion: 0.25
 Nodes (3): Adaptateur, _format(), _texte()
 
-### Community 66 - "test_zfarm.py + test_type_quantite.py"
-Cohesion: 0.22
-Nodes (3): type_produit_de(), TypeProduit, test_conditionnement_et_hauteur()
-
-### Community 67 - "jardinnelumbo.py"
+### Community 68 - "jardinnelumbo.py"
 Cohesion: 0.27
 Nodes (3): Adaptateur, _prix(), _texte()
 
-### Community 68 - "lafermedemargaux.py"
+### Community 69 - "lafermedemargaux.py"
 Cohesion: 0.31
 Nodes (4): Adaptateur, _porte_greffe(), _texte(), _variete()
 
-### Community 69 - "meillandrichardier.py"
+### Community 70 - "meillandrichardier.py"
 Cohesion: 0.27
 Nodes (3): Adaptateur, _groupe(), _texte()
-
-### Community 70 - "pentyfruits.py"
-Cohesion: 0.24
-Nodes (4): Adaptateur, _contenant(), _en_tete(), _texte()
 
 ### Community 72 - "ripaud.py"
 Cohesion: 0.27
 Nodes (3): Adaptateur, _nombre(), _texte()
 
-### Community 73 - "vegetaleo.py"
-Cohesion: 0.27
-Nodes (3): Adaptateur, _latin(), _texte()
-
-### Community 74 - "willemse.py"
-Cohesion: 0.29
-Nodes (3): Adaptateur, groupe_de_varietes(), _texte()
-
-### Community 75 - "DEMARRAGE.md + verdict_essai.py"
+### Community 73 - "DEMARRAGE.md + verdict_essai.py"
 Cohesion: 0.24
 Nodes (8): Nouvelle pépinière, État, Mise en service progressive d'un adaptateur : essai, rodage, auto, Onglet Livraison : frais de port par pépinière (PMP.port), Pépinières écartées : Mes Arbustes (Cloudflare), Biotop (tarifs 2024, catalogue de gros), Quantité et type de produit des offres (colonnes S et T d'Offres, 20/12/2026), Un adaptateur par pépinière : adapters/<nom>.py avec NOM, PREFIXE et Adaptateur.releve, verdict()
 
-### Community 76 - "COORDINATION.md"
+### Community 74 - "COORDINATION.md"
 Cohesion: 0.18
 Nodes (11): Découvertes : Arborescence, Découvertes : Botanic, Découvertes : Clorofila, Découvertes : La Maison du Bananier, Découvertes : Mes Arbustes (abandonné), Découvertes (onglet Découvertes, novembre 2026), Découvertes : Planfor, Découvertes : Plantes Avenue (+3 more)
 
-### Community 77 - "remplacement.py + resume.py"
-Cohesion: 0.27
-Nodes (5): main(), plages(), valeurs(), lire(), main()
-
-### Community 78 - "PASSATION.md"
+### Community 75 - "PASSATION.md"
 Cohesion: 0.18
 Nodes (10): Ce qu'on sait du site Promesse de Fleurs, Données d'entrée, Décisions prises avec l'utilisatrice, Format de sortie (onglet Offres, 16 colonnes, dans cet ordre), Où en est le projet (05/11/2026), Passation : comparateur de prix BDD Plante, Pour éviter les conflits entre les deux comptes, Prompt à coller dans le second compte (+2 more)
 
-### Community 79 - "test_jardintropic.py"
-Cohesion: 0.27
-Nodes (3): option(), Tailles, titre()
+### Community 76 - "test_clorofila.py"
+Cohesion: 0.36
+Nodes (3): AutreEspece, nommee(), plante()
 
-### Community 80 - "chateldesvivaces.py"
-Cohesion: 0.29
-Nodes (3): Adaptateur, _prix(), _texte()
-
-### Community 82 - "pepinieres_huchet.py"
+### Community 78 - "pepinieres_huchet.py"
 Cohesion: 0.29
 Nodes (3): Adaptateur, _nombre(), _texte()
 
-### Community 83 - "rouepepinieres.py"
+### Community 79 - "rouepepinieres.py"
 Cohesion: 0.29
 Nodes (3): Adaptateur, _prix(), _texte()
 
-### Community 86 - "DEMARRAGE.md + lot.sh"
+### Community 82 - "test_zfarm.py + test_type_quantite.py"
+Cohesion: 0.24
+Nodes (3): type_produit_de(), TypeProduit, test_conditionnement_et_hauteur()
+
+### Community 83 - "DEMARRAGE.md + lot.sh"
 Cohesion: 0.22
 Nodes (6): Branche commune, Démarrage rapide (à lire en premier, à la place de PASSATION.md et du README), Règles essentielles, Scraper des pépinières : dépôt scraper-pepiniere, branche commune claude/vibrant-keller-jibr76, lot.sh script, publier.sh script
 
-### Community 87 - "DEMARRAGE.md"
-Cohesion: 0.31
-Nodes (8): Corriger les variétés de l'onglet Offres (sans écrire dans Offres), Faire un lot (5 étapes), Corriger les variétés d'Offres : corriger_offres.py puis decrire_varietes.py, sans écrire dans Offres, Faire un lot : extraire_lot.py puis lot.sh <ID> <CSV>, identifiant à importer, Offres mal identifiées (variété notée par une couleur ou une forme), Onglet Export lu par le scraper des pépinières (colonne G Variétés), Onglet Offres : une ligne par plante, pépinière et format (contenant + hauteur), Toute variété de l'onglet Offres a sa ligne de variété (nom ou synonyme)
-
-### Community 88 - "actualiser.yml"
+### Community 84 - "actualiser.yml"
 Cohesion: 0.20
 Nodes (9): env, BRANCHE, name, on, schedule, permissions, actions, contents (+1 more)
 
-### Community 89 - "etape.yml + actualiser.sh"
-Cohesion: 0.24
-Nodes (7): env, BRANCHE, name, echec_non_lance(), lancer_lot(), actualiser.sh script, publier_releves.sh script
+### Community 86 - "hippuris.py"
+Cohesion: 0.39
+Nodes (3): Adaptateur, nom_corrige(), _texte()
 
-### Community 93 - "SKILL.md"
+### Community 88 - "pentyfruits.py"
+Cohesion: 0.31
+Nodes (3): Adaptateur, _en_tete(), _texte()
+
+### Community 91 - "SKILL.md"
 Cohesion: 0.22
 Nodes (9): 1. Vérifier que la pépinière est nouvelle, 2. Étudier le site (sans coder) puis faire le rapport, 3. Écrire l'adaptateur, 4. Choisir les plantes de l'essai et tester, 5. Onglets Pépinières et Livraison de la BDD (connecteur, un appel par onglet), 6. Publier et lancer l'essai, 7. Lire l'essai, 8. Rodage puis validation (+1 more)
 
-### Community 94 - "actualiser.yml"
+### Community 92 - "actualiser.yml"
 Cohesion: 0.22
 Nodes (9): default, description, type, essai, pepinieres, workflow_dispatch, default, description (+1 more)
 
-### Community 96 - "plantesavenue.py"
+### Community 93 - "plantesavenue.py"
 Cohesion: 0.39
 Nodes (3): Adaptateur, _prix(), _texte()
 
-### Community 97 - "COORDINATION.md"
+### Community 94 - "COORDINATION.md"
 Cohesion: 0.36
 Nodes (6): Archive, Coordination des conversations Claude sur le scraper (depuis le 15/12/2026), Où se fait quoi, Règles reprises de l'onglet Règles, Éviter de travailler à deux sur le même site, Coordination des conversations : COORDINATION.md, Sheet de coordination archivée le 15/12/2026
 
-### Community 98 - "actualiser.yml"
+### Community 95 - "actualiser.yml"
 Cohesion: 0.39
 Nodes (8): with, with, with, with, with, date, etape, matrice
 
-### Community 99 - "README.md"
+### Community 96 - "README.md"
 Cohesion: 0.25
 Nodes (7): Entrée, Lancer, Organisation, Règles appliquées, scraper-pepiniere, Écriture dans la Google Sheet (bouton d'import), Équivalences de variétés
 
-### Community 100 - "pepinieredelarz.py"
+### Community 97 - "pepinieredelarz.py"
 Cohesion: 0.38
 Nodes (3): Adaptateur, _prix(), _texte()
 
-### Community 102 - "DEMARRAGE.md"
-Cohesion: 0.38
-Nodes (6): Actualisation automatique (prix, stocks), sans Claude, Actualisation automatique des prix le 1er et le 15 du mois (GitHub Actions, étapes de 5 h 30), Fraîcheur des prix : relevé toutes les 1 à 2 semaines, 30 jours au plus, Onglet Relevés : Résultat (Complet, Partiel, Échec) et Erreurs, Page Comparateur /admin/comparateur/ : offres, fraîcheur des prix, relevés, conflits par pépinière, Vente par lot (colonne Q « Lot » d'Offres)
+### Community 98 - "DEMARRAGE.md"
+Cohesion: 0.33
+Nodes (5): Actualisation automatique (prix, stocks), sans Claude, Onglet Offres : une ligne par plante, pépinière et format (contenant + hauteur), Onglet Relevés : Résultat (Complet, Partiel, Échec) et Erreurs, Page Comparateur /admin/comparateur/ : offres, fraîcheur des prix, relevés, conflits par pépinière, Vente par lot (colonne Q « Lot » d'Offres)
 
-### Community 103 - "test_huchet.py + pepinieres_huchet.py"
+### Community 99 - "test_huchet.py + pepinieres_huchet.py"
 Cohesion: 0.47
 Nodes (3): note_format_sans_contenant(), test_autre_format(), test_bonsai_plateau()
 
-### Community 104 - "actualiser.yml"
+### Community 100 - "actualiser.yml"
 Cohesion: 0.33
 Nodes (6): jobs, lister, outputs, runs-on, date, github
 
-### Community 105 - "bilan_run.py"
-Cohesion: 0.40
-Nodes (3): ecrire(), fusionner(), resumer()
-
-### Community 106 - "actualiser.yml"
+### Community 101 - "actualiser.yml"
 Cohesion: 0.40
 Nodes (5): if, needs, secrets, uses, etape2
 
-### Community 107 - "actualiser.yml"
+### Community 102 - "actualiser.yml"
 Cohesion: 0.40
 Nodes (5): if, needs, secrets, uses, etape3
 
-### Community 108 - "actualiser.yml"
+### Community 103 - "actualiser.yml"
 Cohesion: 0.40
 Nodes (5): if, needs, secrets, uses, etape4
 
-### Community 109 - "actualiser.yml"
+### Community 104 - "actualiser.yml"
 Cohesion: 0.40
 Nodes (5): if, needs, secrets, uses, etape5
 
-### Community 112 - "actualiser.yml"
+### Community 105 - "actualiser.yml"
 Cohesion: 0.50
 Nodes (4): if, needs, runs-on, bilan
 
-### Community 113 - "actualiser.yml"
+### Community 106 - "actualiser.yml"
 Cohesion: 0.50
 Nodes (4): needs, secrets, uses, etape1
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `Pépinières écartées : Mes Arbustes (Cloudflare), Biotop (tarifs 2024, catalogue de gros)`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 537 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **18 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 539 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Offre` connect `arboriverse.py + lesjardinssereins.py` to `formatting.py + run.py`, `heijnen.py + planfor.py`, `jardintropic.py`, `aatreeshop.py + asimine.py`, `pepinierejardinforet.py`, `botanic.py`, `pepiniereauguste.py + test_pepiniereauguste.py`, `promessedefleurs.py`, `alsagarden.py`, `clorofila.py`, `hippuris.py + truffaut.py`, `pepinieresrouxel.py`, `gammvert.py + truffaut.py`, `lagreentouch.py`, `zfarm.py`, `lejardindesgazelles.py`, `asimine.py`, `lapepinieredufruitier.py`, `leaderplant.py`, `plantearomatique.py`, `arborescence.py`, `aucoindufruit.py`, `jardinecologique.py`, `plantesshopping.py`, `rosesandreeve.py`, `verdiagarden.py`, `attitudejardin.py`, `fermedesaintemarthe.py`, `jabouin.py`, `plantandstories.py`, `serreodelices.py`, `aromaticulture.py`, `georgesdelbard.py`, `jardindupicvert.py`, `lamaisondubananier.py`, `santonine.py`, `aquastore.py`, `aromatiques.py`, `gaujard.py`, `jardinerie.py`, `lejardindeau.py`, `lejardindepascal.py`, `lesjardinsdhautiere.py`, `naudet.py`, `bakker.py`, `croux.py`, `foudebassin.py`, `jardinnelumbo.py`, `lafermedemargaux.py`, `meillandrichardier.py`, `pentyfruits.py`, `promofleur.py`, `ripaud.py`, `vegetaleo.py`, `willemse.py`, `chateldesvivaces.py`, `pepinieredesfruitiers.py`, `pepinieres_huchet.py`, `rouepepinieres.py`, `senteursduquercy.py`, `mapepiniere.py`, `pepinieredelajarine.py`, `rayondeserre.py`, `SKILL.md`, `aatreeshop.py`, `plantesavenue.py`, `pepinieredelarz.py`, `test_type_quantite.py + formatting.py`?**
-  _High betweenness centrality (0.209) - this node is a cross-community bridge._
+- **Why does `Offre` connect `pepinieredesfruitiers.py + lesjardinssereins.py` to `formatting.py`, `heijnen.py + bakker.py`, `lejardindesgazelles.py + jardinerie.py`, `jardintropic.py`, `lots.py + test_type_quantite.py`, `run.py + test_filet_melanges.py`, `pepiniereauguste.py + test_pepiniereauguste.py`, `pepinierejardinforet.py`, `botanic.py`, `promessedefleurs.py`, `alsagarden.py`, `clorofila.py`, `aatreeshop.py`, `asimine.py`, `pepinieresrouxel.py`, `lagreentouch.py`, `zfarm.py`, `gammvert.py`, `lapepinieredufruitier.py`, `leaderplant.py`, `arborescence.py`, `arboriverse.py + http.py`, `aucoindufruit.py`, `georgesdelbard.py`, `lamaisondubananier.py`, `plantearomatique.py`, `rosesandreeve.py`, `verdiagarden.py`, `attitudejardin.py`, `fermedesaintemarthe.py`, `jabouin.py`, `planfor.py`, `serreodelices.py`, `aromaticulture.py`, `chateldesvivaces.py`, `jardindupicvert.py`, `jardinecologique.py`, `plantesshopping.py + http.py`, `santonine.py`, `vegetaleo.py`, `aquastore.py`, `gaujard.py`, `lejardindeau.py`, `lejardindepascal.py`, `lesjardinsdhautiere.py`, `naudet.py`, `plantandstories.py`, `croux.py`, `foudebassin.py`, `jardinnelumbo.py`, `lafermedemargaux.py`, `meillandrichardier.py`, `promofleur.py`, `ripaud.py`, `aromatiques.py`, `pepinieres_huchet.py`, `rouepepinieres.py`, `senteursduquercy.py`, `truffaut.py`, `hippuris.py`, `mapepiniere.py`, `pentyfruits.py`, `pepinieredelajarine.py`, `rayondeserre.py`, `SKILL.md`, `plantesavenue.py`, `pepinieredelarz.py`?**
+  _High betweenness centrality (0.220) - this node is a cross-community bridge._
 - **Are the 70 inferred relationships involving `Offre` (e.g. with `Adaptateur` and `Adaptateur`) actually correct?**
   _`Offre` has 70 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Pépinières écartées : Mes Arbustes (Cloudflare), Biotop (tarifs 2024, catalogue de gros)` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `formatting.py + run.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.056263319914752544 - nodes in this community are weakly interconnected._
-- **Why does `Actualisation automatique des prix le 1er et le 15 du mois (GitHub Actions, étapes de 5 h 30)` connect `DEMARRAGE.md` to `actualiser.yml`, `etape.yml + actualiser.sh`, `DEMARRAGE.md + verdict_essai.py`, `actualiser_mac.yml`?**
-  _High betweenness centrality (0.110) - this node is a cross-community bridge._
+- **Should `formatting.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.05937548069527765 - nodes in this community are weakly interconnected._
+- **Why does `Actualisation automatique des prix le 1er et le 15 du mois (GitHub Actions, étapes de 5 h 30)` connect `etape.yml + actualiser.sh` to `DEMARRAGE.md + verdict_essai.py`, `DEMARRAGE.md`, `actualiser.yml`, `actualiser_mac.yml`?**
+  _High betweenness centrality (0.109) - this node is a cross-community bridge._
 - **Are the 69 inferred relationships involving `ClientPoli` (e.g. with `Adaptateur` and `Adaptateur`) actually correct?**
   _`ClientPoli` has 69 INFERRED edges - model-reasoned connections that need verification._
-- **Should `etape.yml` be split into smaller, more focused modules?**
-  _Cohesion score 0.053426248548199766 - nodes in this community are weakly interconnected._
+- **Should `matching.py + DEMARRAGE.md` be split into smaller, more focused modules?**
+  _Cohesion score 0.06956521739130435 - nodes in this community are weakly interconnected._
