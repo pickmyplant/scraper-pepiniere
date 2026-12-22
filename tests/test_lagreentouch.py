@@ -69,6 +69,7 @@ class Lots(unittest.TestCase):
                         ("Entrée des palmiers — 2 Trachycarpus", "xxl-entree-palmiers", 2)]:
             self.assertEqual(G._nb_fiche(t, h), n, h)
         self.assertEqual(G._nb_fiche("Houx 'Jenny'", "ilex-crenata-jenny-duo", "Ce lot de deux plants vous offre"), 2)
+        self.assertEqual(G._nb_fiche("Dahlia (Dahlia) 'Blue Bell'", "dahlia", "notre coffret de 24 bulbes de Dahlia Blue Bell"), 24)
 
     def test_pas_un_lot(self):
         for h in ("zamioculcas-zamiifolia-1", "strelitzia-nicolai-livraison-plantes-3", "dracaena-marginata-2",
@@ -149,6 +150,20 @@ class Assortiments(unittest.TestCase):
                         ("Mini-plantes Love en pots roses et rouges - 1 Hoya kerrii et 2 caféiers", []),
                         ("Baby Tropical - Monstera et Philodendron - lot de 3 ou 6", [])]:
             self.assertTrue(G._assortiment(t, tags), t)
+
+    def test_varietes_differentes(self):
+        for t, desc in [("Dahlia (Dahlia x variabilis) 'Pompon Splash, Little Robert & Ralphie'", ""),
+                        ("Dahlia (Dahlia x variabilis) 'Gerard's Darlings, Natal & Blue Bell'", ""),
+                        ("Skimmia Du Japon (Skimmia japonica) 'Rubella & Finchy'", "un duo exceptionnel de Skimmia"),
+                        ("Vigne (Vitis vinifera) 'Vanessa & Himrod'", "Ce duo exceptionnel de variétés"),
+                        ("Arbre À Perruque (Cotinus Coggyria) 'Variétés Assorties'", ""),
+                        ("Baby Alocasia Tricolour avec cache-pots cuivre - lot de 3 mini plantes", "")]:
+            self.assertTrue(G._varietes_differentes(t, desc), t)
+        for t, desc in [("Bambou Sacré (Nandina Domestica) 'Lemon & Lime'", "feuillage vert"), ("Iris Butter & Sugar bio", ""),
+                        ("Hortensia (Hydrangea macrophylla) 'Forever & Ever' blanc", ""), ("Dahlia (Dahlia) 'Little Robert'", "cet assortiment"),
+                        ("Hoya kerrii en pots Love roses et rouges - Plante cœur - 3 plants", "Ce lot comprend trois Hoya kerrii"),
+                        ("Houx Crenelé (Ilex crenata) 'Jenny'", "Ce lot de deux plants")]:
+            self.assertFalse(G._varietes_differentes(t, desc), t)
 
     def test_gardes(self):
         for t, tags in [("Entrée des palmiers — 2 Trachycarpus", ["2-plantes", "bundle"]), ("Mini Pilea Pepe", ["baby_bundle"]),

@@ -50,3 +50,13 @@ def test_inchanges():
 def test_lot_de_pots():
     o = lire("Lot de 6 pots de 2 litres - SILENCE, ça pousse !")[0]
     assert o.contenant == "Pot 2 L" and "lot de 6" in o.notes
+
+
+def test_plusieurs_varietes_ecartees():
+    a = A.Adaptateur.__new__(A.Adaptateur)
+    p = Plante("P630", "Basilic", [], [], "Ocimum", "basilicum", [])
+    page = lambda nom: {"nom": nom, "car": {"Genre": "Ocimum", "Espèce": "basilicum"}, "lieu": "x",
+                        "lignes": [{"titre": "Sachet", "prix": 4.2, "barre": None, "dispo": True}]}
+    assert a._analyser(p, ARBRE, page("Graines de Basilic Tapis de 3 variétés - Vilmorin"), "22/12/2026")[0] == []
+    # « variés » (coloris d'une même plante) : pas tranché, gardé
+    assert len(a._analyser(p, ARBRE, page("Graines de Basilic variés"), "22/12/2026")[0]) == 1

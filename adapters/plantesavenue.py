@@ -224,7 +224,8 @@ class Adaptateur:
             else:
                 ecrit = f"{latin} {var_site}".strip()
                 return [], [(url, f"Nom latin « {ecrit} » (fiche « {titre} ») différent de {plante.nom_latin}")]
-        if M.est_melange(titre):
+        # « Graines de Basilic Tapis de 3 variétés » : variétés différentes ensemble (décision du propriétaire, 22/12/2026)
+        if M.est_melange(titre) or re.search(r"\b\d+ variétés\b", titre, re.I):
             return [], [(url, f"Collection ou mélange (« {titre} ») : aucun prix relevé")]
         variete = M.variete_fiches(plante, var_site) or M.variete_fiches(plante, titre)
         if not variete and var_site:

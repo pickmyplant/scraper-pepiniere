@@ -119,7 +119,7 @@ def _nb_fiche(titre, handle, desc=""):
         m = re.search(r"(?:^|-)(?:lot-(?:de-)?(\d{1,3})|(\d{1,3})x|set-(\d{1,2})-plantes|(\d{1,2})-plants)(?=-|$)", handle)
         n = int(next(g for g in m.groups() if g)) if m else 0
     if not n:
-        m = re.search(r"\b(?:ce|le|du) lot de (\d{1,2}|deux|trois|quatre|six)\b", desc, re.I)
+        m = re.search(r"\b(?:(?:ce|le|du) lot de|coffret de(?= \d+ bulbes)) (\d{1,2}|deux|trois|quatre|six)\b", desc, re.I)
         n = int(CHIFFRES.get(m.group(1).lower(), 0) or m.group(1)) if m else 0
     return n if n > 1 else None
 
@@ -162,6 +162,17 @@ def _moins_chere_par_decor(lignes):
             o.notes = " ; ".join([x for x in [o.notes] if x] + notes)
         res.append(o)
     return res
+
+
+def _varietes_differentes(titre, desc):
+    """Variétés DIFFÉRENTES d'une même plante vendues ensemble (« Dahlia 'Pompon Splash, Little Robert & Ralphie' »,
+    « Skimmia 'Rubella & Finchy' » décrite comme un duo, « Baby Alocasia Tricolour ») : écartées aussi (décision du
+    propriétaire, 22/12/2026). 'Lemon & Lime' et 'Forever & Ever' sont le nom d'une seule variété."""
+    if re.search(r"variétés assorties|\bbaby alocasia tricolour\b.*\blot de 3\b", titre, re.I):
+        return True
+    m = re.search(r"\)\s*'(.+)'", titre)
+    noms = m.group(1) if m else ""
+    return "," in noms or bool(re.search(r"\w & \w", noms) and re.search(r"\bduo\b|\bassortiment\b|\bdeux variétés\b", desc, re.I))
 
 
 def _assortiment(titre, tags):
@@ -366,7 +377,7 @@ class Adaptateur:
                 notes_page.append("Espèce absente de la fiche ; rapproché par la variété de l'onglet Fiches")
             else:
                 return [], [(url, f"Fiche « {titre} » : {plante.nom_latin} absent du titre et de la description")]
-        if M.est_melange(titre) or _assortiment(titre, p["tags"]):
+        if M.est_melange(titre) or _assortiment(titre, p["tags"]) or _varietes_differentes(titre, p["texte"]):
             return [], [(url, f"Composition ou collection (« {titre} ») : aucun prix relevé")]
         variete, connue = self._variete(plante, titre, p["handle"])
         if variete and variete == variete.lower():
