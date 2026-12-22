@@ -75,7 +75,7 @@ P095,Fruits Rouges,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sou
 P095,Noir,espèce type,,Noir,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P095,Orange,espèce type,,Orange,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P096,Albiflora,variété,Albiflora,Blanc,RHS,https://www.rhs.org.uk/plants/54154/salvia-officinalis-albiflora/details,Salvia officinalis 'Albiflora' : Accepted,22/12/2026
-P096,Aurea,à trancher,,Doré,RHS,https://www.rhs.org.uk/plants/55945/salvia-officinalis-aurea-ambig-2/details,Salvia officinalis 'Aurea' ambig. [2] : Accepted,22/12/2026
+P096,Aurea,espèce type,,Doré,RHS,https://www.rhs.org.uk/plants/55945/salvia-officinalis-aurea-ambig-2/details,Salvia officinalis 'Aurea' ambig. [2] : Accepted,22/12/2026
 P096,Crème de la Crème,espèce type,,Crème,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P096,Purpurea,synonyme,Purpurascens,Pourpre,RHS,https://www.rhs.org.uk/plants/153600/salvia-officinalis-purpurascens/details,Salvia officinalis 'Purpurea' : synonyme de Salvia officinalis 'Purpurascens' (Accepted),22/12/2026
 P098,Atropurpureum,variété,Atropurpureum,Pourpre,RHS,https://www.rhs.org.uk/plants/83034/aeonium-arboreum-atropurpureum/details,Aeonium arboreum 'Atropurpureum' : Accepted,22/12/2026
@@ -94,9 +94,9 @@ P1048,Rouge,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22
 P1050,Bleu,espèce type,,Bleu,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P1071,Alba,espèce type,,Blanc,RHS ; WCVP (Kew),https://www.rhs.org.uk/plants/104587/mentha-cervina-alba/details,Preslia cervina 'Alba' : synonyme de Mentha cervina alba (Unresolved) ; accepté par aucune source,22/12/2026
 P1079,Caerulea,espèce type,,Bleu,RHS ; WCVP (Kew),https://www.rhs.org.uk/plants/193621/santolina-rosmarinifolia-caerulea/details,Santolina rosmarinifolia 'Caerulea' : Not established ; accepté par aucune source,22/12/2026
-P1081,Alba,à trancher,,Blanc,RHS,https://www.rhs.org.uk/plants/44837/thymus-serpyllum-var-albus/details,Thymus serpyllum var. albus : Correct ; autre espèce (P271),22/12/2026
-P1081,Albiflorus,à trancher,,Blanc,RHS,https://www.rhs.org.uk/plants/44837/thymus-serpyllum-var-albus/details,Thymus praecox 'Albiflorus' : synonyme de Thymus serpyllum var. albus (Correct) ; autre espèce (P271),22/12/2026
-P1081,Coccineus,à trancher,,Rouge,RHS,https://www.rhs.org.uk/plants/178656/thymus-coccineus-group/details,Thymus praecox 'Coccineus' : synonyme de Thymus Coccineus Group (Accepted) ; autre espèce,22/12/2026
+P1081,Alba,autre fiche,P271:var. albus,Blanc,RHS,https://www.rhs.org.uk/plants/44837/thymus-serpyllum-var-albus/details,Thymus serpyllum var. albus : Correct,22/12/2026
+P1081,Albiflorus,autre fiche,P271:var. albus,Blanc,RHS,https://www.rhs.org.uk/plants/44837/thymus-serpyllum-var-albus/details,Thymus praecox 'Albiflorus' : synonyme de Thymus serpyllum var. albus (Correct),22/12/2026
+P1081,Coccineus,autre fiche,P1080:Coccineus,Rouge,RHS,https://www.rhs.org.uk/plants/178656/thymus-coccineus-group/details,Thymus praecox 'Coccineus' : synonyme de Thymus Coccineus Group (Accepted),22/12/2026
 P1084,Fleurs jaunes,espèce type,,Jaune,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P1084,Jaune,espèce type,,Jaune,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P1085,Alba,espèce type,,Blanc,RHS ; WCVP (Kew),https://www.rhs.org.uk/plants/96305/monarda-didyma-alba/details,Monarda didyma 'Alba' : Unresolved ; accepté par aucune source,22/12/2026
@@ -146,7 +146,7 @@ P1187,Bleu,espèce type,,Bleu,RHS ; WCVP (Kew),,nom absent des deux sources,22/1
 P1188,Blanche,espèce type,,Blanc,RHS ; WCVP (Kew) ; catalogue européen,,nom absent des deux sources ; absent du catalogue européen des variétés,22/12/2026
 P1188,Commune rouge,variété,Commune rouge,Rouge,Catalogue européen des variétés,https://ec.europa.eu/food/plant-variety-portal/,"dénomination « Commune rouge » : inscrite (France, Registered)",22/12/2026
 P1188,Rouge,espèce type,,Rouge,RHS ; WCVP (Kew) ; catalogue européen,,nom absent des deux sources ; absent du catalogue européen des variétés,22/12/2026
-P1189,Aureum,à trancher,,Doré,RHS,https://www.rhs.org.uk/plants/67192/acer-shirasawanum-aureum/details,Acer japonicum 'Aureum' : synonyme de Acer shirasawanum 'Aureum' (Accepted) ; autre espèce (P612),22/12/2026
+P1189,Aureum,autre fiche,P612:Aureum,Doré,RHS,https://www.rhs.org.uk/plants/67192/acer-shirasawanum-aureum/details,Acer japonicum 'Aureum' : synonyme de Acer shirasawanum 'Aureum' (Accepted),22/12/2026
 P119,Blanc,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P119,Blanche,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P119,Rose,espèce type,,Rose,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
@@ -159,7 +159,7 @@ P1200,Pourpre,espèce type,,Pourpre,RHS ; WCVP (Kew),,nom absent des deux source
 P1204,Purpurea,variété,Purpurea,Pourpre,RHS,https://www.rhs.org.uk/plants/92005/corylus-maxima-purpurea-f/details,Corylus maxima 'Purpurea' (F) : Accepted,22/12/2026
 P1217,Albus,variété,f. album,Blanc,RHS,https://www.rhs.org.uk/plants/544043/dracocephalum-officinale-f-album/details,Dracocephalum officinale f. album : Correct,22/12/2026
 P1217,Roseus,variété,Roseum,Rose,RHS,https://www.rhs.org.uk/plants/544031/dracocephalum-officinale-roseum/details,Dracocephalum officinale 'Roseum' : Accepted,22/12/2026
-P122,Green Ball,à trancher,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
+P122,Green Ball,nom gardé,Green Ball,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P1224,Alba,synonyme,f. albiflora,Blanc,RHS,https://www.rhs.org.uk/plants/142822/ajuga-reptans-f-albiflora/details,Ajuga reptans alba : synonyme de Ajuga reptans f. albiflora (Correct),22/12/2026
 P1224,Atropurpurea,variété,Atropurpurea,Pourpre,RHS,https://www.rhs.org.uk/plants/94495/ajuga-reptans-atropurpurea/details,Ajuga reptans 'Atropurpurea' : Accepted,22/12/2026
 P1224,Fleurs bleues,espèce type,,Bleu,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
@@ -282,7 +282,7 @@ P175,Blue,espèce type,,Bleu,RHS ; WCVP (Kew),,nom absent des deux sources,22/12
 P175,Creme de la Creme,espèce type,,Crème,RHS ; WCVP (Kew),https://www.rhs.org.uk/plants/207511/iris-pseudacorus-cr%C3%A8me-de-la-cr%C3%A8me/details,Iris pseudacorus 'Crème de la Crème' : Unresolved ; accepté par aucune source,22/12/2026
 P181,Alba,variété,Alba,Blanc,RHS,https://www.rhs.org.uk/plants/195622/myosotis-scorpioides-alba/details,Myosotis scorpioides 'Alba' : Accepted,22/12/2026
 P184,Alba,synonyme,f. albiflora,Blanc,RHS,https://www.rhs.org.uk/plants/190730/pontederia-cordata-f-albiflora/details,Pontederia cordata alba : synonyme de Pontederia cordata f. albiflora (Correct),22/12/2026
-P190,Atropurpurea,à trancher,,Pourpre,RHS,https://www.rhs.org.uk/plants/165615/actaea-simplex-atropurpurea-group/details,Cimicifuga racemosa 'Atropurpurea' : synonyme de Actaea simplex Atropurpurea Group (Accepted) ; autre espèce (P191),22/12/2026
+P190,Atropurpurea,autre fiche,P191:Atropurpurea Group,Pourpre,RHS,https://www.rhs.org.uk/plants/165615/actaea-simplex-atropurpurea-group/details,Cimicifuga racemosa 'Atropurpurea' : synonyme de Actaea simplex Atropurpurea Group (Accepted),22/12/2026
 P191,Atropurpurea,variété,Atropurpurea Group,Pourpre,RHS,https://www.rhs.org.uk/plants/165615/actaea-simplex-atropurpurea-group/details,Actaea simplex Atropurpurea Group : Accepted,22/12/2026
 P195,Purpureus,synonyme,Purpurascens,Pourpre,RHS,https://www.rhs.org.uk/plants/155419/miscanthus-purpurascens/details,Miscanthus sinensis 'Purpureus' : synonyme de Miscanthus 'Purpurascens' (Accepted),22/12/2026
 P196,Rouge,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
@@ -327,13 +327,13 @@ P258,Alba,espèce type,,Blanc,RHS ; WCVP (Kew),https://www.rhs.org.uk/plants/101
 P258,Fleur Violet Foncé,espèce type,,Violet,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P259,Albus,variété,Albus,Blanc,RHS,https://www.rhs.org.uk/plants/93520/centranthus-ruber-albus/details,Centranthus ruber 'Albus' : Accepted,22/12/2026
 P259,Coccineus,espèce type,,Rouge,RHS ; WCVP (Kew),https://www.rhs.org.uk/plants/91612/centranthus-ruber-var-coccineus/details,Centranthus ruber var. coccineus : Unresolved ; accepté par aucune source,22/12/2026
-P271,Coccineus,à trancher,,Rouge,RHS,https://www.rhs.org.uk/plants/178656/thymus-coccineus-group/details,Thymus serpyllum coccineus : synonyme de Thymus Coccineus Group (Accepted) ; autre espèce,22/12/2026
+P271,Coccineus,autre fiche,P1080:Coccineus,Rouge,RHS,https://www.rhs.org.uk/plants/178656/thymus-coccineus-group/details,Thymus serpyllum coccineus : synonyme de Thymus Coccineus Group (Accepted),22/12/2026
 P274,Blanc,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P276,Blanc,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P287,Purple White,espèce type,,Violet et Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P295,Albus,synonyme,Albiflora Group,Blanc,RHS,https://www.rhs.org.uk/plants/386318/salvia-rosmarinus-albiflora-group-ro/details,Rosmarinus officinalis albus : synonyme de Salvia rosmarinus Albiflora Group (Ro) (Accepted),22/12/2026
 P295,Roseus,synonyme,Rosea,Rose,RHS,https://www.rhs.org.uk/plants/386347/salvia-rosmarinus-rosea-ro/details,Rosmarinus officinalis 'Roseus' : synonyme de Salvia rosmarinus 'Rosea' (Ro) (Accepted),22/12/2026
-P296,Alba,à trancher,,Blanc,RHS,https://www.rhs.org.uk/plants/181157/lavandula-angustifolia-blue-mountain-white/details,Lavandula angustifolia 'Alba' misapplied [1] : synonyme de Lavandula angustifolia 'Blue Mountain White' (Accepted),22/12/2026
+P296,Alba,espèce type,,Blanc,RHS,https://www.rhs.org.uk/plants/181157/lavandula-angustifolia-blue-mountain-white/details,Lavandula angustifolia 'Alba' misapplied [1] : synonyme de Lavandula angustifolia 'Blue Mountain White' (Accepted),22/12/2026
 P296,Pink,espèce type,,Rose,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P296,Rosea,variété,Rosea,Rose,RHS,https://www.rhs.org.uk/plants/43559/lavandula-angustifolia-rosea/details,Lavandula angustifolia 'Rosea' : Accepted,22/12/2026
 P297,Alba,variété,Alba,Blanc,RHS,https://www.rhs.org.uk/plants/59016/lavandula-%C3%97-intermedia-alba/details,Lavandula × intermedia 'Alba' : Accepted,22/12/2026
@@ -377,13 +377,13 @@ P401,Rose,espèce type,,Rose,RHS ; WCVP (Kew),,nom absent des deux sources,22/12
 P401,Rosea,espèce type,,Rose,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P406,Rouge,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P412,Atropurpurea,espèce type,,Pourpre,RHS ; WCVP (Kew),https://www.rhs.org.uk/plants/69218/oxalis-triangularis-subsp-papilionacea-atropurpurea/details,Oxalis triangularis var. atropurpurea : synonyme de Oxalis triangularis subsp. papilionacea 'Atropurpurea' (Unresolved) ; accepté par aucune source,22/12/2026
-P427,Rubrum,à trancher,,Rouge,RHS,https://www.rhs.org.uk/plants/285764/pennisetum-advena-rubrum/details,Pennisetum setaceum 'Rubrum' : synonyme de Pennisetum advena 'Rubrum' (Accepted) ; autre espèce,22/12/2026
+P427,Rubrum,autre fiche,P1397:Rubrum,Rouge,RHS,https://www.rhs.org.uk/plants/285764/pennisetum-advena-rubrum/details,Pennisetum setaceum 'Rubrum' : synonyme de Pennisetum advena 'Rubrum' (Accepted),22/12/2026
 P431,Purple,espèce type,,Violet,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P431,Roseum,variété,Roseum,Rose,RHS,https://www.rhs.org.uk/plants/137816/rhododendron-ponticum-roseum/details,Rhododendron ponticum 'Roseum' : Accepted,22/12/2026
 P436,Vert,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P441,Aurea,espèce type,,Doré,RHS ; WCVP (Kew),https://www.rhs.org.uk/plants/539000/salix-babylonica-aurea/details,Salix babylonica 'Aurea' : Unresolved ; accepté par aucune source,22/12/2026
 P451,Aurea,variété,Aurea,Doré,RHS,https://www.rhs.org.uk/plants/93435/catalpa-bignonioides-aurea/details,Catalpa bignonioides 'Aurea' : Accepted,22/12/2026
-P451,Purpurea,à trancher,,Pourpre,RHS,https://www.rhs.org.uk/plants/98518/catalpa-%C3%97-erubescens-purpurea/details,Catalpa bignonioides 'Purpurea' : synonyme de Catalpa × erubescens 'Purpurea' (Accepted) ; autre espèce,22/12/2026
+P451,Purpurea,nom gardé,Purpurea,Pourpre,RHS,https://www.rhs.org.uk/plants/98518/catalpa-%C3%97-erubescens-purpurea/details,Catalpa bignonioides 'Purpurea' : synonyme de Catalpa × erubescens 'Purpurea' (Accepted) ; espèce sans fiche,22/12/2026
 P452,Aurea,synonyme,Variegata,Doré,RHS,https://www.rhs.org.uk/plants/98806/liquidambar-styraciflua-variegata-overeynder-2-v/details,Liquidambar styraciflua 'Aurea' : synonyme de Liquidambar styraciflua 'Variegata' Overeynder [2] (v) (Accepted),22/12/2026
 P454,Aurea,variété,Aurea,Doré,RHS,https://www.rhs.org.uk/plants/97110/quercus-rubra-aurea/details,Quercus rubra 'Aurea' : Accepted,22/12/2026
 P462,Purpurea,synonyme,Atropurpurea Group,Pourpre,RHS,https://www.rhs.org.uk/plants/105716/fagus-sylvatica-atropurpurea-group/details,Fagus sylvatica f. purpurea : synonyme de Fagus sylvatica Atropurpurea Group (Accepted),22/12/2026
@@ -398,7 +398,7 @@ P480,Rouge rouge,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sourc
 P480,Vert,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P481,Aurea,variété,Aurea,Doré,RHS,https://www.rhs.org.uk/plants/93072/chamaecyparis-obtusa-aurea/details,Chamaecyparis obtusa 'Aurea' : Accepted,22/12/2026
 P483,Alba,synonyme,Alba Superba,Blanc,RHS,https://www.rhs.org.uk/plants/82053/magnolia-%C3%97-soulangeana-alba-superba/details,Magnolia × soulangeana 'Alba' [2] : synonyme de Magnolia × soulangeana 'Alba Superba' (Accepted),22/12/2026
-P483,Rubra,à trancher,,Rouge,RHS,https://www.rhs.org.uk/plants/46057/magnolia-%C3%97-soulangeana-rustica-rubra/details,Magnolia × soulangeana 'Rubra' misapplied [1] : synonyme de Magnolia × soulangeana 'Rustica Rubra' (Accepted),22/12/2026
+P483,Rubra,espèce type,,Rouge,RHS,https://www.rhs.org.uk/plants/46057/magnolia-%C3%97-soulangeana-rustica-rubra/details,Magnolia × soulangeana 'Rubra' misapplied [1] : synonyme de Magnolia × soulangeana 'Rustica Rubra' (Accepted),22/12/2026
 P502,Aurea,variété,Aurea,Doré,RHS,https://www.rhs.org.uk/plants/94109/alnus-glutinosa-aurea/details,Alnus glutinosa 'Aurea' : Accepted,22/12/2026
 P503,Aurea,variété,Aurea,Doré,RHS,https://www.rhs.org.uk/plants/175837/fraxinus-excelsior-aurea/details,Fraxinus excelsior 'Aurea' : Accepted,22/12/2026
 P504,Purpurea,variété,Purpurea,Pourpre,RHS,https://www.rhs.org.uk/plants/47609/quercus-petraea-purpurea/details,Quercus petraea 'Purpurea' : Accepted,22/12/2026
@@ -473,7 +473,7 @@ P637,Rosea,espèce type,,Rose,RHS ; WCVP (Kew),https://powo.science.kew.org/taxo
 P638,Blanc,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P638,Rosea,variété,Rosea,Rose,RHS,https://www.rhs.org.uk/plants/79722/cortaderia-selloana-rosea/details,Cortaderia selloana 'Rosea' : Accepted,22/12/2026
 P642,Vert,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
-P650,Butterfly™ Red,à trancher,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
+P650,Butterfly™ Red,nom gardé,Butterfly™ Red,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P650,White,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P650,White Ball,variété,White Ball,Blanc,RHS,https://www.rhs.org.uk/plants/135418/buddleja-davidii-white-ball/details,Buddleja davidii 'White Ball' : Accepted,22/12/2026
 P652,Purpurea,variété,Purpurea,Pourpre,RHS,https://www.rhs.org.uk/plants/54842/carpinus-betulus-purpurea/details,Carpinus betulus 'Purpurea' : Accepted,22/12/2026
@@ -535,7 +535,7 @@ P731,Aurea,variété,Aurea,Doré,RHS,https://www.rhs.org.uk/plants/48171/cornus-
 P731,Coloris jaune,espèce type,,Jaune,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P732,Blanc,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P732,Rouge,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
-P739,Aureus,à trancher,,Doré,RHS,https://www.rhs.org.uk/plants/522386/osmanthus-heterophyllus-allgold/details,Osmanthus heterophyllus 'Aureus' misapplied [1] : synonyme de Osmanthus heterophyllus 'Allgold' (Accepted),22/12/2026
+P739,Aureus,espèce type,,Doré,RHS,https://www.rhs.org.uk/plants/522386/osmanthus-heterophyllus-allgold/details,Osmanthus heterophyllus 'Aureus' misapplied [1] : synonyme de Osmanthus heterophyllus 'Allgold' (Accepted),22/12/2026
 P739,Purpureus,variété,Purpureus,Pourpre,RHS,https://www.rhs.org.uk/plants/91896/osmanthus-heterophyllus-purpureus/details,Osmanthus heterophyllus 'Purpureus' : Accepted,22/12/2026
 P740,Rose,espèce type,,Rose,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P741,Aureus,variété,Aureus,Doré,RHS,https://www.rhs.org.uk/plants/95125/euonymus-japonicus-aureus-v/details,Euonymus japonicus 'Aureus' (v) : Accepted,22/12/2026

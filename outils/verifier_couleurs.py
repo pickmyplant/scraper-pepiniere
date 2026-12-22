@@ -187,14 +187,31 @@ ACCEPTE = ("Accepted", "Correct")   # « Correct » : nom botanique (f., var.) a
 RANG_STATUT = {"Accepted": 0, "Correct": 0, "Synonym": 1}
 
 
+def fiches_par_espece(plantes):
+    """(nom accepté -> ID, synonyme latin -> ID s'il ne désigne qu'une fiche) ; « groupe Coccineus » -> « thymus coccineus group »."""
+    acceptes, syn = {}, C.defaultdict(set)
+    for i, p in plantes.items():
+        n = norme(p.nom_latin)
+        m = re.fullmatch(r"(\S+) groupe (.+)", n)
+        if m or len(n.split()) == 2:
+            acceptes.setdefault(f"{m.group(1)} {m.group(2)} group" if m else n, i)
+        for x in p.synonymes_latins:
+            if re.fullmatch(r"[A-Z][a-z]+ (?:× ?)?[a-z-]+", x.strip()):
+                syn[norme(x)].add(i)
+    return acceptes, {n: next(iter(i)) for n, i in syn.items() if len(i) == 1 and n not in acceptes}
+
+
 def espece_de(nom, especes, p, wc):
     """Fiche où range ce nom : p.id (même espèce, ou cultivar sans espèce du même genre), l'ID d'une autre fiche, sinon None."""
+    acceptes, synonymes = especes
     mots = norme(nom).split()
-    autre = especes.get(" ".join(mots[:2]))
-    if autre and autre != p.id:
-        return autre
+    for cle in (" ".join(mots[:3]), " ".join(mots[:2])):
+        if acceptes.get(cle, p.id) != p.id:
+            return acceptes[cle]
     if any(norme(nom).startswith(n + " ") or norme(nom) == n for n in noms_plante(p, wc)):
         return p.id
+    if " ".join(mots[:2]) in synonymes:
+        return synonymes[" ".join(mots[:2])]
     return p.id if re.match(r"\S+ '", nom) and mots[0] == norme(p.genre) else None
 
 
@@ -204,18 +221,24 @@ def verifier(ind, wc, especes, p, vendu, couleur=""):
     ligne = {"ID": p.id, "Nom vendu": vendu, "Décision": "", "Nom retenu": "", "Couleur": couleur or K.couleur_de(vendu), "Source": "",
              "Lien": "", "Détail": "", "Vérifié le": dt.date.today().strftime("%d/%m/%Y")}
 
+    def nom_fiche(court, fiche):   # « Coccineus Group », dans la fiche du groupe Coccineus : « Coccineus »
+        groupe = re.sub(r" Group$", "", court)
+        return groupe if groupe != court and any(i == fiche and n.endswith(" " + norme(court)) for n, i in especes[0].items()) else court
+
     def rattacher(nom, detail, source, lien, decision):
         fiche, court = espece_de(nom, especes, p, wc), nom_court(nom, p)
         ligne.update({"Source": source, "Lien": lien, "Détail": detail})
         mots = K.norm(re.sub(r"\s\(.*", "", court)).split()
-        if re.search(r"misapplied|ambig", detail.split(" : synonyme")[0]):   # nom mal employé : la plante vendue reste incertaine
-            ligne["Décision"] = K.A_TRANCHER
+        if re.search(r"misapplied|ambig", detail.split(" : synonyme")[0]):   # nom mal employé selon la RHS : pas une variété sûre
+            ligne["Décision"] = K.ESPECE_TYPE
         elif not court or (len(mots) == 2 and mots[0] in ("f", "var", "subsp") and mots[1] == K.norm(p.espece).split()[-1]):
             ligne["Décision"] = K.ESPECE_TYPE   # l'espèce elle-même (« Clematis montana var. montana »)
         elif fiche == p.id:
             ligne.update({"Décision": decision, "Nom retenu": court})
-        else:   # vrai nom, mais d'une autre espèce : changer de fiche est un choix du propriétaire
-            ligne.update({"Décision": K.A_TRANCHER, "Détail": detail + " ; autre espèce" + (f" ({fiche})" if fiche else "")})
+        elif fiche:   # vrai nom d'une autre espèce, qui a sa fiche : l'offre y va, sous le nom accepté
+            ligne.update({"Décision": K.AUTRE_FICHE, "Nom retenu": f"{fiche}:{nom_fiche(court, fiche)}"})
+        else:
+            ligne.update({"Décision": K.NOM_GARDE, "Nom retenu": vendu, "Détail": detail + " ; espèce sans fiche"})
         return ligne
 
     fiches = sorted(((RANG_STATUT.get(s, 2), n, s, acc, u) for u in candidats(ind, p, vendu, wc)
@@ -250,7 +273,7 @@ def verifier(ind, wc, especes, p, vendu, couleur=""):
     else:
         ligne.update({"Décision": K.ESPECE_TYPE, "Source": "RHS ; WCVP (Kew)", "Détail": "nom absent des deux sources"})
     if ligne["Décision"] == K.ESPECE_TYPE and couleur and not K.couleur_de(vendu) and not re.match(r"(ou|nain) ", K.norm(vendu)):
-        ligne["Décision"] = K.A_TRANCHER   # plus qu'une couleur (« Butterfly Red ») : peut-être un nom de série
+        ligne.update({"Décision": K.NOM_GARDE, "Nom retenu": vendu})   # plus qu'une couleur (« Butterfly Red ») : nom de série
     return ligne
 
 
@@ -269,7 +292,7 @@ def main():
         print("Noms RHS :", sum(map(len, ind.values()))); return
     eql = os.path.join(RACINE, "data", "equivalences_latin.csv")
     plantes = {p.id: p for p in B.lire_plantes(a.plantes, equivalences_latin=eql)}
-    especes = {norme(p.nom_latin): i for i, p in plantes.items() if len(norme(p.nom_latin).split()) == 2}
+    especes = fiches_par_espece(plantes)
     connus = K.Liste()
     couples = {(r["ID"], r["Nom vendu"]): r.get("Couleur") or "" for r in csv.DictReader(open(a.couples, encoding="utf-8"))}
     couples = {k: c for k, c in couples.items() if k[0] in plantes and not connus.decision(*k)}

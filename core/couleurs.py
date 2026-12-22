@@ -12,6 +12,9 @@ import unicodedata
 FICHIER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "couleurs_varietes.csv")
 COLONNES = ["ID", "Nom vendu", "Décision", "Nom retenu", "Couleur", "Source", "Lien", "Détail", "Vérifié le"]
 VARIETE, SYNONYME, ESPECE_TYPE = "variété", "synonyme", "espèce type"
+# Accepté par la RHS sous l'espèce d'une autre fiche (Nom retenu : « P271:var. albus ») ; nom du vendeur gardé tel quel (espèce
+# sans fiche chez nous, ou plus qu'une couleur) : décisions du propriétaire du 22/12/2026
+AUTRE_FICHE, NOM_GARDE = "autre fiche", "nom gardé"
 A_TRANCHER, NON_VERIFIE = "à trancher", "non vérifié"
 
 # Radical latin -> couleur en français (accords -a, -us, -um ; « ruber », « niger »)
