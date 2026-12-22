@@ -3,6 +3,7 @@
 Méthode : sitemap public (titres « Nom (Nom latin 'Variété') ») pour trouver les fiches,
 puis l'attribut data-product de chaque fiche (prix, stock, format de la déclinaison choisie).
 Les autres formats (boutons radio group[n]) sont lus avec ?group[n]=<valeur> en GET.
+Kits haie (« 10 jeunes plants : taille 10cm ») : le prix est celui du kit, noté « lot de 10 » (core/lots.py).
 La recherche du site est interdite par robots.txt et n'est donc pas utilisée.
 """
 import datetime as dt
@@ -37,7 +38,48 @@ def _txt(x):
 def _format_naudet(desc):
     """« Conteneur 3L - Taille 50/60cm » -> texte compris par core.formatting (Pot 3 L)."""
     d = re.sub(r"conteneur\s*([\d.,]+)\s*l\b", r"Pot de \1L", desc, flags=re.I)
+    # « Scion de 100 à 150cm » : forme et hauteur ; « 10 jeunes plants : taille 10cm »
+    d = re.sub(r"scion\s+de\s+(\d+)(?:\s*à\s*(\d+))?\s*cm", lambda m: "Scion hauteur " + "-".join(x for x in m.groups() if x) + " cm",
+               d, flags=re.I)
+    d = re.sub(r"taille\s*(\d+)\s*cm", r"hauteur \1 cm", d, flags=re.I)
     return re.sub(r"taille\s*(\d+)\s*/\s*(\d+)\s*cm", r"hauteur \1-\2 cm", d, flags=re.I)
+
+
+# Collections, haies composées et mélanges, écartés (décision du propriétaire, 22/12/2026) : plantes ou variétés
+# différentes, le prix n'est celui d'aucune. « Haie de Buis Commun » (dix buis) et 'Duo Rose' (une variété) sont gardés.
+GROUPE = re.compile(r"^\s*(?:\[pack\]|collections?\b|kit haie truffi|haie (?:champ|brise|fleurie|mellif|gourmande|d[ée]fensive))|"
+                    r"\bm[ée]lange\b|\bassortiment\b", re.I)
+
+
+def _lot_naudet(desc, nom):
+    """« Lot de 3 vivaces » -> 3 ; « 10 jeunes plants : taille 13/25cm » -> 10 : le prix du kit haie est celui des dix
+    plants (22/12/2026 : kits relevés à 49,90 € le plant)."""
+    m = re.match(r"\s*(\d+)\s+jeunes\s+plants\b", desc, re.I)
+    if m and int(m.group(1)) > 1:
+        return int(m.group(1))
+    return lot(desc) or lot(nom)
+
+
+def _contenant_page(d):
+    """Contenant quand le format choisi ne le dit pas : nom du produit (« Chêne Vert Melanosporum - Conteneur 2L »),
+    puis « 10 jeunes plants en godets » de la description courte."""
+    cont = contenant(_format_naudet(_txt(d.get("name", ""))))
+    if not cont and re.search(r"plants? en godets?\b", _txt(d.get("description_short", "")), re.I):
+        cont = "Godet"
+    return cont
+
+
+def _degressifs(remises):
+    """Remises par quantité : « -10 % dès 2 » (le champ « price » vaut -1 quand la remise est un pourcentage)."""
+    res = []
+    for q in remises or []:
+        if not isinstance(q, dict) or not q.get("quantity"):
+            continue
+        if q.get("reduction_type") == "percentage" and q.get("real_value"):
+            res.append(f"-{str(q['real_value']).replace('.', ',')} % dès {q['quantity']}")
+        elif float(q.get("price") or 0) > 0:
+            res.append(f"{prix_fr(q['price'])} l'unité dès {q['quantity']}")
+    return res
 
 
 class Adaptateur:
@@ -148,6 +190,8 @@ class Adaptateur:
         h1 = " ".join(_txt(x) for x in re.findall(r"<h1[^>]*>(.*?)</h1>", page, re.S))
         nom = h1 or _txt(d.get("name", ""))
         desc_courte = _txt(d.get("description_short", ""))
+        if GROUPE.search(nom) or GROUPE.search(_txt(d.get("name", ""))):
+            return [], [(url, f"Groupe de plantes différentes (« {nom} ») : aucun prix relevé")]
         textes = [nom, _txt(d.get("name", "")), desc_courte]
         notes_prod = []
 
@@ -162,17 +206,20 @@ class Adaptateur:
         if eq:
             notes_prod.append(f"Nom latin écrit {eq} sur le site")
 
-        if M.est_melange(nom):
-            notes_prod.append(f"Lot/mélange de la même espèce (« {nom} »)")
-            variete, connue = "Mélange", False
+        # « Bananier rustique (Musa basjoo 'Dajiao') » : la variété est lue dans la parenthèse latine
+        par = re.findall(r"\(([^()]*)\)", nom)
+        cite = M.cultivar_cite(nom)
+        if cite:
+            # « Salvia microphylla 'Oriental Dove' ® (Sauge arbustive violette) » : la parenthèse n'est pas toujours
+            # latine, la variété est celle entre guillemets
+            v = M.variete_fiches(plante, cite) or M.variete_fiches(plante, nom)
+            variete, connue = (v, True) if v else (cite, False)
         else:
-            # « Bananier rustique (Musa basjoo 'Dajiao') » : la variété est lue dans la parenthèse latine
-            par = re.findall(r"\(([^()]*)\)", nom)
             variete, connue = M.variete_du_titre(plante, par[-1] if par else nom)
-            variete = re.sub(r"\s*®\s*", " ", variete).strip(" '")
+        variete = re.sub(r"\s*®\s*", " ", variete).strip(" '")
         if variete and not connue:
             notes_prod.append(f"Variété trouvée : {variete} (absente de l'onglet Fiches)")
-        nom_latin = f"{plante.nom_latin} '{variete}'" if variete and variete != "Mélange" else plante.nom_latin
+        nom_latin = f"{plante.nom_latin} '{variete}'" if variete else plante.nom_latin
         variete_col = variete or "Espèce type"
 
         # une donnée par format : celle de la page, puis les autres boutons radio
@@ -192,19 +239,18 @@ class Adaptateur:
             dispo = "En stock" if x.get("availability") == "available" else "Rupture"
             notes = list(notes_prod)
             df = _format_naudet(desc)
-            cont = contenant(df)
+            cont = contenant(df) or _contenant_page(x if x.get("name") else d)
             h, f = hauteur(df), forme(df)
             if h and f:
                 notes.append(f"Forme : {f}")
-            n_lot = lot(desc) or lot(nom)
+            n_lot = _lot_naudet(desc, nom)
             if n_lot:
                 notes.append(f"lot de {n_lot}")
             prix = x.get("price_amount")
             avant = x.get("price_without_reduction")
             if x.get("has_discount") and avant and float(avant) > float(prix):
                 notes.append(f"Prix barré avant promotion : {prix_fr(avant)}")
-            degressifs = [f"{prix_fr(q.get('price'))} l'unité dès {q.get('quantity')}"
-                          for q in x.get("quantity_discounts") or [] if isinstance(q, dict) and q.get("quantity")]
+            degressifs = _degressifs(x.get("quantity_discounts"))
             if degressifs:
                 notes.append("Prix dégressifs : " + ", ".join(degressifs))
             if not cont:

@@ -1,8 +1,8 @@
 """Adaptateur Planfor (https://www.planfor.fr).
 
 Méthode : recherche du site en GET (autorisée par robots.txt) pour trouver les fiches,
-puis JSON-LD schema.org Product de chaque fiche. Une fiche peut regrouper plusieurs
-variétés : la variété est lue offre par offre.
+puis JSON-LD schema.org Product de chaque fiche. Une fiche peut regrouper plusieurs espèces ou
+variétés : espèce et variété (entre guillemets) sont lues offre par offre, le titre de la page ne sert qu'à défaut.
 """
 import html
 import json
@@ -22,7 +22,9 @@ PREFIXE = "PLF"  # préfixe des identifiants de relevé (outils/lot.sh)
 BASE = "https://www.planfor.fr"
 RECHERCHE = BASE + "/index.php?action=formulaire_recherche&motclef={q}&page=1"
 # Début de la partie « format » dans le nom d'une offre
-DEBUT_FORMAT = re.compile(r"(Photos? disponibles?|Jeune plant|Plante en |Plant |Plants |Lot de|Excellent|Livraison|Racines? nues?|Godet|Motte)")
+DEBUT_FORMAT = re.compile(r"(Photos? disponibles?|Jeune plant|Plante en |Plant |Plants |Lot de|Excellent|(?:Demi|Haute)-[Tt]ige en |Semis en |Sachet de |"
+                          r"Livraison|Racines? nues?|Godet|Motte)")
+ORIGINE = re.compile(r"\s*-?\s*Cultivé en France\b", re.I)   # mention après le nom, pas une variété
 # Noms de variété trop génériques pour une recherche (ils ramènent des dizaines de produits sans rapport)
 VARIETES_GENERIQUES = {"alba", "rosea", "rubra", "lutea", "variegata", "nana", "compacta", "pendula", "aurea",
                        "purpurea", "plena", "flore pleno", "pink", "white", "red", "blue", "yellow", "mix",
@@ -41,6 +43,45 @@ def _decoller(t):
 
 # Formes taillées sans contenant ni taille : la ligne est gardée, la forme notée (décision du 08/11/2026)
 FORMES_SPECIALES = [("nuage", "Nuage"), ("specimen", "Spécimen")]
+
+
+
+# Kits et collections de plantes ou de variétés différentes, écartés (décision du propriétaire, 22/12/2026) : le prix
+# n'est celui d'aucune des plantes. « Lot de 20 plants » d'une même variété et « Collection Prêt à offrir Bébé Olivier »
+# (une plante dans un pochon) sont gardés ; un mélange de coloris d'une même plante (« Crocus … en mélange ») aussi.
+GROUPE = re.compile(r"^\s*(?:kits?|packs?|collections?(?! prêt à offrir)|assortiments?|duos?|trios?)\b", re.I)
+
+
+# Nom latin mal appliqué par le site -> nom juste. « Salix alba 'Tristis' » désigne Salix × sepulcralis (RHS,
+# https://www.rhs.org.uk/plants/81798/x/details ; décision du propriétaire, 22/12/2026) : saule pleureur doré, pas saule blanc.
+LATIN_MAL_APPLIQUE = [(re.compile(r"\bSalix alba '?tristis\b'?", re.I), "Salix sepulcralis Tristis")]
+
+
+def _latin_juste(t):
+    for motif, juste in LATIN_MAL_APPLIQUE:
+        t = motif.sub(juste, t)
+    return t
+
+
+def _especes_citees(genre, libelle):
+    """Épithètes d'espèce écrites dans le nom d'une offre, entre parenthèses ou après un tiret : « Saule pleureur (Salix
+    babylonica) » -> {babylonica} ; « Paulownia ' Minfast' - Paulownia fortunei » -> {fortunei}."""
+    return set(re.findall(rf"[(\-–]\s*{re.escape(genre)}\s+(?:[x×]\s*)?([a-zë-]{{4,}})", libelle)) if genre else set()
+
+
+def _contenant(fmt, libelle):
+    """« godet de 1 litre » -> « Godet 1 L » (le « jeune plant en godet » de la même page est plus petit et moins cher) ;
+    « micromotte » ≠ « motte » ; plante vendue dans un pochon cadeau (« Prêt à offrir »)."""
+    cont = contenant(fmt)
+    m = re.search(r"godet de ([\d.,]+)\s*litres?\b", fmt, re.I)
+    if m:
+        cont = f"Godet {m.group(1).replace('.', ',')} L"
+    if re.search(r"micro-?motte", fmt, re.I):
+        cont = "Micromotte"
+    if cont and re.search(r"prêt à offrir|\bpochon\b", libelle, re.I):
+        cont += " en pochon cadeau"
+    return cont
+
 
 class Adaptateur:
     def __init__(self):
@@ -137,6 +178,16 @@ class Adaptateur:
 
     def _variete(self, plante, libelle, latin_h1):
         """(variété, connue_dans_Fiches) pour une offre ; variété vide = espèce type."""
+        # Variété citée par l'offre (« Asiminier trilobé ' Overleese' ») : elle passe avant le titre de la page, qui en
+        # regroupe plusieurs (22/12/2026 : deux variétés, deux prix, relevées toutes deux « Espèce type »)
+        cite = M.cultivar_cite(libelle)
+        if cite:
+            v = M.variete_fiches(plante, libelle)  # « ' Endless Summer' The Bride » : nom complet connu de Fiches
+            noms = [M.norm(n) for x in plante.varietes if x.nom == v for n in [x.nom] + x.synonymes]
+            if v and any(M.contient(n, cite) and M.contient(M.norm(libelle), n) for n in noms):
+                return v, True
+            v = M.variete_fiches(plante, cite)
+            return (v, True) if v else (cite, False)
         # L'offre d'abord (une fiche peut regrouper plusieurs variétés), le titre de la page ensuite
         for texte in (libelle, latin_h1):
             v = M.variete_fiches(plante, texte)
@@ -154,7 +205,7 @@ class Adaptateur:
 
     def _analyser(self, plante, url, page, aujourdhui):
         p = self._produit(page)
-        h1 = " ".join(_texte(x) for x in re.findall(r"<h1[^>]*>(.*?)</h1>", page, re.S))
+        h1 = _latin_juste(" ".join(_texte(x) for x in re.findall(r"<h1[^>]*>(.*?)</h1>", page, re.S)))
         latin_h1 = h1.split("/", 1)[1].strip() if "/" in h1 else ""
         if not p:
             # Fiche sans offre en vente (ni données produit ni bouton panier) : produit indisponible
@@ -170,8 +221,10 @@ class Adaptateur:
                 return [Offre(plante.id, plante.nom_commun, var or "Espèce type", NOM, url, "", "EUR", "",
                               "Rupture", "", aujourdhui, "", "À vérifier", " ; ".join(notes), nl, "")], []
             return [], [(url, f"Pas de données produit (JSON-LD) et nom latin non vérifié (« {h1} »)")]
-        nom = _texte(p.get("name"))
-        desc = _texte(p.get("description"))
+        nom = _latin_juste(_texte(p.get("name")))
+        if GROUPE.search(nom) or GROUPE.search(h1):
+            return [], [(url, f"Groupe de plantes différentes (« {h1 or nom} ») : aucun prix relevé")]
+        desc = _latin_juste(_texte(p.get("description")))
         textes = [nom, h1, desc]
         notes_page = []
         approche = None if M.latin_sur_fiche(plante, textes, url=url, titre=h1) else M.latin_approche(plante, textes)
@@ -190,30 +243,56 @@ class Adaptateur:
         if M.est_melange(nom):
             notes_page.append(f"Lot/mélange de la même espèce (« {nom} »)")
 
+        # Page de plusieurs espèces (« Saule pleureur » : Salix babylonica, Salix sepulcralis) : chaque offre va à la sienne
+        noms_offres = [_latin_juste(_decoller(_texte(of.get("name")))) for of in p.get("offers") or []]
+        de_la_plante = [bool(M.latin_sur_fiche(plante, [n]) or M.latin_approche(plante, [n])) for n in noms_offres]
+        autres = [not ok and bool(_especes_citees(plante.genre, n)) for ok, n in zip(de_la_plante, noms_offres)]
+        plusieurs = any(de_la_plante) and any(autres)
+        ecartees = []
+
         lignes = []
-        for of in p.get("offers") or []:
-            brut = _decoller(_texte(of.get("name")))
+        for i, of in enumerate(p.get("offers") or []):
+            brut = noms_offres[i]
+            if plusieurs and autres[i]:
+                ecartees.append((url, f"Autre espèce (« {brut[:120]} ») : non relevé"))
+                continue
             notes = list(notes_page)
             m = PROMO.search(brut)
             if m:
                 notes.append(f"Offre exceptionnelle -{m.group(1)} % (prix avant promotion non affiché sur le site)")
                 brut = PROMO.sub("", brut)
             cut = DEBUT_FORMAT.search(brut)
+            if GROUPE.search(brut):
+                ecartees.append((url, f"Groupe de plantes différentes (« {brut[:120]} ») : aucun prix relevé"))
+                continue
             libelle = brut[: cut.start()].strip(" -") if cut else brut
             fmt = brut[cut.start():] if cut else ""
-            variete, connue = self._variete(plante, libelle, latin_h1)
+            libelle = ORIGINE.sub("", libelle).strip(" -")
+            # le titre d'une page de plusieurs espèces nomme aussi les autres : il ne donne pas la variété
+            variete, connue = self._variete(plante, libelle, "" if plusieurs else latin_h1)
             # Formes taillées (nuage, spécimen) : forme notée dans Notes et Hauteur ou forme, pas une variété
             forme_sp = next((f for mot, f in FORMES_SPECIALES if mot in M.norm(f"{h1} {brut}")), "")
             if forme_sp and variete and not connue and any(mot in M.norm(variete) for mot, _ in FORMES_SPECIALES):
                 variete = ""
+            numero = re.search(r"\bN°\s*(\d+)", brut) if forme_sp else None
+            if numero:  # sujets uniques, chacun à son prix : « Olivier specimen - N°2210 »
+                forme_sp = f"{forme_sp}, n° {numero.group(1)}"
             if variete and not connue:
                 notes.append(f"Variété trouvée : {variete} (absente de l'onglet Fiches)")
-            cont = contenant(fmt)
-            if re.search(r"micro-?motte", fmt, re.I):  # « micromotte de 5 cm » ≠ « motte » (prix différents)
-                cont = "Micromotte"
+            cont = _contenant(fmt, libelle)
+            sachet = re.search(r"\bSachet de [\d.,]+ \w+", fmt)
+            if sachet:  # « Basilic Cannelle Semis en Mars/Avril … Sachet de 2 grammes. »
+                notes.append(sachet.group(0))
+                if not variete and M.norm(libelle) not in {M.norm(n) for n in plante.autres_noms}:
+                    reste = M._apres(libelle, plante.nom_commun)
+                    if reste:
+                        variete, connue = reste, False
             h, f = hauteur(fmt), forme(fmt)
             if h and f:
                 notes.append(f"Forme : {f}")
+            n_lot = re.search(r"Lot de (\d+)\b", brut)
+            if n_lot and int(n_lot.group(1)) > 1:   # « Fraisier Gariguette Lot de 20 plants » : prix des vingt
+                notes.append(f"lot de {n_lot.group(1)}")
             age = re.search(r"âgé de (\d+) ans?", fmt)
             if age:
                 notes.append(f"Plant de {age.group(1)} ans")
@@ -233,16 +312,16 @@ class Adaptateur:
             lignes.append(o)
 
         if not lignes:
-            return [], [(url, "Aucune offre dans les données produit")]
+            return [], ecartees + [(url, "Aucune offre dans les données produit")]
         noter_references(lignes)  # une page, plusieurs produits ou tailles que rien ne distingue : la référence (SKU)
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:
             o = lignes[0]
             return [Offre(plante.id, plante.nom_commun, o.variete, NOM, url, "", "EUR", "", "Rupture", "",
                           aujourdhui, "", "À vérifier", " ; ".join(notes_page + ["Aucun format en stock"]),
-                          o.nom_latin, "")], []
+                          o.nom_latin, "")], ecartees
         garde, coupe = repartis(en_stock, config.MAX_LIGNES_PAR_PRODUIT)
         garde.sort(key=lambda o: o.tri)
         if coupe:
             garde[-1].notes = " ; ".join(x for x in [garde[-1].notes, "autres formats disponibles"] if x)
-        return garde, []
+        return garde, ecartees

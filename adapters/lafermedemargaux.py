@@ -77,6 +77,23 @@ def _porte_greffe(libelle):
     return nom
 
 
+def _nom_greffe(pg):
+    """« Franc bit. (grand arbre, 5 à 6 m et + adulte) » -> « Franc bit. »."""
+    return re.split(r"\s*\(", pg or "", maxsplit=1)[0].strip()
+
+
+def distinguer_greffes(lignes):
+    """lignes : [(offre, porte-greffe)] de toutes les déclinaisons d'une fiche, ruptures comprises (libellé stable). Même
+    taille sur plusieurs porte-greffes : « 90-142 cm, greffé sur M26 » (décision du propriétaire, 22/12/2026)."""
+    tailles = [(o.contenant, o.hauteur_forme) for o, _ in lignes]
+    greffes = {}
+    for t, (_, g) in zip(tailles, lignes):
+        greffes.setdefault(t, set()).add(g)
+    for t, (o, g) in zip(tailles, lignes):
+        if g and len(greffes[t]) > 1:
+            o.hauteur_forme = f"{o.hauteur_forme}, greffé sur {g}" if o.hauteur_forme else f"Greffé sur {g}"
+
+
 class Adaptateur:
     def __init__(self):
         dmin, dmax = config.DELAIS_PAR_SITE.get("lafermedemargaux", (None, None))
@@ -231,6 +248,7 @@ class Adaptateur:
                       " ; ".join(notes), nom_latin, hauteur)
             o.tri = float(prix)
             lignes.append(o)
+        distinguer_greffes([(o, _nom_greffe((re.search(r"Porte-greffe : ([^;]*)", o.notes) or ["", ""])[1])) for o in lignes])
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:
             return [Offre(plante.id, plante.nom_commun, variete_col, NOM, url, "", c["devise"], "Racines nues",
