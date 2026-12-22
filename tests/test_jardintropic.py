@@ -137,10 +137,12 @@ class Melanges(unittest.TestCase):
     def test_coloris_varies(self):
         for t in ("24X Tulipa Ballade en mélange - Tulipe Ballade en mélange - Divers", "10X Narcissus Double Mix - Double Mixed Daffodil",
                   "12 x - Assortiment de Fritillaria Imperialis - Calibre 18/20", "6 x - Fritillaria Imperialis Mix - Bulb Size 18/20",
-                  "4X Assortiment de Thunbergia Alata Sunny Susy Ø13 cm - H. 60 cm"):
+                  "4X Assortiment de Thunbergia Alata Sunny Susy Ø13 cm - H. 60 cm", "Prunus Avium + Cerasus 'Duo Cherry' - 180 cm",
+                  "Prunus Domestica 'Duo-Plum' - Prunier", "Pyrus Communis 'Duo-Pear' - Poirier", "2X Clematis Duo Blue & Red - Bleu - Rouge",
+                  "Hibiscus rosa-sinensis TRIO (Rose de Chine ou Ketmie)"):
             self.assertTrue(J.MELANGE.search(t), t)
         for t in ("Dahlia 'Mix Max' - Ø12 cm", "Rosa 'Magic Mix' - Ø17 cm", "20X Narcissus Ice King - Blanc Et Jaune - Calibre 12/14",
-                  "Hibiscus rosa-sinensis TRIO (Rose de Chine ou Ketmie)", "Chlorophytum Comosum Variegatum", "Pyrus Communis 'Duo-Pear'"):
+                  "Peperomia Caperata Duo Rosso - Ø12 cm", "Chlorophytum Comosum Variegatum"):
             self.assertFalse(J.MELANGE.search(t), t)
 
     def test_ecarte_du_releve(self):
