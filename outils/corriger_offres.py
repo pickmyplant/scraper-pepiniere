@@ -243,8 +243,11 @@ class Analyse:
             for x in (nom, d["Nom vendu"]):   # nom déjà écrit dans la BDD, sauf une couleur en français
                 if cle(x) in f and (Q.latin(f[cle(x)]) or not Q.couleur_de(f[cle(x)])): return p, f[cle(x)], formes, code, "", ""
             return p, nom, formes, code, "", ""
+        if d["Décision"] == Q.AUTRE_FICHE:
+            cible, _, nom = d["Nom retenu"].partition(":")
+            return cible, self.fiche[cible].get(cle(nom), nom), formes, code, "", ""
         nom = v if self._ampute(p, v) else c or v   # « à trancher » ou « non vérifié » : le nom vendu reste, sans traduction
-        return p, (f[cle(nom)] if cle(nom) in f and not (Q.latin(nom) and not Q.latin(f[cle(nom)])) else nom), formes, code, "", "Couleur à trancher"
+        return p, (f[cle(nom)] if cle(nom) in f and not (Q.latin(nom) and not Q.latin(f[cle(nom)])) else nom), formes, code, "", "" if d["Décision"] == Q.NOM_GARDE else "Couleur à trancher"
 
     def appliquer(self, p, c, formes, code, dec, m=None):
         """Applique une décision de data/corrections_varietes.txt au nom nettoyé c (m : motif reconnu, pour \\1)."""
@@ -325,7 +328,8 @@ class Analyse:
             if v and cle(v) not in self.fiche[p] and not dec[k][4]: cand[p][v] += 1
         # fusion des orthographes voisines parmi les noms absents de Fiches
         ref = {}
-        retenus = {(r["ID"], r["Nom retenu"]) for r in self.couleurs.lignes.values()}   # leur orthographe officielle l'emporte
+        retenus = {tuple(r["Nom retenu"].split(":", 1)) if r["Décision"] == Q.AUTRE_FICHE else (r["ID"], r["Nom retenu"])
+                   for r in self.couleurs.lignes.values()}   # leur orthographe officielle l'emporte
         for p, noms in cand.items():
             f = self.fiche[p]; groupes = {}
             for v in sorted(noms, key=lambda x: ((p, x) not in retenus, -noms[x], x.islower() or x.isupper(), x)):

@@ -18,6 +18,8 @@ LISTE = [  # ID, nom vendu, décision, nom retenu, couleur
     ("P3", "Rosea", Q.A_TRANCHER, "", "Rose"),
     ("P4", "White Ball", Q.VARIETE, "White Ball", "Blanc"),
     ("P5", "Blanc", Q.ESPECE_TYPE, "", "Blanc"),
+    ("P1", "Rosea", Q.AUTRE_FICHE, "P2:var. rosea", "Rose"),
+    ("P4", "Butterfly Red", Q.NOM_GARDE, "Butterfly Red", "Rouge"),
     ("P5", "Alba", Q.VARIETE, "Alba", "Blanc"),
 ]
 EXPORT = [
@@ -114,6 +116,17 @@ class Decisions(Base):
         self.assertEqual(a.decider("P6", "Valley Rose")[1], "Valley Rose")
         self.assertIn(("P6", "Valley Rose"), a.couleurs_inconnues)
 
+    def test_accepte_sous_l_espece_d_une_autre_fiche(self):
+        (c,), _ = self.corriger(ligne("P1", "Rosea"))
+        self.assertEqual((c[1], c[3], c[6]), ("P2", "var. rosea", "Vinca major var. rosea"))
+        self.assertIn("Déplacé depuis P1", c[5])
+        self.assertNotIn("Couleur", c[5])
+
+    def test_nom_garde_sans_note(self):
+        (c,), a = self.corriger(ligne("P4", "Butterfly Red"))
+        self.assertTrue(c is None or (c[3] == "Butterfly Red" and "Couleur" not in c[5]))
+        self.assertFalse(a.couleurs_inconnues)
+
     def test_nom_complet_deja_decrit(self):
         """« Lennei Alba » décrit dans la fiche : jamais ramené à « Alba », même si « Lennei » est un autre nom de la plante."""
         a = self.analyse()
@@ -198,9 +211,12 @@ class ListeVersionnee(unittest.TestCase):
         """Décisions connues, source et lien présents, nom retenu cohérent avec la décision."""
         l = Q.Liste()
         for r in l.lignes.values():
-            self.assertIn(r["Décision"], (Q.VARIETE, Q.SYNONYME, Q.ESPECE_TYPE, Q.A_TRANCHER, Q.NON_VERIFIE), r)
-            self.assertEqual(bool(r["Nom retenu"]), r["Décision"] in (Q.VARIETE, Q.SYNONYME), r)
-            if r["Décision"] in (Q.VARIETE, Q.SYNONYME):
+            self.assertIn(r["Décision"], (Q.VARIETE, Q.SYNONYME, Q.ESPECE_TYPE, Q.AUTRE_FICHE, Q.NOM_GARDE, Q.A_TRANCHER, Q.NON_VERIFIE), r)
+            self.assertEqual(bool(r["Nom retenu"]), r["Décision"] in (Q.VARIETE, Q.SYNONYME, Q.AUTRE_FICHE, Q.NOM_GARDE), r)
+            if r["Décision"] == Q.AUTRE_FICHE:
+                self.assertRegex(r["Nom retenu"], r"^P\d+:\S", r)
+                self.assertNotEqual(r["Nom retenu"].split(":")[0], r["ID"], r)
+            if r["Décision"] in (Q.VARIETE, Q.SYNONYME, Q.AUTRE_FICHE):
                 self.assertRegex(r["Lien"], r"^https://", r)
 
     def test_plus_de_traduction_generale(self):
