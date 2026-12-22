@@ -5,8 +5,9 @@ autorisée par robots.txt) donne tout le catalogue en quelques requêtes ; index
 Titres « Nom commun (Nom latin) ↕ 80-90 cm » ou « Nom latin (Nom commun) ↕ … » : une fiche = un format
 (hauteur dans le titre, diamètre du pot dans la description courte).
 Variantes : « Cache-pots adaptés » (accessoire) -> seul le prix sans cache-pot est relevé, l'option est
-notée ; autres options (ex. « Option fructification ») -> une ligne par variante, prix lu sur
-/wp-json/wc/store/v1/products/<id de la variante>.
+notée ; « Option fructification » (agrumes) : même arbre, supplément pour des fruits garantis -> une seule ligne au prix
+sans garantie, l'autre prix dans Notes (22/12/2026 : 64 « deux prix pour un même produit ») ; autres options -> une
+ligne par variante, prix lu sur /wp-json/wc/store/v1/products/<id de la variante>.
 Produits à prix 0 et non achetables (« Lire la suite ») : prix non affiché, ligne « À vérifier ».
 """
 import datetime as dt
@@ -30,6 +31,7 @@ BASE = "https://attitudejardin.fr"
 API = BASE + "/wp-json/wc/store/v1/products"
 DUREE_CACHE_JOURS = 1
 ATTR_CACHE_POT = "cache-pot"
+FRUITS_GARANTIS = "Option fructification : Fruits garantis"
 # Catégories sans plante
 CATEGORIES_EXCLUES = {"cache-pots", "accessoires", "pots", "cartes cadeaux", "terreaux"}
 
@@ -70,6 +72,23 @@ def _contenant(court, titre):
     if m:
         return f"Pot {m.group(1)} cm"
     return contenant(court)
+
+
+def _sans_supplement(formats):
+    """Formats (notes, (prix, barré), en stock) d'une fiche, l'option « Fruits garantis » reportée dans les Notes du
+    même arbre sans garantie (« Sans garantie de fruits », ou « toutes » quand le site laisse l'option vide). Gardée
+    telle quelle si l'arbre sans garantie n'est pas en vente : elle est alors le seul prix disponible."""
+    supplements = [f for f in formats if FRUITS_GARANTIS in f[0]]
+    garde = [f for f in formats if FRUITS_GARANTIS not in f[0]]
+    for notes, (prix, barre), stock in supplements:
+        autres = [n for n in notes if n != FRUITS_GARANTIS]
+        base = next((g for g in garde if g[2] and g[1][0]
+                     and [n for n in g[0] if not n.startswith("Option fructification")] == autres), None)
+        if not base:
+            garde.append((notes, (prix, barre), stock))
+        elif stock and prix:
+            base[0].append(f"avec fruits garantis : {prix_fr(prix)} €")
+    return garde
 
 
 class Adaptateur:
@@ -229,6 +248,7 @@ class Adaptateur:
             return [], [(url, f"Aucun format lisible sur « {titre} »")]
 
         lignes = []
+        formats = _sans_supplement(formats)
         for notes_f, (prix, barre), stock in formats:
             notes = notes_page + notes_f
             if not prix:
