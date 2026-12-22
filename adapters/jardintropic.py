@@ -143,7 +143,7 @@ def lot_jardintropic(fmt, nom, url):
 # « Narcissus Double Mix - … », « Assortiment de Fritillaria » ; de même les arbres fruitiers 'Duo Cherry', 'Duo-Plum',
 # 'Duo-Pear' et l'Hibiscus TRIO (« Peperomia Duo Rosso » est une seule variété, gardée). Un nom de variété qui contient « Mix » ('Mix Max') est gardé.
 MELANGE = re.compile(r"\ben m[ée]lange\b|\bassortiment de\b|\bvari[ée]e?s\b|\bmix\b(?=\s*(?:-|$))"
-                     r"|\bduo[ -](?:cherry|plum|pear|apple)\b|\btrio\b", re.I)
+                     r"|\bduo\b(?! rosso)|\btrio\b", re.I)
 
 
 def kit_jardintropic(nom):
