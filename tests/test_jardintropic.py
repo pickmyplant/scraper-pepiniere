@@ -106,7 +106,12 @@ class Lots(unittest.TestCase):
 
 class Kits(unittest.TestCase):
     def test_ecartes(self):
-        for t in ("Terrarium Kit Coffea Arabica", "Terrarium à faire soi-même - Egg Coffea Arabica - H. 25 cm",
+        for t in ("Lot de 3 plantes avec mini-pot - Love - Coffea Arabica - Rose/rouge - Ø 6 cm",
+                  "Plant Set Of 3 With Mini Pot - Love - Hoya Kerrii - Pink/Red - Ø 6 Cm",
+                  "Monstera Adansonii In Bolglas + Klikkurk - Ø12Cm - ↕25Cm",
+                  "Kit Trachycarpus fortunei – 3 tailles pour un bosquet exotique",
+                  "Kit Trachycarpus wagnerianus – Bosquet de palmiers en 3 tailles",
+                  "Terrarium Kit Coffea Arabica", "Terrarium à faire soi-même - Egg Coffea Arabica - H. 25 cm",
                   "Kit de plantes pour terrarium Calathea Lancifolia - Recharge et kit de démarrage à assembler soi-même",
                   "Plant Set - Lancifolia - 4 Plants - Calathea Lancifolia - Asparagus - Red & White Fittonia",
                   "Duo de bocaux sphériques en verre Monstera Adansonii/Clusia - 2 pièces - Ø12 cm - H. 30 cm",
@@ -121,7 +126,7 @@ class Kits(unittest.TestCase):
                   "Easyplant - Coffea Arabica", "Coffea Arabica - Coffee Plant - Terrarium Plant",
                   "Ficus Benjamina Danielle - Ø21 cm - H. 95 cm + panier Selin", "Clematis 'Nelly Moser' +Light Label",
                   "Combi Deal - Strelitzia Nicolai incluant Elho Vibes Plier blanc Ø30 - 160 Cm",
-                  "Kit Trachycarpus fortunei – 3 tailles pour un bosquet exotique", "Prunus Avium + Cerasus 'Duo Cherry' - 180 cm",
+                  "Prunus Avium + Cerasus 'Duo Cherry' - 180 cm",
                   "4X Assortiment de Thunbergia Alata Sunny Susy Ø13 cm - H. 60 cm", "Hibiscus rosa-sinensis TRIO (Rose de Chine ou Ketmie)",
                   "2X Crassula Ovata - Arbre de jade - Vert - Plante succulente / cactus - Avec panier - Ø12 cm",
                   "Olea europaea Lechin / Gordal (Oliviers) centenaire", "Lot de 8 X 6 Ilex Crenata 'Jenny' - Ø7 cm - H. 15 cm"):

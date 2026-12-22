@@ -152,6 +152,9 @@ def kit_jardintropic(nom):
         return True
     if re.search(r"\b[Ll]ot de plantes\b.*&\s*[A-Z][a-z]{3,}", nom):  # « … Orchidée Phalaenopsis … & Calathea Makoyana »
         return True
+    # cas tranchés le 22/12/2026 : lots de 3 mini-plantes « Love » (mélange), plantes en « Bolglas », un prix pour 3 tailles
+    if re.search(r"\b(?:lot de|set of) \d+\b.*\bmini[- ]pot\b|\bbolglas\b|^\s*kit\b.*\b\d+ tailles\b", nom, re.I):
+        return True
     # « Lot avantageux XXL - Kentia 200 cm, Strelitzia Nicolai 225 cm, … » (mais « Lot avantageux - 2 orchidées … » gardé)
     separateurs = r"(?:\+|/|&|,)" if re.match(r"\s*lot avantageux", nom, re.I) else r"(?:\+|/|&)"
     # « Strelitzia Nicolai … + Monstera Deliciosa … » : un autre nom de genre après + / &
