@@ -109,7 +109,8 @@ adaptateur, onglets Pépinières et Livraison de la BDD, essai sur GitHub, rodag
   Après changement de `outils/import_releve.gs`, le recoller dans la Sheet (Extensions > Apps Script).
 - Import, correctif du 22/12/2026 (à recoller) : un relevé n'efface que les lignes des plantes qu'il a vraiment relevées ; une ligne
   « Déplacé depuis Pxxx » part avec le relevé de Pxxx, pas avec celui de sa fiche d'arrivée. Avant, un lot effaçait les offres rangées
-  par un autre lot (liste : `corrections/import-2026-12-22_offres_perdues.tsv`). Essais : `node tests/import_releve.js`.
+  par un autre lot (liste : `corrections/import-2026-12-22_offres_perdues.tsv`). Import automatique : pour une plante,
+  seul le relevé le plus récent compte, quel que soit l'ordre de la liste. Essais : `node tests/import_releve.js`.
   `outils/import_releve_22_colonnes.gs` : même correctif avec les colonnes tronc et âge, à mettre en service avec elles.
 
 ## Règles ajoutées le 19/11/2026 (contrôle des offres des 10 plantes les plus vendues)

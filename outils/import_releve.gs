@@ -71,6 +71,35 @@ function plantesRelevees_(plantes, lignes) {
   return plantes.slice(0, fin);
 }
 
+/** Date en nombre (20261222), depuis une cellule (Date) ou « 22/12/2026 » ; 0 si vide. */
+function jour_(v) {
+  if (v && v.getTime) return v.getFullYear() * 10000 + (v.getMonth() + 1) * 100 + v.getDate();
+  var m = String(v || '').match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+  return m ? Number(m[3] + m[2] + m[1]) : 0;
+}
+
+/** Date de campagne, dans l'identifiant (MPE-2026-12-20-AUTO-L7 -> 20261220) ; 0 si absente. */
+function campagne_(id) {
+  var m = String(id).match(/(\d{4})-(\d{2})-(\d{2})/);
+  return m ? Number(m[1] + m[2] + m[3]) : 0;
+}
+
+/**
+ * Relevés importés ensemble (22/12/2026) : pour une pépinière et une plante relevée, seul le plus récent compte (date du
+ * relevé, puis de la campagne, puis place dans la liste). Renvoie {« pépinière<tab>plante » : relevé}.
+ */
+function plusRecents_(releves) {
+  var res = {};
+  releves.forEach(function (x) {
+    plantesRelevees_(x.fiche.plantes, x.lignes).forEach(function (p) {
+      var k = x.fiche.pepiniere + '\t' + p, y = res[k];
+      var ecart = y ? jour_(x.fiche.date) - jour_(y.fiche.date) || campagne_(x.id) - campagne_(y.id) : 0;
+      if (ecart >= 0) res[k] = x;
+    });
+  });
+  return res;
+}
+
 function memePepiniere_(nom, pepiniere) {
   return nom === pepiniere || nom.indexOf(pepiniere + ' - ') === 0;
 }
@@ -505,6 +534,8 @@ function importerNouveauxReleves() {
     var faits = {};
     if (n > 1) registre.getRange(2, 1, n - 1, 1).getValues().forEach(function (x) { faits[String(x[0])] = true; });
     var ids = liste.split('\n').map(function (x) { return x.trim(); }).filter(function (x) { return x && !faits[x]; });
+    ids = ids.map(function (x, k) { return {x: x, k: k}; })   // du plus ancien au plus récent, puis ordre de la liste
+      .sort(function (a, b) { return campagne_(a.x) - campagne_(b.x) || a.k - b.k; }).map(function (o) { return o.x; });
     for (var i = 0; i < ids.length; i += TAILLE_LOT_IMPORT) {
       if (Date.now() - debut > TEMPS_MAX_IMPORT_MS) return;   // la suite à la prochaine exécution
       try { importerLot_(ids.slice(i, i + TAILLE_LOT_IMPORT)); }
@@ -549,25 +580,45 @@ function importerLot_(ids) {
   // 2. Anciennes lignes : une seule lecture d'Offres pour tout le lot
   var classeur = SpreadsheetApp.getActiveSpreadsheet();
   var offres = classeur.getSheetByName(ONGLET_OFFRES), registre = classeur.getSheetByName(ONGLET_REGISTRE);
-  var parPlante = {};
-  prets.forEach(function (x) {
-    x.anciennes = 0;
-    plantesRelevees_(x.fiche.plantes, x.lignes).forEach(function (p) { (parPlante[p] = parPlante[p] || []).push(x); });
+  var recents = plusRecents_(prets), parPlante = {}, dejaPlusRecent = {};
+  prets.forEach(function (x) { x.anciennes = 0; x.ecartees = 0; });
+  Object.keys(recents).forEach(function (k) {
+    var p = k.split('\t')[1];
+    (parPlante[p] = parPlante[p] || []).push({cle: k, x: recents[k]});
   });
-  var nbOff = derniereLigne_(offres), aSupprimer = [];
+  var nbOff = derniereLigne_(offres), trouvees = [], aSupprimer = [];
   if (nbOff > 1) {
     var colA = offres.getRange(2, 1, nbOff - 1, 1).getValues();
     var colD = offres.getRange(2, 4, nbOff - 1, 1).getValues();
     var colN = offres.getRange(2, COL_NOTES + 1, nbOff - 1, 1).getValues();
+    var colK = offres.getRange(2, COL_DATE + 1, nbOff - 1, 1).getValues();
     for (var i = 0; i < colA.length; i++) {
       var candidats = parPlante[origine_(colA[i][0], colN[i][0])];
       if (!candidats) continue;
       var pep = String(colD[i][0]).trim();
       for (var c = 0; c < candidats.length; c++) {
-        if (memePepiniere_(pep, candidats[c].fiche.pepiniere)) { aSupprimer.push(i + 2); candidats[c].anciennes++; break; }
+        if (!memePepiniere_(pep, candidats[c].x.fiche.pepiniere)) continue;
+        trouvees.push({ligne: i + 2, cle: candidats[c].cle, x: candidats[c].x});
+        // Relevé en retard (sauté puis réessayé) : la plante a déjà des lignes plus récentes dans Offres, on les garde
+        if (jour_(colK[i][0]) > jour_(candidats[c].x.fiche.date)) dejaPlusRecent[candidats[c].cle] = true;
+        break;
       }
     }
   }
+  trouvees.forEach(function (t) {
+    if (!dejaPlusRecent[t.cle]) { aSupprimer.push(t.ligne); t.x.anciennes++; }
+  });
+  prets.forEach(function (x) {
+    var avant = x.lignes.length;
+    x.lignes = x.lignes.filter(function (l) {
+      var k = x.fiche.pepiniere + '\t' + origine_(l[0], l[COL_NOTES]);
+      return !recents[k] || (recents[k] === x && !dejaPlusRecent[k]);
+    });
+    x.ecartees = avant - x.lignes.length;
+  });
+  // Place dans la grille de l'onglet Relevés AVANT de toucher à Offres : sinon des offres resteraient sans registre
+  var manqueReg = registre.getLastRow() + prets.length - registre.getMaxRows();
+  if (manqueReg > 0) registre.insertRowsAfter(registre.getMaxRows(), manqueReg);
   plages_(aSupprimer).forEach(function (p) { offres.deleteRows(p[0], p[1]); });
 
   // 3. Ajout en un seul bloc, relevé après relevé dans l'ordre de la liste
@@ -590,6 +641,9 @@ function importerLot_(ids) {
     var remarques = f.remarques || '';
     if (x.anciennes) {
       remarques = (remarques ? remarques + ' ' : '') + 'Mise à jour : ' + x.anciennes + ' ancienne(s) ligne(s) ' + f.pepiniere + ' supprimée(s).';
+    }
+    if (x.ecartees) {
+      remarques = (remarques ? remarques + ' ' : '') + x.ecartees + ' ligne(s) non importée(s) : relevé plus récent pour ces plantes.';
     }
     var resultat = f.resultat || (/Non relevées \(erreur/.test(f.remarques || '') ? 'Partiel' : '');
     return [x.id, f.pepiniere, new Date(Number(d[2]), Number(d[1]) - 1, Number(d[0]), 12), f.par, f.plantes.join(', '),
