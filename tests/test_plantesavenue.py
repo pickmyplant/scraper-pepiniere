@@ -1,0 +1,52 @@
+"""Plantes Avenue : formes conduites, hauteurs sans unité, boîtes et sachets de graines (vrais formats, 22/12/2026)."""
+from adapters import plantesavenue as A
+from core.bdd import Plante
+
+ARBRE = A.BASE + "/arbres-fruitiers/x.html"
+
+
+def lire(*formats, url=ARBRE):
+    a = A.Adaptateur.__new__(A.Adaptateur)
+    page = {"nom": "Poirier", "car": {"Genre": "Pyrus", "Espèce": "communis"}, "lieu": "Orleans (45)",
+            "lignes": [{"titre": f, "prix": 10.0 + i, "barre": None, "dispo": True} for i, f in enumerate(formats)]}
+    o, _ = a._analyser(Plante("P390", "Poirier", [], [], "Pyrus", "communis", []), url, page, "22/12/2026")
+    return sorted(o, key=lambda x: x.prix)
+
+
+def test_formes_conduites():
+    o = lire("Pot de 15L - 1/2 tige - 150/175 cm", "Pot de 15L - Palmette oblique - 150/175 cm", "Pot de 15L - Double U - 150/175 cm",
+             "Pot de 15L - Simple U - 150/175 cm", "Pot de 15L - 1/2 tige", "Pot de 10 Litres - Simple U")
+    assert [x.hauteur_forme for x in o] == ["Demi-tige, 150-175 cm", "Palmette oblique, 150-175 cm", "Double U, 150-175 cm",
+                                            "Simple U, 150-175 cm", "Demi-tige", "Simple U"]
+    assert o[0].contenant == "Pot 15 L"
+
+
+def test_age_et_label_en_notes():
+    a, b = lire("Pot de 12L - Gobelet 3 ans", "Pot de 12L - Gobelet 3 ans - LABEL ROUGE")
+    assert a.hauteur_forme == b.hauteur_forme == "Gobelet"   # deux prix normaux chez le vendeur : gardés visibles
+    assert "Âge : 3 ans" in a.notes and "Label Rouge" not in a.notes and "Label Rouge" in b.notes
+
+
+def test_hauteur_sans_unite():
+    a, b = lire("Pot de 70 Litres - Tronc 30/40 - Hauteur 125/150", "Pot de 70 Litres - Tronc 20/30 - Hauteur 120/150")
+    assert (a.contenant, a.hauteur_forme, b.hauteur_forme) == ("Pot 70 L", "125-150 cm", "120-150 cm")
+    assert "Hauteur du tronc 30-40 cm" in a.notes
+
+
+def test_graines():
+    g = A.BASE + "/graines/100-graines-de-haricot.html"
+    o = lire("Boite - 5 mètres", "Boite - 10 mètres", "Boite", "Sachet", "Sachet économique", url=g)
+    assert [x.contenant for x in o] == ["Boîte de graines 5 mètres", "Boîte de graines 10 mètres", "Boîte de graines",
+                                        "Sachet de graines", "Sachet de graines économique"]
+    assert {x.ligne()[19] for x in o} == {"Graines"}
+
+
+def test_inchanges():
+    o = lire("Pot de 4L - 20/40 cm", "Pot de 15L - 120/150 cm", "Pot de 3L - Echelle bambou 60/120 cm", "Pot de 2L/3L", "Racines nues")
+    assert [(x.contenant, x.hauteur_forme) for x in o] == [("Pot 4 L", "20-40 cm"), ("Pot 15 L", "120-150 cm"), ("Pot 3 L", ""),
+                                                           ("Pot 2 à 3 L", ""), ("Racines nues", "")]
+
+
+def test_lot_de_pots():
+    o = lire("Lot de 6 pots de 2 litres - SILENCE, ça pousse !")[0]
+    assert o.contenant == "Pot 2 L" and "lot de 6" in o.notes

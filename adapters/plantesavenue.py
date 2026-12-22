@@ -49,6 +49,40 @@ def _prix(txt):
                  else m.group(1))
 
 
+# Formes conduites, plus précises que core.formatting.forme (« 1/2 tige » y est lue « Tige »)
+FORMES_SITE = [(r"1/2\s*tige", "Demi-tige"), (r"double u\b", "Double U"), (r"simple u\b", "Simple U"),
+               (r"palmette oblique", "Palmette oblique"), (r"palmette verrier", "Palmette Verrier"), (r"palmette", "Palmette")]
+
+
+def _forme(brut):
+    return next((lib for rx, lib in FORMES_SITE if re.search(rx, brut, re.I)), None) or forme(brut) or ""
+
+
+def _hauteur(brut):
+    """« Pot de 15L - 120/150 cm » et « Pot de 70 Litres - Tronc 30/40 - Hauteur 125/150 » (en cm, comme les autres formats
+    de la fiche) ; la hauteur suit le pot, sans quoi deux tailles d'un même pot ressortaient identiques."""
+    h = hauteur(brut)
+    if h:
+        return h
+    m = re.search(r"[-–]\s*(\d+)\s*/\s*(\d+)\s*(cm|m)\b", brut, re.I)
+    if m:
+        return f"{m.group(1)}-{m.group(2)} {m.group(3).lower()}"
+    m = re.search(r"\bhauteur\s*(\d{2,3})\s*/\s*(\d{2,3})\s*$", brut, re.I)
+    return f"{m.group(1)}-{m.group(2)} cm" if m else ""
+
+
+def _contenant(brut, url):
+    """« Lot de 6 pots de 2 litres » -> « Pot 2 L » ; graines : « Boite - 10 mètres » -> « Boîte de graines 10 mètres »,
+    « Sachet économique » -> « Sachet de graines économique » (deux prix sur la même fiche)."""
+    if "/graines/" in url:
+        m = re.match(r"bo[iî]te\b(?:\s*-\s*(\d+)\s*m[eè]tres)?", brut, re.I)
+        if m:
+            return "Boîte de graines" + (f" {m.group(1)} mètres" if m.group(1) else "")
+        if re.match(r"sachet économique", brut, re.I):
+            return "Sachet de graines économique"
+    return contenant(re.sub(r"\bpots\b", "pot", brut, flags=re.I))
+
+
 class Adaptateur:
     def __init__(self):
         dmin, dmax = config.DELAIS_PAR_SITE.get("plantesavenue", (None, None))
@@ -205,7 +239,7 @@ class Adaptateur:
         for v in page["lignes"]:
             notes = list(notes_page)
             brut = v["titre"]
-            cont = contenant(brut)
+            cont = _contenant(brut, url)
             nb = lot(brut)
             if nb:
                 notes.append(f"lot de {nb}")
@@ -214,16 +248,21 @@ class Adaptateur:
             if v["barre"] and v["prix"] and v["barre"] > v["prix"]:
                 notes.append(f"Promotion (prix barré {prix_fr(v['barre'])} €)")
             # « Pot de 3L - Echelle bambou 60/120 cm » : le tuteur n'est pas une hauteur de plante
-            h = hauteur(brut) or forme(brut) or ""
-            tuteur = re.search(r"tuteur|[ée]chelle|bambou", brut, re.I)
-            if tuteur:
+            f = _forme(brut)
+            if re.search(r"tuteur|[ée]chelle|bambou", brut, re.I):
+                h = hauteur(brut) or f
                 notes.append(re.sub(r"^.*?[-_]\s*", "", brut, count=1).strip() or brut)
             else:
-                # « Pot de 15L - 120/150 cm » : la hauteur suit le pot, sans le mot « hauteur » (sinon deux tailles
-                # d'un même pot ressortaient identiques : doublons à deux prix du comparateur, 16/12/2026)
-                mh = re.search(r"[-–]\s*(\d+)\s*/\s*(\d+)\s*(cm|m)\b", brut, re.I)
-                if mh and not hauteur(brut):
-                    h = f"{mh.group(1)}-{mh.group(2)} {mh.group(3).lower()}"
+                # forme et hauteur ensemble : « Double U » et « Demi-tige » de 150/175 cm n'ont pas le même prix
+                h = ", ".join(x for x in (f, _hauteur(brut)) if x)
+            m = re.search(r"\btronc\s*(\d+)\s*/\s*(\d+)", brut, re.I)
+            if m:
+                notes.append(f"Hauteur du tronc {m.group(1)}-{m.group(2)} cm")
+            m = re.search(r"\b(\d+)\s*ans?\b", brut, re.I)
+            if m:
+                notes.append(f"Âge : {m.group(1)} an{'s' if int(m.group(1)) > 1 else ''}")
+            if re.search(r"label rouge", brut, re.I):
+                notes.append("Label Rouge")
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(v["prix"]),
                       "EUR", cont, "En stock" if v["dispo"] else "Rupture", "", aujourdhui, "", "À vérifier",
                       " ; ".join(notes), nom_latin, h)
