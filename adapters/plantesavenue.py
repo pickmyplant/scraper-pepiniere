@@ -141,7 +141,10 @@ class Adaptateur:
             fin = re.search(r",\s*([A-Z][a-z]+)\s*(?:\||$)", p["titre"])
             if fin and M.norm(fin.group(1))[:5] != genre[:5]:
                 continue
-            if any(M.contient(tn, n) for n in noms_communs):
+            # … ou « Grande / Petite » + nom, écrit avec l'espèce : « Pervenche major » pour « Grande pervenche » (Vinca major)
+            if any(M.contient(tn, n) for n in noms_communs) or (espece and espece in mots and any(
+                    M.contient(tn, re.sub(r"^(?:grand|petit)e? ", "", M.norm(n))) for n in noms_communs
+                    if re.match(r"(?:grand|petit)e? ", M.norm(n)))):
                 res.append(p)
         return res[: config.MAX_FICHES_PAR_PLANTE]
 
@@ -216,6 +219,10 @@ class Adaptateur:
                 notes_page.append(f"Nom latin écrit « {equiv} » sur la fiche (équivalence validée)")
         else:
             approche = M.latin_approche(plante, [latin])
+            # « Vinca minor » n'est pas une faute de frappe de Vinca major : c'est une autre plante de la BDD
+            autre = M.especes_bdd().get(M.norm(genre), {}).get((M.norm(espece).split() or [""])[0])
+            if approche and autre and autre[0] != plante.id:
+                approche = None
             if approche:
                 notes_page.append(f"Nom latin écrit « {approche} » sur la fiche")
             elif (M.norm(genre) == M.norm(plante.genre) and not M.norm(espece)

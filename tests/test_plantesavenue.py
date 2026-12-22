@@ -60,3 +60,27 @@ def test_plusieurs_varietes_ecartees():
     assert a._analyser(p, ARBRE, page("Graines de Basilic Tapis de 3 variétés - Vilmorin"), "22/12/2026")[0] == []
     # « variés » (coloris d'une même plante) : pas tranché, gardé
     assert len(a._analyser(p, ARBRE, page("Graines de Basilic variés"), "22/12/2026")[0]) == 1
+
+
+def test_nom_commun_et_espece():
+    """Vinca major (P1232) : « Pervenche major » n'écrit ni « Vinca » ni « Grande pervenche » (22/12/2026)."""
+    a = A.Adaptateur.__new__(A.Adaptateur)
+    v = A.BASE + "/plantes-vivaces/"
+    a.produits = [{"url": v + u, "rubrique": "plantes-vivaces", "titre": t} for u, t in [
+        ("99995468-pervenche-major-3565420022928.html", "Pervenche major"),
+        ("99995469-pervenche-major-variegata-3565420022942.html", "Pervenche panachée"),
+        ("100004687-pervenche-major-ssp-hirsuta-3565421138604.html", "Pervenche major ssp. hirsuta"),
+        ("99995472-pervenche-minor-3565420022966.html", "Pervenche minor"),
+        ("1-plantain-major-3565420022966.html", "Plantain major")]]
+    res = a.candidats(Plante("P1232", "Grande pervenche", [], [], "Vinca", "major", []))
+    assert [p["titre"] for p in res] == ["Pervenche major", "Pervenche panachée", "Pervenche major ssp. hirsuta"]
+
+
+def test_espece_voisine_refusee():
+    a = A.Adaptateur.__new__(A.Adaptateur)
+    page = lambda e: {"nom": "Pervenche", "car": {"Genre": "Vinca", "Espèce": e}, "lieu": "x",
+                      "lignes": [{"titre": "Godet", "prix": 6.0, "barre": None, "dispo": True}]}
+    major, minor = (Plante(i, "Pervenche", [], [], "Vinca", e, []) for i, e in (("P1232", "major"), ("P865", "minor")))
+    lire = lambda p, e: len(a._analyser(p, ARBRE, page(e), "22/12/2026")[0])
+    assert [lire(major, "major"), lire(major, "minor"), lire(minor, "major"), lire(minor, "minor")] == [1, 0, 0, 1]
+    assert lire(major, "majro") == 1   # vraie faute de frappe
