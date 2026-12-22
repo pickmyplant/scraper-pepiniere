@@ -386,13 +386,64 @@ class Analyse:
 from core.lots import regrouper_lots   # noqa: E402
 from core.formatting import COLONNES   # noqa: E402
 
+def plantes_relevees(plantes, lignes):
+    """Plantes vraiment relevées d'une fiche .json : sans les fiches d'arrivée ajoutées à la fin (toutes leurs lignes sont
+    « Déplacé depuis » ; même règle que plantesRelevees_ d'outils/import_releve.gs)."""
+    venues = {}
+    for r in lignes:
+        venues[r[0]] = "Déplacé depuis" in r[13] and venues.get(r[0], True)
+    fin = len(plantes)
+    while fin and venues.get(plantes[fin - 1]): fin -= 1
+    return plantes[:fin]
+
+def lignes_arrivee(chemin, ids):
+    """Offres que la même pépinière a déjà dans les fiches d'arrivée ids, sans celles venues d'une autre fiche : dernier
+    relevé enregistré de chaque plante (celui de cette campagne s'il est déjà fait), hors relevé en cours, essais et échecs."""
+    import json
+    nom = os.path.basename(chemin)[:-4]
+    ordre = lambda f: ((re.search(r"\d{4}-\d{2}-\d{2}", f) or [""])[0], f)
+    res, reste = [], set(ids)
+    fiches = [f for f in os.listdir(os.path.dirname(os.path.abspath(chemin)))
+              if f.startswith(nom.split("-")[0] + "-") and f.endswith(".json") and f != nom + ".json" and "ESSAI" not in f]
+    for f in sorted(fiches, key=ordre, reverse=True):
+        if not reste: break
+        base = os.path.join(os.path.dirname(os.path.abspath(chemin)), f[:-5])
+        with open(base + ".json", encoding="utf-8") as h: d = json.load(h)
+        if d.get("resultat") == "Échec" or not reste & set(d["plantes"]) or not os.path.exists(base + ".tsv"): continue
+        with open(base + ".tsv", encoding="utf-8") as h: lignes = [r + [""] * (len(COLONNES) - len(r)) for r in csv.reader(h, delimiter="\t")][1:]
+        ici = reste & set(plantes_relevees(d["plantes"], lignes))
+        res += [r for r in lignes if r[0] in ici and r[4] and "Déplacé depuis" not in r[13]]
+        reste -= ici
+    return res
+
+def retirer_doublons_arrivee(lignes, arrivee):
+    """Ligne déplacée déjà présente dans la fiche d'arrivée (même pépinière, page, variété, format, prix) : retirée (22/12/2026).
+    Seul le prix diffère : gardée, et signalée dans Notes. Rend (lignes, nombre retirées, [(ID, lien, prix, autre prix)])."""
+    def k(r):
+        return (r[0], r[3], r[4], cle(r[2]), norm(r[7]), norm(r[15]), norm(Q.couleur_notee(r[13])), r[16] and "lot", r[17])
+    prix = lambda x: x.strip().replace(".", ",")
+    prix_arrivee = C.defaultdict(set)
+    for r in list(arrivee) + lignes:
+        if r[4] and "Déplacé depuis" not in r[13]: prix_arrivee[k(r)].add(prix(r[5]))
+    garde, retirees, autres = [], 0, []
+    for r in lignes:
+        la = prix_arrivee.get(k(r)) if "Déplacé depuis" in r[13] else None
+        if la and prix(r[5]) in la: retirees += 1; continue
+        if la:
+            autre = " / ".join(sorted(x or "sans prix" for x in la))
+            note = "Autre prix dans la fiche %s : %s" % (r[0], autre)
+            if note not in r[13]: r = r[:13] + [r[13] + " ; " + note] + r[14:]
+            autres.append((r[0], r[4], r[5], autre))
+        garde.append(r)
+    return garde, retirees, autres
+
 def corriger_releve(chemin, actif=False):
     """Applique les mêmes corrections à un relevé (releves/<ID>.tsv) avant son import ; met à jour la fiche .json."""
     import json
     lignes = list(csv.reader(open(chemin, encoding="utf-8"), delimiter="\t"))
     a = Analyse(offres=lignes)
     corr, _, compte, _ = a.run()
-    sortie, n, deplaces, vus = [lignes[0] + COLONNES[len(lignes[0]):]], 0, set(), set()   # relevés d'avant les colonnes Lot et Expédié de
+    sortie, n, vus = [lignes[0] + COLONNES[len(lignes[0]):]], 0, set()   # relevés d'avant les colonnes Lot et Expédié de
     for r in lignes[1:]:
         r = r + [""] * (18 - len(r))
         c = corr.get((r[0], r[3], r[4], r[2], r[15]))
@@ -400,27 +451,33 @@ def corriger_releve(chemin, actif=False):
             if c[0] == "SUPPR": n += 1; continue
             notes = [x.strip() for x in r[13].split(";") if x.strip() and not (c[8] == "oui" and x.strip().startswith("Variété trouvée"))]
             notes += [x for x in c[5].split(" ; ") if x and x not in notes]
-            if c[1] != r[0]: deplaces.add(c[1])
             r = [c[1], c[2], c[3]] + r[3:12] + [c[4] or r[12], " ; ".join(notes), c[6], c[7]] + r[16:]
             n += 1
         if actif and "Autre plante" not in r[13]: r[12] = "Actif"   # relevé automatique : pas de relecture
-        k = (r[0], r[4], r[2], r[5], r[7], r[8], r[15], Q.couleur_notee(r[13]))   # doublon (deux déclinaisons identiques, fiche déplacée vers une plante déjà relevée)
+        k = (r[0], r[4], r[2], r[5], r[7], r[8], r[15], Q.couleur_notee(r[13]),
+             "Déplacé depuis" in r[13])   # doublon (deux déclinaisons identiques) ; ligne déplacée : voir retirer_doublons_arrivee
         if r[4] and k in vus: n += 1; continue
         vus.add(k)
         sortie.append(r)
     # Deux couleurs d'une même espèce type ne sont ni un lot l'une de l'autre, ni un doublon : la couleur entre dans la clé des lots
     corps, nlots = regrouper_lots([r[:2] + [r[2] + "\0" + Q.couleur_notee(r[13])] + r[3:] for r in sortie[1:]])
     corps = [r[:2] + [r[2].split("\0")[0]] + r[3:] for r in corps]
+    corps, narr, autres_prix = retirer_doublons_arrivee(corps, lignes_arrivee(chemin, {r[0] for r in corps if "Déplacé depuis" in r[13]}))
     sortie = [sortie[0]] + corps
+    n += narr
     n += nlots
     csv.writer(open(chemin, "w", encoding="utf-8", newline=""), delimiter="\t", lineterminator="\n").writerows(sortie)
     fiche = chemin[:-4] + ".json"
     if os.path.exists(fiche):
         d = json.load(open(fiche, encoding="utf-8"))
         d["nb_lignes"] = len(sortie) - 1
+        deplaces = {r[0] for r in sortie[1:] if "Déplacé depuis" in r[13]}
         d["plantes"] = d["plantes"] + sorted(deplaces - set(d["plantes"]))
         json.dump(d, open(fiche, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("Variétés corrigées : %d ligne(s) sur %d (dont %d ligne(s) de lot regroupées)" % (n, len(lignes) - 1, nlots))
+    if narr: print("Offres déplacées retirées, déjà dans la fiche d'arrivée : %d" % narr)
+    for i, lien, p1, p2 in autres_prix:
+        print("À vérifier : %s, même offre à deux prix (%s ; dans la fiche : %s) %s" % (i, p1 or "sans prix", p2, lien))
     if a.couleurs_inconnues:
         print("Couleurs à vérifier (absentes de data/couleurs_varietes.csv, nom du vendeur gardé) : "
               + " ; ".join("%s %s (%d)" % (i, v, x) for (i, v), x in a.couleurs_inconnues.most_common()))

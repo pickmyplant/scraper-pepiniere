@@ -62,5 +62,54 @@ class Rangements(unittest.TestCase):
         self.assertEqual([corr.get((r[0], r[3], r[4], r[2], r[15]), [""])[0] for r in lignes], ["SUPPR", "", ""])
 
 
+def rang(pid, variete, prix, notes="", lien="https://x.test/a", pot="Pot 3 L", hauteur=""):
+    return [pid, "x", variete, "Pép", lien, prix, "EUR", pot, "En stock", "", "22/12/2026", "", "Actif", notes, "", hauteur, "", "", "", "Plants"]
+
+
+class DoublonsArrivee(unittest.TestCase):
+    DEP = "Déplacé depuis P063"
+
+    def retirer(self, lignes, arrivee):
+        return K.retirer_doublons_arrivee(lignes, arrivee)
+
+    def test_meme_offre_retiree(self):
+        garde, n, autres = self.retirer([rang("P583", "Queen Mum", "9,90", self.DEP)], [rang("P583", "Queen mum", "9,90")])
+        self.assertEqual((garde, n, autres), ([], 1, []))
+
+    def test_autre_prix_garde_et_signale(self):
+        garde, n, autres = self.retirer([rang("P583", "Queen Mum", "9,90", self.DEP)], [rang("P583", "Queen Mum", "12,50")])
+        self.assertEqual((n, len(garde), autres), (0, 1, [("P583", "https://x.test/a", "9,90", "12,50")]))
+        self.assertIn("Autre prix dans la fiche P583 : 12,50", garde[0][13])
+        self.assertEqual(self.retirer(garde, [rang("P583", "Queen Mum", "12,50")])[0], garde)   # second passage : note pas répétée
+
+    def test_offres_differentes_gardees(self):
+        d = rang("P583", "Queen Mum", "9,90", self.DEP)
+        for autre in (rang("P583", "Queen Mum", "9,90", pot="Pot 5 L"), rang("P583", "Queen Mum", "9,90", hauteur="40 cm"),
+                      rang("P583", "Queen Mum", "9,90", lien="https://x.test/b"), rang("P583", "Northern Star", "9,90"),
+                      rang("P583", "Queen Mum", "9,90", "Couleur : Blanc"), rang("P999", "Queen Mum", "9,90")):
+            self.assertEqual(self.retirer([d], [autre])[1:], (0, []), autre)
+
+    def test_ligne_non_deplacee_jamais_retiree(self):
+        r = rang("P583", "Queen Mum", "9,90")
+        self.assertEqual(self.retirer([r], [r]), ([r], 0, []))
+
+    def test_dernier_releve_de_la_fiche_d_arrivee(self):
+        """Fiche d'arrivée relevée dans un autre lot : le relevé le plus récent compte, sans les lignes venues d'ailleurs."""
+        import json
+        with tempfile.TemporaryDirectory() as d:
+            def ecrire(nom, plantes, lignes, resultat="Complet"):
+                with open(os.path.join(d, nom + ".tsv"), "w", encoding="utf-8", newline="") as f:
+                    csv.writer(f, delimiter="\t").writerows([K.COLONNES] + lignes)
+                with open(os.path.join(d, nom + ".json"), "w", encoding="utf-8") as f:
+                    json.dump({"plantes": plantes, "resultat": resultat}, f)
+            ecrire("PEP-2026-12-01-AUTO-L2", ["P583"], [rang("P583", "Queen Mum", "8,00")])
+            ecrire("PEP-2026-12-15-AUTO-L2", ["P583"], [rang("P583", "Queen Mum", "9,90")])
+            ecrire("PEP-2026-12-16-AUTO-L1", ["P063", "P583"], [rang("P063", "", "1"), rang("P583", "Queen Mum", "7,00", self.DEP)])
+            ecrire("PEP-2026-12-17-AUTO-L2", ["P583"], [], "Échec")
+            ecrire("AUT-2026-12-18-AUTO-L2", ["P583"], [rang("P583", "Queen Mum", "5,00")])
+            r = K.lignes_arrivee(os.path.join(d, "PEP-2026-12-22-AUTO-L1.tsv"), {"P583"})
+        self.assertEqual([x[5] for x in r], ["9,90"])
+
+
 if __name__ == "__main__":
     unittest.main()
