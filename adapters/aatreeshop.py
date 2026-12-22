@@ -139,6 +139,35 @@ def lot_de(nom):
     return int(m.group(1)) if m and int(m.group(1)) > 1 else None
 
 
+# Porte-greffes écrits par le site, souvent abrégés (« Bitt », « Bitterf », « Bitterfeld » : pommier franc Bittenfelder)
+PORTE_GREFFES = [(r"bitt(?:enf|erf)?[a-z]*\.?", "Bittenfelder"), (r"(mm?)\s?(\d{1,3})", None), (r"b\s?9", "B9"), (r"colt", "Colt"),
+                 (r"st\.?\s*juliens?", "Saint-Julien"), (r"gisela\s?(\d+)", "GiselA"), (r"semis|seedling", "semis")]
+
+
+def porte_greffe(nom):
+    """« Scion, 1 an sur porte-greffe Bitterfeld » -> « Bittenfelder » ; « Scion 1 ans en conteneur, semis » -> « semis » ;
+    « Demi-tige, 2-ans » -> « » (le site ne le dit pas)."""
+    n = re.sub(r"^.*['’]\s*(?=-|,|\s)", "", nom)   # sans le nom de la variété
+    for motif, ecrit in PORTE_GREFFES:
+        m = re.search(rf"(?i)(?<![\w'’]){motif}(?![\w'’])", n)
+        if m:
+            return (m.group(1).upper() + m.group(2)) if ecrit is None else f"GiselA {m.group(1)}" if ecrit == "GiselA" else ecrit
+    m = re.search(r"\bsur\s+(?:porte-greffe\s+)?([A-Z][\w.]*(?:\s?\d+)?)", n)
+    return m.group(1) if m else ""
+
+
+def distinguer_greffes(lignes):
+    """lignes : [(offre, porte-greffe, âge)] de toutes les déclinaisons d'une fiche, ruptures comprises (libellé stable).
+    Même contenant et même taille sur plusieurs porte-greffes : « 80-100 cm, greffé sur MM106 » (décision du propriétaire,
+    22/12/2026). L'âge n'y va pas : il a sa colonne, lue dans Notes (« Forme : Scion, 1 an »)."""
+    tailles = [(o.contenant, o.hauteur_forme) for o, _, _ in lignes]
+    for t, (o, g, age) in zip(tailles, lignes):
+        autres = [(g2, a2) for t2, (_, g2, a2) in zip(tailles, lignes) if t2 == t and g2 != g]
+        # porte-greffe non écrit sur l'autre déclinaison : l'âge suffit à les distinguer, sauf s'il est le même
+        if g and any(g2 or a2 == age for g2, a2 in autres):
+            o.hauteur_forme = f"{o.hauteur_forme}, greffé sur {g}" if o.hauteur_forme else f"Greffé sur {g}"
+
+
 def declinaisons(page):
     """Liste de dict (nom, prix, barre, mesure, stock_txt, commandable) lus dans les blocs « prod variant »,
     sinon dans le JSON « var results » (page sans déclinaison)."""
@@ -299,7 +328,7 @@ class Adaptateur:
                               aujourdhui, "", "À vérifier", " ; ".join(notes_page + ["Aucun format en vente sur la fiche"]),
                               nom_latin, "")], []
             return [], [(url, f"Aucune déclinaison lisible sur « {titre} »")]
-        lignes = []
+        lignes, greffes = [], []
         for d in decl:
             if not d["prix"]:
                 continue
@@ -309,12 +338,12 @@ class Adaptateur:
             if cont == "Racines nues":
                 notes.append("Racines nues (déduit : pas de conteneur indiqué)")
             f = forme(re.sub(r"(?i)\(ou basse-tige\)", "", nom))
-            age = re.search(r"(\d)\s*-?\s*ans?\b", nom, re.I)
+            age = re.search(r"(\d)\s*-?\s*(?:ans?|jr)(?:\b|(?=en\b))", nom, re.I)   # « 3 jr. » (jaar)
             if f:
                 notes.append(f"Forme : {f}" + (f", {age.group(1)} an{'s' if age.group(1) != '1' else ''}" if age else ""))
-            pg = re.search(r"\bsur\s+(?:porte-greffe\s+)?([A-Z][\w.]*(?:\s?\d+)?)", nom)
+            pg = porte_greffe(nom)
             if pg:
-                notes.append(f"Porte-greffe : {pg.group(1)}")
+                notes.append(f"Porte-greffe : {pg}")
             n = lot_de(nom)
             if n:
                 notes.append(f"lot de {n}")
@@ -330,6 +359,8 @@ class Adaptateur:
                       " ; ".join(notes), nom_latin, hauteur_de(nom, d["mesure"]) or f or "")
             o.tri = d["prix"]
             lignes.append(o)
+            greffes.append((o, pg, age.group(1) if age else ""))
+        distinguer_greffes(greffes)
         en_stock = sorted((o for o in lignes if o.disponibilite == "En stock"), key=lambda o: o.tri)
         if not en_stock:
             return [Offre(plante.id, plante.nom_commun, variete_col, NOM, url, "", "EUR", "", "Rupture", "",
