@@ -43,12 +43,12 @@ class Quantite(unittest.TestCase):
 
 class Export(unittest.TestCase):
     def test_colonnes_et_lignes(self):
-        self.assertEqual(COLONNES[-2:], ["Quantité", "Type de produit"])
+        self.assertEqual(COLONNES[18:20], ["Quantité", "Type de produit"])
         o = Offre("P1", "Carotte", "", "Alsagarden", "u", "3,9", "EUR", "Sachet de graines", "En stock", "",
                   "20/12/2026", "", "À vérifier", "250 Graines (AB)", "", "")
         lignes, _ = regrouper_lots([[str(v) for v in o.ligne()]])
         self.assertEqual(len(lignes[0]), len(COLONNES))
-        self.assertEqual(lignes[0][-2:], ["250 graines", "Graines"])
+        self.assertEqual(lignes[0][18:20], ["250 graines", "Graines"])
 
 
 if __name__ == "__main__":
