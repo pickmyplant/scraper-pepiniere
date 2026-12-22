@@ -52,6 +52,17 @@ FORMES_SPECIALES = [("nuage", "Nuage"), ("specimen", "Spécimen")]
 GROUPE = re.compile(r"^\s*(?:kits?|packs?|collections?(?! prêt à offrir)|assortiments?|duos?|trios?)\b", re.I)
 
 
+# Nom latin mal appliqué par le site -> nom juste. « Salix alba 'Tristis' » désigne Salix × sepulcralis (RHS,
+# https://www.rhs.org.uk/plants/81798/x/details ; décision du propriétaire, 22/12/2026) : saule pleureur doré, pas saule blanc.
+LATIN_MAL_APPLIQUE = [(re.compile(r"\bSalix alba '?tristis\b'?", re.I), "Salix sepulcralis Tristis")]
+
+
+def _latin_juste(t):
+    for motif, juste in LATIN_MAL_APPLIQUE:
+        t = motif.sub(juste, t)
+    return t
+
+
 def _especes_citees(genre, libelle):
     """Épithètes d'espèce écrites dans le nom d'une offre, entre parenthèses ou après un tiret : « Saule pleureur (Salix
     babylonica) » -> {babylonica} ; « Paulownia ' Minfast' - Paulownia fortunei » -> {fortunei}."""
@@ -194,7 +205,7 @@ class Adaptateur:
 
     def _analyser(self, plante, url, page, aujourdhui):
         p = self._produit(page)
-        h1 = " ".join(_texte(x) for x in re.findall(r"<h1[^>]*>(.*?)</h1>", page, re.S))
+        h1 = _latin_juste(" ".join(_texte(x) for x in re.findall(r"<h1[^>]*>(.*?)</h1>", page, re.S)))
         latin_h1 = h1.split("/", 1)[1].strip() if "/" in h1 else ""
         if not p:
             # Fiche sans offre en vente (ni données produit ni bouton panier) : produit indisponible
@@ -210,10 +221,10 @@ class Adaptateur:
                 return [Offre(plante.id, plante.nom_commun, var or "Espèce type", NOM, url, "", "EUR", "",
                               "Rupture", "", aujourdhui, "", "À vérifier", " ; ".join(notes), nl, "")], []
             return [], [(url, f"Pas de données produit (JSON-LD) et nom latin non vérifié (« {h1} »)")]
-        nom = _texte(p.get("name"))
+        nom = _latin_juste(_texte(p.get("name")))
         if GROUPE.search(nom) or GROUPE.search(h1):
             return [], [(url, f"Groupe de plantes différentes (« {h1 or nom} ») : aucun prix relevé")]
-        desc = _texte(p.get("description"))
+        desc = _latin_juste(_texte(p.get("description")))
         textes = [nom, h1, desc]
         notes_page = []
         approche = None if M.latin_sur_fiche(plante, textes, url=url, titre=h1) else M.latin_approche(plante, textes)
@@ -233,7 +244,7 @@ class Adaptateur:
             notes_page.append(f"Lot/mélange de la même espèce (« {nom} »)")
 
         # Page de plusieurs espèces (« Saule pleureur » : Salix babylonica, Salix sepulcralis) : chaque offre va à la sienne
-        noms_offres = [_decoller(_texte(of.get("name"))) for of in p.get("offers") or []]
+        noms_offres = [_latin_juste(_decoller(_texte(of.get("name")))) for of in p.get("offers") or []]
         de_la_plante = [bool(M.latin_sur_fiche(plante, [n]) or M.latin_approche(plante, [n])) for n in noms_offres]
         autres = [not ok and bool(_especes_citees(plante.genre, n)) for ok, n in zip(de_la_plante, noms_offres)]
         plusieurs = any(de_la_plante) and any(autres)

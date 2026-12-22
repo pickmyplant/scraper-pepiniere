@@ -59,6 +59,13 @@ class Especes(unittest.TestCase):
         self.assertEqual([(x.prix, x.variete) for x in o], [("95,50", "Espèce type")])
         self.assertIn("Salix sepulcralis", a[0][1])
 
+    def test_salix_alba_tristis_est_le_saule_pleureur_dore(self):
+        offres = self.OFFRES + [("1032t", "7.05", "Saule pleureur (Salix alba tristis) Jeune plant en godet - Hauteur du plant: 30/40 cm.")]
+        dore = Plante("P505", "Saule pleureur", [], [], "Salix", "× sepulcralis", [Variete("Tristis")])
+        self.assertEqual(lignes(dore, self.H1, offres), [("Tristis", "7,05", "Godet", "30-40 cm"), ("Tristis", "99,50", "Pot 15 L", "150-175 cm")])
+        blanc = Plante("P943", "Saule blanc", [], [], "Salix", "alba", [])
+        self.assertEqual(lignes(blanc, self.H1, offres), [])
+
     def test_aucune_offre_de_la_plante_page_gardee(self):
         """Une page qui ne nomme jamais l'espèce dans ses offres garde l'ancien comportement (vérification du titre)."""
         blanc = Plante("P1", "Saule", [], [], "Salix", "caprea", [])
