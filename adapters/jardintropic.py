@@ -150,6 +150,8 @@ def kit_jardintropic(nom):
         return True
     if re.search(r"\w{4,}/[A-Z]\w{3,} .*\b\d+ pi[eè]ces\b", nom):  # « Aloe Spider/Hylocereus Undatus Duo - 2 pièces »
         return True
+    if re.search(r"\b[Ll]ot de plantes\b.*&\s*[A-Z][a-z]{3,}", nom):  # « … Orchidée Phalaenopsis … & Calathea Makoyana »
+        return True
     # « Lot avantageux XXL - Kentia 200 cm, Strelitzia Nicolai 225 cm, … » (mais « Lot avantageux - 2 orchidées … » gardé)
     separateurs = r"(?:\+|/|&|,)" if re.match(r"\s*lot avantageux", nom, re.I) else r"(?:\+|/|&)"
     # « Strelitzia Nicolai … + Monstera Deliciosa … » : un autre nom de genre après + / &
