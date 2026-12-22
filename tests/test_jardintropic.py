@@ -104,6 +104,30 @@ class Lots(unittest.TestCase):
         self.assertIsNone(self.lot("Hibiscus", "", "Pot 50L - Par 14/15cm"))
 
 
+class Kits(unittest.TestCase):
+    def test_ecartes(self):
+        for t in ("Terrarium Kit Coffea Arabica", "Terrarium à faire soi-même - Egg Coffea Arabica - H. 25 cm",
+                  "Kit de plantes pour terrarium Calathea Lancifolia - Recharge et kit de démarrage à assembler soi-même",
+                  "Plant Set - Lancifolia - 4 Plants - Calathea Lancifolia - Asparagus - Red & White Fittonia",
+                  "Duo de bocaux sphériques en verre Monstera Adansonii/Clusia - 2 pièces - Ø12 cm - H. 30 cm",
+                  "Strelitzia Nicolai - Ø19 cm - H. 85 cm + Monstera Deliciosa - Ø21 cm - H. 75 cm + panier Selin",
+                  "Aloe Spider/Hylocereus Undatus Duo - 2 pièces - Ø10,5 cm - H. 15 cm",
+                  "Lot avantageux XXL - Kentia 200 cm, Strelitzia Nicolai 225 cm, Areca 200 cm",
+                  "Kolibri Orchids | Lot de plantes Poppy rose - Orchidée Phalaenopsis blanche Botanic Nazaré & Calathea Makoyana"):
+            self.assertTrue(J.kit_jardintropic(t), t)
+
+    def test_gardes(self):
+        for t in ("Kolibri Orchids | Lot avantageux - 2 orchidées Phalaenopsis blanches Blossom Zurich - Ø9 cm",
+                  "Easyplant - Coffea Arabica", "Coffea Arabica - Coffee Plant - Terrarium Plant",
+                  "Ficus Benjamina Danielle - Ø21 cm - H. 95 cm + panier Selin", "Clematis 'Nelly Moser' +Light Label",
+                  "Combi Deal - Strelitzia Nicolai incluant Elho Vibes Plier blanc Ø30 - 160 Cm",
+                  "Kit Trachycarpus fortunei – 3 tailles pour un bosquet exotique", "Prunus Avium + Cerasus 'Duo Cherry' - 180 cm",
+                  "4X Assortiment de Thunbergia Alata Sunny Susy Ø13 cm - H. 60 cm", "Hibiscus rosa-sinensis TRIO (Rose de Chine ou Ketmie)",
+                  "2X Crassula Ovata - Arbre de jade - Vert - Plante succulente / cactus - Avec panier - Ø12 cm",
+                  "Olea europaea Lechin / Gordal (Oliviers) centenaire", "Lot de 8 X 6 Ilex Crenata 'Jenny' - Ø7 cm - H. 15 cm"):
+            self.assertFalse(J.kit_jardintropic(t), t)
+
+
 def fiche(nom, prix, attributs=None, dispo="available", choix="", ipa=1):
     d = {"name": nom, "price_amount": prix, "availability": dispo, "quantity": 5 if dispo == "available" else 0,
          "id_product_attribute": ipa, "description": "", "description_short": "",

@@ -139,6 +139,23 @@ def lot_jardintropic(fmt, nom, url):
     return None
 
 
+def kit_jardintropic(nom):
+    """Terrarium à monter ou assortiment de plantes DIFFÉRENTES (écartés, décision du propriétaire du 22/12/2026) : le
+    prix n'est celui d'aucune des plantes. Gardés : lots d'une même plante, « Assortiment de Thunbergia », plante seule
+    avec pot, panier ou système d'arrosage (« Easyplant »), petite plante « Terrarium Plant »."""
+    if re.search(r"\bterrarium\b|\bbocaux\b", nom, re.I) and \
+            re.search(r"\b(?:kit|set|diy|recharge|duo)\b|faire soi-m[eê]me", nom, re.I):
+        return True
+    if re.search(r"\bplant set\b.*\b\d+ plants\b|(?:&|\+|\bet)\s*plantes? (?:succulente|verte)", nom, re.I):
+        return True
+    if re.search(r"\w{4,}/[A-Z]\w{3,} .*\b\d+ pi[eè]ces\b", nom):  # « Aloe Spider/Hylocereus Undatus Duo - 2 pièces »
+        return True
+    # « Lot avantageux XXL - Kentia 200 cm, Strelitzia Nicolai 225 cm, … » (mais « Lot avantageux - 2 orchidées … » gardé)
+    separateurs = r"(?:\+|/|&|,)" if re.match(r"\s*lot avantageux", nom, re.I) else r"(?:\+|/|&)"
+    # « Strelitzia Nicolai … + Monstera Deliciosa … » : un autre nom de genre après + / &
+    return any(M.norm(g) in M.especes_bdd() for g in re.findall(separateurs + r"\s*([^\W\d_]+)", nom))
+
+
 class Adaptateur:
     def __init__(self):
         dmin, dmax = config.DELAIS_PAR_SITE.get("jardintropic", (None, None))
@@ -278,6 +295,8 @@ class Adaptateur:
         textes = [nom, h1, _txt(d.get("description_short", "")), _txt(sci.group(1)) if sci else ""]
         if re.search(r"artificiel|artificial|kunst", f"{nom} {url}", re.I):
             return [], [(url, f"Plante artificielle (« {nom} ») : aucun prix relevé")]
+        if kit_jardintropic(nom):
+            return [], [(url, f"Terrarium ou kit de plantes différentes (« {nom} ») : aucun prix relevé")]
         notes_prod = []
 
         var_fiches = M.variete_fiches(plante, nom)
