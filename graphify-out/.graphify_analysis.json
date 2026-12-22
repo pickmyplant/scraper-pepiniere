@@ -1,6 +1,8 @@
 {
  "communities": {
   "0": [
+   "adapters_aatreeshop",
+   "adapters_aatreeshop_rationale_1",
    "adapters_aquastore",
    "adapters_aquastore_rationale_1",
    "adapters_arborescence",
@@ -46,6 +48,8 @@
    "adapters_georgesdelbard_rationale_1",
    "adapters_heijnen",
    "adapters_heijnen_rationale_1",
+   "adapters_hippuris",
+   "adapters_hippuris_rationale_1",
    "adapters_jardindupicvert",
    "adapters_jardindupicvert_adaptateur_analyser",
    "adapters_jardindupicvert_rationale_1",
@@ -77,12 +81,11 @@
    "adapters_lesjardinssereins",
    "adapters_lesjardinssereins_rationale_1",
    "adapters_mapepiniere",
-   "adapters_mapepiniere_adaptateur_analyser",
    "adapters_mapepiniere_rationale_1",
-   "adapters_mapepiniere_texte",
    "adapters_meillandrichardier",
    "adapters_meillandrichardier_rationale_1",
    "adapters_naudet",
+   "adapters_naudet_adaptateur_analyser",
    "adapters_naudet_rationale_1",
    "adapters_pentyfruits",
    "adapters_pentyfruits_rationale_1",
@@ -110,6 +113,7 @@
    "adapters_plantandstories",
    "adapters_plantandstories_rationale_1",
    "adapters_plantearomatique",
+   "adapters_plantearomatique_donnees",
    "adapters_plantearomatique_rationale_1",
    "adapters_plantesavenue",
    "adapters_plantesavenue_adaptateur_analyser",
@@ -141,8 +145,6 @@
    "adapters_truffaut_rationale_1",
    "adapters_vegetaleo",
    "adapters_vegetaleo_rationale_1",
-   "adapters_verdiagarden",
-   "adapters_verdiagarden_rationale_1",
    "adapters_willemse",
    "adapters_willemse_format",
    "adapters_willemse_rationale_1",
@@ -158,19 +160,23 @@
    "core_formatting_nombre",
    "core_formatting_prix_fr",
    "core_formatting_rationale_1",
-   "core_formatting_rationale_155",
-   "core_formatting_rationale_197",
-   "core_formatting_rationale_209",
-   "core_formatting_rationale_240",
+   "core_formatting_rationale_204",
+   "core_formatting_rationale_246",
+   "core_formatting_rationale_258",
+   "core_formatting_rationale_289",
    "core_formatting_repartis",
    "core_formatting_taille_contenant",
    "core_http",
+   "core_http_bloque",
+   "core_http_bloque_init",
    "core_http_interditparrobots",
    "core_http_rationale_1",
+   "core_http_rationale_16",
    "core_init",
    "core_matching",
    "core_matching_rationale_1",
    "datetime",
+   "exception",
    "functools",
    "glob",
    "gzip",
@@ -184,7 +190,6 @@
    "random",
    "run",
    "run_adaptateurs",
-   "run_ecrire_fiche_releve",
    "run_erreurs_texte",
    "run_hors_plante",
    "run_journal",
@@ -195,7 +200,6 @@
    "run_rationale_142",
    "run_rationale_163",
    "run_rationale_173",
-   "run_rationale_182",
    "run_rationale_21",
    "time",
    "urllib_parse"
@@ -230,11 +234,17 @@
    "adapters_willemse_adaptateur_releve",
    "adapters_willemse_adaptateur_variete",
    "adapters_willemse_texte",
+   "core_formatting_frais_port",
+   "core_formatting_frais_port_1c56e5",
+   "core_formatting_offre_ligne",
    "core_formatting_quantite_de",
+   "core_formatting_rationale_13",
    "core_formatting_rationale_45",
    "core_formatting_rationale_62",
    "core_formatting_type_produit_de",
    "tests_test_type_quantite",
+   "tests_test_type_quantite_export",
+   "tests_test_type_quantite_export_test_colonnes_et_lignes",
    "tests_test_type_quantite_quantite",
    "tests_test_type_quantite_quantite_test_graines",
    "tests_test_type_quantite_quantite_test_jamais_devinee_hors_graines",
@@ -249,6 +259,54 @@
    "tests_test_zfarm_test_prix_fiche"
   ],
   "2": [
+   "core_baisses",
+   "core_baisses_ajoute",
+   "core_baisses_cle",
+   "core_baisses_cle_offre",
+   "core_baisses_fr",
+   "core_baisses_nombre",
+   "core_baisses_ordre",
+   "core_baisses_precedents",
+   "core_baisses_rationale_1",
+   "core_baisses_rationale_100",
+   "core_baisses_rationale_45",
+   "core_baisses_rationale_52",
+   "core_baisses_rationale_78",
+   "core_baisses_suspectes",
+   "core_baisses_verifier",
+   "core_formatting_age_de",
+   "core_formatting_circonference_de",
+   "core_formatting_rationale_102",
+   "core_formatting_rationale_112",
+   "core_formatting_segments",
+   "run_ecrire_fiche_releve",
+   "run_rationale_182",
+   "shutil",
+   "skipunless",
+   "subprocess",
+   "tempfile",
+   "tests_test_tronc_age",
+   "tests_test_tronc_age_chaine",
+   "tests_test_tronc_age_chaine_precedents",
+   "tests_test_tronc_age_chaine_test_anciens_releves",
+   "tests_test_tronc_age_chaine_test_baisse_quand_le_tronc_n_etait_pas_note",
+   "tests_test_tronc_age_chaine_test_baisses",
+   "tests_test_tronc_age_chaine_test_colonnes",
+   "tests_test_tronc_age_chaine_test_lots_separes_par_le_tronc",
+   "tests_test_tronc_age_chaine_test_relecture_du_bon_tronc",
+   "tests_test_tronc_age_lecture",
+   "tests_test_tronc_age_lecture_test_age",
+   "tests_test_tronc_age_lecture_test_circonference",
+   "tests_test_tronc_age_lecture_test_pas_un_age",
+   "tests_test_tronc_age_lecture_test_pas_une_circonference",
+   "tests_test_tronc_age_lignes",
+   "tests_test_tronc_age_offre",
+   "tests_test_tronc_age_rationale_1",
+   "tests_test_tronc_age_rationale_107",
+   "tests_test_tronc_age_scriptimport",
+   "tests_test_tronc_age_scriptimport_test_entetes_acceptes"
+  ],
+  "3": [
    "github_workflows_etape_env_bdd_export_url",
    "github_workflows_etape_env_date_releve",
    "github_workflows_etape_env_essai",
@@ -292,7 +350,48 @@
    "github_workflows_etape_with_python_version",
    "github_workflows_etape_with_ref"
   ],
-  "3": [
+  "4": [
+   "core_matching_apres",
+   "core_matching_autre_espece",
+   "core_matching_candidat_nom_commun",
+   "core_matching_contient",
+   "core_matching_cultivar_cite",
+   "core_matching_distance",
+   "core_matching_equivalence_utilisee",
+   "core_matching_especes_bdd",
+   "core_matching_est_candidat",
+   "core_matching_est_melange",
+   "core_matching_hors_plante",
+   "core_matching_latin_approche",
+   "core_matching_latin_sur_fiche",
+   "core_matching_noms_latins",
+   "core_matching_norm",
+   "core_matching_rationale_10",
+   "core_matching_rationale_121",
+   "core_matching_rationale_148",
+   "core_matching_rationale_158",
+   "core_matching_rationale_183",
+   "core_matching_rationale_198",
+   "core_matching_rationale_23",
+   "core_matching_rationale_234",
+   "core_matching_rationale_256",
+   "core_matching_rationale_265",
+   "core_matching_rationale_277",
+   "core_matching_rationale_28",
+   "core_matching_rationale_290",
+   "core_matching_rationale_301",
+   "core_matching_rationale_51",
+   "core_matching_rationale_70",
+   "core_matching_recu_d_une_autre_plante",
+   "core_matching_regles_hors_plante",
+   "core_matching_texte_regle",
+   "core_matching_tokens",
+   "core_matching_variete_du_titre",
+   "core_matching_variete_fiches",
+   "demarrage_règles_ajoutées_le_19_11_2026_contrôle_des_offres_des_10_plantes_les_plus_vendues",
+   "notion_rattacher_une_offre_a_sa_variete_nom_de_fiches_cite_le_plus_tot_puis_le_plus_lon"
+  ],
+  "5": [
    "github_workflows_actualiser_mac",
    "github_workflows_actualiser_mac_env",
    "github_workflows_actualiser_mac_env_bdd_export_url",
@@ -332,7 +431,77 @@
    "github_workflows_actualiser_mac_with_ref",
    "github_workflows_actualiser_mac_workflow_dispatch_inputs"
   ],
-  "4": [
+  "6": [
+   "adapters_aatreeshop_adaptateur_analyser",
+   "adapters_aatreeshop_contenant",
+   "adapters_aatreeshop_declinaisons",
+   "adapters_aatreeshop_hauteur_de",
+   "adapters_aatreeshop_latin_de_page",
+   "adapters_aatreeshop_lot_de",
+   "adapters_aatreeshop_prix",
+   "adapters_aatreeshop_rationale_103",
+   "adapters_aatreeshop_rationale_143",
+   "adapters_aatreeshop_texte",
+   "adapters_arborescence_adaptateur_analyser",
+   "adapters_arborescence_contenant_arbo",
+   "adapters_arborescence_litres",
+   "adapters_arborescence_rationale_41",
+   "adapters_arborescence_rationale_62",
+   "adapters_arborescence_taille_arbo",
+   "adapters_arborescence_texte",
+   "adapters_gaujard_lire_fiche",
+   "adapters_gaujard_prix",
+   "adapters_gaujard_rationale_46",
+   "adapters_gaujard_texte",
+   "adapters_lejardindepascal_rationale_53",
+   "adapters_lejardindepascal_sans_zeros",
+   "adapters_lesjardinssereins_lire",
+   "adapters_lesjardinssereins_rationale_68",
+   "adapters_lesjardinssereins_texte",
+   "adapters_naudet_format_naudet",
+   "adapters_naudet_rationale_38",
+   "adapters_pepiniereauguste_format",
+   "adapters_pepiniereauguste_hauteur",
+   "adapters_pepiniereauguste_rationale_64",
+   "adapters_pepiniereauguste_rationale_78",
+   "re"
+  ],
+  "7": [
+   "core_http_clientpoli_attendre",
+   "core_http_clientpoli_get_91dd42",
+   "core_http_clientpoli_init",
+   "core_http_jeton_robot",
+   "core_http_pause_refus",
+   "core_http_rationale_100",
+   "core_http_rationale_30",
+   "core_http_rationale_35",
+   "core_http_rationale_42",
+   "core_http_rationale_89",
+   "core_http_robots",
+   "core_http_robots_autorise",
+   "core_http_robots_init",
+   "core_http_vise_notre_robot",
+   "pytest",
+   "tests_test_refus_temporaire",
+   "tests_test_refus_temporaire_client",
+   "tests_test_refus_temporaire_rationale_1",
+   "tests_test_refus_temporaire_rep",
+   "tests_test_refus_temporaire_rep_init",
+   "tests_test_refus_temporaire_rep_raise_for_status",
+   "tests_test_refus_temporaire_test_403_arret_immediat",
+   "tests_test_refus_temporaire_test_pause_puis_succes",
+   "tests_test_refus_temporaire_test_refus_persistant_est_temporaire",
+   "tests_test_refus_temporaire_test_retry_after_plafonne",
+   "tests_test_refus_temporaire_test_retry_after_plus_long",
+   "tests_test_robots",
+   "tests_test_robots_rationale_1",
+   "tests_test_robots_test_autre_robot_ne_nous_bloque_pas",
+   "tests_test_robots_test_groupe_etoile",
+   "tests_test_robots_test_groupe_specifique_nous_bloque",
+   "tests_test_robots_test_jeton",
+   "tests_test_robots_test_obot_ne_nous_vise_pas"
+  ],
+  "8": [
    "adapters_heijnen_adaptateur",
    "adapters_heijnen_adaptateur_analyser",
    "adapters_heijnen_adaptateur_candidats",
@@ -364,9 +533,9 @@
    "adapters_planfor_rationale_38",
    "adapters_planfor_texte",
    "core_formatting_noter_references",
-   "core_formatting_rationale_251"
+   "core_formatting_rationale_300"
   ],
-  "5": [
+  "9": [
    "adapters_jardintropic_adaptateur",
    "adapters_jardintropic_adaptateur_analyser",
    "adapters_jardintropic_adaptateur_candidats",
@@ -400,95 +569,67 @@
    "adapters_jardintropic_taille_adresse",
    "adapters_jardintropic_txt"
   ],
-  "6": [
-   "ref_assert",
-   "ref_fs",
-   "ref_path",
-   "ref_vm",
-   "tests_import_releve",
-   "tests_import_releve_assert",
-   "tests_import_releve_charger",
-   "tests_import_releve_charger_ctx",
-   "tests_import_releve_charger_ctx_alamain",
-   "tests_import_releve_charger_ctx_importer",
-   "tests_import_releve_charger_ctx_offres",
-   "tests_import_releve_essais",
-   "tests_import_releve_feuille",
-   "tests_import_releve_feuille_appendrow",
-   "tests_import_releve_feuille_clearcontents",
-   "tests_import_releve_feuille_constructor",
-   "tests_import_releve_feuille_deleterows",
-   "tests_import_releve_feuille_getlastrow",
-   "tests_import_releve_feuille_getmaxcolumns",
-   "tests_import_releve_feuille_getmaxrows",
-   "tests_import_releve_feuille_getrange",
-   "tests_import_releve_feuille_insertrowsafter",
-   "tests_import_releve_fichiers",
-   "tests_import_releve_fs",
-   "tests_import_releve_ligne",
-   "tests_import_releve_path",
-   "tests_import_releve_releve",
-   "tests_import_releve_vm"
+  "10": [
+   "core_bdd",
+   "core_bdd_appliquer_equivalences",
+   "core_bdd_lire_equivalences",
+   "core_bdd_lire_equivalences_latin",
+   "core_bdd_lire_plantes",
+   "core_bdd_lire_varietes",
+   "core_bdd_liste",
+   "core_bdd_plante",
+   "core_bdd_plante_nom_latin",
+   "core_bdd_rationale_1",
+   "core_bdd_rationale_35",
+   "core_bdd_rationale_51",
+   "core_bdd_rationale_69",
+   "core_bdd_variete",
+   "dataclasses",
+   "tests_test_autre_espece",
+   "tests_test_autre_espece_autreespece",
+   "tests_test_autre_espece_autreespece_setup",
+   "tests_test_autre_espece_autreespece_test_cultivar_d_une_autre_fiche",
+   "tests_test_autre_espece_autreespece_test_espece_de_la_fiche_citee",
+   "tests_test_autre_espece_autreespece_test_groupe_hybride",
+   "tests_test_autre_espece_autreespece_test_nom_du_groupe_accepte",
+   "tests_test_autre_espece_autreespece_test_raccourci_commercial_garde",
+   "tests_test_autre_espece_autreespece_test_variete_au_nom_d_une_autre_espece",
+   "tests_test_autre_espece_horsplante",
+   "tests_test_autre_espece_horsplante_test_regles",
+   "tests_test_autre_espece_plante",
+   "tests_test_autre_espece_rationale_1"
   ],
-  "7": [
-   "adapters_pepiniereauguste_adaptateur",
-   "adapters_pepiniereauguste_adaptateur_analyser",
-   "adapters_pepiniereauguste_adaptateur_candidats",
-   "adapters_pepiniereauguste_adaptateur_charger_declinaisons",
-   "adapters_pepiniereauguste_adaptateur_en_tete",
-   "adapters_pepiniereauguste_adaptateur_index",
-   "adapters_pepiniereauguste_adaptateur_init",
-   "adapters_pepiniereauguste_adaptateur_noms",
-   "adapters_pepiniereauguste_adaptateur_releve",
-   "adapters_pepiniereauguste_adaptateur_rubrique",
-   "adapters_pepiniereauguste_adaptateur_variete",
-   "adapters_pepiniereauguste_facturation",
-   "adapters_pepiniereauguste_format",
-   "adapters_pepiniereauguste_hauteur",
-   "adapters_pepiniereauguste_prix",
-   "adapters_pepiniereauguste_rationale_151",
-   "adapters_pepiniereauguste_rationale_157",
-   "adapters_pepiniereauguste_rationale_175",
-   "adapters_pepiniereauguste_rationale_214",
-   "adapters_pepiniereauguste_rationale_52",
-   "adapters_pepiniereauguste_rationale_64",
-   "adapters_pepiniereauguste_rationale_78",
-   "adapters_pepiniereauguste_rationale_95",
-   "adapters_pepiniereauguste_texte",
-   "tests_test_pepiniereauguste",
-   "tests_test_pepiniereauguste_rationale_1",
-   "tests_test_pepiniereauguste_test_facturation"
+  "11": [
+   "graphify_analyze",
+   "graphify_build",
+   "graphify_cluster",
+   "graphify_detect",
+   "graphify_export",
+   "graphify_extract",
+   "graphify_report",
+   "hashlib",
+   "outils_graphify_construire_map",
+   "outils_graphify_construire_map_nom_du_groupe",
+   "outils_graphify_construire_map_rationale_1",
+   "outils_graphify_construire_map_rationale_68",
+   "outils_graphify_notions",
+   "outils_graphify_notions_charger",
+   "outils_graphify_notions_charger_lien",
+   "outils_graphify_notions_empreinte",
+   "outils_graphify_notions_formes",
+   "outils_graphify_notions_ident",
+   "outils_graphify_notions_rationale_1",
+   "outils_graphify_notions_rationale_40",
+   "outils_graphify_notions_rationale_54",
+   "outils_graphify_notions_rationale_65",
+   "outils_graphify_notions_rationale_76",
+   "outils_graphify_notions_signer",
+   "outils_graphify_notions_simple",
+   "path",
+   "pathlib",
+   "unicodedata"
   ],
-  "8": [
-   "core_http_jeton_robot",
-   "core_http_rationale_30",
-   "core_http_rationale_35",
-   "core_http_rationale_42",
-   "core_http_robots",
-   "core_http_robots_autorise",
-   "core_http_robots_init",
-   "core_http_vise_notre_robot",
-   "pytest",
-   "tests_test_refus_temporaire",
-   "tests_test_refus_temporaire_client",
-   "tests_test_refus_temporaire_rationale_1",
-   "tests_test_refus_temporaire_rep",
-   "tests_test_refus_temporaire_rep_init",
-   "tests_test_refus_temporaire_rep_raise_for_status",
-   "tests_test_refus_temporaire_test_403_arret_immediat",
-   "tests_test_refus_temporaire_test_pause_puis_succes",
-   "tests_test_refus_temporaire_test_refus_persistant_est_temporaire",
-   "tests_test_refus_temporaire_test_retry_after_plafonne",
-   "tests_test_refus_temporaire_test_retry_after_plus_long",
-   "tests_test_robots",
-   "tests_test_robots_rationale_1",
-   "tests_test_robots_test_autre_robot_ne_nous_bloque_pas",
-   "tests_test_robots_test_groupe_etoile",
-   "tests_test_robots_test_groupe_specifique_nous_bloque",
-   "tests_test_robots_test_jeton",
-   "tests_test_robots_test_obot_ne_nous_vise_pas"
-  ],
-  "9": [
+  "12": [
    "adapters_pepinierejardinforet_adaptateur",
    "adapters_pepinierejardinforet_adaptateur_analyser",
    "adapters_pepinierejardinforet_adaptateur_candidats",
@@ -515,34 +656,7 @@
    "adapters_pepinierejardinforet_sep",
    "adapters_pepinierejardinforet_texte"
   ],
-  "10": [
-   "core_matching_autre_genre",
-   "core_matching_candidat_nom_commun",
-   "core_matching_contient",
-   "core_matching_equivalence_utilisee",
-   "core_matching_espece_d_une_autre_fiche",
-   "core_matching_est_candidat",
-   "core_matching_est_melange",
-   "core_matching_hors_plante",
-   "core_matching_latin_sur_fiche",
-   "core_matching_noms_latins",
-   "core_matching_norm",
-   "core_matching_rationale_10",
-   "core_matching_rationale_195",
-   "core_matching_rationale_206",
-   "core_matching_rationale_23",
-   "core_matching_rationale_272",
-   "core_matching_rationale_28",
-   "core_matching_rationale_294",
-   "core_matching_rationale_303",
-   "core_matching_rationale_315",
-   "core_matching_rationale_339",
-   "core_matching_rationale_87",
-   "core_matching_recu_d_une_autre_plante",
-   "core_matching_regles_hors_plante",
-   "core_matching_texte_regle"
-  ],
-  "11": [
+  "13": [
    "adapters_botanic_adaptateur",
    "adapters_botanic_adaptateur_analyser",
    "adapters_botanic_adaptateur_bloc_principal",
@@ -567,31 +681,32 @@
    "adapters_botanic_slug",
    "adapters_botanic_texte"
   ],
-  "12": [
-   "adapters_aatreeshop",
-   "adapters_aatreeshop_adaptateur_analyser",
-   "adapters_aatreeshop_contenant",
-   "adapters_aatreeshop_declinaisons",
-   "adapters_aatreeshop_hauteur_de",
-   "adapters_aatreeshop_latin_de_page",
-   "adapters_aatreeshop_lot_de",
-   "adapters_aatreeshop_prix",
-   "adapters_aatreeshop_rationale_1",
-   "adapters_aatreeshop_rationale_103",
-   "adapters_aatreeshop_rationale_143",
-   "adapters_aatreeshop_texte",
-   "adapters_gaujard_lire_fiche",
-   "adapters_gaujard_prix",
-   "adapters_gaujard_rationale_46",
-   "adapters_gaujard_texte",
-   "adapters_lejardindepascal_rationale_53",
-   "adapters_lejardindepascal_sans_zeros",
-   "adapters_lesjardinssereins_lire",
-   "adapters_lesjardinssereins_rationale_68",
-   "adapters_lesjardinssereins_texte",
-   "re"
+  "14": [
+   "adapters_pepiniereauguste_adaptateur",
+   "adapters_pepiniereauguste_adaptateur_analyser",
+   "adapters_pepiniereauguste_adaptateur_candidats",
+   "adapters_pepiniereauguste_adaptateur_charger_declinaisons",
+   "adapters_pepiniereauguste_adaptateur_en_tete",
+   "adapters_pepiniereauguste_adaptateur_index",
+   "adapters_pepiniereauguste_adaptateur_init",
+   "adapters_pepiniereauguste_adaptateur_noms",
+   "adapters_pepiniereauguste_adaptateur_releve",
+   "adapters_pepiniereauguste_adaptateur_rubrique",
+   "adapters_pepiniereauguste_adaptateur_variete",
+   "adapters_pepiniereauguste_facturation",
+   "adapters_pepiniereauguste_prix",
+   "adapters_pepiniereauguste_rationale_151",
+   "adapters_pepiniereauguste_rationale_157",
+   "adapters_pepiniereauguste_rationale_175",
+   "adapters_pepiniereauguste_rationale_214",
+   "adapters_pepiniereauguste_rationale_52",
+   "adapters_pepiniereauguste_rationale_95",
+   "adapters_pepiniereauguste_texte",
+   "tests_test_pepiniereauguste",
+   "tests_test_pepiniereauguste_rationale_1",
+   "tests_test_pepiniereauguste_test_facturation"
   ],
-  "13": [
+  "15": [
    "adapters_alsagarden",
    "adapters_alsagarden_adaptateur",
    "adapters_alsagarden_adaptateur_analyser",
@@ -614,7 +729,7 @@
    "adapters_alsagarden_texte",
    "adapters_alsagarden_titre_court"
   ],
-  "14": [
+  "16": [
    "adapters_asimine_adaptateur",
    "adapters_asimine_adaptateur_analyser",
    "adapters_asimine_adaptateur_candidats",
@@ -636,7 +751,7 @@
    "adapters_asimine_rationale_75",
    "adapters_asimine_texte"
   ],
-  "15": [
+  "17": [
    "adapters_lagreentouch",
    "adapters_lagreentouch_adaptateur",
    "adapters_lagreentouch_adaptateur_analyser",
@@ -658,7 +773,7 @@
    "adapters_lagreentouch_rationale_79",
    "adapters_lagreentouch_texte"
   ],
-  "16": [
+  "18": [
    "adapters_lapepinieredufruitier_adaptateur",
    "adapters_lapepinieredufruitier_adaptateur_analyser",
    "adapters_lapepinieredufruitier_adaptateur_candidats",
@@ -680,29 +795,7 @@
    "adapters_lapepinieredufruitier_rationale_75",
    "adapters_lapepinieredufruitier_texte"
   ],
-  "17": [
-   "argparse",
-   "core_formatting_frais_port",
-   "core_formatting_frais_port_1c56e5",
-   "core_formatting_rationale_13",
-   "csv",
-   "difflib",
-   "io",
-   "outils_corriger_offres",
-   "outils_corriger_offres_corriger_releve",
-   "outils_corriger_offres_lire",
-   "outils_corriger_offres_rationale_2",
-   "outils_corriger_offres_rationale_315",
-   "outils_extraire_lot",
-   "outils_extraire_lot_ecrire_especes",
-   "outils_extraire_lot_main",
-   "outils_extraire_lot_num",
-   "outils_extraire_lot_rationale_1",
-   "outils_extraire_lot_rationale_27",
-   "requests",
-   "urllib_request"
-  ],
-  "18": [
+  "19": [
    "adapters_clorofila_adaptateur",
    "adapters_clorofila_adaptateur_analyser",
    "adapters_clorofila_adaptateur_candidats",
@@ -723,7 +816,7 @@
    "adapters_clorofila_slug",
    "adapters_clorofila_texte"
   ],
-  "19": [
+  "20": [
    "adapters_pepinieresrouxel_adaptateur",
    "adapters_pepinieresrouxel_adaptateur_analyser",
    "adapters_pepinieresrouxel_adaptateur_candidats",
@@ -744,46 +837,26 @@
    "adapters_pepinieresrouxel_rationale_68",
    "adapters_pepinieresrouxel_texte"
   ],
-  "20": [
-   "coordination",
-   "coordination_archive",
-   "coordination_coordination_des_conversations_claude_sur_le_scraper_depuis_le_15_12_2026",
-   "coordination_découvertes_arborescence",
-   "coordination_découvertes_botanic",
-   "coordination_découvertes_clorofila",
-   "coordination_découvertes_la_maison_du_bananier",
-   "coordination_découvertes_mes_arbustes_abandonné",
-   "coordination_découvertes_onglet_découvertes_novembre_2026",
-   "coordination_découvertes_planfor",
-   "coordination_découvertes_plantes_avenue",
-   "coordination_découvertes_promesse_de_fleurs",
-   "coordination_découvertes_tous_les_sites",
-   "coordination_découvertes_truffaut",
-   "coordination_où_se_fait_quoi",
-   "coordination_règles_reprises_de_l_onglet_règles",
-   "coordination_éviter_de_travailler_à_deux_sur_le_même_site",
-   "notion_coordination_des_conversations_coordination_md_sheet_de_coordination_archivee_le",
-   "notion_eviter_de_travailler_a_deux_sur_le_meme_site_historique_de_la_branche_commune"
-  ],
   "21": [
-   "adapters_gammvert_adaptateur",
-   "adapters_gammvert_adaptateur_analyser",
-   "adapters_gammvert_adaptateur_candidats",
-   "adapters_gammvert_adaptateur_init",
-   "adapters_gammvert_adaptateur_jsonld",
-   "adapters_gammvert_adaptateur_jsonld_parcourir",
-   "adapters_gammvert_adaptateur_lire_xml",
-   "adapters_gammvert_adaptateur_meta",
-   "adapters_gammvert_adaptateur_releve",
-   "adapters_gammvert_adaptateur_sitemap",
-   "adapters_gammvert_adaptateur_variete",
-   "adapters_gammvert_contenant",
-   "adapters_gammvert_hauteur",
-   "adapters_gammvert_rationale_61",
-   "adapters_gammvert_slug",
-   "adapters_gammvert_texte",
-   "adapters_hippuris_adaptateur_init",
-   "core_http_clientpoli"
+   "outils_corriger_offres_analyse",
+   "outils_corriger_offres_analyse_appliquer",
+   "outils_corriger_offres_analyse_autre_espece",
+   "outils_corriger_offres_analyse_decider",
+   "outils_corriger_offres_analyse_decision_lien",
+   "outils_corriger_offres_analyse_fiche",
+   "outils_corriger_offres_analyse_init",
+   "outils_corriger_offres_analyse_latin",
+   "outils_corriger_offres_analyse_nettoyer",
+   "outils_corriger_offres_analyse_nom",
+   "outils_corriger_offres_analyse_run",
+   "outils_corriger_offres_cle",
+   "outils_corriger_offres_corriger_releve",
+   "outils_corriger_offres_norm",
+   "outils_corriger_offres_rationale_163",
+   "outils_corriger_offres_rationale_178",
+   "outils_corriger_offres_rationale_193",
+   "outils_corriger_offres_rationale_208",
+   "outils_corriger_offres_rationale_315"
   ],
   "22": [
    "adapters_zfarm",
@@ -806,6 +879,26 @@
    "adapters_zfarm_texte"
   ],
   "23": [
+   "argparse",
+   "csv",
+   "demarrage_faire_un_lot_5_étapes",
+   "difflib",
+   "io",
+   "notion_faire_un_lot_extraire_lot_py_puis_lot_sh_id_csv_identifiant_a_importer",
+   "notion_onglet_export_lu_par_le_scraper_des_pepinieres_colonne_g_varietes",
+   "outils_corriger_offres",
+   "outils_corriger_offres_lire",
+   "outils_corriger_offres_rationale_2",
+   "outils_extraire_lot",
+   "outils_extraire_lot_ecrire_especes",
+   "outils_extraire_lot_main",
+   "outils_extraire_lot_num",
+   "outils_extraire_lot_rationale_1",
+   "outils_extraire_lot_rationale_27",
+   "requests",
+   "urllib_request"
+  ],
+  "24": [
    "adapters_lejardindesgazelles_adaptateur",
    "adapters_lejardindesgazelles_adaptateur_ajax",
    "adapters_lejardindesgazelles_adaptateur_analyser",
@@ -824,7 +917,26 @@
    "adapters_lejardindesgazelles_slug",
    "adapters_lejardindesgazelles_texte"
   ],
-  "24": [
+  "25": [
+   "collections",
+   "demarrage_corriger_les_variétés_de_l_onglet_offres_sans_écrire_dans_offres",
+   "notion_autre_espece_rapprochee_par_la_variete_refusee_si_c_est_l_espece_d_une_autre_fic",
+   "notion_corriger_les_varietes_d_offres_corriger_offres_py_puis_decrire_varietes_py_sans_",
+   "notion_offres_mal_identifiees_variete_notee_par_une_couleur_ou_une_forme",
+   "notion_toute_variete_de_l_onglet_offres_a_sa_ligne_de_variete_nom_ou_synonyme",
+   "outils_decrire_varietes",
+   "outils_decrire_varietes_extraire",
+   "outils_decrire_varietes_lire_site",
+   "outils_decrire_varietes_main",
+   "outils_decrire_varietes_metres",
+   "outils_decrire_varietes_rationale_2",
+   "outils_decrire_varietes_rationale_56",
+   "outils_decrire_varietes_rationale_72",
+   "outils_decrire_varietes_simple",
+   "outils_decrire_varietes_texte",
+   "threading"
+  ],
+  "26": [
    "core_export",
    "core_export_ecrire_tsv",
    "core_export_rationale_1",
@@ -843,63 +955,7 @@
    "outils_reparer_lots",
    "outils_reparer_lots_rationale_2"
   ],
-  "25": [
-   "demarrage_actualisation_automatique_prix_stocks_sans_claude",
-   "github_workflows_etape",
-   "github_workflows_etape_env",
-   "github_workflows_etape_env_branche",
-   "github_workflows_etape_name",
-   "notion_actualisation_automatique_des_prix_le_1er_et_le_15_du_mois_github_actions_etapes",
-   "notion_fraicheur_des_prix_releve_toutes_les_1_a_2_semaines_30_jours_au_plus",
-   "notion_import_un_releve_n_efface_que_les_lignes_des_plantes_qu_il_a_relevees_deplace_de",
-   "notion_onglet_releves_resultat_complet_partiel_echec_et_erreurs",
-   "notion_page_comparateur_admin_comparateur_offres_fraicheur_des_prix_releves_conflits_pa",
-   "notion_vente_par_lot_colonne_q_lot_d_offres",
-   "outils_actualiser",
-   "outils_actualiser_echec_non_lance",
-   "outils_actualiser_lancer_lot",
-   "outils_actualiser_sh__entry",
-   "outils_publier_releves",
-   "outils_publier_releves_sh__entry"
-  ],
-  "26": [
-   "outils_corriger_offres_analyse",
-   "outils_corriger_offres_analyse_appliquer",
-   "outils_corriger_offres_analyse_autre_espece",
-   "outils_corriger_offres_analyse_decider",
-   "outils_corriger_offres_analyse_decision_lien",
-   "outils_corriger_offres_analyse_fiche",
-   "outils_corriger_offres_analyse_init",
-   "outils_corriger_offres_analyse_latin",
-   "outils_corriger_offres_analyse_nettoyer",
-   "outils_corriger_offres_analyse_nom",
-   "outils_corriger_offres_analyse_run",
-   "outils_corriger_offres_cle",
-   "outils_corriger_offres_norm",
-   "outils_corriger_offres_rationale_163",
-   "outils_corriger_offres_rationale_178",
-   "outils_corriger_offres_rationale_193",
-   "outils_corriger_offres_rationale_208"
-  ],
   "27": [
-   "adapters_arboriverse_adaptateur",
-   "adapters_arboriverse_adaptateur_analyser",
-   "adapters_arboriverse_adaptateur_index",
-   "adapters_arboriverse_adaptateur_init",
-   "adapters_arboriverse_adaptateur_releve",
-   "adapters_arboriverse_adaptateur_variete",
-   "adapters_arboriverse_texte",
-   "adapters_lesjardinssereins_adaptateur",
-   "adapters_lesjardinssereins_adaptateur_analyser",
-   "adapters_lesjardinssereins_adaptateur_index",
-   "adapters_lesjardinssereins_adaptateur_init",
-   "adapters_lesjardinssereins_adaptateur_releve",
-   "core_formatting_offre",
-   "core_formatting_offre_ligne",
-   "tests_test_type_quantite_export",
-   "tests_test_type_quantite_export_test_colonnes_et_lignes"
-  ],
-  "28": [
    "adapters_leaderplant_adaptateur",
    "adapters_leaderplant_adaptateur_analyser",
    "adapters_leaderplant_adaptateur_analyser_ligne",
@@ -917,61 +973,7 @@
    "adapters_leaderplant_rationale_64",
    "adapters_leaderplant_texte"
   ],
-  "29": [
-   "adapters_plantearomatique_adaptateur",
-   "adapters_plantearomatique_adaptateur_analyser",
-   "adapters_plantearomatique_adaptateur_candidats",
-   "adapters_plantearomatique_adaptateur_declinaison",
-   "adapters_plantearomatique_adaptateur_index",
-   "adapters_plantearomatique_adaptateur_init",
-   "adapters_plantearomatique_adaptateur_liste",
-   "adapters_plantearomatique_adaptateur_offre",
-   "adapters_plantearomatique_adaptateur_page",
-   "adapters_plantearomatique_adaptateur_releve",
-   "adapters_plantearomatique_adaptateur_variete",
-   "adapters_plantearomatique_donnees",
-   "adapters_plantearomatique_rationale_159",
-   "adapters_plantearomatique_rationale_191",
-   "adapters_plantearomatique_rationale_97",
-   "adapters_plantearomatique_texte"
-  ],
-  "30": [
-   "core_baisses",
-   "core_baisses_ajoute",
-   "core_baisses_cle",
-   "core_baisses_cle_offre",
-   "core_baisses_fr",
-   "core_baisses_nombre",
-   "core_baisses_ordre",
-   "core_baisses_precedents",
-   "core_baisses_rationale_1",
-   "core_baisses_rationale_40",
-   "core_baisses_rationale_47",
-   "core_baisses_rationale_72",
-   "core_baisses_rationale_93",
-   "core_baisses_suspectes",
-   "core_baisses_verifier",
-   "notion_garde_fou_prix_en_baisse_de_plus_de_moitie_relu_par_un_second_adaptateur"
-  ],
-  "31": [
-   "core_matching_autre_espece",
-   "core_matching_autre_espece_latin",
-   "core_matching_distance",
-   "core_matching_especes_bdd",
-   "core_matching_latin_approche",
-   "core_matching_rationale_102",
-   "core_matching_rationale_107",
-   "core_matching_rationale_328",
-   "core_matching_rationale_347",
-   "core_matching_rationale_51",
-   "demarrage_corriger_les_variétés_de_l_onglet_offres_sans_écrire_dans_offres",
-   "notion_autre_espece_rapprochee_par_la_variete_refusee_si_c_est_l_espece_d_une_autre_fic",
-   "notion_corriger_les_varietes_d_offres_corriger_offres_py_puis_decrire_varietes_py_sans_",
-   "notion_espece_ou_genre_d_une_autre_fiche_refuse_latin_approche_et_autre_genre",
-   "notion_offres_mal_identifiees_variete_notee_par_une_couleur_ou_une_forme",
-   "notion_toute_variete_de_l_onglet_offres_a_sa_ligne_de_variete_nom_ou_synonyme"
-  ],
-  "32": [
+  "28": [
    "github_workflows_etape_bdd_export_url_required",
    "github_workflows_etape_date_required",
    "github_workflows_etape_date_type",
@@ -989,60 +991,7 @@
    "github_workflows_etape_workflow_call_inputs",
    "github_workflows_etape_workflow_call_secrets"
   ],
-  "33": [
-   "hashlib",
-   "outils_graphify_notions",
-   "outils_graphify_notions_charger",
-   "outils_graphify_notions_charger_lien",
-   "outils_graphify_notions_empreinte",
-   "outils_graphify_notions_formes",
-   "outils_graphify_notions_ident",
-   "outils_graphify_notions_rationale_1",
-   "outils_graphify_notions_rationale_40",
-   "outils_graphify_notions_rationale_54",
-   "outils_graphify_notions_rationale_65",
-   "outils_graphify_notions_rationale_76",
-   "outils_graphify_notions_signer",
-   "outils_graphify_notions_simple",
-   "path",
-   "unicodedata"
-  ],
-  "34": [
-   "tests_test_jardintropic",
-   "tests_test_jardintropic_kits",
-   "tests_test_jardintropic_kits_test_ecartes",
-   "tests_test_jardintropic_kits_test_gardes",
-   "tests_test_jardintropic_option",
-   "tests_test_jardintropic_rationale_1",
-   "tests_test_jardintropic_tailles",
-   "tests_test_jardintropic_tailles_test_adresse_ambigue_jamais_lue",
-   "tests_test_jardintropic_tailles_test_bulbes_et_description",
-   "tests_test_jardintropic_tailles_test_option_apres_la_taille_du_titre",
-   "tests_test_jardintropic_tailles_test_option_avec_titre",
-   "tests_test_jardintropic_tailles_test_options_inchangees",
-   "tests_test_jardintropic_tailles_test_titre_coupe_complete_par_l_adresse",
-   "tests_test_jardintropic_tailles_test_titres",
-   "tests_test_jardintropic_tailles_test_titres_inchanges",
-   "tests_test_jardintropic_titre"
-  ],
-  "35": [
-   "adapters_arborescence_adaptateur",
-   "adapters_arborescence_adaptateur_analyser",
-   "adapters_arborescence_adaptateur_candidats",
-   "adapters_arborescence_adaptateur_init",
-   "adapters_arborescence_adaptateur_releve",
-   "adapters_arborescence_adaptateur_sitemap",
-   "adapters_arborescence_adaptateur_variantes",
-   "adapters_arborescence_contenant_arbo",
-   "adapters_arborescence_deplier",
-   "adapters_arborescence_litres",
-   "adapters_arborescence_rationale_41",
-   "adapters_arborescence_rationale_62",
-   "adapters_arborescence_rationale_71",
-   "adapters_arborescence_taille_arbo",
-   "adapters_arborescence_texte"
-  ],
-  "36": [
+  "29": [
    "adapters_aucoindufruit_adaptateur",
    "adapters_aucoindufruit_adaptateur_analyser",
    "adapters_aucoindufruit_adaptateur_candidats",
@@ -1059,7 +1008,24 @@
    "adapters_aucoindufruit_rationale_61",
    "adapters_aucoindufruit_texte"
   ],
-  "37": [
+  "30": [
+   "adapters_gammvert_adaptateur",
+   "adapters_gammvert_adaptateur_analyser",
+   "adapters_gammvert_adaptateur_candidats",
+   "adapters_gammvert_adaptateur_jsonld",
+   "adapters_gammvert_adaptateur_jsonld_parcourir",
+   "adapters_gammvert_adaptateur_lire_xml",
+   "adapters_gammvert_adaptateur_meta",
+   "adapters_gammvert_adaptateur_releve",
+   "adapters_gammvert_adaptateur_sitemap",
+   "adapters_gammvert_adaptateur_variete",
+   "adapters_gammvert_contenant",
+   "adapters_gammvert_hauteur",
+   "adapters_gammvert_rationale_61",
+   "adapters_gammvert_slug",
+   "adapters_gammvert_texte"
+  ],
+  "31": [
    "adapters_georgesdelbard_adaptateur",
    "adapters_georgesdelbard_adaptateur_analyser",
    "adapters_georgesdelbard_adaptateur_candidats",
@@ -1076,7 +1042,7 @@
    "adapters_georgesdelbard_skus",
    "adapters_georgesdelbard_texte"
   ],
-  "38": [
+  "32": [
    "adapters_jardinecologique_adaptateur",
    "adapters_jardinecologique_adaptateur_analyser",
    "adapters_jardinecologique_adaptateur_candidats",
@@ -1093,7 +1059,7 @@
    "adapters_jardinecologique_rationale_54",
    "adapters_jardinecologique_texte"
   ],
-  "39": [
+  "33": [
    "adapters_lamaisondubananier_adaptateur",
    "adapters_lamaisondubananier_adaptateur_analyser",
    "adapters_lamaisondubananier_adaptateur_candidats",
@@ -1110,24 +1076,24 @@
    "adapters_lamaisondubananier_sans_ancre",
    "adapters_lamaisondubananier_texte"
   ],
-  "40": [
-   "adapters_naudet_adaptateur",
-   "adapters_naudet_adaptateur_analyser",
-   "adapters_naudet_adaptateur_candidats",
-   "adapters_naudet_adaptateur_donnees",
-   "adapters_naudet_adaptateur_init",
-   "adapters_naudet_adaptateur_lire",
-   "adapters_naudet_adaptateur_radios",
-   "adapters_naudet_adaptateur_releve",
-   "adapters_naudet_adaptateur_sitemap",
-   "adapters_naudet_format_naudet",
-   "adapters_naudet_rationale_102",
-   "adapters_naudet_rationale_123",
-   "adapters_naudet_rationale_32",
-   "adapters_naudet_rationale_38",
-   "adapters_naudet_txt"
+  "34": [
+   "adapters_plantearomatique_adaptateur",
+   "adapters_plantearomatique_adaptateur_analyser",
+   "adapters_plantearomatique_adaptateur_candidats",
+   "adapters_plantearomatique_adaptateur_declinaison",
+   "adapters_plantearomatique_adaptateur_index",
+   "adapters_plantearomatique_adaptateur_init",
+   "adapters_plantearomatique_adaptateur_liste",
+   "adapters_plantearomatique_adaptateur_offre",
+   "adapters_plantearomatique_adaptateur_page",
+   "adapters_plantearomatique_adaptateur_releve",
+   "adapters_plantearomatique_adaptateur_variete",
+   "adapters_plantearomatique_rationale_159",
+   "adapters_plantearomatique_rationale_191",
+   "adapters_plantearomatique_rationale_97",
+   "adapters_plantearomatique_texte"
   ],
-  "41": [
+  "35": [
    "adapters_plantesshopping_adaptateur",
    "adapters_plantesshopping_adaptateur_analyser",
    "adapters_plantesshopping_adaptateur_candidats",
@@ -1144,7 +1110,7 @@
    "adapters_plantesshopping_rationale_52",
    "adapters_plantesshopping_texte"
   ],
-  "42": [
+  "36": [
    "adapters_rosesandreeve_adaptateur",
    "adapters_rosesandreeve_adaptateur_analyser",
    "adapters_rosesandreeve_adaptateur_candidats",
@@ -1161,7 +1127,41 @@
    "adapters_rosesandreeve_rosa",
    "adapters_rosesandreeve_texte"
   ],
-  "43": [
+  "37": [
+   "adapters_verdiagarden",
+   "adapters_verdiagarden_adaptateur",
+   "adapters_verdiagarden_adaptateur_analyser",
+   "adapters_verdiagarden_adaptateur_candidats",
+   "adapters_verdiagarden_adaptateur_catalogue",
+   "adapters_verdiagarden_adaptateur_init",
+   "adapters_verdiagarden_adaptateur_json",
+   "adapters_verdiagarden_adaptateur_releve",
+   "adapters_verdiagarden_cm",
+   "adapters_verdiagarden_hauteur_titre",
+   "adapters_verdiagarden_nom_seul",
+   "adapters_verdiagarden_rationale_1",
+   "adapters_verdiagarden_rationale_38",
+   "adapters_verdiagarden_rationale_43",
+   "adapters_verdiagarden_texte"
+  ],
+  "38": [
+   "tests_test_jardintropic",
+   "tests_test_jardintropic_fiche_6ad303",
+   "tests_test_jardintropic_fiche_6ad303_analyse",
+   "tests_test_jardintropic_fiche_6ad303_test_circonference_reste_en_note",
+   "tests_test_jardintropic_fiche_6ad303_test_deux_options",
+   "tests_test_jardintropic_fiche_6ad303_test_lot_au_prix_d_une_plante",
+   "tests_test_jardintropic_fiche_6ad303_test_rupture_avec_options_sans_taille",
+   "tests_test_jardintropic_fiche_6ad303_test_rupture_garde_la_taille",
+   "tests_test_jardintropic_fiche_811037",
+   "tests_test_jardintropic_kits",
+   "tests_test_jardintropic_kits_test_ecartes",
+   "tests_test_jardintropic_kits_test_gardes",
+   "tests_test_jardintropic_plante",
+   "tests_test_jardintropic_rationale_1",
+   "unittest"
+  ],
+  "39": [
    "adapters_attitudejardin_adaptateur",
    "adapters_attitudejardin_adaptateur_analyser",
    "adapters_attitudejardin_adaptateur_candidats",
@@ -1177,7 +1177,7 @@
    "adapters_attitudejardin_rationale_43",
    "adapters_attitudejardin_texte"
   ],
-  "44": [
+  "40": [
    "adapters_fermedesaintemarthe_adaptateur",
    "adapters_fermedesaintemarthe_adaptateur_analyser",
    "adapters_fermedesaintemarthe_adaptateur_candidats",
@@ -1193,7 +1193,7 @@
    "adapters_fermedesaintemarthe_rationale_51",
    "adapters_fermedesaintemarthe_texte"
   ],
-  "45": [
+  "41": [
    "adapters_jabouin",
    "adapters_jabouin_adaptateur",
    "adapters_jabouin_adaptateur_analyser",
@@ -1209,7 +1209,7 @@
    "adapters_jabouin_texte",
    "adapters_jabouin_variete"
   ],
-  "46": [
+  "42": [
    "adapters_plantandstories_adaptateur",
    "adapters_plantandstories_adaptateur_analyser",
    "adapters_plantandstories_adaptateur_candidats",
@@ -1225,7 +1225,7 @@
    "adapters_plantandstories_rationale_70",
    "adapters_plantandstories_texte"
   ],
-  "47": [
+  "43": [
    "adapters_serreodelices_adaptateur",
    "adapters_serreodelices_adaptateur_analyser",
    "adapters_serreodelices_adaptateur_approche",
@@ -1241,23 +1241,7 @@
    "adapters_serreodelices_rationale_52",
    "adapters_serreodelices_texte"
   ],
-  "48": [
-   "core_bdd_variete",
-   "tests_test_autre_espece",
-   "tests_test_autre_espece_autreespece",
-   "tests_test_autre_espece_autreespece_setup",
-   "tests_test_autre_espece_autreespece_test_cultivar_d_une_autre_fiche",
-   "tests_test_autre_espece_autreespece_test_espece_de_la_fiche_citee",
-   "tests_test_autre_espece_autreespece_test_groupe_hybride",
-   "tests_test_autre_espece_autreespece_test_nom_du_groupe_accepte",
-   "tests_test_autre_espece_autreespece_test_raccourci_commercial_garde",
-   "tests_test_autre_espece_autreespece_test_variete_au_nom_d_une_autre_espece",
-   "tests_test_autre_espece_horsplante",
-   "tests_test_autre_espece_horsplante_test_regles",
-   "tests_test_autre_espece_plante",
-   "tests_test_autre_espece_rationale_1"
-  ],
-  "49": [
+  "44": [
    "adapters_aromaticulture_adaptateur",
    "adapters_aromaticulture_adaptateur_analyser",
    "adapters_aromaticulture_adaptateur_candidats",
@@ -1272,7 +1256,7 @@
    "adapters_aromaticulture_rationale_161",
    "adapters_aromaticulture_texte"
   ],
-  "50": [
+  "45": [
    "adapters_jardindupicvert_adaptateur",
    "adapters_jardindupicvert_adaptateur_candidats",
    "adapters_jardindupicvert_adaptateur_catalogue",
@@ -1287,7 +1271,7 @@
    "adapters_jardindupicvert_slug",
    "adapters_jardindupicvert_texte"
   ],
-  "51": [
+  "46": [
    "adapters_santonine_adaptateur",
    "adapters_santonine_adaptateur_analyser",
    "adapters_santonine_adaptateur_candidats",
@@ -1302,7 +1286,7 @@
    "adapters_santonine_texte",
    "adapters_santonine_var"
   ],
-  "52": [
+  "47": [
    "adapters_vegetaleo_adaptateur",
    "adapters_vegetaleo_adaptateur_analyser",
    "adapters_vegetaleo_adaptateur_candidats",
@@ -1317,22 +1301,7 @@
    "adapters_vegetaleo_rationale_63",
    "adapters_vegetaleo_texte"
   ],
-  "53": [
-   "adapters_verdiagarden_adaptateur",
-   "adapters_verdiagarden_adaptateur_analyser",
-   "adapters_verdiagarden_adaptateur_candidats",
-   "adapters_verdiagarden_adaptateur_catalogue",
-   "adapters_verdiagarden_adaptateur_init",
-   "adapters_verdiagarden_adaptateur_json",
-   "adapters_verdiagarden_adaptateur_releve",
-   "adapters_verdiagarden_cm",
-   "adapters_verdiagarden_hauteur_titre",
-   "adapters_verdiagarden_nom_seul",
-   "adapters_verdiagarden_rationale_38",
-   "adapters_verdiagarden_rationale_43",
-   "adapters_verdiagarden_texte"
-  ],
-  "54": [
+  "48": [
    "github_workflows_actualiser",
    "github_workflows_actualiser_env",
    "github_workflows_actualiser_env_branche",
@@ -1347,7 +1316,7 @@
    "outils_bilan_run_rationale_43",
    "outils_bilan_run_resumer"
   ],
-  "55": [
+  "49": [
    "github_workflows_actualiser_bilan_steps",
    "github_workflows_actualiser_env_choix",
    "github_workflows_actualiser_env_essai",
@@ -1362,7 +1331,22 @@
    "github_workflows_actualiser_with_pattern",
    "github_workflows_actualiser_with_ref"
   ],
-  "56": [
+  "50": [
+   "notion_jamais_d_ecriture_dans_l_onglet_offres_l_utilisatrice_importe_avec_releves_impor",
+   "notion_onglet_offres_une_ligne_par_plante_pepiniere_et_format_contenant_hauteur",
+   "outils_remplacement",
+   "outils_remplacement_main",
+   "outils_remplacement_plages",
+   "outils_remplacement_rationale_1",
+   "outils_remplacement_rationale_26",
+   "outils_remplacement_valeurs",
+   "outils_resume",
+   "outils_resume_lire",
+   "outils_resume_main",
+   "outils_resume_rationale_1",
+   "sys"
+  ],
+  "51": [
    "adapters_aquastore_adaptateur",
    "adapters_aquastore_adaptateur_analyser",
    "adapters_aquastore_adaptateur_candidats",
@@ -1376,7 +1360,21 @@
    "adapters_aquastore_texte",
    "adapters_aquastore_var"
   ],
-  "57": [
+  "52": [
+   "adapters_arboriverse_adaptateur",
+   "adapters_arboriverse_adaptateur_analyser",
+   "adapters_arboriverse_adaptateur_index",
+   "adapters_arboriverse_adaptateur_init",
+   "adapters_arboriverse_adaptateur_releve",
+   "adapters_arboriverse_adaptateur_variete",
+   "adapters_arboriverse_texte",
+   "adapters_lesjardinssereins_adaptateur",
+   "adapters_lesjardinssereins_adaptateur_analyser",
+   "adapters_lesjardinssereins_adaptateur_index",
+   "adapters_lesjardinssereins_adaptateur_releve",
+   "core_formatting_offre"
+  ],
+  "53": [
    "adapters_aromatiques_adaptateur",
    "adapters_aromatiques_adaptateur_analyser",
    "adapters_aromatiques_adaptateur_candidats",
@@ -1390,7 +1388,7 @@
    "adapters_aromatiques_rationale_54",
    "adapters_aromatiques_texte"
   ],
-  "58": [
+  "54": [
    "adapters_gaujard_adaptateur",
    "adapters_gaujard_adaptateur_analyser",
    "adapters_gaujard_adaptateur_candidats",
@@ -1404,7 +1402,7 @@
    "adapters_gaujard_rationale_159",
    "adapters_gaujard_rationale_72"
   ],
-  "59": [
+  "55": [
    "adapters_jardinerie_adaptateur",
    "adapters_jardinerie_adaptateur_analyser",
    "adapters_jardinerie_adaptateur_candidats",
@@ -1418,7 +1416,7 @@
    "adapters_jardinerie_rationale_154",
    "adapters_jardinerie_texte"
   ],
-  "60": [
+  "56": [
    "adapters_lejardindeau_adaptateur",
    "adapters_lejardindeau_adaptateur_analyser",
    "adapters_lejardindeau_adaptateur_candidats",
@@ -1432,7 +1430,7 @@
    "adapters_lejardindeau_rationale_57",
    "adapters_lejardindeau_texte"
   ],
-  "61": [
+  "57": [
    "adapters_lejardindepascal_adaptateur",
    "adapters_lejardindepascal_adaptateur_candidats",
    "adapters_lejardindepascal_adaptateur_index",
@@ -1446,7 +1444,7 @@
    "adapters_lejardindepascal_rationale_59",
    "adapters_lejardindepascal_texte"
   ],
-  "62": [
+  "58": [
    "adapters_lesjardinsdhautiere_adaptateur",
    "adapters_lesjardinsdhautiere_adaptateur_analyser",
    "adapters_lesjardinsdhautiere_adaptateur_candidats",
@@ -1460,35 +1458,21 @@
    "adapters_lesjardinsdhautiere_rationale_161",
    "adapters_lesjardinsdhautiere_texte"
   ],
-  "63": [
-   "collections",
-   "outils_decrire_varietes",
-   "outils_decrire_varietes_extraire",
-   "outils_decrire_varietes_lire_site",
-   "outils_decrire_varietes_main",
-   "outils_decrire_varietes_metres",
-   "outils_decrire_varietes_rationale_2",
-   "outils_decrire_varietes_rationale_56",
-   "outils_decrire_varietes_rationale_72",
-   "outils_decrire_varietes_simple",
-   "outils_decrire_varietes_texte",
-   "threading"
+  "59": [
+   "adapters_naudet_adaptateur",
+   "adapters_naudet_adaptateur_candidats",
+   "adapters_naudet_adaptateur_donnees",
+   "adapters_naudet_adaptateur_init",
+   "adapters_naudet_adaptateur_lire",
+   "adapters_naudet_adaptateur_radios",
+   "adapters_naudet_adaptateur_releve",
+   "adapters_naudet_adaptateur_sitemap",
+   "adapters_naudet_rationale_102",
+   "adapters_naudet_rationale_123",
+   "adapters_naudet_rationale_32",
+   "adapters_naudet_txt"
   ],
-  "64": [
-   "core_bdd",
-   "core_bdd_appliquer_equivalences",
-   "core_bdd_lire_equivalences",
-   "core_bdd_lire_equivalences_latin",
-   "core_bdd_lire_plantes",
-   "core_bdd_lire_varietes",
-   "core_bdd_liste",
-   "core_bdd_rationale_1",
-   "core_bdd_rationale_35",
-   "core_bdd_rationale_51",
-   "core_bdd_rationale_69",
-   "dataclasses"
-  ],
-  "65": [
+  "60": [
    "github_workflows_actualiser_essai_default",
    "github_workflows_actualiser_essai_description",
    "github_workflows_actualiser_essai_type",
@@ -1502,21 +1486,7 @@
    "github_workflows_actualiser_schedule_cron",
    "github_workflows_actualiser_workflow_dispatch_inputs"
   ],
-  "66": [
-   "graphify_analyze",
-   "graphify_build",
-   "graphify_cluster",
-   "graphify_detect",
-   "graphify_export",
-   "graphify_extract",
-   "graphify_report",
-   "outils_graphify_construire_map",
-   "outils_graphify_construire_map_nom_du_groupe",
-   "outils_graphify_construire_map_rationale_1",
-   "outils_graphify_construire_map_rationale_68",
-   "pathlib"
-  ],
-  "67": [
+  "61": [
    "adapters_croux_adaptateur",
    "adapters_croux_adaptateur_analyser",
    "adapters_croux_adaptateur_candidats",
@@ -1529,7 +1499,7 @@
    "adapters_croux_rationale_136",
    "adapters_croux_texte"
   ],
-  "68": [
+  "62": [
    "adapters_foudebassin_adaptateur",
    "adapters_foudebassin_adaptateur_analyser",
    "adapters_foudebassin_adaptateur_candidats",
@@ -1542,7 +1512,20 @@
    "adapters_foudebassin_rationale_57",
    "adapters_foudebassin_texte"
   ],
-  "69": [
+  "63": [
+   "adapters_gammvert_adaptateur_init",
+   "adapters_lesjardinssereins_adaptateur_init",
+   "adapters_pepinieredelarz_adaptateur",
+   "adapters_pepinieredelarz_adaptateur_candidats",
+   "adapters_pepinieredelarz_adaptateur_catalogue",
+   "adapters_pepinieredelarz_adaptateur_init",
+   "adapters_pepinieredelarz_adaptateur_releve",
+   "adapters_pepinieredelarz_prix",
+   "adapters_pepinieredelarz_texte",
+   "adapters_truffaut_adaptateur_init",
+   "core_http_clientpoli"
+  ],
+  "64": [
    "adapters_jardinnelumbo_adaptateur",
    "adapters_jardinnelumbo_adaptateur_analyser",
    "adapters_jardinnelumbo_adaptateur_candidats",
@@ -1555,7 +1538,7 @@
    "adapters_jardinnelumbo_rationale_87",
    "adapters_jardinnelumbo_texte"
   ],
-  "70": [
+  "65": [
    "adapters_lafermedemargaux_adaptateur",
    "adapters_lafermedemargaux_adaptateur_analyser",
    "adapters_lafermedemargaux_adaptateur_catalogue",
@@ -1568,7 +1551,20 @@
    "adapters_lafermedemargaux_texte",
    "adapters_lafermedemargaux_variete"
   ],
-  "71": [
+  "66": [
+   "adapters_mapepiniere_adaptateur",
+   "adapters_mapepiniere_adaptateur_analyser",
+   "adapters_mapepiniere_adaptateur_candidats",
+   "adapters_mapepiniere_adaptateur_chercher",
+   "adapters_mapepiniere_adaptateur_init",
+   "adapters_mapepiniere_adaptateur_page",
+   "adapters_mapepiniere_adaptateur_produit",
+   "adapters_mapepiniere_adaptateur_releve",
+   "adapters_mapepiniere_adaptateur_variete",
+   "adapters_mapepiniere_rationale_108",
+   "adapters_mapepiniere_texte"
+  ],
+  "67": [
    "adapters_meillandrichardier_adaptateur",
    "adapters_meillandrichardier_adaptateur_analyser",
    "adapters_meillandrichardier_adaptateur_candidats",
@@ -1581,7 +1577,7 @@
    "adapters_meillandrichardier_rationale_34",
    "adapters_meillandrichardier_texte"
   ],
-  "72": [
+  "68": [
    "adapters_pentyfruits_adaptateur",
    "adapters_pentyfruits_adaptateur_analyser",
    "adapters_pentyfruits_adaptateur_index",
@@ -1594,7 +1590,7 @@
    "adapters_pentyfruits_rationale_51",
    "adapters_pentyfruits_texte"
   ],
-  "73": [
+  "69": [
    "adapters_promofleur_adaptateur",
    "adapters_promofleur_adaptateur_analyser",
    "adapters_promofleur_adaptateur_candidats",
@@ -1607,7 +1603,7 @@
    "adapters_promofleur_rationale_159",
    "adapters_promofleur_texte"
   ],
-  "74": [
+  "70": [
    "adapters_ripaud_adaptateur",
    "adapters_ripaud_adaptateur_candidats",
    "adapters_ripaud_adaptateur_catalogue",
@@ -1620,20 +1616,7 @@
    "adapters_ripaud_rationale_150",
    "adapters_ripaud_texte"
   ],
-  "75": [
-   "adapters_truffaut_adaptateur",
-   "adapters_truffaut_adaptateur_analyser",
-   "adapters_truffaut_adaptateur_candidats",
-   "adapters_truffaut_adaptateur_fiches_arborix",
-   "adapters_truffaut_adaptateur_index",
-   "adapters_truffaut_adaptateur_init",
-   "adapters_truffaut_adaptateur_produit",
-   "adapters_truffaut_adaptateur_releve",
-   "adapters_truffaut_rationale_93",
-   "adapters_truffaut_texte",
-   "core_http_clientpoli_get"
-  ],
-  "76": [
+  "71": [
    "claude_skills_nouvel_adaptateur_skill",
    "demarrage_nouvelle_pépinière",
    "demarrage_état",
@@ -1646,33 +1629,20 @@
    "outils_verdict_essai_rationale_1",
    "outils_verdict_essai_verdict"
   ],
-  "77": [
-   "core_matching_apres",
-   "core_matching_cultivar_cite",
-   "core_matching_rationale_158",
-   "core_matching_rationale_185",
-   "core_matching_rationale_221",
-   "core_matching_rationale_236",
-   "core_matching_tokens",
-   "core_matching_variete_du_titre",
-   "core_matching_variete_fiches",
-   "demarrage_règles_ajoutées_le_19_11_2026_contrôle_des_offres_des_10_plantes_les_plus_vendues",
-   "notion_rattacher_une_offre_a_sa_variete_nom_de_fiches_cite_le_plus_tot_puis_le_plus_lon"
+  "72": [
+   "coordination_découvertes_arborescence",
+   "coordination_découvertes_botanic",
+   "coordination_découvertes_clorofila",
+   "coordination_découvertes_la_maison_du_bananier",
+   "coordination_découvertes_mes_arbustes_abandonné",
+   "coordination_découvertes_onglet_découvertes_novembre_2026",
+   "coordination_découvertes_planfor",
+   "coordination_découvertes_plantes_avenue",
+   "coordination_découvertes_promesse_de_fleurs",
+   "coordination_découvertes_tous_les_sites",
+   "coordination_découvertes_truffaut"
   ],
-  "78": [
-   "outils_remplacement",
-   "outils_remplacement_main",
-   "outils_remplacement_plages",
-   "outils_remplacement_rationale_1",
-   "outils_remplacement_rationale_26",
-   "outils_remplacement_valeurs",
-   "outils_resume",
-   "outils_resume_lire",
-   "outils_resume_main",
-   "outils_resume_rationale_1",
-   "sys"
-  ],
-  "79": [
+  "73": [
    "passation",
    "passation_ce_qu_on_sait_du_site_promesse_de_fleurs",
    "passation_données_d_entrée",
@@ -1685,7 +1655,20 @@
    "passation_règles_de_conduite_obligatoires",
    "passation_état_actuel_fin_de_session_du_05_11_2026_claude_a"
   ],
-  "80": [
+  "74": [
+   "tests_test_jardintropic_option",
+   "tests_test_jardintropic_tailles",
+   "tests_test_jardintropic_tailles_test_adresse_ambigue_jamais_lue",
+   "tests_test_jardintropic_tailles_test_bulbes_et_description",
+   "tests_test_jardintropic_tailles_test_option_apres_la_taille_du_titre",
+   "tests_test_jardintropic_tailles_test_option_avec_titre",
+   "tests_test_jardintropic_tailles_test_options_inchangees",
+   "tests_test_jardintropic_tailles_test_titre_coupe_complete_par_l_adresse",
+   "tests_test_jardintropic_tailles_test_titres",
+   "tests_test_jardintropic_tailles_test_titres_inchanges",
+   "tests_test_jardintropic_titre"
+  ],
+  "75": [
    "adapters_chateldesvivaces_adaptateur",
    "adapters_chateldesvivaces_adaptateur_candidats",
    "adapters_chateldesvivaces_adaptateur_init",
@@ -1697,19 +1680,7 @@
    "adapters_chateldesvivaces_rationale_217",
    "adapters_chateldesvivaces_texte"
   ],
-  "81": [
-   "adapters_hippuris",
-   "adapters_hippuris_adaptateur",
-   "adapters_hippuris_adaptateur_analyser",
-   "adapters_hippuris_adaptateur_candidats",
-   "adapters_hippuris_adaptateur_catalogue",
-   "adapters_hippuris_adaptateur_fiche",
-   "adapters_hippuris_adaptateur_releve",
-   "adapters_hippuris_nom_corrige",
-   "adapters_hippuris_rationale_1",
-   "adapters_hippuris_texte"
-  ],
-  "82": [
+  "76": [
    "adapters_pepinieredesfruitiers_adaptateur",
    "adapters_pepinieredesfruitiers_adaptateur_analyser",
    "adapters_pepinieredesfruitiers_adaptateur_candidats",
@@ -1721,7 +1692,7 @@
    "adapters_pepinieredesfruitiers_rationale_122",
    "adapters_pepinieredesfruitiers_texte"
   ],
-  "83": [
+  "77": [
    "adapters_pepinieres_huchet_adaptateur",
    "adapters_pepinieres_huchet_adaptateur_candidats",
    "adapters_pepinieres_huchet_adaptateur_catalogue",
@@ -1733,7 +1704,7 @@
    "adapters_pepinieres_huchet_nombre",
    "adapters_pepinieres_huchet_texte"
   ],
-  "84": [
+  "78": [
    "adapters_rouepepinieres_adaptateur",
    "adapters_rouepepinieres_adaptateur_candidats",
    "adapters_rouepepinieres_adaptateur_index",
@@ -1745,7 +1716,7 @@
    "adapters_rouepepinieres_rationale_174",
    "adapters_rouepepinieres_texte"
   ],
-  "85": [
+  "79": [
    "adapters_senteursduquercy_adaptateur",
    "adapters_senteursduquercy_adaptateur_analyser",
    "adapters_senteursduquercy_adaptateur_candidats",
@@ -1757,31 +1728,19 @@
    "adapters_senteursduquercy_rationale_144",
    "adapters_senteursduquercy_texte"
   ],
-  "86": [
-   "core_bdd_plante",
-   "core_bdd_plante_nom_latin",
-   "tests_test_autre_genre",
-   "tests_test_autre_genre_autregenre",
-   "tests_test_autre_genre_autregenre_test_garde",
-   "tests_test_autre_genre_autregenre_test_nom_compose_sans_nom_commun_connu",
-   "tests_test_autre_genre_autregenre_test_refuse",
-   "tests_test_autre_genre_plante",
-   "tests_test_autre_genre_rationale_1",
-   "unittest"
+  "80": [
+   "adapters_truffaut_adaptateur",
+   "adapters_truffaut_adaptateur_analyser",
+   "adapters_truffaut_adaptateur_candidats",
+   "adapters_truffaut_adaptateur_fiches_arborix",
+   "adapters_truffaut_adaptateur_index",
+   "adapters_truffaut_adaptateur_produit",
+   "adapters_truffaut_adaptateur_releve",
+   "adapters_truffaut_rationale_93",
+   "adapters_truffaut_texte",
+   "core_http_clientpoli_get"
   ],
-  "87": [
-   "core_http_bloque",
-   "core_http_bloque_init",
-   "core_http_clientpoli_attendre",
-   "core_http_clientpoli_get_91dd42",
-   "core_http_clientpoli_init",
-   "core_http_pause_refus",
-   "core_http_rationale_100",
-   "core_http_rationale_16",
-   "core_http_rationale_89",
-   "exception"
-  ],
-  "88": [
+  "81": [
    "demarrage",
    "demarrage_branche_commune",
    "demarrage_démarrage_rapide_à_lire_en_premier_à_la_place_de_passation_md_et_du_readme",
@@ -1793,30 +1752,30 @@
    "outils_publier",
    "outils_publier_sh__entry"
   ],
-  "89": [
-   "tests_test_latin_approche",
-   "tests_test_latin_approche_latinapproche",
-   "tests_test_latin_approche_latinapproche_setup",
-   "tests_test_latin_approche_latinapproche_test_espece_d_une_autre_fiche_refusee",
-   "tests_test_latin_approche_latinapproche_test_faute_de_frappe_apres_une_autre_espece",
-   "tests_test_latin_approche_latinapproche_test_faute_de_frappe_gardee",
-   "tests_test_latin_approche_latinapproche_test_fiche_inconnue_de_la_base",
-   "tests_test_latin_approche_latinapproche_test_synonyme_ou_equivalence_de_la_plante",
-   "tests_test_latin_approche_plante",
-   "tests_test_latin_approche_rationale_1"
+  "82": [
+   "github_workflows_etape",
+   "github_workflows_etape_env",
+   "github_workflows_etape_env_branche",
+   "github_workflows_etape_name",
+   "outils_actualiser",
+   "outils_actualiser_echec_non_lance",
+   "outils_actualiser_lancer_lot",
+   "outils_actualiser_sh__entry",
+   "outils_publier_releves",
+   "outils_publier_releves_sh__entry"
   ],
-  "90": [
-   "adapters_mapepiniere_adaptateur",
-   "adapters_mapepiniere_adaptateur_candidats",
-   "adapters_mapepiniere_adaptateur_chercher",
-   "adapters_mapepiniere_adaptateur_init",
-   "adapters_mapepiniere_adaptateur_page",
-   "adapters_mapepiniere_adaptateur_produit",
-   "adapters_mapepiniere_adaptateur_releve",
-   "adapters_mapepiniere_adaptateur_variete",
-   "adapters_mapepiniere_rationale_108"
+  "83": [
+   "adapters_hippuris_adaptateur",
+   "adapters_hippuris_adaptateur_analyser",
+   "adapters_hippuris_adaptateur_candidats",
+   "adapters_hippuris_adaptateur_catalogue",
+   "adapters_hippuris_adaptateur_fiche",
+   "adapters_hippuris_adaptateur_init",
+   "adapters_hippuris_adaptateur_releve",
+   "adapters_hippuris_nom_corrige",
+   "adapters_hippuris_texte"
   ],
-  "91": [
+  "84": [
    "adapters_pepinieredelajarine_adaptateur",
    "adapters_pepinieredelajarine_adaptateur_analyser",
    "adapters_pepinieredelajarine_adaptateur_candidats",
@@ -1827,7 +1786,7 @@
    "adapters_pepinieredelajarine_adaptateur_variete",
    "adapters_pepinieredelajarine_texte"
   ],
-  "92": [
+  "85": [
    "adapters_rayondeserre_adaptateur",
    "adapters_rayondeserre_adaptateur_analyser",
    "adapters_rayondeserre_adaptateur_candidats",
@@ -1838,7 +1797,7 @@
    "adapters_rayondeserre_rationale_100",
    "adapters_rayondeserre_texte"
   ],
-  "93": [
+  "86": [
    "claude_skills_nouvel_adaptateur_skill_1_vérifier_que_la_pépinière_est_nouvelle",
    "claude_skills_nouvel_adaptateur_skill_2_étudier_le_site_sans_coder_puis_faire_le_rapport",
    "claude_skills_nouvel_adaptateur_skill_3_écrire_l_adaptateur",
@@ -1849,18 +1808,7 @@
    "claude_skills_nouvel_adaptateur_skill_8_rodage_puis_validation",
    "claude_skills_nouvel_adaptateur_skill_nouvel_adaptateur_de_pépinière_parcours_complet_15_12_2026"
   ],
-  "94": [
-   "tests_test_jardintropic_fiche_6ad303",
-   "tests_test_jardintropic_fiche_6ad303_analyse",
-   "tests_test_jardintropic_fiche_6ad303_test_circonference_reste_en_note",
-   "tests_test_jardintropic_fiche_6ad303_test_deux_options",
-   "tests_test_jardintropic_fiche_6ad303_test_lot_au_prix_d_une_plante",
-   "tests_test_jardintropic_fiche_6ad303_test_rupture_avec_options_sans_taille",
-   "tests_test_jardintropic_fiche_6ad303_test_rupture_garde_la_taille",
-   "tests_test_jardintropic_fiche_811037",
-   "tests_test_jardintropic_plante"
-  ],
-  "95": [
+  "87": [
    "adapters_aatreeshop_adaptateur",
    "adapters_aatreeshop_adaptateur_catalogue",
    "adapters_aatreeshop_adaptateur_espece",
@@ -1870,7 +1818,17 @@
    "adapters_aatreeshop_n",
    "adapters_aatreeshop_rationale_220"
   ],
-  "96": [
+  "88": [
+   "adapters_arborescence_adaptateur",
+   "adapters_arborescence_adaptateur_candidats",
+   "adapters_arborescence_adaptateur_init",
+   "adapters_arborescence_adaptateur_releve",
+   "adapters_arborescence_adaptateur_sitemap",
+   "adapters_arborescence_adaptateur_variantes",
+   "adapters_arborescence_deplier",
+   "adapters_arborescence_rationale_71"
+  ],
+  "89": [
    "adapters_plantesavenue_adaptateur",
    "adapters_plantesavenue_adaptateur_candidats",
    "adapters_plantesavenue_adaptateur_index",
@@ -1880,7 +1838,17 @@
    "adapters_plantesavenue_prix",
    "adapters_plantesavenue_texte"
   ],
-  "97": [
+  "90": [
+   "coordination",
+   "coordination_archive",
+   "coordination_coordination_des_conversations_claude_sur_le_scraper_depuis_le_15_12_2026",
+   "coordination_où_se_fait_quoi",
+   "coordination_règles_reprises_de_l_onglet_règles",
+   "coordination_éviter_de_travailler_à_deux_sur_le_même_site",
+   "notion_coordination_des_conversations_coordination_md_sheet_de_coordination_archivee_le",
+   "notion_eviter_de_travailler_a_deux_sur_le_meme_site_historique_de_la_branche_commune"
+  ],
+  "91": [
    "github_workflows_actualiser_etape1_with",
    "github_workflows_actualiser_etape2_with",
    "github_workflows_actualiser_etape3_with",
@@ -1890,7 +1858,7 @@
    "github_workflows_actualiser_with_etape",
    "github_workflows_actualiser_with_matrice"
   ],
-  "98": [
+  "92": [
    "readme",
    "readme_entrée",
    "readme_lancer",
@@ -1900,25 +1868,16 @@
    "readme_écriture_dans_la_google_sheet_bouton_d_import",
    "readme_équivalences_de_variétés"
   ],
-  "99": [
-   "adapters_pepinieredelarz_adaptateur",
-   "adapters_pepinieredelarz_adaptateur_candidats",
-   "adapters_pepinieredelarz_adaptateur_catalogue",
-   "adapters_pepinieredelarz_adaptateur_init",
-   "adapters_pepinieredelarz_adaptateur_releve",
-   "adapters_pepinieredelarz_prix",
-   "adapters_pepinieredelarz_texte"
+  "93": [
+   "demarrage_actualisation_automatique_prix_stocks_sans_claude",
+   "notion_actualisation_automatique_des_prix_le_1er_et_le_15_du_mois_github_actions_etapes",
+   "notion_fraicheur_des_prix_releve_toutes_les_1_a_2_semaines_30_jours_au_plus",
+   "notion_garde_fou_prix_en_baisse_de_plus_de_moitie_relu_par_un_second_adaptateur",
+   "notion_onglet_releves_resultat_complet_partiel_echec_et_erreurs",
+   "notion_page_comparateur_admin_comparateur_offres_fraicheur_des_prix_releves_conflits_pa",
+   "notion_vente_par_lot_colonne_q_lot_d_offres"
   ],
-  "100": [
-   "shutil",
-   "skipunless",
-   "subprocess",
-   "tests_test_import_releve",
-   "tests_test_import_releve_importreleve",
-   "tests_test_import_releve_importreleve_test_import",
-   "tests_test_import_releve_rationale_1"
-  ],
-  "101": [
+  "94": [
    "adapters_pepinieres_huchet_note_format_sans_contenant",
    "adapters_pepinieres_huchet_rationale_38",
    "tests_test_huchet",
@@ -1926,7 +1885,7 @@
    "tests_test_huchet_test_autre_format",
    "tests_test_huchet_test_bonsai_plateau"
   ],
-  "102": [
+  "95": [
    "github_workflows_actualiser_jobs",
    "github_workflows_actualiser_jobs_lister",
    "github_workflows_actualiser_lister_outputs",
@@ -1934,183 +1893,168 @@
    "github_workflows_actualiser_outputs_date",
    "github_workflows_actualiser_outputs_github"
   ],
-  "103": [
-   "demarrage_faire_un_lot_5_étapes",
-   "notion_faire_un_lot_extraire_lot_py_puis_lot_sh_id_csv_identifiant_a_importer",
-   "notion_jamais_d_ecriture_dans_l_onglet_offres_l_utilisatrice_importe_avec_releves_impor",
-   "notion_onglet_export_lu_par_le_scraper_des_pepinieres_colonne_g_varietes",
-   "notion_onglet_offres_une_ligne_par_plante_pepiniere_et_format_contenant_hauteur"
-  ],
-  "104": [
+  "96": [
    "github_workflows_actualiser_etape2_if",
    "github_workflows_actualiser_etape2_needs",
    "github_workflows_actualiser_etape2_secrets",
    "github_workflows_actualiser_etape2_uses",
    "github_workflows_actualiser_jobs_etape2"
   ],
-  "105": [
+  "97": [
    "github_workflows_actualiser_etape3_if",
    "github_workflows_actualiser_etape3_needs",
    "github_workflows_actualiser_etape3_secrets",
    "github_workflows_actualiser_etape3_uses",
    "github_workflows_actualiser_jobs_etape3"
   ],
-  "106": [
+  "98": [
    "github_workflows_actualiser_etape4_if",
    "github_workflows_actualiser_etape4_needs",
    "github_workflows_actualiser_etape4_secrets",
    "github_workflows_actualiser_etape4_uses",
    "github_workflows_actualiser_jobs_etape4"
   ],
-  "107": [
+  "99": [
    "github_workflows_actualiser_etape5_if",
    "github_workflows_actualiser_etape5_needs",
    "github_workflows_actualiser_etape5_secrets",
    "github_workflows_actualiser_etape5_uses",
    "github_workflows_actualiser_jobs_etape5"
   ],
-  "108": [
+  "100": [
    "github_workflows_actualiser_bilan_if",
    "github_workflows_actualiser_bilan_needs",
    "github_workflows_actualiser_bilan_runs_on",
    "github_workflows_actualiser_jobs_bilan"
   ],
-  "109": [
+  "101": [
    "github_workflows_actualiser_etape1_needs",
    "github_workflows_actualiser_etape1_secrets",
    "github_workflows_actualiser_etape1_uses",
    "github_workflows_actualiser_jobs_etape1"
   ],
-  "110": [
+  "102": [
    "tests_test_jardintropic_lots",
    "tests_test_jardintropic_lots_lot",
    "tests_test_jardintropic_lots_test_lots",
    "tests_test_jardintropic_lots_test_pas_des_lots"
   ],
-  "111": [
+  "103": [
    "claude",
    "claude_consignes_pour_toute_session_claude_sur_ce_dépôt"
   ]
  },
  "cohesion": {
-  "0": 0.05973439983592268,
-  "1": 0.06666666666666667,
-  "2": 0.053426248548199766,
-  "3": 0.05263157894736842,
-  "4": 0.08669354838709678,
-  "5": 0.0846774193548387,
-  "6": 0.07671957671957672,
-  "7": 0.11396011396011396,
-  "8": 0.13105413105413105,
-  "9": 0.13666666666666666,
-  "10": 0.12666666666666668,
-  "11": 0.1225296442687747,
-  "12": 0.1645021645021645,
-  "13": 0.16666666666666666,
-  "14": 0.15789473684210525,
-  "15": 0.15789473684210525,
+  "0": 0.05832225013546131,
+  "1": 0.058069381598793365,
+  "2": 0.08309178743961353,
+  "3": 0.053426248548199766,
+  "4": 0.07827260458839407,
+  "5": 0.05263157894736842,
+  "6": 0.08712121212121213,
+  "7": 0.10037878787878787,
+  "8": 0.08669354838709678,
+  "9": 0.0846774193548387,
+  "10": 0.11904761904761904,
+  "11": 0.10582010582010581,
+  "12": 0.13666666666666666,
+  "13": 0.1225296442687747,
+  "14": 0.1422924901185771,
+  "15": 0.16666666666666666,
   "16": 0.15789473684210525,
   "17": 0.15789473684210525,
   "18": 0.15789473684210525,
   "19": 0.15789473684210525,
-  "20": 0.12280701754385964,
-  "21": 0.17647058823529413,
+  "20": 0.15789473684210525,
+  "21": 0.23391812865497075,
   "22": 0.19607843137254902,
-  "23": 0.18382352941176472,
-  "24": 0.19117647058823528,
-  "25": 0.15441176470588236,
-  "26": 0.27205882352941174,
-  "27": 0.225,
-  "28": 0.175,
-  "29": 0.21666666666666667,
-  "30": 0.21666666666666667,
-  "31": 0.16666666666666666,
-  "32": 0.125,
-  "33": 0.21666666666666667,
-  "34": 0.18333333333333332,
-  "35": 0.17142857142857143,
-  "36": 0.19047619047619047,
-  "37": 0.19047619047619047,
-  "38": 0.19047619047619047,
-  "39": 0.20952380952380953,
-  "40": 0.21904761904761905,
-  "41": 0.18095238095238095,
-  "42": 0.20952380952380953,
+  "23": 0.1895424836601307,
+  "24": 0.18382352941176472,
+  "25": 0.19852941176470587,
+  "26": 0.19117647058823528,
+  "27": 0.175,
+  "28": 0.125,
+  "29": 0.19047619047619047,
+  "30": 0.20952380952380953,
+  "31": 0.19047619047619047,
+  "32": 0.19047619047619047,
+  "33": 0.20952380952380953,
+  "34": 0.22857142857142856,
+  "35": 0.18095238095238095,
+  "36": 0.20952380952380953,
+  "37": 0.23809523809523808,
+  "38": 0.2761904761904762,
+  "39": 0.2087912087912088,
+  "40": 0.1978021978021978,
+  "41": 0.24175824175824176,
+  "42": 0.18681318681318682,
   "43": 0.2087912087912088,
-  "44": 0.1978021978021978,
-  "45": 0.24175824175824176,
-  "46": 0.18681318681318682,
-  "47": 0.2087912087912088,
-  "48": 0.21978021978021978,
-  "49": 0.2564102564102564,
+  "44": 0.2564102564102564,
+  "45": 0.21794871794871795,
+  "46": 0.24358974358974358,
+  "47": 0.21794871794871795,
+  "48": 0.16666666666666666,
+  "49": 0.1794871794871795,
   "50": 0.21794871794871795,
-  "51": 0.24358974358974358,
-  "52": 0.21794871794871795,
-  "53": 0.24358974358974358,
-  "54": 0.16666666666666666,
-  "55": 0.1794871794871795,
-  "56": 0.25757575757575757,
-  "57": 0.25757575757575757,
-  "58": 0.24242424242424243,
-  "59": 0.2727272727272727,
-  "60": 0.24242424242424243,
-  "61": 0.22727272727272727,
-  "62": 0.2878787878787879,
-  "63": 0.2727272727272727,
-  "64": 0.25757575757575757,
-  "65": 0.16666666666666666,
-  "66": 0.16666666666666666,
-  "67": 0.3090909090909091,
-  "68": 0.2545454545454545,
-  "69": 0.2727272727272727,
-  "70": 0.3090909090909091,
-  "71": 0.2727272727272727,
-  "72": 0.23636363636363636,
-  "73": 0.3090909090909091,
+  "51": 0.25757575757575757,
+  "52": 0.3181818181818182,
+  "53": 0.25757575757575757,
+  "54": 0.24242424242424243,
+  "55": 0.2727272727272727,
+  "56": 0.24242424242424243,
+  "57": 0.22727272727272727,
+  "58": 0.2878787878787879,
+  "59": 0.22727272727272727,
+  "60": 0.16666666666666666,
+  "61": 0.3090909090909091,
+  "62": 0.2545454545454545,
+  "63": 0.23636363636363636,
+  "64": 0.2727272727272727,
+  "65": 0.3090909090909091,
+  "66": 0.2909090909090909,
+  "67": 0.2727272727272727,
+  "68": 0.23636363636363636,
+  "69": 0.3090909090909091,
+  "70": 0.2727272727272727,
+  "71": 0.23636363636363636,
+  "72": 0.18181818181818182,
+  "73": 0.18181818181818182,
   "74": 0.2727272727272727,
-  "75": 0.3090909090909091,
-  "76": 0.23636363636363636,
-  "77": 0.23636363636363636,
-  "78": 0.2727272727272727,
-  "79": 0.18181818181818182,
-  "80": 0.28888888888888886,
-  "81": 0.37777777777777777,
-  "82": 0.3111111111111111,
-  "83": 0.28888888888888886,
-  "84": 0.28888888888888886,
+  "75": 0.28888888888888886,
+  "76": 0.3111111111111111,
+  "77": 0.28888888888888886,
+  "78": 0.28888888888888886,
+  "79": 0.3333333333333333,
+  "80": 0.35555555555555557,
+  "81": 0.2222222222222222,
+  "82": 0.24444444444444444,
+  "83": 0.3888888888888889,
+  "84": 0.3611111111111111,
   "85": 0.3333333333333333,
-  "86": 0.28888888888888886,
-  "87": 0.2222222222222222,
-  "88": 0.2222222222222222,
-  "89": 0.3111111111111111,
-  "90": 0.3055555555555556,
-  "91": 0.3611111111111111,
-  "92": 0.3333333333333333,
-  "93": 0.2222222222222222,
-  "94": 0.5833333333333334,
-  "95": 0.39285714285714285,
-  "96": 0.39285714285714285,
-  "97": 0.39285714285714285,
-  "98": 0.25,
-  "99": 0.38095238095238093,
-  "100": 0.2857142857142857,
-  "101": 0.4666666666666667,
-  "102": 0.3333333333333333,
-  "103": 0.5,
-  "104": 0.4,
-  "105": 0.4,
-  "106": 0.4,
-  "107": 0.4,
-  "108": 0.5,
-  "109": 0.5,
-  "110": 0.8333333333333334,
-  "111": 1.0
+  "86": 0.2222222222222222,
+  "87": 0.39285714285714285,
+  "88": 0.35714285714285715,
+  "89": 0.39285714285714285,
+  "90": 0.35714285714285715,
+  "91": 0.39285714285714285,
+  "92": 0.25,
+  "93": 0.38095238095238093,
+  "94": 0.4666666666666667,
+  "95": 0.3333333333333333,
+  "96": 0.4,
+  "97": 0.4,
+  "98": 0.4,
+  "99": 0.4,
+  "100": 0.5,
+  "101": 0.5,
+  "102": 0.8333333333333334,
+  "103": 1.0
  },
  "gods": [
   {
    "id": "core_formatting_offre",
    "label": "Offre",
-   "degree": 278
+   "degree": 280
   },
   {
    "id": "core_http_clientpoli",
@@ -2160,6 +2104,17 @@
  ],
  "surprises": [
   {
+   "source": "Garde-fou : prix en baisse de plus de moitié relu par un second adaptateur",
+   "target": "verifier()",
+   "source_files": [
+    "DEMARRAGE.md",
+    "core/baisses.py"
+   ],
+   "confidence": "EXTRACTED",
+   "relation": "references",
+   "why": "crosses file types (code ↔ doc); connects across different repos/directories; bridges separate communities; peripheral node `Garde-fou : prix en baisse de plus de moitié relu par un second adaptateur` unexpectedly reaches hub `verifier()`"
+  },
+  {
    "source": "État",
    "target": "type_produit_de()",
    "source_files": [
@@ -2182,10 +2137,10 @@
    "why": "inferred connection - not explicitly stated in source; crosses file types (code ↔ doc); connects across different repos/directories; bridges separate communities"
   },
   {
-   "source": "3. Écrire l'adaptateur",
-   "target": "Offre",
+   "source": "État",
+   "target": "circonference_de()",
    "source_files": [
-    ".claude/skills/nouvel-adaptateur/SKILL.md",
+    "DEMARRAGE.md",
     "core/formatting.py"
    ],
    "confidence": "INFERRED",
@@ -2193,22 +2148,11 @@
    "why": "inferred connection - not explicitly stated in source; crosses file types (code ↔ doc); connects across different repos/directories; bridges separate communities"
   },
   {
-   "source": "3. Écrire l'adaptateur",
-   "target": "ClientPoli",
+   "source": "État",
+   "target": "age_de()",
    "source_files": [
-    ".claude/skills/nouvel-adaptateur/SKILL.md",
-    "core/http.py"
-   ],
-   "confidence": "INFERRED",
-   "relation": "references",
-   "why": "inferred connection - not explicitly stated in source; crosses file types (code ↔ doc); connects across different repos/directories; bridges separate communities"
-  },
-  {
-   "source": "3. Écrire l'adaptateur",
-   "target": "latin_sur_fiche()",
-   "source_files": [
-    ".claude/skills/nouvel-adaptateur/SKILL.md",
-    "core/matching.py"
+    "DEMARRAGE.md",
+    "core/formatting.py"
    ],
    "confidence": "INFERRED",
    "relation": "references",
@@ -2218,8 +2162,8 @@
  "questions": [
   {
    "type": "bridge_node",
-   "question": "Why does `Offre` connect `arboriverse.py + lesjardinssereins.py` to `formatting.py + run.py`, `promessedefleurs.py + bakker.py`, `heijnen.py + planfor.py`, `jardintropic.py`, `pepiniereauguste.py + test_pepiniereauguste.py`, `pepinierejardinforet.py`, `botanic.py`, `aatreeshop.py + gaujard.py`, `alsagarden.py`, `asimine.py`, `lagreentouch.py`, `lapepinieredufruitier.py`, `clorofila.py`, `pepinieresrouxel.py`, `gammvert.py + hippuris.py`, `zfarm.py`, `lejardindesgazelles.py`, `leaderplant.py`, `plantearomatique.py`, `arborescence.py`, `aucoindufruit.py`, `georgesdelbard.py`, `jardinecologique.py`, `lamaisondubananier.py`, `naudet.py`, `plantesshopping.py`, `rosesandreeve.py`, `attitudejardin.py`, `fermedesaintemarthe.py`, `jabouin.py`, `plantandstories.py`, `serreodelices.py`, `aromaticulture.py`, `jardindupicvert.py`, `santonine.py`, `vegetaleo.py`, `verdiagarden.py`, `aquastore.py`, `aromatiques.py`, `gaujard.py`, `jardinerie.py`, `lejardindeau.py`, `lejardindepascal.py`, `lesjardinsdhautiere.py`, `croux.py`, `foudebassin.py`, `jardinnelumbo.py`, `lafermedemargaux.py`, `meillandrichardier.py`, `pentyfruits.py`, `promofleur.py`, `ripaud.py`, `truffaut.py + http.py`, `chateldesvivaces.py`, `hippuris.py`, `pepinieredesfruitiers.py`, `pepinieres_huchet.py`, `rouepepinieres.py`, `senteursduquercy.py`, `mapepiniere.py`, `pepinieredelajarine.py`, `rayondeserre.py`, `SKILL.md`, `aatreeshop.py`, `plantesavenue.py`, `pepinieredelarz.py`?",
-   "why": "High betweenness centrality (0.202) - this node is a cross-community bridge."
+   "question": "Why does `Offre` connect `arboriverse.py + lesjardinssereins.py` to `formatting.py`, `promessedefleurs.py + test_type_quantite.py`, `test_tronc_age.py + baisses.py`, `aatreeshop.py + arborescence.py`, `heijnen.py + planfor.py`, `jardintropic.py`, `pepinierejardinforet.py`, `botanic.py`, `pepiniereauguste.py + test_pepiniereauguste.py`, `alsagarden.py`, `asimine.py`, `lagreentouch.py`, `lapepinieredufruitier.py`, `clorofila.py`, `pepinieresrouxel.py`, `zfarm.py`, `lejardindesgazelles.py`, `leaderplant.py`, `aucoindufruit.py`, `gammvert.py`, `georgesdelbard.py`, `jardinecologique.py`, `lamaisondubananier.py`, `plantearomatique.py`, `plantesshopping.py`, `rosesandreeve.py`, `verdiagarden.py`, `attitudejardin.py`, `fermedesaintemarthe.py`, `jabouin.py`, `plantandstories.py`, `serreodelices.py`, `aromaticulture.py`, `jardindupicvert.py`, `santonine.py`, `vegetaleo.py`, `aquastore.py`, `aromatiques.py`, `gaujard.py`, `jardinerie.py`, `lejardindeau.py`, `lejardindepascal.py`, `lesjardinsdhautiere.py`, `naudet.py`, `croux.py`, `foudebassin.py`, `pepinieredelarz.py + gammvert.py`, `jardinnelumbo.py`, `lafermedemargaux.py`, `mapepiniere.py`, `meillandrichardier.py`, `pentyfruits.py`, `promofleur.py`, `ripaud.py`, `chateldesvivaces.py`, `pepinieredesfruitiers.py`, `pepinieres_huchet.py`, `rouepepinieres.py`, `senteursduquercy.py`, `truffaut.py + http.py`, `hippuris.py`, `pepinieredelajarine.py`, `rayondeserre.py`, `SKILL.md`, `aatreeshop.py`, `arborescence.py`, `plantesavenue.py`?",
+   "why": "High betweenness centrality (0.214) - this node is a cross-community bridge."
   },
   {
    "type": "verify_inferred",
@@ -2233,12 +2177,12 @@
   },
   {
    "type": "low_cohesion",
-   "question": "Should `formatting.py + run.py` be split into smaller, more focused modules?",
-   "why": "Cohesion score 0.05973439983592268 - nodes in this community are weakly interconnected."
+   "question": "Should `formatting.py` be split into smaller, more focused modules?",
+   "why": "Cohesion score 0.05832225013546131 - nodes in this community are weakly interconnected."
   },
   {
    "type": "bridge_node",
-   "question": "Why does `ClientPoli` connect `gammvert.py + hippuris.py` to `formatting.py + run.py`, `promessedefleurs.py + bakker.py`, `heijnen.py + planfor.py`, `jardintropic.py`, `pepiniereauguste.py + test_pepiniereauguste.py`, `pepinierejardinforet.py`, `botanic.py`, `aatreeshop.py + gaujard.py`, `alsagarden.py`, `asimine.py`, `lagreentouch.py`, `lapepinieredufruitier.py`, `clorofila.py`, `pepinieresrouxel.py`, `zfarm.py`, `lejardindesgazelles.py`, `arboriverse.py + lesjardinssereins.py`, `leaderplant.py`, `plantearomatique.py`, `arborescence.py`, `aucoindufruit.py`, `georgesdelbard.py`, `jardinecologique.py`, `lamaisondubananier.py`, `naudet.py`, `plantesshopping.py`, `rosesandreeve.py`, `attitudejardin.py`, `fermedesaintemarthe.py`, `jabouin.py`, `plantandstories.py`, `serreodelices.py`, `aromaticulture.py`, `jardindupicvert.py`, `santonine.py`, `vegetaleo.py`, `verdiagarden.py`, `aquastore.py`, `aromatiques.py`, `gaujard.py`, `jardinerie.py`, `lejardindeau.py`, `lejardindepascal.py`, `lesjardinsdhautiere.py`, `decrire_varietes.py`, `croux.py`, `foudebassin.py`, `jardinnelumbo.py`, `lafermedemargaux.py`, `meillandrichardier.py`, `pentyfruits.py`, `promofleur.py`, `ripaud.py`, `truffaut.py + http.py`, `chateldesvivaces.py`, `hippuris.py`, `pepinieredesfruitiers.py`, `pepinieres_huchet.py`, `rouepepinieres.py`, `senteursduquercy.py`, `http.py`, `mapepiniere.py`, `pepinieredelajarine.py`, `rayondeserre.py`, `SKILL.md`, `aatreeshop.py`, `plantesavenue.py`, `pepinieredelarz.py`?",
+   "question": "Why does `ClientPoli` connect `pepinieredelarz.py + gammvert.py` to `formatting.py`, `promessedefleurs.py + test_type_quantite.py`, `http.py + test_refus_temporaire.py`, `heijnen.py + planfor.py`, `jardintropic.py`, `pepinierejardinforet.py`, `botanic.py`, `pepiniereauguste.py + test_pepiniereauguste.py`, `alsagarden.py`, `asimine.py`, `lagreentouch.py`, `lapepinieredufruitier.py`, `clorofila.py`, `pepinieresrouxel.py`, `zfarm.py`, `lejardindesgazelles.py`, `decrire_varietes.py + DEMARRAGE.md`, `leaderplant.py`, `aucoindufruit.py`, `gammvert.py`, `georgesdelbard.py`, `jardinecologique.py`, `lamaisondubananier.py`, `plantearomatique.py`, `plantesshopping.py`, `rosesandreeve.py`, `verdiagarden.py`, `attitudejardin.py`, `fermedesaintemarthe.py`, `jabouin.py`, `plantandstories.py`, `serreodelices.py`, `aromaticulture.py`, `jardindupicvert.py`, `santonine.py`, `vegetaleo.py`, `aquastore.py`, `arboriverse.py + lesjardinssereins.py`, `aromatiques.py`, `gaujard.py`, `jardinerie.py`, `lejardindeau.py`, `lejardindepascal.py`, `lesjardinsdhautiere.py`, `naudet.py`, `croux.py`, `foudebassin.py`, `jardinnelumbo.py`, `lafermedemargaux.py`, `mapepiniere.py`, `meillandrichardier.py`, `pentyfruits.py`, `promofleur.py`, `ripaud.py`, `chateldesvivaces.py`, `pepinieredesfruitiers.py`, `pepinieres_huchet.py`, `rouepepinieres.py`, `senteursduquercy.py`, `truffaut.py + http.py`, `hippuris.py`, `pepinieredelajarine.py`, `rayondeserre.py`, `SKILL.md`, `aatreeshop.py`, `arborescence.py`, `plantesavenue.py`?",
    "why": "High betweenness centrality (0.122) - this node is a cross-community bridge."
   },
   {
@@ -2248,8 +2192,8 @@
   },
   {
    "type": "low_cohesion",
-   "question": "Should `promessedefleurs.py + bakker.py` be split into smaller, more focused modules?",
-   "why": "Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected."
+   "question": "Should `promessedefleurs.py + test_type_quantite.py` be split into smaller, more focused modules?",
+   "why": "Cohesion score 0.058069381598793365 - nodes in this community are weakly interconnected."
   }
  ]
 }

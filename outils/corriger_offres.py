@@ -319,7 +319,7 @@ def corriger_releve(chemin, actif=False):
     corr, _, compte, _ = a.run()
     sortie, n, deplaces, vus = [lignes[0] + COLONNES[len(lignes[0]):]], 0, set(), set()   # relevés d'avant les colonnes Lot et Expédié de
     for r in lignes[1:]:
-        r = r + [""] * (18 - len(r))
+        r = r + [""] * (len(COLONNES) - len(r))
         c = corr.get((r[0], r[3], r[4], r[2], r[15]))
         if c:
             if c[0] == "SUPPR": n += 1; continue
@@ -329,7 +329,7 @@ def corriger_releve(chemin, actif=False):
             r = [c[1], c[2], c[3]] + r[3:12] + [c[4] or r[12], " ; ".join(notes), c[6], c[7]] + r[16:]
             n += 1
         if actif and "Autre plante" not in r[13]: r[12] = "Actif"   # relevé automatique : pas de relecture
-        k = (r[0], r[4], r[2], r[5], r[7], r[8], r[15])   # doublon (deux déclinaisons identiques, fiche déplacée vers une plante déjà relevée)
+        k = (r[0], r[4], r[2], r[5], r[7], r[8], r[15], r[20], r[21])   # doublon (deux déclinaisons identiques, fiche déplacée vers une plante déjà relevée)
         if r[4] and k in vus: n += 1; continue
         vus.add(k)
         sortie.append(r)

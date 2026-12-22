@@ -1,6 +1,6 @@
 {
  "fichier": "DEMARRAGE.md",
- "empreinte": "0be55c6edd32a419c737be013b0f7825c221b0f1fd8f049e7bdfb03318292456",
+ "empreinte": "1d72c4e28c59c55358bbef9d29beb8e084f2ad9193a11590c99727784d8fad9c",
  "notions": [
   {
    "nom": "Scraper des pépinières : dépôt scraper-pepiniere, branche commune claude/vibrant-keller-jibr76",
@@ -329,32 +329,8 @@
     "quantité de graines d'un sachet",
     "type de produit d'une offre"
    ]
-  },
-  {
-   "nom": "Import : un relevé n'efface que les lignes des plantes qu'il a relevées (Déplacé depuis)",
-   "sorte": "rationale",
-   "pourquoi": "un lot effaçait les offres rangées dans la même fiche par un autre lot",
-   "sections": [
-    "Actualisation automatique"
-   ],
-   "code": [
-    "outils/import_releve.gs",
-    "tests/import_releve.js"
-   ]
-  },
-  {
-   "nom": "Espèce ou genre d'une autre fiche refusé : latin_approche et autre_genre",
-   "sorte": "rationale",
-   "pourquoi": "Prunus serrulata n'est pas une faute de frappe de Prunus serrula ; Pommier Winter Banana n'est pas un bananier",
-   "sections": [
-    "Corriger les variétés"
-   ],
-   "code": [
-    "core/matching.py:latin_approche",
-    "core/matching.py:autre_genre"
-   ]
   }
  ],
  "lu_le": "22/12/2026",
- "lignes_lues": 125
+ "lignes_lues": 117
 }

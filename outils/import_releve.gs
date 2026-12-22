@@ -25,10 +25,12 @@ var ONGLET_OFFRES = 'Offres';
 var ONGLET_REGISTRE = 'Relevés';
 var COLONNES = ['ID', 'Plante', 'Variété', 'Pépinière', 'Lien du produit', 'Prix', 'Devise', 'Contenant',
   'Disponibilité', 'Frais de port', 'Relevé le', 'Lien affilié', 'Statut', 'Notes', 'Nom latin',
-  'Hauteur ou forme', 'Lot', 'Expédié de', 'Quantité', 'Type de produit'];   // Lot (Q, 19/11/2026) : « N ; prix du lot » si vendu seulement par lot ;
+  'Hauteur ou forme', 'Lot', 'Expédié de', 'Quantité', 'Type de produit', 'Circonférence du tronc', 'Âge'];   // Lot (Q, 19/11/2026) : « N ; prix du lot » si vendu seulement par lot ;
   // Expédié de (R, 20/11/2026) : lieu d'expédition (Plantes Avenue, un port par lieu)
   // Quantité (S) et Type de produit (T) (20/12/2026) : « 100 graines » ou « 10 g » ; Plants, Graines ou
   // « Bulbes, racines et lots ». Ajouter ces deux titres en S1 et T1 de l'onglet Offres avant d'importer.
+  // Circonférence du tronc (U) et Âge (V) (22/12/2026) : « 12-14 cm », « 2 ans », vides si la page ne le dit pas.
+  // Ajouter ces deux titres en U1 et V1 de l'onglet Offres avant d'importer.
 var COL_PRIX = 5;   // index 0 dans COLONNES
 var COL_DATE = 10;
 var COL_NOTES = 13;
@@ -144,6 +146,12 @@ function lireGithub_(chemin, branche) {
   return rep.getContentText('UTF-8');
 }
 
+/** Assez de colonnes dans la grille AVANT de supprimer les anciennes lignes (22/12/2026) : sinon l'écriture échouerait après. */
+function assurerColonnes_(onglet) {
+  var manque = COLONNES.length - onglet.getMaxColumns();
+  if (manque > 0) onglet.insertColumnsAfter(onglet.getMaxColumns(), manque);
+}
+
 function convertirLigne_(cellules) {
   var v = cellules.slice(0, COLONNES.length);
   while (v.length < COLONNES.length) v.push('');
@@ -159,8 +167,8 @@ function convertirLigne_(cellules) {
 function lireTsv_(texte) {
   var lignes = texte.replace(/\r/g, '').split('\n').filter(function (l) { return l.length > 0; });
   var entete = lignes[0].split('\t');
-  // les relevés d'avant les colonnes Lot et Expédié de (16 à 19 colonnes) restent importables : colonnes vides
-  if ([0, 1, 2, 3, 4].every(function (k) { return entete.join('|') !== COLONNES.slice(0, COLONNES.length - k).join('|'); })) {
+  // les relevés d'avant les colonnes Lot et Expédié de (16 à 20 colonnes) restent importables : colonnes vides
+  if ([0, 1, 2, 3, 4, 5, 6].every(function (k) { return entete.join('|') !== COLONNES.slice(0, COLONNES.length - k).join('|'); })) {
     throw new Error('En-tête du TSV inattendu : ' + entete.join(', '));
   }
   return lignes.slice(1).map(function (l) { return convertirLigne_(l.split('\t')); });
@@ -291,6 +299,7 @@ function importerUn_(id, brancheForcee, ui) {
     }
     if (ui && ui.alert('Confirmer l\'import', message + '\n\nContinuer ?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return 'annulé';
 
+    assurerColonnes_(offres);
     plages_(anciennes).forEach(function (p) { offres.deleteRows(p[0], p[1]); });
 
     // 3. Ajout en un seul bloc (rien à ajouter pour un relevé « Échec » : site bloqué, aucune offre)
@@ -619,6 +628,7 @@ function importerLot_(ids) {
   // Place dans la grille de l'onglet Relevés AVANT de toucher à Offres : sinon des offres resteraient sans registre
   var manqueReg = registre.getLastRow() + prets.length - registre.getMaxRows();
   if (manqueReg > 0) registre.insertRowsAfter(registre.getMaxRows(), manqueReg);
+  assurerColonnes_(offres);
   plages_(aSupprimer).forEach(function (p) { offres.deleteRows(p[0], p[1]); });
 
   // 3. Ajout en un seul bloc, relevé après relevé dans l'ordre de la liste
