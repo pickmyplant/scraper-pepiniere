@@ -187,42 +187,62 @@ ACCEPTE = ("Accepted", "Correct")   # « Correct » : nom botanique (f., var.) a
 RANG_STATUT = {"Accepted": 0, "Correct": 0, "Synonym": 1}
 
 
-def verifier(ind, wc, p, vendu, couleur=""):
-    """Ligne de data/couleurs_varietes.csv pour ce couple."""
-    couleur = couleur or K.couleur_de(vendu)
-    ligne = {"ID": p.id, "Nom vendu": vendu, "Décision": "", "Nom retenu": "", "Couleur": couleur, "Source": "", "Lien": "",
-             "Détail": "", "Vérifié le": dt.date.today().strftime("%d/%m/%Y")}
+def espece_de(nom, especes, p, wc):
+    """Fiche où range ce nom : p.id (même espèce, ou cultivar sans espèce du même genre), l'ID d'une autre fiche, sinon None."""
+    mots = norme(nom).split()
+    autre = especes.get(" ".join(mots[:2]))
+    if autre and autre != p.id:
+        return autre
+    if any(norme(nom).startswith(n + " ") or norme(nom) == n for n in noms_plante(p, wc)):
+        return p.id
+    return p.id if re.match(r"\S+ '", nom) and mots[0] == norme(p.genre) else None
+
+
+def verifier(ind, wc, especes, p, vendu, couleur=""):
+    """Ligne de data/couleurs_varietes.csv pour ce couple. La RHS l'emporte ; Kew ne sert que si elle ne tranche pas ; un nom
+    qu'aucune des deux n'accepte est une espèce type avec sa couleur (décisions du propriétaire du 22/12/2026)."""
+    ligne = {"ID": p.id, "Nom vendu": vendu, "Décision": "", "Nom retenu": "", "Couleur": couleur or K.couleur_de(vendu), "Source": "",
+             "Lien": "", "Détail": "", "Vérifié le": dt.date.today().strftime("%d/%m/%Y")}
+
+    def rattacher(nom, detail, source, lien, decision):
+        fiche, court = espece_de(nom, especes, p, wc), nom_court(nom, p)
+        ligne.update({"Source": source, "Lien": lien, "Détail": detail})
+        if not court:
+            ligne["Décision"] = K.ESPECE_TYPE
+        elif fiche == p.id:
+            ligne.update({"Décision": decision, "Nom retenu": court})
+        else:   # vrai nom, mais d'une autre espèce : changer de fiche est un choix du propriétaire
+            ligne.update({"Décision": K.A_TRANCHER, "Détail": detail + " ; autre espèce" + (f" ({fiche})" if fiche else "")})
+        return ligne
+
     fiches = sorted(((RANG_STATUT.get(s, 2), n, s, acc, u) for u in candidats(ind, p, vendu, wc)
                      for n, s, acc in [fiche_rhs(u)]), key=lambda x: x[0])
-    if fiches:
-        _, nom, statut, acc, url = fiches[0]
-        ligne.update({"Source": "RHS", "Lien": url, "Détail": f"{nom} : {statut}"})
+    vus = []
+    for _, nom, statut, acc, url in fiches:
         if statut in ACCEPTE:
-            ligne.update({"Décision": K.VARIETE, "Nom retenu": nom_court(nom, p) or vendu})
-            return ligne
+            return rattacher(nom, f"{nom} : {statut}", "RHS", url, K.VARIETE)
         if statut == "Synonym" and acc and acc != url:
             nom2, statut2, _ = fiche_rhs(acc)
-            court = nom_court(nom2, p)
-            ligne.update({"Décision": K.SYNONYME if court else K.ESPECE_TYPE, "Nom retenu": court, "Lien": acc,
-                          "Détail": f"{nom} : synonyme de {nom2} ({statut2})"})
-            meme = any(norme(nom2).startswith(n + " ") or norme(nom2) == n for n in noms_plante(p, wc))
-            if statut2 not in ACCEPTE or not meme:   # nom rattaché lui-même non accepté, ou rangé sous une autre espèce
-                ligne.update({"Décision": K.A_TRANCHER, "Nom retenu": ""})
-                ligne["Détail"] += "" if meme else " ; autre espèce"
-            return ligne
+            if statut2 in ACCEPTE:
+                return rattacher(nom2, f"{nom} : synonyme de {nom2} ({statut2})", "RHS", acc, K.SYNONYME)
+            vus.append((f"{nom} : synonyme de {nom2} ({statut2})", acc))
+        else:
+            vus.append((f"{nom} : {statut}", url))
+    avant = vus[0][0] + " ; " if vus else ""
     w = wc.chercher(p, vendu)
-    if w and w[0] == "Accepted":
-        ligne.update({"Décision": K.VARIETE, "Nom retenu": nom_court(w[1], p), "Source": "WCVP (Kew)", "Lien": w[3],
-                      "Détail": (ligne["Détail"] + " ; " if fiches else "") + f"{w[1]} : accepté"})
-    elif w and w[2]:
-        court = nom_court(w[2], p)
-        ligne.update({"Décision": K.SYNONYME if court else K.ESPECE_TYPE, "Nom retenu": court, "Source": "WCVP (Kew)", "Lien": w[3],
-                      "Détail": (ligne["Détail"] + " ; " if fiches else "") + f"{w[1]} : synonyme de {w[2]}"})
-        if fiches:   # la RHS connaît le nom sans le trancher et Kew ne retient pas ce rang : pas de décision au hasard
-            ligne.update({"Décision": K.A_TRANCHER, "Nom retenu": ""})
-    elif fiches:
-        ligne["Décision"] = K.A_TRANCHER   # la RHS connaît le nom, sans l'accepter ni le rattacher
-    elif K.latin(vendu) and K.latin(vendu) in {K.latin(n.split()[1]) for n in noms_plante(p, wc) if " " in n}:
+    epithete = K.latin(vendu) and K.latin(vendu) in {K.latin(n.split()[1]) for n in noms_plante(p, wc) if " " in n}
+    autonyme = w and w[2] and (lambda m: m[-1] == m[1])(K.norm(re.sub(r"[×]", "", w[2])).split())   # « … var. purpurea » de D. purpurea = l'espèce
+    if w and w[2] and not autonyme and espece_de(w[2], especes, p, wc) == p.id:
+        lien = "accepté" if w[0] == "Accepted" else f"synonyme de {w[2]}"
+        rattacher(w[2], f"{avant}{w[1]} : {lien}", "RHS ; WCVP (Kew)" if vus else "WCVP (Kew)", w[3],
+                  K.VARIETE if w[0] == "Accepted" else K.SYNONYME)
+    elif w and not epithete:   # Kew le réunit à l'espèce, ou à une autre : aucune source n'accepte ce nom pour cette plante
+        ligne.update({"Décision": K.ESPECE_TYPE, "Source": "RHS ; WCVP (Kew)", "Lien": w[3],
+                      "Détail": f"{avant}{w[1]} : " + (f"synonyme de {w[2]}" if w[2] else w[0])})
+    elif vus:
+        ligne.update({"Décision": K.ESPECE_TYPE, "Source": "RHS ; WCVP (Kew)", "Lien": vus[0][1],
+                      "Détail": avant + "accepté par aucune source"})
+    elif epithete:
         ligne.update({"Décision": K.ESPECE_TYPE, "Couleur": "", "Source": "WCVP (Kew)", "Détail": "épithète du nom de l'espèce, pas une variété"})
     else:
         ligne.update({"Décision": K.ESPECE_TYPE, "Source": "RHS ; WCVP (Kew)", "Détail": "nom absent des deux sources"})
@@ -244,13 +264,14 @@ def main():
         print("Noms RHS :", sum(map(len, ind.values()))); return
     eql = os.path.join(RACINE, "data", "equivalences_latin.csv")
     plantes = {p.id: p for p in B.lire_plantes(a.plantes, equivalences_latin=eql)}
+    especes = {norme(p.nom_latin): i for i, p in plantes.items() if len(norme(p.nom_latin).split()) == 2}
     connus = K.Liste()
     couples = {(r["ID"], r["Nom vendu"]): r.get("Couleur") or "" for r in csv.DictReader(open(a.couples, encoding="utf-8"))}
     couples = {k: c for k, c in couples.items() if k[0] in plantes and not connus.decision(*k)}
     wc = Wcvp([plantes[i] for i in {i for i, _ in couples}])
     n = C.Counter()
     for (i, v), c in couples.items():
-        l = verifier(ind, wc, plantes[i], v, c)
+        l = verifier(ind, wc, especes, plantes[i], v, c)
         n[l["Décision"]] += 1
         if a.ecrire:
             connus.ajouter(l)
