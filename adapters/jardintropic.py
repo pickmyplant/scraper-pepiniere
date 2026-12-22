@@ -63,15 +63,46 @@ def _format_titre(nom):
     """Fiche sans déclinaison : la taille est dans le titre (« Ficus Lyrata - Ø27 cm - H. 100 cm », « … - 80Cm »,
     « … - 50 cm - 70 cm - Ø19 », « Ø14cm - ↕120cm »). Diamètre du pot -> « Pot N cm », hauteur -> « hauteur N cm »
     (sans cela, 704 offres du site restaient sans contenant ni hauteur : « Plusieurs prix sans taille » du comparateur)."""
-    d = re.sub(r"Ø\s*(\d+(?:[.,]\d+)?)\s*(?:cm)?", r"Pot \1 cm", nom)
-    d = re.sub(r"↕\s*(\d+)\s*(?:cm)?", r"hauteur \1 cm", d)
+    d = re.sub(r"\bTaille du pot\s*:?\s*(\d+)\s*cm", r"Pot \1 cm", nom, flags=re.I)
+    d = re.sub(r"[Ø⌀]\s*(\d+(?:[.,]\d+)?)\s*(?:cm)?", r"Pot \1 cm", d, flags=re.I)
+    # « ↕25-30Cm », « H. 50 - 60 cm », « ↨65Cm »
+    d = re.sub(r"(?:[↕↨]|\bH\.?)\s*(\d+)\s*-\s*(\d+)\s*cm", r"hauteur \1-\2 cm", d, flags=re.I)
+    d = re.sub(r"[↕↨]\s*(\d+)\s*(?:cm)?", r"hauteur \1 cm", d, flags=re.I)
     d = re.sub(r"\bH\.?\s*(\d+)\s*cm", r"hauteur \1 cm", d, flags=re.I)
     if "hauteur" not in d.lower():
-        d2 = re.sub(r"(?<!Pot )(?<![\d.,])(\d{2,3})\s*cm\s*-\s*(\d{2,3})\s*cm\b", r"hauteur \1-\2 cm", d, count=1, flags=re.I)
+        d2 = re.sub(r"(?<!Pot )(?<![\d.,/])(\d{2,3})\s*(?:cm\s*)?-\s*(\d{2,3})\s*cm\b", r"hauteur \1-\2 cm", d, count=1, flags=re.I)
         if d2 == d:
-            d2 = re.sub(r"(?<!Pot )(?<![\d.,])(\d{2,3})\s*cm\b", r"hauteur \1 cm", d, count=1, flags=re.I)
+            d2 = re.sub(r"(?<!Pot )(?<![\d.,/])(\d{2,3})\s*cm\b", r"hauteur \1 cm", d, count=1, flags=re.I)
         d = d2
     return d
+
+
+def _format_option(fmt):
+    """Option dont le nom reprend le titre du produit et la taille (« Ficus Lyrata - Ø21cm - ↕100cm ») : même lecture
+    que le titre. « Anthurium Red - Ø17cm - ↕55cm - Ø12cm - ↕40cm » : la première taille est celle du titre, la dernière
+    celle de l'option (22/12/2026 : ces options restaient sans contenant ni hauteur)."""
+    diametres = list(re.finditer(r"[Ø⌀]\s*\d", fmt))
+    if len(diametres) > 1:
+        fmt = fmt[diametres[-1].start():]
+    elif not diametres and not re.search(r"[↕↨]", fmt) and (contenant(_format(fmt)) or hauteur(_format(fmt))):
+        return fmt  # « Pot de 7 litres – 100/120 cm » : compris par _format
+    return _format_titre(fmt)
+
+
+def _taille_adresse(url):
+    """(contenant, hauteur) écrits en toutes lettres dans l'adresse (« …-pot-19-cm-hauteur-80-85-cm ») : le site coupe
+    les titres longs, pas toujours l'adresse. Rien d'autre n'est lu : « -o105cm » est un pot de 10,5 cm dont la virgule
+    a disparu, donc jamais « -oNcm », ni un pot de plus de 50 cm ; hauteur coupée (« -hauteur-15-2 ») ignorée."""
+    m = re.search(r"-pot-(\d{1,2})-cm(?:-hauteur-(\d{1,3})(?:-(\d{1,3}))?-cm)?(?=-|$)", url)
+    if not m or not 5 <= int(m.group(1)) <= 50:
+        return "", ""
+    h = f"{m.group(2)}-{m.group(3)} cm" if m.group(3) else f"{m.group(2)} cm" if m.group(2) else ""
+    return f"Pot {m.group(1)} cm", h
+
+
+def _est_bulbe(nom, url):
+    """« … - Calibre 11/12 », « … - Bulb Size 6/7 » : bulbes à planter, sans pot (titre coupé : lu dans l'adresse)."""
+    return bool(re.search(r"\bcalibre\b|\bbulb size\b", f"{nom} {url.replace('-', ' ')}", re.I))
 
 
 def _nettoie_latin(t):
@@ -87,13 +118,26 @@ def _nettoie_latin(t):
 
 
 def lot_jardintropic(fmt, nom, url):
-    """Vrai lot chez Jardin Tropic : « lot de N » dans le nom de l'option, le nom du produit ou l'adresse
-    (« lot-de-3-plantes »). « Par 14/15cm » (circonférence) et « 2 pieds » (même pot) ne sont pas des lots."""
-    for t in (fmt, nom, url.replace("-", " ")):
-        m = re.search(r"\blots?\s+de\s+(\d+)\b", t or "", re.I)
-        if m and int(m.group(1)) > 1:
-            return int(m.group(1))
+    """Vrai lot chez Jardin Tropic, lu dans l'option, le titre puis l'adresse (le site coupe les titres longs) :
+    « lot de 3 », « Lot de 8 X 6 » (= 48), « 24X Tulipa… », « … - 12 plantes », « … - 2 pièces », « 6 X Ø12 cm ».
+    « Par 14/15cm » (circonférence) et « 2 pieds » (même pot) ne sont pas des lots. Duo de deux espèces
+    (« Aloe Spider/Hylocereus - 2 pièces ») : pas de prix par plante, rien n'est noté."""
+    for t in (fmt, nom, url.rsplit("/", 1)[-1].replace("-", " ")):
+        t = t or ""
+        m = re.search(r"\blots?\s+de\s+(\d+)(?:\s*x\s*(\d+)\b(?!\s*cm))?", t, re.I)
+        if m:
+            n = int(m.group(1)) * int(m.group(2) or 1)
+        else:
+            m = (re.search(r"\b(\d+)\s*x\s*Ø\s*\d", t, re.I)                    # « 1X 6 Pack … - 6 X Ø7 Cm »
+                 or re.match(r"\s*(\d+)\s*x\s+(?!\d)", t, re.I)                 # « 24X Tulipa … », « 12 x - … »
+                 or re.search(r"(?:^|[-–|]\s*|(?<=[a-z]) )(\d+)\s+(?:plantes|pi[eè]ces)\b", t, re.I))
+            if m and re.search(r"[a-z]/[a-z]|\bterrarium\b", nom, re.I):
+                return None
+            n = int(m.group(1)) if m else 0
+        if n > 1:
+            return n
     return None
+
 
 class Adaptateur:
     def __init__(self):
@@ -208,6 +252,22 @@ class Adaptateur:
                 offres[-1].notes = "; ".join(x for x in [offres[-1].notes, "autres formats disponibles"] if x)
         return offres, anomalies
 
+    @staticmethod
+    def _complete(cont, h, nom, url, desc=""):
+        """Fiche à un seul format : ce que le titre (coupé par le site) ne dit pas, lu dans l'adresse, puis à la ligne
+        « Taille du pot : Ø 7 cm » de la description ; bulbes."""
+        cont_a, h_a = _taille_adresse(url)
+        if cont in ("", "Pot") and cont_a:
+            cont = cont_a
+        if not h and cont == cont_a:
+            h = h_a or None
+        if cont in ("", "Pot"):
+            m = re.search(r"Taille du pot\s*:\s*Ø?\s*(\d+(?:[.,]\d+)?)\s*cm", desc, re.I)
+            cont = f"Pot {m.group(1)} cm" if m else cont
+        if not cont and _est_bulbe(nom, url):
+            cont = "Bulbe"
+        return cont, h
+
     def _analyser(self, plante, url, page, aujourdhui):
         d = self._donnees(page)
         if not d:
@@ -275,7 +335,8 @@ class Adaptateur:
             attrs = list((x.get("attributes") or {}).values())
             fmt = " - ".join(a.get("name", "") for a in attrs if not re.search(r"couleur", a.get("group", ""), re.I))
             couleurs = [a.get("name", "") for a in attrs if re.search(r"couleur", a.get("group", ""), re.I)]
-            if not fmt.strip():  # fiche sans déclinaison : format écrit dans le titre
+            option = bool(fmt.strip())
+            if not option:  # fiche sans déclinaison : format écrit dans le titre
                 fmt = _format_titre(nom)
             dispo = "En stock" if x.get("availability") in EN_STOCK and (x.get("quantity") or 0) > 0 else "Rupture"
             notes = list(notes_prod)
@@ -293,9 +354,15 @@ class Adaptateur:
             pieds = re.search(r"\b(\d+|plusieurs)\s*pieds\b", f"{fmt} {nom}", re.I)
             if pieds:
                 notes.append(f"{pieds.group(1).capitalize()} pieds dans le même pot")
-            df = _format(fmt)
-            cont = contenant(df)
-            h, f = hauteur(df), forme(df)
+            # « Péri 50/60 », « peri de tronc 60/70cm » : même tour du tronc, écrit autrement
+            peri = re.search(r"\bp[ée]ri\b\.?(?:\s*de\s*tronc)?\s*(\d+)\s*/\s*(\d+)(?:\s*cm)?", fmt, re.I)
+            if peri:
+                notes.append(f"Circonférence du tronc {peri.group(1)}/{peri.group(2)} cm")
+                fmt = fmt.replace(peri.group(0), "")
+            df = _format(_format_option(fmt) if option else fmt)
+            cont, h, f = contenant(df), hauteur(df), forme(df)
+            if not option:
+                cont, h = self._complete(cont, h, nom, url, _txt(d.get("description")))
             if h and f:
                 notes.append(f"Forme : {f}")
             if couleurs:
@@ -321,8 +388,11 @@ class Adaptateur:
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:
             n = " ; ".join(notes_prod + ["Aucun format en stock"])
-            return [Offre(plante.id, plante.nom_commun, variete_col, NOM, url, "", "EUR", "", "Rupture", "",
-                          aujourdhui, "", "À vérifier", n, nom_latin, "")], []
+            cont, h = "", ""  # plusieurs formats : aucun n'est retenu
+            if len(lignes) == 1 and not d.get("attributes"):
+                cont, h = lignes[0].contenant, lignes[0].hauteur_forme
+            return [Offre(plante.id, plante.nom_commun, variete_col, NOM, url, "", "EUR", cont, "Rupture", "",
+                          aujourdhui, "", "À vérifier", n, nom_latin, h)], []
         garde, coupe = repartis(en_stock, config.MAX_LIGNES_PAR_PRODUIT)
         garde.sort(key=lambda o: o.tri)
         if coupe:
