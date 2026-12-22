@@ -133,6 +133,22 @@ class Kits(unittest.TestCase):
             self.assertFalse(J.kit_jardintropic(t), t)
 
 
+class Melanges(unittest.TestCase):
+    def test_coloris_varies(self):
+        for t in ("24X Tulipa Ballade en mélange - Tulipe Ballade en mélange - Divers", "10X Narcissus Double Mix - Double Mixed Daffodil",
+                  "12 x - Assortiment de Fritillaria Imperialis - Calibre 18/20", "6 x - Fritillaria Imperialis Mix - Bulb Size 18/20",
+                  "4X Assortiment de Thunbergia Alata Sunny Susy Ø13 cm - H. 60 cm"):
+            self.assertTrue(J.MELANGE.search(t), t)
+        for t in ("Dahlia 'Mix Max' - Ø12 cm", "Rosa 'Magic Mix' - Ø17 cm", "20X Narcissus Ice King - Blanc Et Jaune - Calibre 12/14",
+                  "Hibiscus rosa-sinensis TRIO (Rose de Chine ou Ketmie)", "Chlorophytum Comosum Variegatum", "Pyrus Communis 'Duo-Pear'"):
+            self.assertFalse(J.MELANGE.search(t), t)
+
+    def test_ecarte_du_releve(self):
+        a = J.Adaptateur.__new__(J.Adaptateur)
+        o, anomalies = a._analyser(plante("Fritillaria imperialis"), AUTRE + "x", fiche("6 x - Assortiment de Fritillaria Imperialis", 40.9), "22/12/2026")
+        self.assertEqual((o, len(anomalies)), ([], 1))
+
+
 def fiche(nom, prix, attributs=None, dispo="available", choix="", ipa=1):
     d = {"name": nom, "price_amount": prix, "availability": dispo, "quantity": 5 if dispo == "available" else 0,
          "id_product_attribute": ipa, "description": "", "description_short": "",
