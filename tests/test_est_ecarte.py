@@ -30,10 +30,18 @@ class EstEcarte(unittest.TestCase):
 
     def test_varie_au_singulier(self):
         for t in ("pittosporum-tenuifolium-varie-le-pot-de-3-litres", "Rhododendron ponticum varié : H 40/50 cm, ctr 7 litres",
-                  "nerium-oleander-varie-pot-de-20l"):
+                  "fusain-du-japon-compact-varie-vert-le-pot-de-5-litres", "acer-palmatum-varie-erable-du-japon-en-pot"):
             self.assertIsNone(M.est_ecarte(t), t)
         self.assertEqual(M.est_ecarte("cosmos-sensation-varie-ab", graines=True), "varie")
         self.assertEqual(M.est_ecarte("Géante variée", "99998900-graines-de-pensee-geante-variee"), "variee")
+
+    def test_plants_a_fleurs_varies(self):
+        for t in ("nerium-oleander-varie-pot-de-20l", "100003347-pensee-a-grosses-fleurs-variee-3565421319270",
+                  "100004315-rose-tremiere-variee-3565421207041", "oeillet-de-poete-varie-ab-plant", "Azalée japonaise variée"):
+            self.assertTrue(M.est_ecarte(t), t)
+        self.assertEqual(M.est_ecarte("VARIE", plante="Laurier-rose Nerium oleander"), "varie")
+        for t in ("lagerstroemia-indica-varie-rose-le-pot-de-4-litres-forme-touffe", "Potentille variée orange"):   # couleur donnée
+            self.assertIsNone(M.est_ecarte(t), t)
 
     def test_tibetan_mix(self):
         self.assertIsNone(M.est_ecarte("Clématite - Clematis tangutica Tibetan Mix"))

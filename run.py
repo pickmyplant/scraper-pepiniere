@@ -150,7 +150,8 @@ def melange_ecarte(o, adresse=True):
     textes = [t for t in textes if M.norm(t) != "melange"]
     if adresse:
         textes.append(re.sub(r"\.html?$", "", re.sub(r"[?#].*$", "", o.lien).rstrip("/").rsplit("/", 1)[-1]))
-    return M.est_ecarte(*textes, graines=type_produit_de(o.contenant, o.notes, o.variete, o.lien) == TYPE_GRAINES)
+    return M.est_ecarte(*textes, graines=type_produit_de(o.contenant, o.notes, o.variete, o.lien) == TYPE_GRAINES,
+                        plante=f"{o.plante} {o.nom_latin}")
 
 
 def hors_plante(plante, offres, adresse=True):
