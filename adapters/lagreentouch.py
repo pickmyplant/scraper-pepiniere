@@ -105,6 +105,7 @@ def _nb(texte):
     return None
 
 
+NOTE_ADRESSE = "nombre de plants lu dans l'adresse de la fiche"
 CHIFFRES = {"deux": 2, "trois": 3, "quatre": 4, "six": 6}
 
 
@@ -341,11 +342,17 @@ class Adaptateur:
         variantes = p["variantes"]
         unique = len(variantes) == 1 and variantes[0]["titre"] == "Default Title"
         nb_titre = _nb_fiche(titre, p["handle"], p["texte"]) if unique else _nb(titre)
+        if unique and nb_titre and not _nb_fiche(titre, "", p["texte"]):
+            # la page dit au mieux « lot », sans chiffre : signalé, sauf si son titre donne le nombre (_page)
+            notes_page.append(NOTE_ADRESSE)
         pot_variante = any(POT_VARIANTE.search(v["titre"]) or FORMAT_VARIANTE.search(v["titre"]) for v in variantes)
         if not cont and not pot_variante and any(v["dispo"] for v in variantes):
             cont, h_page, nb_page = self._page(url)
             h = h or h_page
-            nb_titre = nb_titre or (nb_page if unique else None)
+            if unique and nb_page:
+                nb_titre = nb_titre or nb_page
+                if nb_page == nb_titre and NOTE_ADRESSE in notes_page:
+                    notes_page.remove(NOTE_ADRESSE)
         sans_cp = [v for v in variantes if SANS_CACHE_POT.search(v["titre"])]
         if sans_cp:
             garde_v = sans_cp
@@ -366,6 +373,8 @@ class Adaptateur:
             nb = None if fv else (int(pv.group(1)) if pv and pv.group(1) and int(pv.group(1)) > 1 else _nb(brut) or nb_titre)
             if nb:
                 notes.append(f"lot de {nb}")
+            if nb and CACHE_POT.search(brut):   # le cache-pot choisi explique l'écart de prix
+                notes.append(f"Format : « {brut} »")
             if brut and not nb and not fv and not re.fullmatch(r"(?:1|1 plante|unit[ée]|Sans cache-pot)", brut.strip(), re.I) \
                     and not SANS_CACHE_POT.search(brut):
                 notes.append(f"Format : « {brut} »")

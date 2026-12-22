@@ -75,6 +75,20 @@ class Lots(unittest.TestCase):
                   "aglaonema-pot-17cm-hauteur-70cm", "strelitzia-nicolai-160cm-avec-pot", "bulbe-dahlia-livraison-3"):
             self.assertIsNone(G._nb_fiche("Plante", h), h)
 
+    def test_nombre_lu_dans_l_adresse_signale(self):
+        lot = lambda h, page, texte="": analyse(adaptateur(page), "Taxus media", produit("If (Taxus Media)", h, ("Default Title", "48.00", True), texte=texte))[0][0].notes
+        page = META.format(m="Ø12 cm · ↨25 cm", t="If Commun")
+        self.assertIn(G.NOTE_ADRESSE, lot("taxus-lot-6", page))
+        self.assertIn("lot de 6", lot("taxus-lot-6", page))
+        self.assertNotIn(G.NOTE_ADRESSE, lot("taxus-lot-6", page, "Découvrez le lot de 6 Ifs"))
+        self.assertNotIn(G.NOTE_ADRESSE, lot("taxus-lot-6", META.format(m="Ø12 cm", t="Taxus – lot de 6")))
+        self.assertNotIn(G.NOTE_ADRESSE, lot("taxus", page))
+
+    def test_cache_pot_lisible(self):
+        o = analyse(adaptateur(), "Taxus media", produit("If (Taxus media) | Pot 12 cm", "if", ("Panier / 1 plante", "28.00", True),
+                    ("Cache-pot blanc / 1 plante", "30.00", True), ("Cache-pot blanc / Lot de 2", "31.00", True)))[0]
+        self.assertTrue(all("Format : « " in x.notes for x in o))
+
     def test_variantes(self):
         o = analyse(adaptateur(), "Ribes rubrum", produit("Groseillier (Ribes Rubrum) 'Jonkheer Van Tets'", "groseillier-lot-de-3",
                     ("3 - pot Ø9", "31.00", True), ("6 - pot Ø9", "47.00", True)))[0]
