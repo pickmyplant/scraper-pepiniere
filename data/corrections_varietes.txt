@@ -4,6 +4,7 @@
 #             =ET  = espèce type (pas une variété) ; =ERR:raison = autre plante, à vérifier ; =SUPPR:raison = ligne à supprimer
 #             motif « lien:texte » = offre reconnue par un bout de son lien (toute décision : =SUPPR, >P123:Nom, Nom, =ET ; prioritaire)
 #             >P123 ou >P123:Nom = offre à déplacer vers une autre fiche
+#             >!P123:Nom = même chose, prioritaire même si le nom est décrit dans la fiche de départ (« - » : espèce type)
 # ID « * » = toutes les plantes.
 *|extra;kalmoes;vari[e ]+e?s?;assorti.*;surprise.*;mysteres?.*;plants?;graines?;greffe;fruits?;forme;en;on;pour;son;h;i;a2;cm;ans;pieds?;deux pieds;2pp;p\d+ 2pp;coupe;select|=ET
 *|fleurs? simples?;simple|Simple
@@ -922,3 +923,12 @@ P334|palmer bleu du mexique|=ET
 P086|mediterraneen|=ET
 P741|variete bravo vert|Bravo
 P329|violace|=ET
+# Rangements entre fiches validés par le propriétaire (22/12/2026)
+P408|hibernica|>!P1038:-
+P1081|coccineus|>!P1080:Coccineus
+P1081|purple beauty|>!P1080:Purple Beauty
+P840|mainacht( violette)?|>!P1370:Mainacht
+P063|northern star|>!P583:Northern Star
+P063|queen mum|>!P583:Queen Mum
+P441|alba tristis|>!P505:Tristis
+P302|lien:bergam|=SUPPR:bergamotier, relevé dans sa fiche P723

@@ -172,6 +172,8 @@ class Analyse:
     def decider(self, p, v):
         """-> (ID, variété ou '' pour espèce type, formes, code, action, raison) ; action : '', ERR, SUPPR"""
         f = self.fiche[p]
+        dep = self.rangement(p, v)
+        if dep: return dep
         dc = self.decider_couleur(p, v)
         if dc: return dc
         if cle(v) in f: return p, f[cle(v)], [], "", "", ""
@@ -186,9 +188,19 @@ class Analyse:
         for q in (p, "*"):
             for rx, dec in self.regles[q]:
                 m = rx.fullmatch(n)
-                if not m: continue
+                if not m or dec.startswith(">!"): continue
                 return self.appliquer(p, c, formes, code, dec, m)
         return p, c, formes, code, "", ""
+
+    def rangement(self, p, v):
+        """Règle « >P123:Nom » écrite mot pour mot (sans joker) pour ce nom : elle passe avant la fiche de départ, où le nom est parfois
+        déjà décrit (agapanthe 'Queen Mum'), et avant les couleurs (thym 'Coccineus')."""
+        c, formes, code = self.nettoyer(p, v)
+        for rx, dec in self.regles[p]:
+            if dec.startswith(">!") and rx.fullmatch(norm(c)):
+                cible, _, nom = dec[2:].partition(":")
+                return cible, "" if nom == "-" else self.fiche[cible].get(cle(nom), nom), formes, code, "", ""
+        return None
 
     @staticmethod
     def _support(v, formes, forme):
