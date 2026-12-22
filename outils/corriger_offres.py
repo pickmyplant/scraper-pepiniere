@@ -228,7 +228,8 @@ class Analyse:
         f, d = self.fiche[p], self.couleurs.decision(p, v)
         c, formes, code = self.nettoyer(p, v)
         if not d:
-            if not Q.couleur_de(c) or any(rx.fullmatch(norm(c)) for rx, _ in self.regles[p]): return None
+            if not Q.couleur_de(c) or (cle(v) in f and not Q.couleur_de(v)): return None   # nom complet décrit dans la fiche (« Lennei Alba »)
+            if any(rx.fullmatch(norm(c)) for rx, _ in self.regles[p]): return None
             ampute = self._ampute(p, v)
             d = None if ampute else self.couleurs.decision(p, c)
             if not d:   # jamais décidé au hasard : le nom du vendeur reste, signalé (relancer outils/verifier_couleurs.py)
@@ -242,7 +243,7 @@ class Analyse:
             for x in (nom, d["Nom vendu"]):   # nom déjà écrit dans la BDD, sauf une couleur en français
                 if cle(x) in f and (Q.latin(f[cle(x)]) or not Q.couleur_de(f[cle(x)])): return p, f[cle(x)], formes, code, "", ""
             return p, nom, formes, code, "", ""
-        nom = c or v   # « à trancher » ou « non vérifié » : le nom vendu reste, sans traduction
+        nom = v if self._ampute(p, v) else c or v   # « à trancher » ou « non vérifié » : le nom vendu reste, sans traduction
         return p, (f[cle(nom)] if cle(nom) in f and not (Q.latin(nom) and not Q.latin(f[cle(nom)])) else nom), formes, code, "", "Couleur à trancher"
 
     def appliquer(self, p, c, formes, code, dec, m=None):
@@ -324,9 +325,10 @@ class Analyse:
             if v and cle(v) not in self.fiche[p] and not dec[k][4]: cand[p][v] += 1
         # fusion des orthographes voisines parmi les noms absents de Fiches
         ref = {}
+        retenus = {(r["ID"], r["Nom retenu"]) for r in self.couleurs.lignes.values()}   # leur orthographe officielle l'emporte
         for p, noms in cand.items():
             f = self.fiche[p]; groupes = {}
-            for v in sorted(noms, key=lambda x: (-noms[x], x.islower() or x.isupper(), x)):
+            for v in sorted(noms, key=lambda x: ((p, x) not in retenus, -noms[x], x.islower() or x.isupper(), x)):
                 k = cle(v); toks = norm(v).split()
                 cible = None
                 m = difflib.get_close_matches(k, list(f), 1, 0.92) if len(k) >= 7 else []

@@ -207,8 +207,11 @@ def verifier(ind, wc, especes, p, vendu, couleur=""):
     def rattacher(nom, detail, source, lien, decision):
         fiche, court = espece_de(nom, especes, p, wc), nom_court(nom, p)
         ligne.update({"Source": source, "Lien": lien, "Détail": detail})
-        if not court:
-            ligne["Décision"] = K.ESPECE_TYPE
+        mots = K.norm(re.sub(r"\s\(.*", "", court)).split()
+        if re.search(r"misapplied|ambig", detail.split(" : synonyme")[0]):   # nom mal employé : la plante vendue reste incertaine
+            ligne["Décision"] = K.A_TRANCHER
+        elif not court or (len(mots) == 2 and mots[0] in ("f", "var", "subsp") and mots[1] == K.norm(p.espece).split()[-1]):
+            ligne["Décision"] = K.ESPECE_TYPE   # l'espèce elle-même (« Clematis montana var. montana »)
         elif fiche == p.id:
             ligne.update({"Décision": decision, "Nom retenu": court})
         else:   # vrai nom, mais d'une autre espèce : changer de fiche est un choix du propriétaire
@@ -246,6 +249,8 @@ def verifier(ind, wc, especes, p, vendu, couleur=""):
         ligne.update({"Décision": K.ESPECE_TYPE, "Couleur": "", "Source": "WCVP (Kew)", "Détail": "épithète du nom de l'espèce, pas une variété"})
     else:
         ligne.update({"Décision": K.ESPECE_TYPE, "Source": "RHS ; WCVP (Kew)", "Détail": "nom absent des deux sources"})
+    if ligne["Décision"] == K.ESPECE_TYPE and couleur and not K.couleur_de(vendu) and not re.match(r"(ou|nain) ", K.norm(vendu)):
+        ligne["Décision"] = K.A_TRANCHER   # plus qu'une couleur (« Butterfly Red ») : peut-être un nom de série
     return ligne
 
 

@@ -114,6 +114,18 @@ class Decisions(Base):
         self.assertEqual(a.decider("P6", "Valley Rose")[1], "Valley Rose")
         self.assertIn(("P6", "Valley Rose"), a.couleurs_inconnues)
 
+    def test_nom_complet_deja_decrit(self):
+        """« Lennei Alba » décrit dans la fiche : jamais ramené à « Alba », même si « Lennei » est un autre nom de la plante."""
+        a = self.analyse()
+        a.fiche["P6"][K.cle("Valley Alba")] = "Valley Alba"
+        self.assertEqual(a.decider("P6", "Valley Alba")[1], "Valley Alba")
+        self.assertFalse(a.couleurs_inconnues)
+
+    def test_orthographe_retenue_l_emporte(self):
+        a = self.analyse([ligne("P4", "White Bal", lien="l%d" % i) for i in range(3)] + [ligne("P4", "White Ball")])
+        a.run()
+        self.assertEqual(set(a.ref.values()), {("N", "White Ball")})
+
     def test_couple_inconnu_signale_sans_decision(self):
         (c,), a = self.corriger(ligne("P2", "Rosea"))
         self.assertEqual(c[3], "Rosea")

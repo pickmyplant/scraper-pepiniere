@@ -1,6 +1,6 @@
 {
  "fichier": "DEMARRAGE.md",
- "empreinte": "2df33dbb39dd04423194cb4de274d02e0ecde5666be7d6492f782f92085b3a77",
+ "empreinte": "1431eb16ead6981ed5d4646e5640314bbee2a661769a5f4dcf52a7c288ea2417",
  "notions": [
   {
    "nom": "Scraper des pépinières : dépôt scraper-pepiniere, branche commune claude/vibrant-keller-jibr76",
@@ -329,8 +329,25 @@
     "quantité de graines d'un sachet",
     "type de produit d'une offre"
    ]
+  },
+  {
+   "nom": "Couleurs notées comme variétés : décision vérifiée plante par plante (RHS, puis Kew)",
+   "sorte": "concept",
+   "pourquoi": "« Rosea » est une vraie variété pour une plante et une simple couleur pour une autre ; un couple inconnu est signalé, jamais décidé",
+   "sections": [
+    "État"
+   ],
+   "code": [
+    "core/couleurs.py:Liste",
+    "outils/verifier_couleurs.py:verifier",
+    "outils/corriger_offres.py"
+   ],
+   "questions": [
+    "couleur notée comme variété",
+    "colonne Couleur d'Offres"
+   ]
   }
  ],
  "lu_le": "22/12/2026",
- "lignes_lues": 116
+ "lignes_lues": 117
 }

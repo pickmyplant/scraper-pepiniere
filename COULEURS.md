@@ -7,7 +7,7 @@ Chantier « Qualité des offres du comparateur ». Rien n'est en service tant qu
 3. Elle ne tranche pas (absent, « Unresolved », « Not established ») : autre source officielle (Kew, catalogue européen, registre).
 4. Aucune source ne l'accepte : « Espèce type », couleur à part, nom du vendeur dans Notes (« Couleur : Blanc ; Vendu sous : Alba »).
 En cas de désaccord, la RHS l'emporte sur Kew. Un site de vendeur n'est pas une preuve.
-Nom accepté, mais sous l'espèce d'une autre fiche : « à trancher », le nom vendu reste.
+Nom accepté sous l'espèce d'une autre fiche, nom « misapplied » ou « ambig. » à la RHS, ou plus qu'une couleur : « à trancher », le nom vendu reste.
 
 ## Outils
 - `data/couleurs_varietes.csv` : une ligne par couple (ID, nom vendu), lue par `outils/corriger_offres.py` (`core/couleurs.py`).
