@@ -342,7 +342,7 @@ class Adaptateur:
         variantes = p["variantes"]
         unique = len(variantes) == 1 and variantes[0]["titre"] == "Default Title"
         nb_titre = _nb_fiche(titre, p["handle"], p["texte"]) if unique else _nb(titre)
-        if unique and nb_titre and not _nb_fiche(titre, "", p["texte"]):
+        if unique and variantes[0]["dispo"] and nb_titre and not _nb_fiche(titre, "", p["texte"]):
             # la page dit au mieux « lot », sans chiffre : signalé, sauf si son titre donne le nombre (_page)
             notes_page.append(NOTE_ADRESSE)
         pot_variante = any(POT_VARIANTE.search(v["titre"]) or FORMAT_VARIANTE.search(v["titre"]) for v in variantes)
