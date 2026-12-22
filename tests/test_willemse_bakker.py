@@ -89,6 +89,8 @@ class DeuxSites(unittest.TestCase):
             ("3 bruyères d'été blanche, rouge, rose en mélange", "Calluna vulgaris", "Les 3 pots / 8cm", "trio-de-bruyeres-blanche-rouge-rose-en-melange"),
             ("Collection de Pois de senteur", "Lathyrus odoratus", "Les 5 sachets de 2,5g soit ±30 graines", "x"),
             ("Collection 3 cosmos doubles variés", "Cosmos bipinnatus", "Le sachet / ±250 graines", "x"),
+            ("12 Plumes du Kansas mauves et blanches", "Liatris spicata", "Le paquet de 12 racines nues", "x"),
+            ("Bourrache Bleu et Blanche", "Borago officinalis", "Le sachet de 1g / ±50 graines", "x"),
             ("Laitue en mélange à couper Asian Salad mix", "Lactuca sativa", "Le sachet / ±250 graines", "x"),
             ("10 Bégonias doubles en mélange EXTRA", "Begonia tuberhybrida", "Le sachet de 10 bulbes", "x")]:
             self.pour_chaque(lambda m: self.assertTrue(g(m, t, latin, f, h), t))
@@ -96,7 +98,6 @@ class DeuxSites(unittest.TestCase):
             ("Tomate de collection Ananas", "Solanum lycopersicum Ananas", "Le sachet de 0,2g / ±60 graines"),
             ("Hortensia tricolore", "Hydrangea macrophylla", "Le pot / 1,5L"), ("3 Géraniums-lierre bicolores", "Pelargonium peltatum Nixe", "Les 3 pots"),
             ("Osmanthe à feuilles variables", "Osmanthus heterophyllus", "Le pot / 3L"), ("Weigélia florida Variegata", "Weigela florida Variegata", "Le pot / 9cm"),
-            ("12 Plumes du Kansas mauves et blanches", "Liatris spicata", "Le paquet de 12 racines nues"),
             ("Hosta Feu et glace", "Hosta Fire and Ice", "Racines nues"), ("Kit Tournesol", "Helianthus annuus", "Le kit"),
             ("Haie de 5 Hibiscus de jardin", "Hibiscus syriacus", "Le paquet de 5 racines nues")]:
             self.pour_chaque(lambda m: self.assertFalse(g(m, t, latin, f), t))

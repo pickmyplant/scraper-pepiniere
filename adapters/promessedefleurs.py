@@ -26,6 +26,7 @@ log = logging.getLogger("scraper")
 
 NOM = "Promesse de Fleurs"
 PREFIXE = "PDF"  # préfixe des identifiants de relevé (outils/lot.sh)
+TITRE_CONTROLE = True  # mélanges jugés sur le vrai titre (M.est_ecarte) : run.py ne relit pas l'adresse
 BASE = "https://www.promessedefleurs.com"
 SITEMAP = BASE + "/media/sitemap/fr/sitemap.xml"
 EXCLUS = ("/conseil-plantes-jardin/",)
@@ -79,17 +80,13 @@ def lire_collection(page):
     return (prix, plantes) if prix > 0 and plantes else None
 
 
-# Mélange de couleurs ou de variétés d'une même plante, écarté comme les groupes (décision du propriétaire, 22/12/2026) ;
-# cherché dans le titre seulement (l'adresse garde parfois l'ancien nom), jamais pour un terreau.
-_MELANGE = re.compile(r"\bm[ée]lang(?:es?|ée?s?)\b(?!\s+(?:de\s+)?terreau)|\bmix(?:ed|ture)?\b|\bvariée?s?\b|\bassorti(?:e?s)?\b", re.I)
-_NOM_DE_VARIETE = re.compile(r"\bTibetan Mix\b", re.I)   # clématite vendue en pot sous ce nom : gardée, dans le doute
 _GROUPE = re.compile(r"^\s*(?:collections?|duo|trio|quatuor|assortiments?)\b|\btrio\b", re.I)
 
 
 def groupe_de_varietes(nom, plantes=None):
     """Groupe de plantes ou de variétés différentes : d'après la liste des plantes de la collection si elle est connue,
     sinon d'après le titre (« Collection de 3… », « Duo… », « … Trio »), ou mélange (« en mélange », « Mix », « Mixed »)."""
-    if _MELANGE.search(_NOM_DE_VARIETE.sub("", nom)):
+    if M.est_ecarte(nom):
         return True
     if plantes:
         return len({M.norm(n) for _, n in plantes}) > 1

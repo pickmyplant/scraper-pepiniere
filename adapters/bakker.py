@@ -34,6 +34,7 @@ log = logging.getLogger("scraper")
 
 NOM = "Bakker"
 PREFIXE = "BAK"  # préfixe des identifiants de relevé (outils/lot.sh)
+TITRE_CONTROLE = True  # mélanges jugés sur le vrai titre (M.est_ecarte) : run.py ne relit pas l'adresse
 BASE = "https://fr-fr.bakker.com"
 CATALOGUE = BASE + "/products.json?limit=250&page={n}"
 DUREE_CACHE_JOURS = 7
@@ -72,9 +73,6 @@ def _format(titre):
 
 
 _GREFFE = re.compile(r"\b(\d+) variétés en 1\b", re.I)   # « Pommier sur tige 3 variétés en 1 » : un seul arbre greffé, gardé
-# Mélange de couleurs ou de variétés d'une même plante, écarté comme les groupes (décision du propriétaire, 22/12/2026) ;
-# cherché dans le titre seulement (l'adresse garde parfois l'ancien nom), jamais pour un terreau.
-_MELANGE = re.compile(r"\bm[ée]lang(?:es?|ée?s?)\b(?!\s+(?:de\s+)?terreau)|\bmix(?:ed|ture)?\b|\bvariée?s?\b|\bassorti(?:e?s)?\b", re.I)
 _GROUPE = re.compile(r"^(?:\d+ )?(?:collections?|coll\.|duo|trio|quatuor|assortiments?)(?:\s|$)", re.I)
 
 
@@ -85,7 +83,7 @@ def groupe_de_varietes(titre, latin, handle):
         return False
     if re.search(r",\s|\s\+\s", latin):
         return True
-    return bool(_MELANGE.search(titre) or _GROUPE.search(titre) or re.match(r"(?:duo|trio)-de-", handle))
+    return bool(M.est_ecarte(titre) or _GROUPE.search(titre) or re.match(r"(?:duo|trio)-de-", handle))
 
 
 class Adaptateur:
