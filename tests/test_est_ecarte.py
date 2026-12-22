@@ -51,6 +51,16 @@ class EstEcarte(unittest.TestCase):
             self.assertIsNone(M.est_ecarte(t), t)
         self.assertEqual(M.est_ecarte("Dahlia mix"), "mix")
 
+    def test_lots_de_plantes_identiques_de_truffaut(self):
+        for t in ("Mélange de 50 - muscari armeniacum - jacinthe de raisin - raisins bleus - pousse jusqu'à 10-15 cm",
+                  "melange-de-50-muscari-armeniacum-jacinthe-de-raisin-raisins-bleus-pousse-jusqu-a-10-15-cm",
+                  "passiflora-edulis-melange-de-6-plantes-grimpante-pot-9cm-hauteur-25-40cm"):
+            self.assertIsNone(M.est_ecarte(t), t)
+        for t in ("Mélange de 3 - hydrangea macrophylla - rose, bleu, blanc - hortensia", "hydrangea-macrophylla-melange-de-3-hortensia-pot-9cm",
+                  "plants-de-raisin-melange-de-3-vitis-vinifera-pot-9cm", "plants-de-raisin-melange-de-6-vitis-vinifera-pot-9cm",
+                  "Muscari en mélange"):
+            self.assertIsNotNone(M.est_ecarte(t), t)
+
     def test_arbre_greffe(self):
         for t in ("Pommier sur tige 3 variétés en 1", "pommier-sur-tige-3-varietes-en-1", "Pommier 5 variétes anciennes: Croque de l'Ain",
                   "pommier-2-varietes-anciennes-cusset-la-nationale-gobelet-sur-franc-p114487"):

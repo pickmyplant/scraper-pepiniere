@@ -7,6 +7,13 @@ prix, prix barré et disponibilité. Les titres sont en nom commun : les fiches 
 le nom latin affiché sous le titre (bloc data-block-type="text-latin"), qui seul valide
 le rapprochement.
 Formats « …, vendu par lot de N » : lots du même format ; non relevés quand le format unitaire existe.
+Sachets (22/12/2026) : « sachet de 3g / ±900 graines » est un sachet (Quantité = 900 graines), pas un lot de 3 ;
+« sachet de 10 bulbes » est un lot de 10 bulbes, pas un sachet de graines.
+Même format vendu deux fois (« Le pot / 9cm » et « Le pot / 9cm #1 ») : deux références du site, à deux prix ; les deux
+sont gardées, avec leur référence dans Notes.
+Groupes (décision du propriétaire, 22/12/2026) : collection, duo, trio, assortiment ou massif de plantes ou de variétés
+différentes, et mélange de couleurs ou de variétés d'une même plante, écartés ; arbre greffé
+de plusieurs variétés (« 3 variétés en 1 ») aussi. Lot de plantes identiques gardé.
 Colis volumineux : formats pesant 1 000 kg dans products.json (repère du site, confirmé au panier le 05/12/2026) :
 port 11,90 à domicile au lieu de 6,90, inscrit dans Frais de port et dans Notes.
 """
@@ -20,14 +27,15 @@ import re
 
 import config
 from core import matching as M
-from core.formatting import (Offre, TYPE_GRAINES, contenant, forme, hauteur, prix_fr, quantite_de, repartis,
-                            taille_contenant, type_produit_de)
+from core.formatting import (Offre, TYPE_GRAINES, contenant, forme, hauteur, noter_references, prix_fr, quantite_de,
+                            repartis, taille_contenant, type_produit_de)
 from core.http import InterditParRobots, ClientPoli
 
 log = logging.getLogger("scraper")
 
 NOM = "Bakker"
 PREFIXE = "BAK"  # préfixe des identifiants de relevé (outils/lot.sh)
+TITRE_CONTROLE = True  # mélanges jugés sur le vrai titre (M.est_ecarte) : run.py ne relit pas l'adresse
 BASE = "https://fr-fr.bakker.com"
 CATALOGUE = BASE + "/products.json?limit=250&page={n}"
 DUREE_CACHE_JOURS = 7
@@ -51,17 +59,29 @@ def _format(titre):
     m = re.match(r"Les (\d+) (pots|plants|pièces|mottes)\b", t, re.I)
     if m:
         nb = int(m.group(1))
-    m = re.search(r"(?:paquet|sachet|lot) de (\d+)", t, re.I)
-    if m and int(m.group(1)) > 1:
-        nb = int(m.group(1))
+    # « sachet de 5g », « sachet de 7 graines » : poids ou graines, pas un nombre de plantes
+    m = re.search(r"(?:Les (\d+) )?(?:paquet|sachet|lot)s? de (\d+)(?!\d|[.,]\d|\s*(?:k?g\b|graines?\b))", t, re.I)
+    if m and int(m.group(1) or 1) * int(m.group(2)) > 1:
+        nb = int(m.group(1) or 1) * int(m.group(2))
     t2 = re.sub(r"\b(?:Les \d+ |Le )(?:pots?|plants?)\s*/\s*(?:Ø\s*)?", "pot ", t, flags=re.I)
     t2 = re.sub(r"(\d)\s*L\b", r"\1 L", t2)
-    cont = contenant(t2)
+    cont = "Bulbe" if re.search(r"\bbulbes?\b", t, re.I) and not re.search(r"\bpots?\b", t, re.I) else contenant(t2)
     if not cont and re.search(r"racines? nues?", t, re.I):
         cont = "Racines nues"
     if not cont and re.match(r"La motte", t, re.I):
         cont = "Motte"
     return cont, hauteur(t), nb
+
+
+_GROUPE = re.compile(r"^(?:\d+ )?(?:collections?|coll\.|duo|trio|quatuor|assortiments?)(?:\s|$)", re.I)
+
+
+def groupe_de_varietes(titre, latin, handle):
+    """Groupe de plantes ou de variétés différentes : plusieurs noms sous le titre (« Malus domestica Jonagored, Golden
+    Delicious, Elstar »), titre de collection ou mélange (« en mélange », « mix », « variés »)."""
+    if re.search(r",\s|\s\+\s", latin):
+        return True
+    return bool(M.est_ecarte(titre) or _GROUPE.search(titre) or re.match(r"(?:duo|trio)-de-", handle))
 
 
 class Adaptateur:
@@ -81,8 +101,8 @@ class Adaptateur:
             if dt.date.fromisoformat(os.path.basename(f)[10:20]) >= limite:
                 with open(f, encoding="utf-8") as fh:
                     produits = json.load(fh)
-                if produits and "volumineux" not in (produits[0]["variantes"] or [{}])[0]:
-                    continue  # cache d'avant le repérage des colis volumineux
+                if produits and "ref" not in (produits[0]["variantes"] or [{}])[0]:
+                    continue  # cache d'avant le repérage des colis volumineux et des références
                 self.produits = produits
                 log.info("Index lu depuis le cache %s (%d produits)", f, len(self.produits))
                 return self.produits
@@ -97,7 +117,8 @@ class Adaptateur:
                     "texte": M.norm(_texte(p.get("body_html"))),
                     "variantes": [{"titre": v.get("title") or "", "prix": v.get("price"),
                                    "barre": v.get("compare_at_price"), "dispo": bool(v.get("available")),
-                                   "volumineux": (v.get("grams") or 0) >= SEUIL_VOLUMINEUX_G}
+                                   "volumineux": (v.get("grams") or 0) >= SEUIL_VOLUMINEUX_G,
+                                   "ref": str(v.get("sku") or "")}
                                   for v in p.get("variants") or []],
                 })
         f = os.path.join(config.DOSSIER_CACHE, f"index_bak_{dt.date.today().isoformat()}.json")
@@ -177,6 +198,8 @@ class Adaptateur:
                 notes_page.append(f"Espèce absente de la fiche (« {latin} ») ; rapproché par la variété de l'onglet Fiches")
             else:
                 return [], [(url, f"Nom latin « {latin} » (fiche « {titre} ») différent de {plante.nom_latin}")]
+        if groupe_de_varietes(titre, latin, p["handle"]):
+            return [], [(url, f"Groupe de plantes ou de variétés différentes « {titre} » (« {latin} ») : aucun prix relevé")]
         collection = M.est_melange(titre)
         if collection and re.search(r"[,+]| et ", latin):
             return [], [(url, f"Collection de plusieurs espèces (« {latin} ») : aucun prix relevé")]
@@ -225,10 +248,14 @@ class Adaptateur:
             o.tri = taille_contenant(cont) * 1000 + float(v["prix"] or 0)
             if type_produit_de(cont) == TYPE_GRAINES:  # nombre de graines ou poids, s'il est écrit sur la déclinaison
                 o.quantite = quantite_de(TYPE_GRAINES, v["titre"], titre)
+            elif cont == "Bulbe" and nb == 1:   # « sachet de 500g de bulbes »
+                o.quantite = quantite_de(TYPE_GRAINES, v["titre"])
+            o.sku = v.get("ref", "")
             lignes.append(o)
         if not lignes:
             return [], [(url, "Aucun format sur la fiche")]
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
+        noter_references([o for o in en_stock if not re.search(r"\blot de \d", o.notes)])   # « #1 » : même format, deux prix
         if not en_stock:
             return [Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, "", "EUR", "",
                           "Rupture", "", aujourdhui, "", "À vérifier",

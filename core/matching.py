@@ -180,8 +180,10 @@ def est_melange(titre):
 # clématite « Tibetan Mix », dahlia « Mix Max », rosier « Magic Mix », mélange de terreau, pot assorti,
 # page de plusieurs variétés au choix (« Oliviers variétés de production »). Un arbre greffé de plusieurs variétés est écarté aussi
 # (« Pommier 3 variétés anciennes », « Pommier sur tige 3 variétés en 1 » ; décision du propriétaire, 22/12/2026).
+# Lots de plantes identiques que Truffaut appelle « mélange » : « Mélange de 50 - muscari armeniacum », « passiflora-edulis-melange-de-6 »
+# (titre : set de 6 'Frederick'). Nommés un à un : « hydrangea-macrophylla-melange-de-3 », écrit pareil, réunit trois couleurs.
 _ECARTE = re.compile(
-    r"\b(?:(?<!terreau )(?<!terreau en )melange(?:e?s|e)?(?! (?:de |pour |a )?(?:terreau|terre|substrat))"
+    r"\b(?:(?<!terreau )(?<!terreau en )(?<!passiflora edulis )melange(?:e?s|e)?(?! de \d+ muscari armeniacum)(?! (?:de |pour |a )?(?:terreau|terre|substrat))"
     r"|(?<!tibetan )(?<!magic )mix(?! max\b)(?! \d+\b(?! couleurs))|mixed(?! one\b)|mixture|variee?s|(?<!pot )(?<!pots )assortie?s"
     r""
     r"|(?:[2-9]|deux|trois|quatre|cinq|six) varietes (?:en 1|en un|anciennes)(?! au choix)"   # arbre greffé de plusieurs variétés
