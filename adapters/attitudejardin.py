@@ -31,6 +31,10 @@ BASE = "https://attitudejardin.fr"
 API = BASE + "/wp-json/wc/store/v1/products"
 DUREE_CACHE_JOURS = 1
 ATTR_CACHE_POT = "cache-pot"
+# Plantes ou variétés différentes vendues ensemble : écartées (décision du propriétaire, 22/12/2026). « Mélange » et
+# « coloris variés » d'une même plante, pas tranchés, restent relevés avec une note ; « Composition » : orchidées seules
+GROUPE = re.compile(r"\b(?:duo|trio|collection|assortiment|kit)\b|\bpacks?\b(?!\s+de\s+\d)|\bvari[ée]t[ée]s\b"
+                    r"|\b(?:lot|coffret|ensemble)\b[^:]*:[^:]*(?:,| et |\+)", re.I)
 FRUITS_GARANTIS = "Option fructification : Fruits garantis"
 # Catégories sans plante
 CATEGORIES_EXCLUES = {"cache-pots", "accessoires", "pots", "cartes cadeaux", "terreaux"}
@@ -215,6 +219,8 @@ class Adaptateur:
                                   f"titre « {titre} ») : à confirmer")
             else:
                 return [], [(url, f"Nom latin {plante.nom_latin} absent de la fiche « {titre} » : aucun prix relevé")]
+        if GROUPE.search(titre):
+            return [], [(url, f"Plantes ou variétés différentes vendues ensemble (« {titre} ») : aucun prix relevé")]
         if M.est_melange(titre):
             notes_page.append(f"Lot/mélange (« {titre} »)")
         variete, connue = self._variete(plante, titre)

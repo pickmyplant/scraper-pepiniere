@@ -53,5 +53,18 @@ class FruitsGarantis(unittest.TestCase):
         self.assertEqual([x[:2] for x in r], [("", "Rupture")])
 
 
+class Groupes(unittest.TestCase):
+    """Aucun groupe au catalogue du 22/12/2026 : titres écrits pour l'essai, sauf les gardés, vrais."""
+    def test_ecartes(self):
+        for t in ("Duo de citronniers (Citrus limon) ↕ 40 cm", "Pack agrumes : citronnier, oranger et kumquat",
+                  "Collection de 3 agrumes", "Lot de 2 : Ficus lyrata et Monstera deliciosa"):
+            self.assertTrue(A.GROUPE.search(t), t)
+
+    def test_gardes(self):
+        for t in ("Composition de Noël Orchidée blanche (Phalaenopsis) ↕ 70 cm", "Kumquat (Fortunella margarita) ↕ 120-130 cm",
+                  "Lot de 3 lavandes (Lavandula angustifolia)", "Lavandes en mélange (Lavandula angustifolia)"):
+            self.assertFalse(A.GROUPE.search(t), t)
+
+
 if __name__ == "__main__":
     unittest.main()

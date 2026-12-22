@@ -118,10 +118,10 @@ class Assortiments(unittest.TestCase):
 
     def test_options(self):
         for o in ("3 plants / Assortiment", "Lot de 2, vert et rouge", "3 plants / Rouge, pourpre et jaune", "1 mâle + 2 femelles",
-                  "2 plants : jaune-vert et rouge", "4 plants, 1 de chaque fruit / Assortiment", "Mélange de 3 couleurs / 3 plantes"):
+                  "2 plants : jaune-vert et rouge", "4 plants, 1 de chaque fruit / Assortiment", "Mélange de 3 couleurs / 3 plantes", "Tricolore / 3 plants"):
             self.assertTrue(P._option_assortiment(o), o)
         for o in ("Lot de 2 plantes", "3 plants / Rose", "3 plants / Blanc à cœur rouge", "65 cm (pot 17 cm) / 2 sapins / Pot de culture",
-                  "1 plante rouge", "Orange Glow, baies orange", "2 plantes / Sans cache-pot"):
+                  "Lilas / 3 plants", "1 plante rouge", "Orange Glow, baies orange", "2 plantes / Sans cache-pot"):
             self.assertFalse(P._option_assortiment(o), o)
 
     def test_lot_mixte_ecarte_plante_seule_gardee(self):

@@ -41,12 +41,12 @@ CACHE_POT = re.compile(r"cache-pot|panier|pot (?:blanc|gris|noir|terre|beige|ros
 SANS_CACHE_POT = re.compile(r"sans cache-pot", re.I)
 # Variante nue d'un produit aussi vendu avec un accessoire (hors cache-pot) : seule relevée quand elle existe
 SANS_ACCESSOIRE = re.compile(r"\bsans (?:sticker fleur|substrat adapté|outils)\b|\bpot de culture\b", re.I)
-# Plantes différentes vendues ensemble (décision du propriétaire, 22/12/2026) : lu dans le titre…
+# Plantes ou variétés différentes vendues ensemble (décision du propriétaire, 22/12/2026) : lu dans le titre…
 ASSORTIMENT = re.compile(
     r"\bbox\b|\bpacks?\b(?!\s+de\s+\d)|\bsurprises\b|\bsurprise\b.*\bde\s+\d|\bpollinisation\b|\bassortis?\b"
     r"|\b(?:avec|et)\s+(?:\d\s+)?succulentes?\b|\blot\b[^:]*:[^:]*,[^:]*\bet\b|\b\d ou \d vari[ée]t[ée]s\b", re.I)
 # … ou dans une variante (« 3 plants / Assortiment », « Lot de 2, vert et rouge », « 3 plants / Rouge, pourpre et jaune »)
-OPTION_ASSORTIMENT = re.compile(r"\bassortiment\b|\bm[ée]lange\b|\bde chaque\b|\bm[âa]le\b|\bsurprises?\b", re.I)
+OPTION_ASSORTIMENT = re.compile(r"\bassortiment\b|\btricolore\s*/\s*\d+ plant|\bm[ée]lange\b|\bde chaque\b|\bm[âa]le\b|\bsurprises?\b", re.I)
 NB = re.compile(r"\b(?:lot|pack) de (\d+)\b|\b(\d+) (?:plantes|plants|bulbes|pieds|godets|sapins|orchid[ée]es)\b", re.I)
 # Port à domicile (France continentale), confirmé au panier le 23/11/2026 : produits Plant and Stories
 # (vendor « plantandstories », UPS) 9,99 jamais offert (relais 7,50, offert dès 100 €) ; produits « direct producteur »
