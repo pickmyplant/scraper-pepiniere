@@ -46,6 +46,12 @@ FORMES_SPECIALES = [("nuage", "Nuage"), ("specimen", "Spécimen")]
 
 
 
+# Kits et collections de plantes ou de variétés différentes, écartés (décision du propriétaire, 22/12/2026) : le prix
+# n'est celui d'aucune des plantes. « Lot de 20 plants » d'une même variété et « Collection Prêt à offrir Bébé Olivier »
+# (une plante dans un pochon) sont gardés ; un mélange de coloris d'une même plante (« Crocus … en mélange ») aussi.
+GROUPE = re.compile(r"^\s*(?:kits?|packs?|collections?(?! prêt à offrir)|assortiments?|duos?|trios?)\b", re.I)
+
+
 def _especes_citees(genre, libelle):
     """Épithètes d'espèce écrites dans le nom d'une offre, entre parenthèses ou après un tiret : « Saule pleureur (Salix
     babylonica) » -> {babylonica} ; « Paulownia ' Minfast' - Paulownia fortunei » -> {fortunei}."""
@@ -205,6 +211,8 @@ class Adaptateur:
                               "Rupture", "", aujourdhui, "", "À vérifier", " ; ".join(notes), nl, "")], []
             return [], [(url, f"Pas de données produit (JSON-LD) et nom latin non vérifié (« {h1} »)")]
         nom = _texte(p.get("name"))
+        if GROUPE.search(nom) or GROUPE.search(h1):
+            return [], [(url, f"Groupe de plantes différentes (« {h1 or nom} ») : aucun prix relevé")]
         desc = _texte(p.get("description"))
         textes = [nom, h1, desc]
         notes_page = []
@@ -243,6 +251,9 @@ class Adaptateur:
                 notes.append(f"Offre exceptionnelle -{m.group(1)} % (prix avant promotion non affiché sur le site)")
                 brut = PROMO.sub("", brut)
             cut = DEBUT_FORMAT.search(brut)
+            if GROUPE.search(brut):
+                ecartees.append((url, f"Groupe de plantes différentes (« {brut[:120]} ») : aucun prix relevé"))
+                continue
             libelle = brut[: cut.start()].strip(" -") if cut else brut
             fmt = brut[cut.start():] if cut else ""
             libelle = ORIGINE.sub("", libelle).strip(" -")
@@ -268,6 +279,9 @@ class Adaptateur:
             h, f = hauteur(fmt), forme(fmt)
             if h and f:
                 notes.append(f"Forme : {f}")
+            n_lot = re.search(r"Lot de (\d+)\b", brut)
+            if n_lot and int(n_lot.group(1)) > 1:   # « Fraisier Gariguette Lot de 20 plants » : prix des vingt
+                notes.append(f"lot de {n_lot.group(1)}")
             age = re.search(r"âgé de (\d+) ans?", fmt)
             if age:
                 notes.append(f"Plant de {age.group(1)} ans")

@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adapters import planfor as P
 from core.bdd import Plante, Variete
+from core.lots import regrouper_lots
 
 
 def releve(plante, h1, offres):
@@ -63,6 +64,22 @@ class Especes(unittest.TestCase):
         blanc = Plante("P1", "Saule", [], [], "Salix", "caprea", [])
         o, a = releve(blanc, "Saule marsault / Salix caprea", self.OFFRES)
         self.assertEqual((len(o), a), (2, []))
+
+
+class Groupes(unittest.TestCase):
+    def test_kit_haie_ecarte(self):
+        pyracantha = Plante("P1", "Pyracantha", [], [], "Pyracantha", "coccinea", [])
+        o, a = releve(pyracantha, "Kit haie défensive / Pyracantha coccinea", [
+            ("1", "14.85", "KIT HAIE DEFENSIVE 3 jeunes plants en godet Hauteur des plants: 15/20 cm.- 1 x Pyracantha Jaune- 1 x Pyracantha Orange")])
+        self.assertEqual(o, [])
+        self.assertIn("Groupe de plantes différentes", a[0][1])
+
+    def test_lot_de_la_meme_variete_au_prix_du_plant(self):
+        fraisier = Plante("P716", "Fraisier", [], [], "Fragaria", "× ananassa", [Variete("Gariguette")])
+        o = releve(fraisier, "Fraisier Gariguette / Fragaria x ananassa Gariguette",
+                   [("1", "12.10", "Fraisier Gariguette Lot de 20 plants en racines nues")])[0]
+        l = regrouper_lots([o[0].ligne()])[0][0]
+        self.assertEqual((l[2], l[5], l[7], l[16]), ("Gariguette", "0,60", "Racines nues", "20 ; 12,10"))
 
 
 class Formats(unittest.TestCase):

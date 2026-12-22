@@ -33,6 +33,15 @@ class Naudet(unittest.TestCase):
         l = regrouper_lots([o[0].ligne()])[0][0]
         self.assertEqual((l[5], l[7], l[15], l[16]), ("4,99", "Godet", "10 cm", "10 ; 49,90"))
 
+    def test_collections_ecartees(self):
+        """Vraies fiches : trois hortensias, neuf lavandes, vingt arbustes différents."""
+        for t in ["Collection 3 Hortensias (Hydrangea Paniculata)", "Collection de 9 Lavandes", "Haie Fleurie - 20 arbustes",
+                  "Kit Haie Truffière Uncinatum - 10 Plants"]:
+            self.assertEqual(releve(Plante("P1", "X", [], [], "Hydrangea", "paniculata", []), t, "Godet 9cm", 19.9), [])
+        for t in ["Haie de Buis Commun (Buxus Sempervirens)", "3 Balisiers panaché 'Mactro' ® Tropicana Gold",
+                  "Clématite integrifolia SAPHYRA ® Duo Rose 'Cleminov29'"]:
+            self.assertIsNone(N.GROUPE.search(t))
+
     def test_lot_de_vivaces_inchange(self):
         self.assertEqual(N._lot_naudet("Lot de 3 vivaces", ""), 3)
         self.assertIsNone(N._lot_naudet("Godet - Taille 20/40cm", "Chêne vert"))

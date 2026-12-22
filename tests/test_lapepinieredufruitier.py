@@ -49,5 +49,10 @@ class PorteGreffe(unittest.TestCase):
         self.assertEqual([x.hauteur_forme for x in o], ["1-2 m"])
 
 
+class Groupes(unittest.TestCase):
+    def test_collection_ecartee(self):
+        self.assertEqual(releve("Collection de 3 cerisiers", [(SCION + "Franc", "50.00", True)]), [])
+
+
 if __name__ == "__main__":
     unittest.main()

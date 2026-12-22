@@ -45,6 +45,12 @@ def _format_naudet(desc):
     return re.sub(r"taille\s*(\d+)\s*/\s*(\d+)\s*cm", r"hauteur \1-\2 cm", d, flags=re.I)
 
 
+# Collections, haies composées et mélanges, écartés (décision du propriétaire, 22/12/2026) : plantes ou variétés
+# différentes, le prix n'est celui d'aucune. « Haie de Buis Commun » (dix buis) et 'Duo Rose' (une variété) sont gardés.
+GROUPE = re.compile(r"^\s*(?:\[pack\]|collections?\b|kit haie truffi|haie (?:champ|brise|fleurie|mellif|gourmande|d[ée]fensive))|"
+                    r"\bm[ée]lange\b|\bassortiment\b", re.I)
+
+
 def _lot_naudet(desc, nom):
     """« Lot de 3 vivaces » -> 3 ; « 10 jeunes plants : taille 13/25cm » -> 10 : le prix du kit haie est celui des dix
     plants (22/12/2026 : kits relevés à 49,90 € le plant)."""
@@ -184,6 +190,8 @@ class Adaptateur:
         h1 = " ".join(_txt(x) for x in re.findall(r"<h1[^>]*>(.*?)</h1>", page, re.S))
         nom = h1 or _txt(d.get("name", ""))
         desc_courte = _txt(d.get("description_short", ""))
+        if GROUPE.search(nom) or GROUPE.search(_txt(d.get("name", ""))):
+            return [], [(url, f"Groupe de plantes différentes (« {nom} ») : aucun prix relevé")]
         textes = [nom, _txt(d.get("name", "")), desc_courte]
         notes_prod = []
 
@@ -198,24 +206,20 @@ class Adaptateur:
         if eq:
             notes_prod.append(f"Nom latin écrit {eq} sur le site")
 
-        if M.est_melange(nom):
-            notes_prod.append(f"Lot/mélange de la même espèce (« {nom} »)")
-            variete, connue = "Mélange", False
+        # « Bananier rustique (Musa basjoo 'Dajiao') » : la variété est lue dans la parenthèse latine
+        par = re.findall(r"\(([^()]*)\)", nom)
+        cite = M.cultivar_cite(nom)
+        if cite:
+            # « Salvia microphylla 'Oriental Dove' ® (Sauge arbustive violette) » : la parenthèse n'est pas toujours
+            # latine, la variété est celle entre guillemets
+            v = M.variete_fiches(plante, cite) or M.variete_fiches(plante, nom)
+            variete, connue = (v, True) if v else (cite, False)
         else:
-            # « Bananier rustique (Musa basjoo 'Dajiao') » : la variété est lue dans la parenthèse latine
-            par = re.findall(r"\(([^()]*)\)", nom)
-            cite = M.cultivar_cite(nom)
-            if cite:
-                # « Salvia microphylla 'Oriental Dove' ® (Sauge arbustive violette) » : la parenthèse n'est pas toujours
-                # latine, la variété est celle entre guillemets
-                v = M.variete_fiches(plante, cite) or M.variete_fiches(plante, nom)
-                variete, connue = (v, True) if v else (cite, False)
-            else:
-                variete, connue = M.variete_du_titre(plante, par[-1] if par else nom)
-            variete = re.sub(r"\s*®\s*", " ", variete).strip(" '")
+            variete, connue = M.variete_du_titre(plante, par[-1] if par else nom)
+        variete = re.sub(r"\s*®\s*", " ", variete).strip(" '")
         if variete and not connue:
             notes_prod.append(f"Variété trouvée : {variete} (absente de l'onglet Fiches)")
-        nom_latin = f"{plante.nom_latin} '{variete}'" if variete and variete != "Mélange" else plante.nom_latin
+        nom_latin = f"{plante.nom_latin} '{variete}'" if variete else plante.nom_latin
         variete_col = variete or "Espèce type"
 
         # une donnée par format : celle de la page, puis les autres boutons radio
