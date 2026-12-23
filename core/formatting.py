@@ -24,7 +24,7 @@ def frais_port(pepiniere):
 COLONNES = [
     "ID", "Plante", "Variété", "Pépinière", "Lien du produit", "Prix", "Devise", "Contenant",
     "Disponibilité", "Frais de port", "Relevé le", "Lien affilié", "Statut", "Notes", "Nom latin",
-    "Hauteur ou forme", "Lot", "Expédié de", "Quantité", "Type de produit",
+    "Hauteur ou forme", "Lot", "Expédié de", "Quantité", "Type de produit", "Circonférence du tronc", "Âge", "Couleur",
 ]
 
 # Type de produit (colonne T, 20/12/2026, décision du propriétaire : le comparateur sépare les plants, les graines
@@ -80,6 +80,50 @@ def quantite_de(type_, *textes):
             return f"{int(m.group(1))} {m.group(2).lower()}"
     return ""
 
+# Circonférence du tronc (colonne U) et Âge (colonne V) (22/12/2026, décision du propriétaire) : deux arbres de même pot
+# et de même hauteur ne se distinguent souvent que par eux. Lus dans ce que l'adaptateur a noté (Notes, puis Hauteur ou
+# forme) ; vides si la page ne le dit pas, jamais devinés. La hauteur du tronc reste dans « Hauteur ou forme ».
+_SEGMENT_NOM = re.compile(r"^\s*(?:Variété trouvée|Vendu sous|Vendu aussi|Espèce absente|rapproché|Nom latin|Plante déplacée)", re.I)
+_RE_CIRCONFERENCE = re.compile(
+    r"(?:circonf[ée]rence|p[ée]rim[èe]tre)(?:\s+(?:du|de)\s+(?:tronc|stipe|la tige|tige))?\s*:?\s*"
+    r"(\d+(?:[.,]\d+)?)(?:\s*(?:/|-|–|à)\s*(\d+(?:[.,]\d+)?))?\s*(cm|m)\b", re.I)
+_CHIFFRES = {"un": 1, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5}
+_N_AGE = r"(\d{1,3}|un|deux|trois|quatre|cinq)"
+_RE_AGE = re.compile(rf"(?<![\w,.+/])(?:d')?{_N_AGE}(?:\s*(ou|à|/|-|–)\s*{_N_AGE})?[\s-]*ans?\b", re.I)
+_PAS_UN_AGE = re.compile(r"garanti|r[ée]colte|fruct|production|expérience|depuis|d'ici|jusqu|tous les|au bout|après|avant|"
+                         r"pendant|durée|croissance|atteint|reprise|p[ée]pini[èe]re|maison|centenaire de", re.I)
+
+
+def _segments(notes, hauteur_forme):
+    return [s for s in re.split(r"\s*;\s*", notes or "") if s and not _SEGMENT_NOM.match(s)] + [hauteur_forme or ""]
+
+
+def circonference_de(notes, hauteur_forme=""):
+    """« Circonférence du tronc 12/14 cm » -> « 12-14 cm » ; « Circonférence : 1 m » -> « 1 m » ; sinon vide."""
+    for s in _segments(notes, hauteur_forme):
+        m = _RE_CIRCONFERENCE.search(s)
+        if m:
+            a, b = (x.replace(".", ",") if x else "" for x in m.group(1, 2))
+            return f"{a}{'-' + b if b and b != a else ''} {m.group(3).lower()}"
+    return ""
+
+
+def age_de(notes, hauteur_forme=""):
+    """« âge 1-2 ans » -> « 1 ou 2 ans » ; « Scion d'un an » -> « 1 an » ; « 80 - 100 ans » -> « 80-100 ans » ; sinon vide."""
+    for s in _segments(notes, hauteur_forme):
+        # le mot piège n'est cherché que juste à côté du nombre (« garantie 5 ans », « récolte après 3 ans »)
+        m = next((x for x in _RE_AGE.finditer(s) if not _PAS_UN_AGE.search(s[max(0, x.start() - 25):x.end() + 14])), None)
+        if not m:
+            continue
+        a, b = (int(_CHIFFRES.get(x.lower(), x)) if x else 0 for x in m.group(1, 3))
+        if not a:
+            continue
+        if b > a:
+            return f"{a} ou {b} ans" if b == a + 1 else f"{a}-{b} ans"
+        return f"{a} an{'s' if a > 1 else ''}"
+    return ""
+
+
 FORMES = [  # (motif, libellé) — du plus précis au plus général
     (r"1/4\s*de\s*tige|quart\s*de\s*tige", "1/4 de tige"),
     (r"demi[- ]?tige", "Demi-tige"),
@@ -122,6 +166,11 @@ class Offre:
     # Quantité et type de produit (colonnes S et T, 20/12/2026) : déduits à l'export si l'adaptateur ne les donne pas
     quantite: str = ""
     type_produit: str = ""
+    # Circonférence du tronc et âge (colonnes U et V, 22/12/2026) : lus dans Notes et Hauteur ou forme à l'export
+    circonference: str = ""
+    age: str = ""
+    # Couleur vendue sans être une variété (colonne W, 22/12/2026) : remplie par outils/corriger_offres.py (COULEURS.md)
+    couleur: str = ""
     tri: float = field(default=0.0, repr=False)  # clé de tri interne (taille), non exportée
 
     def ligne(self):
@@ -131,6 +180,8 @@ class Offre:
             d["type_produit"] = type_produit_de(self.contenant, self.notes, self.variete, self.lien)
         if not d["quantite"]:
             d["quantite"] = quantite_de(d["type_produit"], self.contenant, self.notes, self.variete)
+        d["circonference"] = d["circonference"] or circonference_de(self.notes, self.hauteur_forme)
+        d["age"] = d["age"] or age_de(self.notes, self.hauteur_forme)
         if not d["frais_port"] and d["prix"]:  # port minimum de la pépinière ; pas sur les lignes « Non trouvé »
             d["frais_port"] = frais_port(self.pepiniere)
         return list(d.values())
@@ -252,7 +303,7 @@ def noter_references(lignes):
     différentes : la référence va dans Notes (« Réf. 1028474 »), pour que deux offres réelles ne passent pas pour un
     doublon dans le comparateur. Les lignes portent leur référence dans l'attribut sku (vide = rien à noter)."""
     from collections import Counter
-    cle = lambda o: (o.ligne()[4], o.ligne()[2], o.ligne()[7], o.ligne()[15])
+    cle = lambda o: (o.ligne()[4], o.ligne()[2], o.ligne()[7], o.ligne()[15], *o.ligne()[20:23])
     n = Counter(cle(o) for o in lignes)
     for o in lignes:
         if n[cle(o)] > 1 and getattr(o, "sku", ""):
