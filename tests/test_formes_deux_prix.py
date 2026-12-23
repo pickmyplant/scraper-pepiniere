@@ -28,6 +28,7 @@ def test_pascal_formes():
         "80-100 cm, Spirale", "80-100 cm, Bonsaï", "80-100 cm, 3 boules superposées"]
     assert h("En pot de 20-25 litres forme boule diamètre 035-040 cm") == "Boule, diamètre 35-40 cm"
     assert h("En pot de 15-20 litres tige hauteur du tronc (hors pot) 090-110 cm diamètre de la tête 030-040 cm") == "Tige, tronc 90-110 cm, tête 30-40 cm"
+    assert h("En pot de 15-20 litres buisson largeur 040-060 cm") == "Buisson, diamètre 40-60 cm"   # Viburnum davidii, 62,05 et 78,75 €
     # inchangés
     assert h("En pot de 50-70 litres tige hauteur du tronc (hors pot) 190-210 cm circonférence du tronc 12-14 cm") == "Tige, tronc 190-210 cm"
     assert h("En pot de 15-20 litres buisson hauteur (hors pot) 080-100 cm") == "80-100 cm"

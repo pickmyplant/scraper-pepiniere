@@ -60,17 +60,18 @@ def forme_jdp(brut):
     « forme pompons » -> « Pompons » ; « tige branchue de la base »). Le site vend la même hauteur dans le même pot en
     cépée et en buisson, en spirale, en pompons et en bonsaï, à des prix différents (23/12/2026)."""
     t = re.sub(r"(?i)^[\s:-]*(?:en pot(?:\s+de\s+[\d.,-]+\s*litres?)?|motte(?: biodégradable)?|(?:en )?racines? nues?)\s*", "", brut or "")
-    t = re.split(r"(?i)\b(?:hauteur|circonf[ée]rence|diam[èe]tre)\b|\b\d+(?:-\d+)?\s*(?:ans?|cm)\b", t)[0]
+    t = re.split(r"(?i)\b(?:hauteur|largeur|circonf[ée]rence|diam[èe]tre)\b|\b\d+(?:-\d+)?\s*(?:ans?|cm)\b", t)[0]
     t = re.sub(r"(?i)^\s*forme\s+", "", t).strip(" ,-")
     return t[:1].upper() + t[1:]
 
 
 def hauteur_forme(brut, autres=()):
     """Colonne « Hauteur ou forme » : « 175-200 cm, Cépée », « Boule, diamètre 35-40 cm », « Tige, tronc 90-110 cm, tête 30-40 cm ».
+    « buisson largeur 040-060 cm » -> « Buisson, diamètre 40-60 cm » : le site PickmyPlant lirait « largeur 40-60 cm » comme une hauteur.
     « Buisson » (port ordinaire) n'est écrit que sans hauteur, comme avant, ou quand la fiche (libellés « autres ») vend aussi
     le même pot et la même hauteur sans dire la forme."""
     h, f = _sans_zeros(hauteur(brut) or ""), forme_jdp(brut)
-    diam = re.search(r"diam[èe]tre\s+(de la t[êe]te\s+)?([\d/ -]+?)\s*cm", brut, re.I)
+    diam = re.search(r"(?:diam[èe]tre|largeur)\s+(de la t[êe]te\s+)?([\d/ -]+?)\s*cm", brut, re.I)
     d = f"{_sans_zeros(diam.group(2).strip())} cm" if diam else ""
     if re.search(r"hauteur du tronc", brut, re.I):   # arbre en tige : la hauteur donnée est celle du tronc, pas de la plante
         return ", ".join(x for x in [f or "Tige", f"tronc {h}" if h else "", f"tête {d}" if d else ""] if x)
