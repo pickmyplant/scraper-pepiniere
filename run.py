@@ -116,7 +116,7 @@ def main():
                                         + (f" ({plantes[0].id} à {plantes[-1].id})" if plantes else ""))
         sys.exit(2)
 
-    plantes, offres, panne = garde_chute(args, getattr(module, "PREFIXE", ""), plantes, offres, {p for p, _ in en_erreur})
+    plantes, offres, panne = garde_chute(args, getattr(module, "PREFIXE", ""), plantes, offres, {p for p, _ in en_erreur}, anomalies)
     ecrire_tsv(args.sortie, offres)
     with open(os.path.splitext(args.sortie)[0] + "_anomalies.tsv", "w", encoding="utf-8") as f:
         f.write("ID\tURL\tRaison\n")
@@ -139,15 +139,21 @@ def main():
                             erreurs=" ; ".join(x for x in [panne, erreurs_texte(en_erreur)] if x))
 
 
-def garde_chute(args, prefixe, plantes, offres, en_erreur=()):
+def garde_chute(args, prefixe, plantes, offres, en_erreur=(), anomalies=()):
     """Panne silencieuse (core/chutes.py) : rend (plantes, offres, texte de la panne ou ""). Les plantes dont toutes les offres
-    ont disparu d'un coup sont retirées du relevé, l'import garde donc leurs anciennes offres. Relevés d'essai non concernés."""
+    ont disparu d'un coup sont retirées du relevé, l'import garde donc leurs anciennes offres. Une plante vidée exprès (mélange, autre
+    plante…) y reste : l'import retire ses offres. Relevés d'essai non concernés."""
     if not args.releve or "-ESSAI" in args.releve:
         return plantes, offres, ""
     apres = {p.id: 0 for p in plantes if p.id not in en_erreur}
     for o in offres:
         apres[o.id] = apres.get(o.id, 0) + chutes.est_offre(o.lien, o.prix, o.disponibilite)
-    chute = chutes.juger(chutes.precedents(prefixe, args.releve, ids=set(apres), depuis=chutes.acceptee_depuis(prefixe)), apres)
+    pages = {}
+    avant = chutes.precedents(prefixe, args.releve, ids=set(apres), depuis=chutes.acceptee_depuis(prefixe), pages=pages)
+    chute = chutes.juger(avant, apres, chutes.ecartees_expres(pages, anomalies))
+    if chute.voulues:
+        args.remarques = (args.remarques + " " if args.remarques else "") + \
+            f"Offres retirées exprès (mélange, groupe ou autre plante) : {', '.join(chute.voulues)}."
     if not (chute.panne or chute.baisse):
         return plantes, offres, ""
     texte = chute.texte()

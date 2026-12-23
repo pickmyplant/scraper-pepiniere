@@ -106,6 +106,8 @@ adaptateur, onglets Pépinières et Livraison de la BDD, essai sur GitHub, rodag
 - Panne silencieuse (23/12/2026, `core/chutes.py`, appelé par `run.py`) : si au moins 3 plantes, et plus de la moitié de celles qui avaient des
   offres, n'en ont plus aucune depuis leur dernier relevé, ces plantes sont retirées du relevé (l'import garde leurs anciennes offres), qui devient « Partiel »
   avec « Panne probable… » dans Erreurs. Vraie disparition, vue sur le site : une ligne dans `data/chutes_acceptees.txt`.
+  Plante dont toutes les anciennes pages sont écartées exprès (mélange, groupe, arbre greffé, autre plante) : pas une panne, ses offres sont retirées
+  (« Offres retirées exprès » dans Remarques). Nouvelle formule de refus dans un adaptateur : l'ajouter à `_VOULUE`, sinon elle compte comme une panne.
 - Claude n'intervient que si un adaptateur casse (tâche en échec dans l'onglet Actions de GitHub).
 - Résultat de chaque relevé (01/12/2026, demande d'Ugo) : la fiche `releves/<ID>.json` porte `resultat` (Complet, Partiel :
   des plantes en erreur, Échec : site bloqué) et `erreurs` (« HTTP 500 : P109, P110 ; ReadTimeout : P118 ») ; le bouton
