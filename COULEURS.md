@@ -36,3 +36,9 @@ passé, et une clé « espece type » déjà utilisée peut recevoir le prix d'u
 - renommer la clé quand la page, la pépinière, le contenant, la taille et la devise sont les mêmes, que l'ancienne clé a disparu et qu'une
   seule offre correspond (sinon par le prix) ; en cas de doute, nouveau passé marqué « ne se compare pas » ;
 - même chose dans `core/baisses.py` : comparer aussi avec l'ancien nom (« Vendu sous »).
+
+## À faire après la mise en service : noms coupés
+`nettoyer` (`outils/corriger_offres.py`) retire un par un, en tête du nom, les mots des autres noms communs de la plante (« Blue Maid » donnait
+« Maid », houx bleu) et les mots de forme n'importe où (« Boule d'Or »). Les noms connus sont protégés par les règles « entier: » de
+`data/corrections_varietes.txt` ; un nouveau nom du même genre serait encore coupé. Vrai remède : ne retirer un nom commun que s'il est cité en
+entier. Beaucoup de lignes changeraient (« Bigarreau », « Nain », « de table » sont retirés exprès) : à mesurer sur tous les relevés.
