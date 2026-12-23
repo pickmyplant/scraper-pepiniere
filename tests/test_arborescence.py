@@ -1,12 +1,17 @@
 """Arborescence : formats lus dans `const VARIANTS` (site changé vers le 25/11/2026) et, comme avant, dans `window.__variants__` ;
 une fiche qui affiche un prix sans formats lisibles est une erreur, plus un « Non trouvé » silencieux."""
 import json
+import os
+import tempfile
 import unittest
+from unittest import mock
 
 import requests
 
+import config
 from adapters import arborescence as A
 from core.bdd import Plante
+from core.http import Bloque
 
 URL = A.BASE + "/produit/9250/passiflora-edulis-fruit-de-la-passion"
 FORMATS = [
@@ -69,6 +74,41 @@ class Formats(unittest.TestCase):
             offres, anomalies = releve(texte)
             self.assertEqual([o.notes for o in offres], ["Non trouvé"])
             self.assertIn("Pas de formats en vente", anomalies[0][1])
+
+    def test_page_courte(self):
+        """200 avec une page courte ou coupée : relue une fois, puis plante en erreur ; jamais « sans format »."""
+        bonne = page(f"const VARIANTS = {json.dumps(FORMATS)};")
+        class Http:
+            def __init__(self, *textes):
+                self.textes, self.lues = list(textes), 0
+            def get(self, url):
+                self.lues += 1
+                return FauxHttp(self.textes.pop(0))
+        plante = Plante("P001", "Grenadille", [], [], "Passiflora", "edulis", [])
+        for courte in ("<html><head><title>Arborescence</title></head><body></body></html>", f"<html>{H1}", ""):
+            for textes, erreur in (((courte, bonne), False), ((courte, courte), True)):
+                ad = A.Adaptateur.__new__(A.Adaptateur)
+                ad.http, ad.entrees, ad.url_par_id = Http(*textes), [[URL, "PASSIFLORA EDULIS"]], {}
+                if erreur:
+                    self.assertRaises(A.FicheIllisible, ad.releve, plante, "23/12/2026")
+                else:
+                    self.assertEqual(len(ad.releve(plante, "23/12/2026")[0]), 2)
+                self.assertEqual(ad.http.lues, 2)
+
+    def test_sitemap_vide_ou_coupe(self):
+        """Ni lu ni gardé en cache : le lot est à reprendre plus tard."""
+        bon = f"<urlset><url><loc>{URL}</loc><image:title>PASSIFLORA EDULIS</image:title></url></urlset>"
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(config, "DOSSIER_CACHE", d):
+            ad = A.Adaptateur.__new__(A.Adaptateur)
+            ad.entrees, ad.url_par_id = None, {}
+            for xml in ("", "<urlset></urlset>", bon[:-9]):
+                ad.http = FauxHttp(xml)
+                with self.assertRaises(Bloque) as e:
+                    ad._sitemap()
+                self.assertTrue(e.exception.temporaire)
+                self.assertEqual(os.listdir(d), [])
+            ad.http = FauxHttp(bon)
+            self.assertEqual(ad._sitemap(), [[URL, "PASSIFLORA EDULIS"]])
 
     def test_page_sans_reponse(self):
         """Délai dépassé : plante en erreur (anciennes offres gardées), sauf si une autre page donne déjà ces formats."""
