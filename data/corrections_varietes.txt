@@ -968,3 +968,119 @@ P1108|entier:ball s golden yellow|Ball's Golden Yellow
 P1108|entier:ball s orange|Ball's Orange
 P076|entier:cotton ball|Cotton Ball
 P451|entier:petit nuage|Petit Nuage
+# Vrais noms coupés parce que leur premier mot est aussi dans un autre nom commun de la plante (« Blue Maid » devenait « Maid »,
+# houx bleu ; « Song of Jamaica » devenait « Jamaica »), 23/12/2026. Connus de la RHS :
+P1254|entier:song of jamaica|Song of Jamaica
+P1262|entier:filifera nana|Filifera Nana
+P475|entier:persian spire|Persian Spire
+P648|entier:blue maid|Blue Maid
+P1343|entier:blue hobbit|Blue Hobbit
+P1146|entier:red sunset|Red Sunset
+P747|entier:siberian pearls|Siberian Pearls
+P1119|entier:musquee de provence|Musquée de Provence
+P1443|entier:black jewel|Black Jewel
+P340|entier:blue swan|Blue Swan
+P463|entier:blue diamond|Blue Diamond
+P743|entier:red dream|Red Dream
+P1359|entier:blue enigma|Blue Enigma
+P557|entier:nero di toscana|Nero di Toscana
+P1257|entier:aurea nana|Aurea Nana
+P1262|entier:aurea nana|Aurea Nana
+P640|entier:rose moon|Rose Moon
+P1445|entier:silver shadow|Silver Shadow
+P650|entier:butterfly towers|Butterfly Towers
+P650|entier:butterfly tower|Butterfly Tower
+P743|entier:red chief|Red Chief
+P882|entier:js blue darkness|JS Blue Darkness
+P652|entier:a beeckman|A. Beeckman
+P463|entier:blue mountain|Blue Mountain
+P1324|entier:red bross|Red Bross
+P1110|entier:sweet caroline purple|Sweet Caroline Purple
+P1110|entier:sweet caroline green|Sweet Caroline Green
+P634|entier:red angel|Red Angel
+P462|entier:purpurea tricolor|Purpurea Tricolor
+P463|entier:blue pearl|Blue Pearl
+P779|entier:veitch boskoop|Veitch Boskoop
+P743|entier:red rocket|Red Rocket
+P743|entier:red king|Red King
+P743|entier:red tower|Red Tower
+P195|entier:silver cloud|Silver Cloud
+P116|entier:cherry brandy|Cherry Brandy
+P575|entier:french cancan|French Cancan
+P575|entier:rendez vous french cancan|Rendez-Vous French Cancan
+P575|entier:cancan rose|French Cancan
+P226|entier:gustissimo morena|Gustissimo Morena
+P1262|entier:squarrosa intermedia|Squarrosa Intermedia
+P747|entier:red gnome|Red Gnome
+P455|entier:american sentry|American Sentry
+P649|entier:p p konchalovskii|P.P. Konchalovskii
+P1262|entier:plumosa compressa|Plumosa Compressa
+P1116|entier:rose d hiver de chine|Rose d'Hiver de Chine
+P509|entier:silver globe|Silver Globe
+P1343|entier:blue glitter|Blue Glitter
+P1493|entier:pink jewel|Pink Jewel
+P1262|entier:filifera gracilis|Filifera Gracilis
+P1118|entier:hubbard baby blue|Hubbard Baby Blue
+P064|entier:white dove|White Dove
+P778|entier:hall s prolific|Hall's Prolific
+P883|entier:black beard|Black Beard
+P778|entier:halls prolific|Hall's Prolific
+P1119|entier:muscade de provence|Musquée de Provence
+P1116|entier:rose de chine|Rose d'Hiver de Chine
+P650|entier:candy little ruby|Little Ruby
+P650|entier:candy little pink|Little Pink
+P650|entier:candy little white|Little White
+P650|entier:candy little lila|Little Lila
+P650|entier:candy little purple|Little Purple
+P650|entier:candylittle purple|Little Purple
+P650|entier:candy little cerise|Little Cerise
+P650|entier:candy lila sweetheart|Lila Sweetheart
+# Non cherchés ou non trouvés sous ce nom à la RHS : nom du vendeur gardé entier
+P1118|entier:hubbard large blue|Hubbard Large Blue
+P1113|entier:petit provencal|Petit Provençal
+P1113|entier:mangetout de 40 jours|Mangetout de 40 Jours
+P1127|entier:a grosse graine|À Grosse Graine
+P1116|entier:de 18 jours|De 18 Jours
+P1116|entier:demi long de 18 jours|Demi-long de 18 Jours
+P606|entier:griottier du nord|Griottier du Nord
+P471|entier:cherry boop|Cherry Boop
+P471|entier:cherry baby|Cherry Baby
+P470|entier:apple me|Apple Me
+P470|entier:apple me golden|Apple Me Golden
+P1266|entier:aji panca|Aji Panca
+P1146|entier:red point|Redpointe
+P1255|entier:gold bullet|Gold Bullet
+P1255|entier:gold cuschion|Gold Cuschion
+P657|entier:kiwi wonder|Kiwi Wonder
+P657|entier:kiwi gold|Kiwi Gold
+P982|entier:dragon scale mint|Dragon Scale Mint
+P982|entier:dragon scale albo|Dragon Scale Albo
+P633|entier:red planet|Red Planet
+P743|entier:red torch|Red Torch
+P243|entier:star of venice|Star of Venice
+P243|entier:star of sicily|Star of Sicily
+P795|entier:silver splash|Silver Splash
+P795|entier:silver knight|Silver Knight
+P1445|entier:silver pearl|Silver Pearl
+P058|entier:kiwi dazzler|Kiwi Dazzler
+P895|entier:ivy ice white|Ivy Ice White
+P895|entier:ivy ice rose|Ivy Ice Rose
+P462|entier:faux de verzy|Faux de Verzy
+P1131|entier:rave d auvergne hatif|Rave d'Auvergne Hâtif
+P1131|entier:rave d auvergne tardif|Rave d'Auvergne Tardif
+P1131|entier:d auvergne tardif|Rave d'Auvergne Tardif
+P1131|entier:rave du limousin|Rave du Limousin
+P1177|entier:red tower|Red Tower
+P118|entier:a foster|A. Foster
+P386|entier:commun de clairac|Commun de Clairac
+P089|entier:doux des landes|Doux des Landes
+P089|entier:doux d espagne|Doux d'Espagne
+P1123|entier:doux de provence|Doux de Provence
+P1123|entier:doux de florence|Doux de Florence
+P400|entier:blanc de hollande|Blanc de Hollande
+P698|entier:courgette de nice|De Nice
+P698|entier:de nice a fruits ronds|De Nice à Fruit Rond
+P1116|entier:rose de paques|Rose de Pâques
+P650|entier:butterfly wall|Butterfly Wall
+P650|entier:candy little bubblegum|Little Bubblegum
+P650|entier:candy little magenta|Little Magenta

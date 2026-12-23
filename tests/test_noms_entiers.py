@@ -31,6 +31,15 @@ class NomsEntiers(unittest.TestCase):
             r = self.a.decider(p, v)
             self.assertEqual((r[0], r[1], r[2]), (p, nom, []), v)
 
+    def test_premier_mot_dans_un_autre_nom_commun(self):
+        """« Song of India » est un autre nom du dracaena : « Song of Jamaica » ne devient plus « Jamaica »."""
+        for p, autres, v, nom, formes in [("P1254", "Pléomèle, Song of India", "Song of Jamaica ramifié", "Song of Jamaica", ["Ramifié"]),
+                                          ("P648", "Blue holly", "Blue Maid", "Blue Maid", []), ("P1146", "Red maple", "red sunset", "Red Sunset", []),
+                                          ("P650", "Butterfly bush", "Butterfly Candy® Little Ruby 'BotEx006", "Little Ruby", [])]:
+            self.a.mots[p] |= set(K.norm(autres).split())
+            r = self.a.decider(p, v)
+            self.assertEqual((r[1], r[2]), (nom, formes), v)
+
     def test_forme_du_reste_du_titre(self):
         self.assertEqual(self.a.decider("P1161", "Gold Cone demi-tige")[1:3], ("Gold Cone", ["Demi-tige"]))
 
