@@ -1,6 +1,6 @@
 {
  "fichier": "DEMARRAGE.md",
- "empreinte": "2df33dbb39dd04423194cb4de274d02e0ecde5666be7d6492f782f92085b3a77",
+ "empreinte": "781b6b19fa9601837b5dac44e376d1076b83860b19338431d246044985a118d5",
  "notions": [
   {
    "nom": "Scraper des pépinières : dépôt scraper-pepiniere, branche commune claude/vibrant-keller-jibr76",
@@ -329,8 +329,27 @@
     "quantité de graines d'un sachet",
     "type de produit d'une offre"
    ]
+  },
+  {
+   "nom": "Panne silencieuse : offres disparues d'un coup, plantes retirées du relevé et anciennes offres gardées",
+   "sorte": "rationale",
+   "pourquoi": "Arborescence, 26/11 au 20/12/2026 : relevés « Complet » à 0 offre après un changement du site, bonnes offres effacées à l'import",
+   "sections": [
+    "Actualisation automatique"
+   ],
+   "code": [
+    "core/chutes.py",
+    "run.py:garde_chute"
+   ],
+   "liees": [
+    "Onglet Relevés : Résultat (Complet, Partiel, Échec) et Erreurs"
+   ],
+   "questions": [
+    "pépinière tombée à zéro offre",
+    "accepter une vraie disparition d'offres"
+   ]
   }
  ],
- "lu_le": "22/12/2026",
- "lignes_lues": 116
+ "lu_le": "23/12/2026",
+ "lignes_lues": 119
 }
