@@ -103,6 +103,9 @@ adaptateur, onglets Pépinières et Livraison de la BDD, essai sur GitHub, rodag
 - Garde-fou (02/12/2026, `core/baisses.py`, appelé par `run.py`) : prix à l'unité en baisse de plus de moitié depuis le dernier
   relevé de la pépinière (releves/<PREFIXE>-*.tsv) -> page relue par un second adaptateur, résultat noté dans Notes (« Baisse de plus de moitié… »).
   Jardin Tropic : « Par 14/15cm », « Péri 50/60 » = circonférence, « N pieds » = même pot ; lot (22/12/2026) = « lot de N », « 24X … », « … - 12 plantes », « … - 2 pièces » (titre, sinon adresse) ; JDP : option grisée = Rupture.
+- Panne silencieuse (23/12/2026, `core/chutes.py`, appelé par `run.py`) : si au moins 3 plantes, et plus de la moitié de celles qui avaient des
+  offres, n'en ont plus aucune depuis leur dernier relevé, ces plantes sont retirées du relevé (l'import garde leurs anciennes offres), qui devient « Partiel »
+  avec « Panne probable… » dans Erreurs. Vraie disparition, vue sur le site : une ligne dans `data/chutes_acceptees.txt`.
 - Claude n'intervient que si un adaptateur casse (tâche en échec dans l'onglet Actions de GitHub).
 - Résultat de chaque relevé (01/12/2026, demande d'Ugo) : la fiche `releves/<ID>.json` porte `resultat` (Complet, Partiel :
   des plantes en erreur, Échec : site bloqué) et `erreurs` (« HTTP 500 : P109, P110 ; ReadTimeout : P118 ») ; le bouton

@@ -89,6 +89,15 @@ const essais = {
     c.importer(releve('B', ['P615'], [ligne('P615', '')]));
     assert.deepEqual(c.offres(), ['P1041 kanzan', 'P614 x']);
   },
+  'panne silencieuse (core/chutes.py) : plantes retirées du relevé, leurs offres restent ; sans la retenue elles seraient effacées'(charger) {
+    const bon = () => releve('A', ['P1', 'P2', 'P3', 'P4'], ['P1', 'P2', 'P3', 'P4'].map((p) => ligne(p, 'bon')));
+    let c = charger(); c.importer(bon());
+    c.importer(releve('B', ['P4'], [ligne('P4', 'neuf')]));   // P1 à P3 retenues par run.py
+    assert.deepEqual(c.offres(), ['P1 bon', 'P2 bon', 'P3 bon', 'P4 neuf']);
+    c = charger(); c.importer(bon());
+    c.importer(releve('B', ['P1', 'P2', 'P3', 'P4'], [ligne('P1', ''), ligne('P2', ''), ligne('P3', ''), ligne('P4', 'neuf')]));
+    assert.deepEqual(c.offres(), ['P4 neuf']);
+  },
   'deux campagnes d\'une pépinière : la plus récente gagne, ensemble ou non, dans les deux ordres'(charger) {
     const dater = (l, d) => { l[10] = d; return l; };
     const a = () => releve('MPE-2026-12-15-AUTO-L1', ['P1', 'P2'], [dater(ligne('P1', 'vieux'), '17/12/2026'), dater(ligne('P9', 'vieux2', 'Déplacé depuis P2'), '17/12/2026')], 'Pép', '17/12/2026');

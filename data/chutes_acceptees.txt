@@ -1,0 +1,3 @@
+# Disparitions d'offres vérifiées et acceptées (core/chutes.py), une par ligne : <PREFIXE> <AAAA-MM-JJ>  # raison
+# Les relevés d'avant cette date ne servent plus de référence : le relevé suivant remplace les anciennes offres.
+# N'ajouter une ligne qu'après avoir vu sur le site que les plantes ne sont vraiment plus vendues.
