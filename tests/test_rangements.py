@@ -45,8 +45,7 @@ class Rangements(unittest.TestCase):
                                  ("P840", "Schneehugel", "P1370", "Schneehügel"), ("P840", "Schneehuegel", "P1370", "Schneehügel"),
                                  ("P840", "Snow Hill", "P1370", "Schneehügel"), ("P840", "Schneehügel (Snow Hill)", "P1370", "Schneehügel"),
                                  ("P327", "Nem. Schneehügel", "P1370", "Schneehügel"), ("P327", "Schneehügel", "P1370", "Schneehügel"),
-                                 ("P427", "Rubrum", "P1397", "Rubrum"), ("P427", "Fireworks", "P1397", "Fireworks"),
-                                 ("P427", "Skyrocket", "P1397", "Skyrocket"), ("P427", "Sky Rocket", "P1397", "Skyrocket")]:
+                                 ("P427", "Rubrum", "P1397", "Rubrum"), ("P427", "Fireworks", "P1397", "Fireworks")]:
             self.assertEqual(self.a.decider(p, v)[:2], (cible, nom), (p, v))
 
     def test_seulement_depuis_la_plante_visee(self):
@@ -80,10 +79,36 @@ class Rangements(unittest.TestCase):
                 ("P427", "Rubrum", "Clorofila", "https://www.clorofila.ma/produit/pennisetum-setaceum/", ("P427", "Espèce type")),
                 ("P427", "Rubrum", "Meilland Richardier", "https://www.meillandrichardier.com/pennisetum-setaceum-rubrum-x.html", ("P1397", "Rubrum")),
                 ("P1397", "Espèce type", "Promesse de Fleurs", pdf + "rubrum-herbe-aux-ecouvillons-pourpres.html", ("P1397", "Rubrum")),
+                ("P1397", "Espèce type", "Jardin Tropic", "https://jardintropic.com/other/4x-pennisetum-x-advena-rubrum-13-cm-h-50-60-cm", ("P1397", "Rubrum")),
                 ("P427", "Ruppellianum", "Promesse de Fleurs", pdf + "herbe-aux-ecouvillons.html", ("P427", "Ruppellianum"))]:
             r = [p, "x", v, pep, lien, "9,90", "EUR", "Pot", "En stock"] + [""] * 11
             c = K.Analyse(self.d.name, offres=[K.COLONNES, r]).run()[0].get((r[0], r[3], r[4], r[2], r[15]))
             self.assertEqual((c[1], c[3] or "Espèce type"), attendu, lien)
+
+    REGLE_SKYROCKET = "P427|sky ?rocket|>!P1397:Skyrocket"   # à confirmer : la ligne peut être retirée du fichier sans toucher aux tests
+
+    def test_skyrocket(self):
+        with open(os.path.join(RACINE, "data", "corrections_varietes.txt"), encoding="utf-8") as f:
+            active = self.REGLE_SKYROCKET in f.read().split("\n")
+        for v in ("Skyrocket", "Sky Rocket"):
+            self.assertEqual(self.a.decider("P427", v)[0], "P1397" if active else "P427", v)
+
+    def test_p427_espece_interdite(self):
+        """P427 (Cenchrus setaceus) est interdite à la vente : une offre n'en sort que par 'Rubrum', 'Fireworks' ou 'Skyrocket', liste des couleurs
+        comprise."""
+        noms = {"Rubrum", "Fireworks", "Skyrocket", "Rubrum Dwarf", "Rubrum Vert", "Cupreum", "Purpureum", "Vertigo", "Red Riding Hood", "Ruppellianum",
+                "Summer Samba", "Chelsea", "Tiny Tails", "Hameln", "Rouge", "Red", "Alba", "Nana", "Panaché", "Variegata", "Extra", "Espèce type"}
+        with open(os.path.join(RACINE, "data", "couleurs_varietes.csv"), encoding="utf-8", newline="") as f:
+            noms |= {r["Nom vendu"] for r in csv.DictReader(f) if r["ID"] in ("P427", "P1397")}
+        lignes = [["P427", "x", v, "Pép", "https://x.test/pennisetum-setaceum-%d" % i, "9,90", "EUR", "Pot", "En stock"] + [""] * 11
+                  for i, v in enumerate(sorted(noms))]
+        corr = K.Analyse(self.d.name, offres=[K.COLONNES] + lignes).run()[0]
+        sorties = {}
+        for r in lignes:
+            c = corr.get((r[0], r[3], r[4], r[2], r[15]))
+            if c and c[1] != "P427":
+                sorties.setdefault((c[1], c[3]), set()).add(r[2])
+        self.assertLessEqual(set(sorties), {("P1397", "Rubrum"), ("P1397", "Fireworks"), ("P1397", "Skyrocket")}, sorties)
 
     def test_bergamotiers(self):
         o = lambda p, lien: [p, "x", "Espèce type", "Pép", lien, "10", "EUR", "Pot", "En stock"] + [""] * 11

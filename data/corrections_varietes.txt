@@ -939,9 +939,12 @@ P1081|red carpet|>!P271:Red Carpet
 # × advena (PMC8366894), pas l'espèce interdite P427. Page Clorofila : texte sur P. villosum, photo de cordyline, donc variété non sûre.
 P427|rubrum|>!P1397:Rubrum
 P427|fireworks?|>!P1397:Fireworks
-P427|sky ?rocket|>!P1397:Skyrocket
 P427|lien:clorofila.ma/produit/pennisetum-setaceum|=ET
 P1397|lien:promessedefleurs.com/annuelles/fleurs-annuelles-en-minimottes/annuelles-de-a-a-z/pennisetum-setaceum-rubrum-|Rubrum
+P1397|lien:pennisetum-x-advena-rubrum|Rubrum
+# 'Skyrocket' : à confirmer par le propriétaire. Pour revenir en arrière, retirer seulement la ligne suivante.
+P427|sky ?rocket|>!P1397:Skyrocket
+# Jardin Tropic vend aussi « Pennisetum × advena Chelsea » en P1397 (espèce type) : variété pas créée, à vérifier.
 # Vrais noms raccourcis par la règle des formes (23/12/2026). Connus de la RHS :
 P461|entier:twisted ball|Twisted Ball
 P651|entier:mr bowling ball|Mr. Bowling Ball
