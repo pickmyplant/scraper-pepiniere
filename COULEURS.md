@@ -52,3 +52,9 @@ sous l'ID de « Déplacé depuis Pxxx » ; si elle a été retirée (doublon), l
 Environ 1 230 clés changent (derniers relevés du 22/12/2026). Même chose pour « offre choisie » (`offreCle`, `offreTrouve`).
 À toucher aussi : `comparateur-suivi.mjs` (doublons, « plusieurs prix sans taille »), `offres-deplacees.mjs`, `build-pages.mjs`, `prix-pages.mjs`,
 `pmp-common.js`, `comparateur.js`, `projet.js` (affichage, un prix par couleur).
+
+## À faire après la mise en service : noms coupés
+`nettoyer` (`outils/corriger_offres.py`) retire un par un, en tête du nom, les mots des autres noms communs de la plante (« Blue Maid » donnait
+« Maid », houx bleu) et les mots de forme n'importe où (« Boule d'Or »). Les noms connus sont protégés par les règles « entier: » de
+`data/corrections_varietes.txt` ; un nouveau nom du même genre serait encore coupé. Vrai remède : ne retirer un nom commun que s'il est cité en
+entier. Beaucoup de lignes changeraient (« Bigarreau », « Nain », « de table » sont retirés exprès) : à mesurer sur tous les relevés.

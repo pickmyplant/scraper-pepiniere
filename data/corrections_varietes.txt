@@ -1050,7 +1050,7 @@ P470|entier:apple me golden|Apple Me Golden
 P1266|entier:aji panca|Aji Panca
 P1146|entier:red point|Redpointe
 P1255|entier:gold bullet|Gold Bullet
-P1255|entier:gold cuschion|Gold Cuschion
+P1255|entier:gold cuschion|Gold Cushion
 P657|entier:kiwi wonder|Kiwi Wonder
 P657|entier:kiwi gold|Kiwi Gold
 P982|entier:dragon scale mint|Dragon Scale Mint
