@@ -290,7 +290,6 @@ P303|valencia red;valencia rhode red|Rhode Red Valencia
 P303|sanguinea;sanguine.*;sanguinello|Sanguinelli
 P303|arancio|=ET
 P303|orangequat nippon|>P601:Nippon
-P303|poncirus trifoliata c35|=ERR:porte-greffe Citrange C35, autre plante
 P306|(tuber )?melanosporum|=ET+plant mycorhizé truffe noire (Tuber melanosporum)
 P442|(tuber )?melanosporum|=ET+plant mycorhizé truffe noire (Tuber melanosporum)
 P306|rotundifolia ballota|>P079
@@ -376,7 +375,6 @@ P388|prunella.*|Prunella
 P388|st julien.*|=ERR:porte-greffe Saint-Julien
 P389|(geant|monstrueux) de vranja|Vranja
 P389|portugal|Gros du Portugal
-P389|provence ba29|=ERR:porte-greffe BA29
 P390|bartlett;bon chretien williams?;william s bon chretien|Williams
 P390|william rouge;william s red;red|Williams Rouge
 P390|abate fetel|Abbé Fetel
@@ -692,7 +690,6 @@ P302|lien:citrus-aurantifolia|>P367:-
 P302|lien:citrus-hystrix|>P620:-
 P302|lien:citrus-lumia|>P601:Lumia
 P303|lien:eremorange|>P601:Eremorange
-P303|lien:citrange|=ERR:porte-greffe citrange (Citrus × Poncirus), autre plante
 P303|lien:oranger-corrugata|>P222:Corrugata
 P433|lien:pinus-mugo-nana-balcanica|>P464:Nana Balcanica Aurea
 P112|lien:pieris-pink-passion|Pink Passion
@@ -929,6 +926,7 @@ P408|hibernica|>!P1038:-
 P1081|coccineus|>!P1080:Coccineus
 P1081|purple beauty|>!P1080:Purple Beauty
 P840|mainacht( violette)?|>!P1370:Mainacht
+P840|schneehue?gel( snow ?hill)?;snow ?hill( schneehue?gel)?|>!P1370:Schneehügel
 P063|northern star|>!P583:Northern Star
 P063|queen mum|>!P583:Queen Mum
 P441|alba tristis|>!P505:Tristis

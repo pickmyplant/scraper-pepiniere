@@ -39,13 +39,15 @@ class Rangements(unittest.TestCase):
                                  ("P1081", "Albiflorus", "P271", "var. albus"), ("P840", "Mainacht", "P1370", "Mainacht"),
                                  ("P840", "Mainacht Violette", "P1370", "Mainacht"), ("P063", "Northern Star", "P583", "Northern Star"),
                                  ("P063", "Queen Mum", "P583", "Queen Mum"), ("P441", "Salix alba tristis", "P505", "Tristis"),
-                                 ("P570", "Lady in Blue", "P858", "Lady in Blue")]:
+                                 ("P570", "Lady in Blue", "P858", "Lady in Blue"), ("P840", "Schneehügel", "P1370", "Schneehügel"),
+                                 ("P840", "Schneehugel", "P1370", "Schneehügel"), ("P840", "Schneehuegel", "P1370", "Schneehügel"),
+                                 ("P840", "Snow Hill", "P1370", "Schneehügel"), ("P840", "Schneehügel (Snow Hill)", "P1370", "Schneehügel")]:
             self.assertEqual(self.a.decider(p, v)[:2], (cible, nom), (p, v))
 
     def test_seulement_depuis_la_plante_visee(self):
         """Le même nom vendu dans toute autre fiche n'est déplacé par aucune de ces règles."""
         departs = {"Hibernica": "P408", "Coccineus": "P1081", "Purple Beauty": "P1081", "Red Carpet": "P1081", "Mainacht": "P840", "Northern Star": "P063",
-                   "Queen Mum": "P063", "Alba Tristis": "P441", "Lady in Blue": "P570"}
+                   "Queen Mum": "P063", "Alba Tristis": "P441", "Lady in Blue": "P570", "Schneehügel": "P840", "Snow Hill": "P840"}
         for v, depart in departs.items():
             for p in self.a.plantes:
                 if p != depart:
