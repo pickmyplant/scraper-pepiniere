@@ -127,7 +127,7 @@ class Analyse:
         self.objets = {p: B.Plante(p, r[1], [], B._liste(r[3]), r[4].strip(), r[5].strip(), B.lire_varietes(r[6]),
                                    eql.get(p, [])) for p, r in self.plantes.items() if len(r) > 6}
         self.couleurs = Q.Liste(); self.couleurs_inconnues = C.Counter(); self.supports = set()   # data/couleurs_varietes.csv ; (ID, nom vendu) absents de la liste
-        self.regles = C.defaultdict(list); self.liens = []
+        self.regles = C.defaultdict(list); self.liens = []; self.entiers = C.defaultdict(list)
         for l in open(os.path.join(RACINE, "data", "corrections_varietes.txt"), encoding="utf-8"):
             l = l.rstrip("\n")
             if not l or l.startswith("#"): continue
@@ -135,6 +135,7 @@ class Analyse:
             motifs, dec = reste.rsplit("|", 1)
             for m in motifs.split(";"):
                 if m.startswith("lien:"): self.liens.append((p, m[5:], dec))
+                elif m.startswith("entier:"): self.entiers[p].append((m[7:], dec))
                 else: self.regles[p].append((re.compile(m), dec))
 
     @staticmethod
@@ -172,6 +173,8 @@ class Analyse:
     def decider(self, p, v):
         """-> (ID, variété ou '' pour espèce type, formes, code, action, raison) ; action : '', ERR, SUPPR"""
         f = self.fiche[p]
+        ent = self.nom_entier(p, v)
+        if ent: return ent
         dep = self.rangement(p, v)
         if dep: return dep
         dc = self.decider_couleur(p, v)
@@ -191,6 +194,16 @@ class Analyse:
                 if not m or dec.startswith(">!"): continue
                 return self.appliquer(p, c, formes, code, dec, m)
         return p, c, formes, code, "", ""
+
+    def nom_entier(self, p, v):
+        """Règle « entier:… » : vrai nom qui contient un mot de forme (« Boule d'Or », « Branchu du Poitou »), gardé entier (23/12/2026).
+        Les formes du reste du titre comptent toujours (« Eight Ball touffe »)."""
+        n = " " + norm(re.sub("[’‘]", "'", v)) + " "
+        for bout, nom in sorted(self.entiers[p], key=lambda x: -len(x[0])):
+            if " " + bout + " " in n:
+                formes = self.nettoyer(p, n.replace(" " + bout + " ", " ").strip())[1]
+                return p, self.fiche[p].get(cle(nom), nom), formes, "", "", ""
+        return None
 
     def rangement(self, p, v):
         """Règle « >P123:Nom » écrite mot pour mot (sans joker) pour ce nom : elle passe avant la fiche de départ, où le nom est parfois

@@ -5,6 +5,7 @@
 #             motif « lien:texte » = offre reconnue par un bout de son lien (toute décision : =SUPPR, >P123:Nom, Nom, =ET ; prioritaire)
 #             >P123 ou >P123:Nom = offre à déplacer vers une autre fiche
 #             >!P123:Nom = même chose, prioritaire même si le nom est décrit dans la fiche de départ (« - » : espèce type)
+#             motif « entier:texte » = vrai nom contenant un mot de forme (boule, ball, bush, tree…) : jamais raccourci
 # ID « * » = toutes les plantes.
 *|extra;kalmoes;vari[e ]+e?s?;assorti.*;surprise.*;mysteres?.*;plants?;graines?;greffe;fruits?;forme;en;on;pour;son;h;i;a2;cm;ans;pieds?;deux pieds;2pp;p\d+ 2pp;coupe;select|=ET
 *|fleurs? simples?;simple|Simple
@@ -934,3 +935,36 @@ P441|alba tristis|>!P505:Tristis
 P302|lien:bergam|=SUPPR:bergamotier, relevé dans sa fiche P723
 P570|lady in blue|>!P858:Lady in Blue
 P1081|red carpet|>!P271:Red Carpet
+# Vrais noms raccourcis par la règle des formes (23/12/2026). Connus de la RHS :
+P461|entier:twisted ball|Twisted Ball
+P651|entier:mr bowling ball|Mr. Bowling Ball
+P922|entier:boom chocolatta|Boom Chocolatta
+P1161|entier:gold cone|Gold Cone
+P1185|entier:fire ball|Fire Ball
+P1143|entier:long trunk|Long Trunk
+P484|entier:schoon s bonsai|Schoon's Bonsai
+P1129|entier:fuseau|Fuseau
+P1276|entier:lemon bush|Lemon Bush
+# Connus du catalogue européen des variétés (ou des deux) :
+P698|entier:eight ball|Eight Ball
+P698|entier:one ball|One Ball
+P698|entier:sun ball|Sun Ball
+P698|entier:ice ball|Ice Ball
+P702|entier:boule d or|Boule d'Or
+P1131|entier:jaune boule d or|Jaune Boule d'Or
+P631|entier:lemon tree|Lemon Tree
+# Trouvés dans aucune des deux sources : nom du vendeur gardé entier, car le nom raccourci (« Neige », « d'Or ») n'existe pas
+P557|entier:branchu du poitou|Branchu du Poitou
+P698|entier:eight one ball|Eight & One Ball
+P698|entier:lebanese white bush|Lebanese White Bush
+P1131|entier:boule d or|Boule d'Or
+P1131|entier:boule de neige|Boule de Neige
+P388|entier:boule d or|Boule d'Or
+P470|entier:sugar ball|Sugar Ball
+P631|entier:giant tree|Giant Tree
+P651|entier:anna s magic ball|Anna's Magic Ball
+P1105|entier:butter bush|Butter Bush
+P1108|entier:ball s golden yellow|Ball's Golden Yellow
+P1108|entier:ball s orange|Ball's Orange
+P076|entier:cotton ball|Cotton Ball
+P451|entier:petit nuage|Petit Nuage
