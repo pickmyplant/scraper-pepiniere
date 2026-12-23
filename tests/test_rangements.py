@@ -12,6 +12,7 @@ import corriger_offres as K   # noqa: E402
 PLANTES = [("P408", "Lierre", "Hedera", "helix", ""), ("P1038", "Lierre d'Irlande", "Hedera", "hibernica", ""),
            ("P1081", "Thym précoce", "Thymus", "praecox", ""), ("P271", "Serpolet", "Thymus", "serpyllum", ""), ("P1080", "Thym groupe Coccineus", "Thymus", "groupe Coccineus", "Coccineus = x"),
            ("P840", "Sauge des bois", "Salvia", "nemorosa", "Caradonna = x"), ("P1370", "Sauge des bois", "Salvia", "× sylvestris", ""),
+           ("P327", "Sauge de Greg", "Salvia", "greggii", "Royal Bumble = x"),
            ("P063", "Agapanthe", "Agapanthus", "praecox", "Queen Mum = x\nNorthern Star = x"), ("P583", "Agapanthe hybride", "Agapanthus", "Hybrides", "Queen Mum = x\nNorthern Star = x"),
            ("P441", "Saule pleureur", "Salix", "babylonica", ""), ("P505", "Saule pleureur", "Salix", "× sepulcralis", "Tristis = x"),
            ("P570", "Aster", "Symphyotrichum", "dumosum", "Lady in Blue = x"), ("P858", "Aster", "Symphyotrichum", "novi-belgii", "Lady in Blue = x"),
@@ -41,21 +42,31 @@ class Rangements(unittest.TestCase):
                                  ("P063", "Queen Mum", "P583", "Queen Mum"), ("P441", "Salix alba tristis", "P505", "Tristis"),
                                  ("P570", "Lady in Blue", "P858", "Lady in Blue"), ("P840", "Schneehügel", "P1370", "Schneehügel"),
                                  ("P840", "Schneehugel", "P1370", "Schneehügel"), ("P840", "Schneehuegel", "P1370", "Schneehügel"),
-                                 ("P840", "Snow Hill", "P1370", "Schneehügel"), ("P840", "Schneehügel (Snow Hill)", "P1370", "Schneehügel")]:
+                                 ("P840", "Snow Hill", "P1370", "Schneehügel"), ("P840", "Schneehügel (Snow Hill)", "P1370", "Schneehügel"),
+                                 ("P327", "Nem. Schneehügel", "P1370", "Schneehügel"), ("P327", "Schneehügel", "P1370", "Schneehügel")]:
             self.assertEqual(self.a.decider(p, v)[:2], (cible, nom), (p, v))
 
     def test_seulement_depuis_la_plante_visee(self):
         """Le même nom vendu dans toute autre fiche n'est déplacé par aucune de ces règles."""
         departs = {"Hibernica": "P408", "Coccineus": "P1081", "Purple Beauty": "P1081", "Red Carpet": "P1081", "Mainacht": "P840", "Northern Star": "P063",
-                   "Queen Mum": "P063", "Alba Tristis": "P441", "Lady in Blue": "P570", "Schneehügel": "P840", "Snow Hill": "P840"}
+                   "Queen Mum": "P063", "Alba Tristis": "P441", "Lady in Blue": "P570", "Schneehügel": ("P840", "P327"), "Snow Hill": ("P840", "P327")}
         for v, depart in departs.items():
             for p in self.a.plantes:
-                if p != depart:
+                if p not in depart if isinstance(depart, tuple) else p != depart:
                     self.assertIsNone(self.a.rangement(p, v), (p, v))
 
     def test_les_autres_noms_ne_bougent_pas(self):
-        for p, v in [("P840", "Caradonna"), ("P1081", "Pseudolanuginosus"), ("P408", "Goldheart"), ("P063", "Blue Triumphator"), ("P441", "Tortuosa"), ("P570", "Blue Lagoon")]:
+        for p, v in [("P840", "Caradonna"), ("P327", "Royal Bumble"), ("P1081", "Pseudolanuginosus"), ("P408", "Goldheart"), ("P063", "Blue Triumphator"), ("P441", "Tortuosa"), ("P570", "Blue Lagoon")]:
             self.assertEqual(self.a.decider(p, v)[0], p, (p, v))
+
+    def test_sauge_de_jardin_tropic(self):
+        """« Salvia nem. Schneehügel » (Salvia nemorosa au site), lue sous la Sauge de Greg, même mal encodée."""
+        lien = "https://jardintropic.com/other/plante-vivace-salvia-nem-schneehugel-sauge-attire-abeilles-et-papillons-blanc-6-plantes"
+        for v in ("Nem. Schneehügel", "Nem. SchneehÃ¼gel"):
+            r = ["P327", "Sauge de Greg", v, "Jardin Tropic", lien, "8,98", "EUR", "Pot 11 cm", "En stock"] + [""] * 11
+            corr = K.Analyse(self.d.name, offres=[K.COLONNES, r]).run()[0]
+            c = corr[(r[0], r[3], r[4], r[2], r[15])]
+            self.assertEqual((c[1], c[3]), ("P1370", "Schneehügel"), v)
 
     def test_bergamotiers(self):
         o = lambda p, lien: [p, "x", "Espèce type", "Pép", lien, "10", "EUR", "Pot", "En stock"] + [""] * 11

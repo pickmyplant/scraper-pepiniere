@@ -927,6 +927,8 @@ P1081|coccineus|>!P1080:Coccineus
 P1081|purple beauty|>!P1080:Purple Beauty
 P840|mainacht( violette)?|>!P1370:Mainacht
 P840|schneehue?gel( snow ?hill)?;snow ?hill( schneehue?gel)?|>!P1370:Schneehügel
+P327|(nem(orosa)? )?schneehue?gel( snow ?hill)?;(nem(orosa)? )?snow ?hill|>!P1370:Schneehügel
+P327|lien:schneehugel|>P1370:Schneehügel
 P063|northern star|>!P583:Northern Star
 P063|queen mum|>!P583:Queen Mum
 P441|alba tristis|>!P505:Tristis
