@@ -1,0 +1,13 @@
+{
+ "releve": "PDF-2026-12-23-AUTO-L10",
+ "pepiniere": "Promesse de Fleurs",
+ "date": "23/12/2026",
+ "par": "Automatique",
+ "plantes": [],
+ "nb_lignes": 0,
+ "fichier": "releves/PDF-2026-12-23-AUTO-L10.tsv",
+ "branche": "",
+ "remarques": "Lot non lancé : site bloqué.",
+ "resultat": "Échec",
+ "erreurs": "Non lancé, site bloqué sur un lot précédent : P901 à P1113 non relevées"
+}
