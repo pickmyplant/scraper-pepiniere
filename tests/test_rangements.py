@@ -16,7 +16,8 @@ PLANTES = [("P408", "Lierre", "Hedera", "helix", ""), ("P1038", "Lierre d'Irland
            ("P063", "Agapanthe", "Agapanthus", "praecox", "Queen Mum = x\nNorthern Star = x"), ("P583", "Agapanthe hybride", "Agapanthus", "Hybrides", "Queen Mum = x\nNorthern Star = x"),
            ("P441", "Saule pleureur", "Salix", "babylonica", ""), ("P505", "Saule pleureur", "Salix", "× sepulcralis", "Tristis = x"),
            ("P570", "Aster", "Symphyotrichum", "dumosum", "Lady in Blue = x"), ("P858", "Aster", "Symphyotrichum", "novi-belgii", "Lady in Blue = x"),
-           ("P302", "Citronnier", "Citrus", "× limon", ""), ("P723", "Bergamotier", "Citrus", "bergamia", "")]
+           ("P302", "Citronnier", "Citrus", "× limon", ""), ("P723", "Bergamotier", "Citrus", "bergamia", ""),
+           ("P427", "Herbe aux écouvillons pourpres", "Cenchrus", "setaceus", "Rubrum = x\nFireworks = x\nRubrum Dwarf = x\nVertigo = x"), ("P1397", "Cenchrus × cupreus", "Cenchrus", "× cupreus", "")]
 
 
 class Rangements(unittest.TestCase):
@@ -43,20 +44,24 @@ class Rangements(unittest.TestCase):
                                  ("P570", "Lady in Blue", "P858", "Lady in Blue"), ("P840", "Schneehügel", "P1370", "Schneehügel"),
                                  ("P840", "Schneehugel", "P1370", "Schneehügel"), ("P840", "Schneehuegel", "P1370", "Schneehügel"),
                                  ("P840", "Snow Hill", "P1370", "Schneehügel"), ("P840", "Schneehügel (Snow Hill)", "P1370", "Schneehügel"),
-                                 ("P327", "Nem. Schneehügel", "P1370", "Schneehügel"), ("P327", "Schneehügel", "P1370", "Schneehügel")]:
+                                 ("P327", "Nem. Schneehügel", "P1370", "Schneehügel"), ("P327", "Schneehügel", "P1370", "Schneehügel"),
+                                 ("P427", "Rubrum", "P1397", "Rubrum"), ("P427", "Fireworks", "P1397", "Fireworks"),
+                                 ("P427", "Skyrocket", "P1397", "Skyrocket"), ("P427", "Sky Rocket", "P1397", "Skyrocket")]:
             self.assertEqual(self.a.decider(p, v)[:2], (cible, nom), (p, v))
 
     def test_seulement_depuis_la_plante_visee(self):
         """Le même nom vendu dans toute autre fiche n'est déplacé par aucune de ces règles."""
         departs = {"Hibernica": "P408", "Coccineus": "P1081", "Purple Beauty": "P1081", "Red Carpet": "P1081", "Mainacht": "P840", "Northern Star": "P063",
-                   "Queen Mum": "P063", "Alba Tristis": "P441", "Lady in Blue": "P570", "Schneehügel": ("P840", "P327"), "Snow Hill": ("P840", "P327")}
+                   "Queen Mum": "P063", "Alba Tristis": "P441", "Lady in Blue": "P570", "Schneehügel": ("P840", "P327"), "Snow Hill": ("P840", "P327"),
+                   "Rubrum": "P427", "Fireworks": "P427", "Skyrocket": "P427"}
         for v, depart in departs.items():
             for p in self.a.plantes:
                 if p not in depart if isinstance(depart, tuple) else p != depart:
                     self.assertIsNone(self.a.rangement(p, v), (p, v))
 
     def test_les_autres_noms_ne_bougent_pas(self):
-        for p, v in [("P840", "Caradonna"), ("P327", "Royal Bumble"), ("P1081", "Pseudolanuginosus"), ("P408", "Goldheart"), ("P063", "Blue Triumphator"), ("P441", "Tortuosa"), ("P570", "Blue Lagoon")]:
+        for p, v in [("P840", "Caradonna"), ("P327", "Royal Bumble"), ("P1081", "Pseudolanuginosus"), ("P408", "Goldheart"), ("P063", "Blue Triumphator"), ("P441", "Tortuosa"), ("P570", "Blue Lagoon"),
+                     ("P427", "Cupreum"), ("P427", "Purpureum"), ("P427", "Red Riding Hood"), ("P427", "Rubrum Dwarf"), ("P427", "Vertigo"), ("P427", "Ruppellianum")]:
             self.assertEqual(self.a.decider(p, v)[0], p, (p, v))
 
     def test_sauge_de_jardin_tropic(self):
@@ -67,6 +72,18 @@ class Rangements(unittest.TestCase):
             corr = K.Analyse(self.d.name, offres=[K.COLONNES, r]).run()[0]
             c = corr[(r[0], r[3], r[4], r[2], r[15])]
             self.assertEqual((c[1], c[3]), ("P1370", "Schneehügel"), v)
+
+    def test_pennisetum_par_le_lien(self):
+        """Remarque 559 : page Clorofila gardée en P427 (variété non sûre) ; page « setaceum-rubrum » de Promesse de Fleurs nommée en P1397."""
+        pdf = "https://www.promessedefleurs.com/annuelles/fleurs-annuelles-en-minimottes/annuelles-de-a-a-z/pennisetum-setaceum-"
+        for p, v, pep, lien, attendu in [
+                ("P427", "Rubrum", "Clorofila", "https://www.clorofila.ma/produit/pennisetum-setaceum/", ("P427", "Espèce type")),
+                ("P427", "Rubrum", "Meilland Richardier", "https://www.meillandrichardier.com/pennisetum-setaceum-rubrum-x.html", ("P1397", "Rubrum")),
+                ("P1397", "Espèce type", "Promesse de Fleurs", pdf + "rubrum-herbe-aux-ecouvillons-pourpres.html", ("P1397", "Rubrum")),
+                ("P427", "Ruppellianum", "Promesse de Fleurs", pdf + "herbe-aux-ecouvillons.html", ("P427", "Ruppellianum"))]:
+            r = [p, "x", v, pep, lien, "9,90", "EUR", "Pot", "En stock"] + [""] * 11
+            c = K.Analyse(self.d.name, offres=[K.COLONNES, r]).run()[0].get((r[0], r[3], r[4], r[2], r[15]))
+            self.assertEqual((c[1], c[3] or "Espèce type"), attendu, lien)
 
     def test_bergamotiers(self):
         o = lambda p, lien: [p, "x", "Espèce type", "Pép", lien, "10", "EUR", "Pot", "En stock"] + [""] * 11
