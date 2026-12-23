@@ -1,8 +1,11 @@
 """Adaptateur Arborescence (https://www.arborescence.ma), pépinière au Maroc, prix en dirhams (MAD).
 
 Méthode : sitemap public des produits (`/sitemap-products.xml`, un <image:title> « NOM LATIN (NOM COMMUN) »
-par fiche) pour trouver les fiches, puis la variable `window.__variants__` de chaque fiche (un format par
+par fiche) pour trouver les fiches, puis la variable `VARIANTS` du script de chaque fiche (un format par
 variante : contenant, taille, prix, prix d'origine, promotion). Pas de JSON-LD sur le site.
+Jusqu'au 24/11/2026 cette variable s'appelait `window.__variants__` : le site l'a renommée et tous les relevés du 26/11 au
+20/12 sont sortis vides sans erreur. Une fiche qui affiche un prix sans formats lisibles est donc maintenant une erreur
+(`FicheIllisible` : plante non relevée, anciennes offres gardées, relevé « Partiel »), plus un « Non trouvé ».
 
 Particularités :
 - une page regroupe souvent plusieurs entrées du sitemap (chaque variante a son propre « product_id ») :
@@ -31,6 +34,11 @@ SITEMAP = BASE + "/sitemap-products.xml"
 DEVISE = "MAD"
 NOTE_STOCK = "Stock non affiché par le site (vendu « dans la limite des stocks disponibles »)"
 ID_PRODUIT = re.compile(r"/produit/(\d+)/")
+FORMATS = re.compile(r"^\s*(?:const|let|var)\s+VARIANTS\s*=\s*(\[.*?\]);\s*$|window\.__variants__\s*=\s*(\[.*?\]);\s*$", re.M)
+
+
+class FicheIllisible(Exception):
+    """La fiche affiche un prix, mais ses formats ne sont pas lisibles : le site a sans doute changé."""
 
 
 def _texte(x):
@@ -133,17 +141,20 @@ class Adaptateur:
     # ---------- fiche ----------
     @staticmethod
     def _variantes(page):
-        m = re.search(r"window\.__variants__\s*=\s*(\[.*?\]);\s*$", page, re.M)
-        if not m:
-            return None
+        """Formats de la fiche ; [] si elle n'en vend aucun ; FicheIllisible si un prix est affiché sans formats lisibles."""
+        m = FORMATS.search(page)
         try:
-            return json.loads(m.group(1))
+            if m:
+                return json.loads(m.group(1) or m.group(2))
         except ValueError:
-            return None
+            pass
+        if 'id="displayPrice"' in page or "VARIANTS" in page or "__variants__" in page:
+            raise FicheIllisible("prix affiché mais formats illisibles, le site a sans doute changé")
+        return []
 
     def releve(self, plante, aujourdhui):
         offres, anomalies = [], []
-        ids_vus = set()
+        ids_vus, sans_reponse = set(), {}
         cands = self.candidats(plante)
         log.info("%s %s : %d fiche(s) candidate(s)", plante.id, plante.nom_latin, len(cands))
         for url, titre_sm, mode in cands:
@@ -158,15 +169,20 @@ class Adaptateur:
             except Exception as e:
                 if e.__class__.__name__ == "Bloque":
                     raise
+                if getattr(e, "response", None) is None and m:   # délai dépassé, coupure (une page 404 a répondu)
+                    sans_reponse[m.group(1)] = e
                 anomalies.append((url, f"Erreur de lecture : {e.__class__.__name__}"))
                 continue
-            variantes = self._variantes(page) or []
+            variantes = self._variantes(page)
             ids_vus.update(str(v.get("product_id")) for v in variantes)
             if m:
                 ids_vus.add(m.group(1))
             o, a = self._analyser(plante, url, page, variantes, aujourdhui)
             offres += o
             anomalies += a
+        manquantes = [i for i in sans_reponse if i not in ids_vus]
+        if manquantes:   # aucune autre page ne donne ces formats : plante en erreur, ses anciennes offres restent
+            raise sans_reponse[manquantes[0]]
         if not offres:
             offres.append(Offre(plante.id, plante.nom_commun, "", NOM, "", "", DEVISE, "", "", "",
                                 aujourdhui, "", "À vérifier", "Non trouvé", plante.nom_latin, ""))
@@ -175,7 +191,7 @@ class Adaptateur:
     def _analyser(self, plante, url, page, variantes, aujourdhui):
         h1 = " ".join(_texte(x) for x in re.findall(r"<h1[^>]*>(.*?)</h1>", page, re.S))
         if not variantes:
-            return [], [(url, f"Pas de formats en vente (window.__variants__) sur « {h1} »")]
+            return [], [(url, f"Pas de formats en vente sur « {h1} »")]
         # Titre « NOM LATIN (NOM COMMUN) » ; parfois deux espèces : « PASSIFLORA EDULIS / QUADRANGULARIS »
         latin_h1 = re.sub(r"\([^)]*\)", " ", h1).strip()
         parties = [p.strip() for p in latin_h1.split("/") if p.strip()]
