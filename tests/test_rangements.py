@@ -42,6 +42,9 @@ class Rangements(unittest.TestCase):
                                  ("P840", "Mainacht Violette", "P1370", "Mainacht"), ("P063", "Northern Star", "P583", "Northern Star"),
                                  ("P063", "Queen Mum", "P583", "Queen Mum"), ("P441", "Salix alba tristis", "P505", "Tristis"),
                                  ("P570", "Lady in Blue", "P858", "Lady in Blue"), ("P840", "Schneehügel", "P1370", "Schneehügel"),
+                                 ("P840", "May Night", "P1370", "Mainacht"), ("P840", "Mai Nacht", "P1370", "Mainacht"), ("P840", "Mainacht (May Night)", "P1370", "Mainacht"),
+                                 ("P840", "Rose Queen", "P1370", "Rose Queen"), ("P840", "Rosakönigin", "P1370", "Rose Queen"), ("P840", "Rosakoenigin", "P1370", "Rose Queen"),
+                                 ("P840", "Rosakönigin (Rose Queen)", "P1370", "Rose Queen"),
                                  ("P840", "Schneehugel", "P1370", "Schneehügel"), ("P840", "Schneehuegel", "P1370", "Schneehügel"),
                                  ("P840", "Snow Hill", "P1370", "Schneehügel"), ("P840", "Schneehügel (Snow Hill)", "P1370", "Schneehügel"),
                                  ("P327", "Nem. Schneehügel", "P1370", "Schneehügel"), ("P327", "Schneehügel", "P1370", "Schneehügel"),
@@ -50,7 +53,7 @@ class Rangements(unittest.TestCase):
 
     def test_seulement_depuis_la_plante_visee(self):
         """Le même nom vendu dans toute autre fiche n'est déplacé par aucune de ces règles."""
-        departs = {"Hibernica": "P408", "Coccineus": "P1081", "Purple Beauty": "P1081", "Red Carpet": "P1081", "Mainacht": "P840", "Northern Star": "P063",
+        departs = {"Hibernica": "P408", "Coccineus": "P1081", "Purple Beauty": "P1081", "Red Carpet": "P1081", "Mainacht": "P840", "May Night": "P840", "Rose Queen": "P840", "Rosakönigin": "P840", "Northern Star": "P063",
                    "Queen Mum": "P063", "Alba Tristis": "P441", "Lady in Blue": "P570", "Schneehügel": ("P840", "P327"), "Snow Hill": ("P840", "P327"),
                    "Rubrum": "P427", "Fireworks": "P427", "Skyrocket": "P427"}
         for v, depart in departs.items():
@@ -59,7 +62,7 @@ class Rangements(unittest.TestCase):
                     self.assertIsNone(self.a.rangement(p, v), (p, v))
 
     def test_les_autres_noms_ne_bougent_pas(self):
-        for p, v in [("P840", "Caradonna"), ("P327", "Royal Bumble"), ("P1081", "Pseudolanuginosus"), ("P408", "Goldheart"), ("P063", "Blue Triumphator"), ("P441", "Tortuosa"), ("P570", "Blue Lagoon"),
+        for p, v in [("P840", "Caradonna"), ("P840", "Pink Queen"), ("P840", "Blue Queen"), ("P327", "Royal Bumble"), ("P1081", "Pseudolanuginosus"), ("P408", "Goldheart"), ("P063", "Blue Triumphator"), ("P441", "Tortuosa"), ("P570", "Blue Lagoon"),
                      ("P427", "Cupreum"), ("P427", "Purpureum"), ("P427", "Red Riding Hood"), ("P427", "Rubrum Dwarf"), ("P427", "Vertigo"), ("P427", "Ruppellianum")]:
             self.assertEqual(self.a.decider(p, v)[0], p, (p, v))
 
