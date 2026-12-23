@@ -936,6 +936,7 @@ P441|alba tristis|>!P505:Tristis
 P302|lien:bergam|=SUPPR:bergamotier, relevé dans sa fiche P723
 P570|lady in blue|>!P858:Lady in Blue
 P1081|red carpet|>!P271:Red Carpet
+P1081|minor|>!P271:Minor
 # Remarque 559 (23/12/2026) : 'Rubrum' et ses mutations 'Fireworks' (brevet US PP18504) et 'Skyrocket' (US PP21497) sont des Pennisetum
 # × advena (PMC8366894), pas l'espèce interdite P427. Page Clorofila : texte sur P. villosum, photo de cordyline, donc variété non sûre.
 P427|rubrum|>!P1397:Rubrum
