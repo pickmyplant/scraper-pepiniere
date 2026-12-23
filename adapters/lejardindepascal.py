@@ -71,13 +71,14 @@ def hauteur_forme(brut, autres=()):
     « Buisson » (port ordinaire) n'est écrit que sans hauteur, comme avant, ou quand la fiche (libellés « autres ») vend aussi
     le même pot et la même hauteur sans dire la forme."""
     h, f = _sans_zeros(hauteur(brut) or ""), forme_jdp(brut)
-    diam = re.search(r"(?:diam[èe]tre|largeur)\s+(de la t[êe]te\s+)?([\d/ -]+?)\s*cm", brut, re.I)
+    diam = re.search(r"(?:diam[èe]tre|largeur)\s+(de la (?:t[êe]te|boule)\s+)?([\d/ -]+?)\s*cm", brut, re.I)
     d = f"{_sans_zeros(diam.group(2).strip())} cm" if diam else ""
     if re.search(r"hauteur du tronc", brut, re.I):   # arbre en tige : la hauteur donnée est celle du tronc, pas de la plante
         return ", ".join(x for x in [f or "Tige", f"tronc {h}" if h else "", f"tête {d}" if d else ""] if x)
     if h and f == "Buisson" and re.sub(r"(?i)\bbuisson\s+", "", brut) not in autres:
         f = ""
-    return ", ".join(x for x in [h, f or ("" if h else forme(brut) or ""), f"diamètre {d}" if d else ""] if x)
+    t = ", ".join(x for x in [h, f or ("" if h else forme(brut) or ""), f"{'largeur' if h else 'diamètre'} {d}" if d else ""] if x)
+    return t[:1].upper() + t[1:]
 
 
 def option_grisee(page, d):

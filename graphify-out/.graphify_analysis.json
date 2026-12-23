@@ -1161,7 +1161,7 @@
    "tests_test_formes_deux_prix_pascal",
    "tests_test_formes_deux_prix_picvert",
    "tests_test_formes_deux_prix_rationale_1",
-   "tests_test_formes_deux_prix_rationale_42",
+   "tests_test_formes_deux_prix_rationale_46",
    "tests_test_formes_deux_prix_test_jardinerie",
    "tests_test_formes_deux_prix_test_meilland",
    "tests_test_formes_deux_prix_test_pascal_buisson_quand_il_distingue",
@@ -1857,8 +1857,8 @@
    "adapters_lejardindepascal_adaptateur_variete",
    "adapters_lejardindepascal_option_grisee",
    "adapters_lejardindepascal_prix",
-   "adapters_lejardindepascal_rationale_213",
-   "adapters_lejardindepascal_rationale_84",
+   "adapters_lejardindepascal_rationale_214",
+   "adapters_lejardindepascal_rationale_85",
    "adapters_lejardindepascal_texte"
   ],
   "76": [
