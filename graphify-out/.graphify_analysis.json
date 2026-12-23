@@ -1729,10 +1729,10 @@
    "tests_test_rangements_rangements_test_sauge_de_jardin_tropic",
    "tests_test_rangements_rangements_test_seulement_depuis_la_plante_visee",
    "tests_test_rangements_rangements_test_skyrocket",
-   "tests_test_rangements_rationale_100",
    "tests_test_rangements_rationale_55",
    "tests_test_rangements_rationale_70",
-   "tests_test_rangements_rationale_79"
+   "tests_test_rangements_rationale_79",
+   "tests_test_rangements_rationale_96"
   ],
   "56": [
    "adapters_attitudejardin_adaptateur",
@@ -2364,7 +2364,7 @@
    "tests_test_rangements_doublonsarrivee_test_meme_offre_retiree",
    "tests_test_rangements_doublonsarrivee_test_offres_differentes_gardees",
    "tests_test_rangements_rang",
-   "tests_test_rangements_rationale_156"
+   "tests_test_rangements_rationale_152"
   ],
   "102": [
    "adapters_gammvert",

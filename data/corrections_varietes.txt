@@ -944,7 +944,7 @@ P427|fireworks?|>!P1397:Fireworks
 P427|lien:clorofila.ma/produit/pennisetum-setaceum|=ET
 P1397|lien:promessedefleurs.com/annuelles/fleurs-annuelles-en-minimottes/annuelles-de-a-a-z/pennisetum-setaceum-rubrum-|Rubrum
 P1397|lien:pennisetum-x-advena-rubrum|Rubrum
-# 'Skyrocket' : à confirmer par le propriétaire. Pour revenir en arrière, retirer seulement la ligne suivante.
+# 'Skyrocket' : confirmé par le propriétaire le 23/12/2026, malgré le classement de la RHS. Pour revenir en arrière, retirer seulement la ligne suivante.
 P427|sky ?rocket|>!P1397:Skyrocket
 # Jardin Tropic vend aussi « Pennisetum × advena Chelsea » en P1397 (espèce type) : variété pas créée, à vérifier.
 # Vrais noms raccourcis par la règle des formes (23/12/2026). Connus de la RHS :

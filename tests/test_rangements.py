@@ -88,13 +88,9 @@ class Rangements(unittest.TestCase):
             c = K.Analyse(self.d.name, offres=[K.COLONNES, r]).run()[0].get((r[0], r[3], r[4], r[2], r[15]))
             self.assertEqual((c[1], c[3] or "Espèce type"), attendu, lien)
 
-    REGLE_SKYROCKET = "P427|sky ?rocket|>!P1397:Skyrocket"   # à confirmer : la ligne peut être retirée du fichier sans toucher aux tests
-
-    def test_skyrocket(self):
-        with open(os.path.join(RACINE, "data", "corrections_varietes.txt"), encoding="utf-8") as f:
-            active = self.REGLE_SKYROCKET in f.read().split("\n")
+    def test_skyrocket(self):   # confirmé par le propriétaire le 23/12/2026
         for v in ("Skyrocket", "Sky Rocket"):
-            self.assertEqual(self.a.decider("P427", v)[0], "P1397" if active else "P427", v)
+            self.assertEqual(self.a.decider("P427", v)[:2], ("P1397", "Skyrocket"), v)
 
     def test_p427_espece_interdite(self):
         """P427 (Cenchrus setaceus) est interdite à la vente : une offre n'en sort que par 'Rubrum', 'Fireworks' ou 'Skyrocket', liste des couleurs
