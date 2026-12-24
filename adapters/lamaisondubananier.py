@@ -258,9 +258,6 @@ class Adaptateur:
                                     "Rupture", "", aujourdhui, "", "À vérifier", " ; ".join(notes), nom_latin, ""))
                 continue
             cont = contenant(cont_brut)
-            # « Pot de 3 litres » et « Pot de 3 litres - sur commande » : même pot, deux prix
-            if cont and re.search(r"\bsur commande\b", cont_brut, re.I):
-                cont += ", sur commande"
             if not cont:
                 notes.append(f"Format non reconnu : « {cont_brut} »")
             if len(set(prix)) > 1:
@@ -276,6 +273,7 @@ class Adaptateur:
             o = Offre(plante.id, plante.nom_commun, var_col, NOM, url, prix_fr(min(prix)), "EUR", cont,
                       "En stock" if stock else "Rupture", "", aujourdhui, "", "À vérifier", " ; ".join(notes),
                       nom_latin, h or f or "")
+            o.precision = "sur commande" if cont and re.search(r"\bsur commande\b", cont_brut, re.I) else ""
             o.tri = taille_contenant(cont) * 1000 + min(prix)
             lignes.append(o)
 
@@ -283,6 +281,12 @@ class Adaptateur:
             return [Offre(plante.id, plante.nom_commun, var_col, NOM, url, "", "EUR", "", "Rupture", "", aujourdhui,
                           "", "À vérifier", " ; ".join(notes_page + ["Aucun format affiché sur la fiche"]),
                           nom_latin, "")], []
+        # « Pot de 3 litres - sur commande » : écrit seulement quand un autre format de la page a le même libellé et un autre prix ;
+        # ailleurs le libellé, donc l'historique des prix, ne change pas
+        jumelles = [o for o in lignes if getattr(o, "precision", "") and any(
+            (x.contenant, x.hauteur_forme) == (o.contenant, o.hauteur_forme) and x.prix != o.prix for x in lignes)]
+        for o in jumelles:
+            o.contenant = ", ".join(x for x in (o.contenant, o.precision) if x)
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:
             o = lignes[0]

@@ -136,7 +136,6 @@ class Adaptateur:
             notes = list(notes_page)
             if re.search(r"sans le pot", v["titre"], re.I):
                 notes.append("Vendu sans le pot")
-                cont += ", vendu sans le pot" if cont else ""  # moins cher que « avec le pot », même volume
             if not cont:
                 notes.append(f"Format non reconnu : « {v['titre']} »")
             try:
@@ -147,8 +146,15 @@ class Adaptateur:
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(v["prix"]), "EUR",
                       cont, "En stock" if v["dispo"] else "Rupture", "", aujourdhui, "", "À vérifier",
                       " ; ".join(notes), nom_latin, "")
+            o.precision = "vendu sans le pot" if "Vendu sans le pot" in notes else ""
             o.tri = taille_contenant(cont) * 1000 + float(v["prix"] or 0)
             lignes.append(o)
+        # Vendu sans le pot (moins cher) : écrit seulement quand un autre format de la page a le même libellé et un autre prix ;
+        # ailleurs le libellé, donc l'historique des prix, ne change pas
+        jumelles = [o for o in lignes if getattr(o, "precision", "") and any(
+            (x.contenant, x.hauteur_forme) == (o.contenant, o.hauteur_forme) and x.prix != o.prix for x in lignes)]
+        for o in jumelles:
+            o.contenant = ", ".join(x for x in (o.contenant, o.precision) if x)
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:
             return [Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, "", "EUR", "",

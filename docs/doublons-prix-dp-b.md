@@ -53,8 +53,11 @@ Les 137 offres ont été comptées avec ces deux fonctions : toutes sont disting
 
 ## Choix faits
 
-- Heijnen, Jardin Tropic et Rouxel : la précision n'est ajoutée qu'aux formats qui se ressemblent. Ailleurs le libellé ne change pas, donc
-  l'historique des prix non plus. Pour les offres précisées, l'historique peut repartir de zéro.
-- Le mot « tronc », « circonférence » ou « diamètre » empêche le site de lire une hauteur de plante (`PMP.taille`) : c'est voulu pour une boule de 60-70 cm,
-  c'est une perte pour les 10 palmiers de Jardin Tropic qui ont aussi une hauteur.
+- La précision n'est écrite que sur les formats qui se ressemblent (même page, même pot, même taille, prix différents), dans les adaptateurs Heijnen, Jardin
+  Tropic, Rouxel, Plantes Avenue, Roué, Pépinière des Fruitiers, Penty Fruits et La Maison du Bananier. Ailleurs le libellé, donc l'historique des prix, ne
+  change pas. Un format en rupture compte aussi, pour que le libellé ne change pas avec le stock. Gazelles : 4 libellés changent, les 4 à deux prix.
+- Jardin Tropic : « fût 225-250 cm », « 2e fût 10-50 cm », « multitroncs », et non « tronc » : avec ce mot, le site ne lit plus la hauteur de la plante.
+  Contrôlé avec `PMP.taille` et `PMP.hautCm` de `site/js/pmp-common.js`.
 - Phacélie du Pic Vert : la page dit « pour 10 m² », sans écrire « graines ». `publication-1` note « Sachet de graines pour 10 m² » : gardé.
+- Meilland, version de `publication-1` : la forme rejoint la hauteur sur toutes les offres qui ont les deux (111 au 24/12), pour 2 offres à deux prix.
+  À limiter aux formats qui se ressemblent si l'on veut garder leur historique.

@@ -1,7 +1,7 @@
 # Graph Report - scraper-pepiniere  (2026-12-24)
 
 ## Corpus Check
-- 161 files · ~161,297 words
+- 161 files · ~161,729 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .gs 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8ae4ac8`
+- Built from commit: `e049d43`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

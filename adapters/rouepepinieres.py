@@ -222,15 +222,20 @@ class Adaptateur:
             h = hauteur(brut) or forme(brut) or ""
             # Palmiers : « En conteneur (tronc 30-40cm) », seule taille donnée (hauteur du tronc)
             m = re.search(r"\(tronc\s*(\d+)\s*[-/]\s*(\d+)\s*cm\)", brut, re.I)
-            if m:
-                h = ", ".join(x for x in (h, f"tronc {m.group(1)}-{m.group(2)} cm") if x)
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(v["prix"]),
                       "EUR", cont, "En stock" if v["dispo"] else "Rupture", "", aujourdhui, "", "À vérifier",
                       " ; ".join(notes), nom_latin, h)
+            o.precision = f"tronc {m.group(1)}-{m.group(2)} cm" if m else ""
             o.tri = taille_contenant(cont) * 1000 + float(v["prix"] or 0)
             lignes.append(o)
         if not lignes:
             return [], [(url, "Aucun format sur la fiche")]
+        # Hauteur du tronc : écrit seulement quand un autre format de la page a le même libellé et un autre prix ;
+        # ailleurs le libellé, donc l'historique des prix, ne change pas
+        jumelles = [o for o in lignes if getattr(o, "precision", "") and any(
+            (x.contenant, x.hauteur_forme) == (o.contenant, o.hauteur_forme) and x.prix != o.prix for x in lignes)]
+        for o in jumelles:
+            o.hauteur_forme = ", ".join(x for x in (o.hauteur_forme, o.precision) if x)
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:
             return [Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, "", "EUR", "",

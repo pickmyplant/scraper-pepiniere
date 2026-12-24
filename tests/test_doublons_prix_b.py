@@ -153,21 +153,21 @@ class JardinTropic(unittest.TestCase):
 
     def test_tronc_des_palmiers(self):
         o = self.lire("phoenix-canariensis", plante("Phoenix", "canariensis"))
-        self.assertEqual((o["3588,00"], o["4048,00"]), ("450-500 cm, tronc 225-250 cm", "450-500 cm, tronc 250-275 cm"))
+        self.assertEqual((o["3588,00"], o["4048,00"]), ("450-500 cm, fût 225-250 cm", "450-500 cm, fût 250-275 cm"))
         self.assertEqual(o["3220,00"], "400-450 cm")   # sans jumelle : libellé inchangé
         o = self.lire("livistona", plante("Livistona", "chinensis"))
-        self.assertEqual((o["1839,08"], o["2023,08"]), ("450-500 cm, tronc 300-350 cm", "450-500 cm, tronc 350-400 cm"))
+        self.assertEqual((o["1839,08"], o["2023,08"]), ("450-500 cm, fût 300-350 cm", "450-500 cm, fût 350-400 cm"))
         o = self.lire("syagrus", plante("Syagrus", "romanzoffiana"))
-        self.assertEqual((o["1499,00"], o["1599,00"]), ("600-650 cm, tronc 400-450 cm", "600-650 cm, tronc 450-500 cm"))
+        self.assertEqual((o["1499,00"], o["1599,00"]), ("600-650 cm, fût 400-450 cm", "600-650 cm, fût 450-500 cm"))
 
     def test_deux_troncs(self):
         o = self.lire("trachycarpus", plante("Trachycarpus", "fortunei"))
-        self.assertEqual((o["489,13"], o["662,38"]), ("100-130 cm, 2e tronc 10-50 cm", "100-130 cm, 2e tronc 70-130 cm"))
-        self.assertEqual((o["640,73"], o["694,87"]), ("130-170 cm, 2e tronc 40-90 cm", "130-170 cm, 2e tronc 100-150 cm"))
+        self.assertEqual((o["489,13"], o["662,38"]), ("100-130 cm, 2e fût 10-50 cm", "100-130 cm, 2e fût 70-130 cm"))
+        self.assertEqual((o["640,73"], o["694,87"]), ("130-170 cm, 2e fût 40-90 cm", "130-170 cm, 2e fût 100-150 cm"))
 
     def test_multi_troncs(self):
         o = self.lire("callistemon", plante("Callistemon", "laevis"))
-        self.assertEqual((o["42,17"], o["44,33"]), ("60-80 cm", "60-80 cm, multi-troncs"))
+        self.assertEqual((o["42,17"], o["44,33"]), ("60-80 cm", "60-80 cm, multitroncs"))
 
     def test_exemplaires_uniques(self):
         o = self.lire("millenaire", plante("Olea", "europaea"))

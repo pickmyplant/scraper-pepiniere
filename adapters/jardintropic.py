@@ -78,17 +78,17 @@ def _format_titre(nom):
 
 
 def _precision(fmt):
-    """Ce qui distingue deux options de même pot et de même hauteur (24/12/2026). « T450-500 cm. Tr. 225-250 cm. » -> « tronc
-    225-250 cm » ; « tronc A 100-130 cm - tronc B 10-50 cm » -> « 2e tronc 10-50 cm » ; « … multi troncs » -> « multi-troncs » ;
+    """Ce qui distingue deux options de même pot et de même hauteur (24/12/2026). « T450-500 cm. Tr. 225-250 cm. » -> « fût
+    225-250 cm » ; « tronc A 100-130 cm - tronc B 10-50 cm » -> « 2e fût 10-50 cm » ; « … multi troncs » -> « multitroncs » ;
     « Motte exemplaire unique », « 1Motte exemplaire unique » (sujets numérotés, plus chers) -> « exemplaire unique (numéroté) »."""
     m = re.search(r"\bTr\.?\s*(\d+)\s*[-/]\s*(\d+)\s*cm", fmt)
     if m:
-        return f"tronc {m.group(1)}-{m.group(2)} cm"
+        return f"fût {m.group(1)}-{m.group(2)} cm"
     m = re.search(r"\btronc B\s*(\d+)\s*[-/]\s*(\d+)", fmt, re.I)
     if m:
-        return f"2e tronc {m.group(1)}-{m.group(2)} cm"
+        return f"2e fût {m.group(1)}-{m.group(2)} cm"
     if re.search(r"\bmulti[ -]?troncs?\b", fmt, re.I):
-        return "multi-troncs"
+        return "multitroncs"
     m = re.match(r"\s*(\d*)\s*Motte exemplaire unique\b", fmt, re.I)
     return "exemplaire unique" + (" numéroté" if m.group(1) else "") if m else ""
 
@@ -436,7 +436,7 @@ class Adaptateur:
             lignes.append(o)
 
         # Précision ajoutée seulement aux options qui se ressemblent (même pot, même hauteur, prix différents), en rupture comprises :
-        # ailleurs, le mot « tronc » ferait perdre au site la hauteur de la plante
+        # ailleurs le libellé ne change pas. « fût » et non « tronc » : ce mot ferait perdre au site la hauteur de la plante (PMP.taille)
         for o in lignes:
             o.jumelle = any(x is not o and (x.contenant, x.hauteur_forme) == (o.contenant, o.hauteur_forme) and x.prix != o.prix
                             for x in lignes)

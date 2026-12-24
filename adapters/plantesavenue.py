@@ -274,15 +274,21 @@ class Adaptateur:
                 notes.append(f"Âge : {m.group(1)} an{'s' if int(m.group(1)) > 1 else ''}")
             if re.search(r"label rouge", brut, re.I):
                 notes.append("Label Rouge")
-                h = ", ".join(x for x in (h, "Label Rouge") if x)  # même arbre, même pot, plus cher (24/12/2026)
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(v["prix"]),
                       "EUR", cont, "En stock" if v["dispo"] else "Rupture", "", aujourdhui, "", "À vérifier",
                       " ; ".join(notes), nom_latin, h)
             o.expedie_de = lieu
+            o.precision = "Label Rouge" if "Label Rouge" in notes else ""
             o.tri = taille_contenant(cont) * 1000 + float(v["prix"] or 0)
             lignes.append(o)
         if not lignes:
             return [], [(url, "Aucun format sur la fiche")]
+        # Label Rouge (même arbre, même pot, plus cher) : écrit seulement quand un autre format de la page a le même libellé et un autre prix ;
+        # ailleurs le libellé, donc l'historique des prix, ne change pas
+        jumelles = [o for o in lignes if getattr(o, "precision", "") and any(
+            (x.contenant, x.hauteur_forme) == (o.contenant, o.hauteur_forme) and x.prix != o.prix for x in lignes)]
+        for o in jumelles:
+            o.hauteur_forme = ", ".join(x for x in (o.hauteur_forme, o.precision) if x)
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:
             return [Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, "", "EUR", "",

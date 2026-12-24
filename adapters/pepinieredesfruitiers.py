@@ -203,9 +203,16 @@ class Adaptateur:
                 pass
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(it["price"]),
                       "EUR", cont, "En stock" if it["dispo"] else "Rupture", "", aujourdhui, "", "À vérifier",
-                      " ; ".join(notes), nom_latin, ", ".join(x for x in (h or f, branches) if x))
+                      " ; ".join(notes), nom_latin, h or f or "")
+            o.precision = branches
             o.tri = taille_contenant(cont) * 1000 + float(it["price"] or 0)
             lignes.append(o)
+        # Nombre de branches : écrit seulement quand un autre format de la page a le même libellé et un autre prix ;
+        # ailleurs le libellé, donc l'historique des prix, ne change pas
+        jumelles = [o for o in lignes if getattr(o, "precision", "") and any(
+            (x.contenant, x.hauteur_forme) == (o.contenant, o.hauteur_forme) and x.prix != o.prix for x in lignes)]
+        for o in jumelles:
+            o.hauteur_forme = ", ".join(x for x in (o.hauteur_forme, o.precision) if x)
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:
             return [Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, "", "EUR", "",
