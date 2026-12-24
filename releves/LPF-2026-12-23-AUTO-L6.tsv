@@ -1,0 +1,101 @@
+ID	Plante	Variété	Pépinière	Lien du produit	Prix	Devise	Contenant	Disponibilité	Frais de port	Relevé le	Lien affilié	Statut	Notes	Nom latin	Hauteur ou forme	Lot	Expédié de	Quantité	Type de produit
+P501	Érable à feuilles d'obier	Espèce type	La Pépinière du Fruitier	https://lapepinieredufruitier.fr/produit/erable-de-naples-acer-opalus/	15,00	EUR	Racines nues	En stock	18,20	23/12/2026		Actif	Racines nues (mode de vente des arbres indiqué par la pépinière) ; Forme : Scion ; âge 2 ans	Acer opalus	170 cm				Plants
+P502	Aulne glutineux		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Alnus glutinosa					Plants
+P503	Frêne commun		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Fraxinus excelsior					Plants
+P504	Chêne sessile	Espèce type	La Pépinière du Fruitier	https://lapepinieredufruitier.fr/produit/chene-sessile-quercus-petraea/		EUR		Rupture		23/12/2026		Actif	Aucune déclinaison en stock	Quercus petraea					Plants
+P505	Saule pleureur		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Salix × sepulcralis					Plants
+P506	Saule cassant		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Salix × fragilis					Plants
+P507	Sureau noir		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Sambucus nigra					Plants
+P508	Tilleul à grandes feuilles		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Tilia platyphyllos					Plants
+P509	Tilleul argenté		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Tilia tomentosa					Plants
+P510	Canna aquatique		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Canna Hybrides aquatiques					Plants
+P511	Canna à feuillage		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Canna Hybrides à feuillage					Plants
+P512	Sapin du Colorado		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Abies concolor					Plants
+P513	Sapin rouge de Californie		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Abies magnifica					Plants
+P514	Cèdre blanc de Californie		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Calocedrus decurrens					Plants
+P515	Mélèze d'Amérique		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Larix laricina					Plants
+P516	Pin tordu		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Pinus contorta					Plants
+P517	Pin de Coulter		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Pinus coulteri					Plants
+P518	Pin de Bishop		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Pinus muricata					Plants
+P519	Pin ponderosa		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Pinus ponderosa					Plants
+P520	Pin de Monterey		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Pinus radiata					Plants
+P521	Torreya de Californie		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Torreya californica					Plants
+P522	Fougère mâle		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Dryopteris filix-mas					Plants
+P523	Rumohra		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Rumohra adiantiformis					Plants
+P524	Calamagrostis		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Calamagrostis × acutiflora					Plants
+P525	Molinie bleue		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Molinia caerulea					Plants
+P526	Bégonia à cannes hybride		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Begonia Hybrides à cannes					Plants
+P527	Bégonia Rex hybride		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Begonia Hybrides Rex					Plants
+P528	Bégonia semperflorens		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Begonia Hybrides semperflorens					Plants
+P529	Bégonia tubéreux		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Begonia Hybrides tubéreux					Plants
+P530	Bégonia elatior		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Begonia Hybrides elatior					Plants
+P531	Palmier des cascades		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Chamaedorea cataractarum					Plants
+P532	Iris des toits		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Iris tectorum					Plants
+P533	Callune		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Calluna vulgaris					Plants
+P534	Lachenalia rouge		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Lachenalia bulbifera					Plants
+P535	Anémone des bois		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Anemonoides nemorosa					Plants
+P536	Pratia		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Lobelia pedunculata					Plants
+P537	Chou sauvage		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Brassica oleracea					Plants
+P538	Immortelle perlée		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Anaphalis margaritacea					Plants
+P539	Bégonia rex		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Begonia rex					Plants
+P540	Bégonia decora		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Begonia decora					Plants
+P541	Bégonia xanthina		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Begonia xanthina					Plants
+P542	Bégonia annulata		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Begonia annulata					Plants
+P543	Bégonia grandis		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Begonia grandis					Plants
+P544	Bégonia cucullata		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Begonia cucullata					Plants
+P545	Bégonia boliviensis		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Begonia boliviensis					Plants
+P546	Bégonia de Socotra		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Begonia socotrana					Plants
+P547	Bégonia dregei		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Begonia dregei					Plants
+P548	Bégonia aconitifolia		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Begonia aconitifolia					Plants
+P549	Oxalis violette		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Oxalis violacea					Plants
+P550	Souchet dense		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Cyperus congestus					Plants
+P551	Verbésine		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Verbesina occidentalis					Plants
+P552	Onagre bisannuel		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Oenothera biennis					Plants
+P553	Aucuba du Japon		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Aucuba japonica					Plants
+P554	Lamier jaune		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Lamium galeobdolon					Plants
+P555	Asclépiade tubéreuse		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Asclepias tuberosa					Plants
+P556	Chou pommé		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Brassica oleracea groupe Capitata					Plants
+P557	Chou kale		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Brassica oleracea groupe Acephala					Plants
+P558	Chou ornemental		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Brassica oleracea groupe ornemental					Plants
+P559	Chou-fleur		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Brassica oleracea groupe Botrytis					Plants
+P560	Brocoli		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Brassica oleracea groupe Italica					Plants
+P561	Chou de Bruxelles		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Brassica oleracea groupe Gemmifera					Plants
+P562	Chou-rave		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Brassica oleracea groupe Gongylodes					Plants
+P563	Brocoli chinois		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Brassica oleracea groupe Alboglabra					Plants
+P564	Muguet		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Convallaria majalis					Plants
+P565	Alpiste roseau		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Phalaris arundinacea					Plants
+P566	Hydrocotyle de Buenos Aires		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Hydrocotyle bonariensis					Plants
+P567	Onagre des plages		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Camissoniopsis cheiranthifolia					Plants
+P568	Cotonnière jaunâtre		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Pseudognaphalium luteoalbum					Plants
+P569	Tamaris d'Allemagne		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Myricaria germanica					Plants
+P570	Aster buissonnant		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Symphyotrichum dumosum					Plants
+P571	Zostère marine		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Zostera marina					Plants
+P572	Liane de brosse		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Cocculus hirsutus					Plants
+P573	Renouée perfoliée		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Persicaria perfoliata					Plants
+P574	Vigne vierge vraie		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Parthenocissus quinquefolia					Plants
+P575	Hortensia		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Hydrangea macrophylla					Plants
+P576	Silène maritime		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Silene uniflora					Plants
+P577	Passiflore bleue		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Passiflora caerulea					Plants
+P578	Bananier hybride		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Musa × paradisiaca					Plants
+P579	Hyménocalle hybride		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Hymenocallis Hybrides horticoles					Plants
+P580	Arbre aux orchidées		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Bauhinia variegata					Plants
+P581	Brachychiton bicolore		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Brachychiton discolor					Plants
+P582	Arbre bouteille du Queensland		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Brachychiton rupestris					Plants
+P583	Agapanthe hybride		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Agapanthus Hybrides					Plants
+P587	Coprosma hybride		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Coprosma Hybrides horticoles					Plants
+P588	Magnolia hybride		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Magnolia Hybrides horticoles					Plants
+P584	Gazania hybride		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Gazania Hybrides horticoles					Plants
+P585	Lilas des Indes hybride		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Lagerstroemia Hybrides horticoles					Plants
+P586	Agave hybride		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Agave Hybrides horticoles					Plants
+P589	Tamaris de printemps		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Tamarix tetrandra					Plants
+P590	Piment habanero		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Capsicum chinense					Plants
+P591	Piment tabasco		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Capsicum frutescens					Plants
+P592	Olivier de Bohême		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Elaeagnus angustifolia					Plants
+P593	Agave de Havard		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Agave havardiana					Plants
+P594	Agave bleu		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Agave tequilana					Plants
+P595	Aloès géant hybride		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Aloidendron Hybrides horticoles					Plants
+P596	Arbousier hybride		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Arbutus Hybrides horticoles					Plants
+P597	Capucine de Lobb		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Tropaeolum peltophorum					Plants
+P598	Figuier de Barbarie		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Opuntia ficus-indica					Plants
+P599	Bougainvillier glabre		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Bougainvillea glabra					Plants
+P600	Citron caviar		La Pépinière du Fruitier			EUR				23/12/2026		Actif	Non trouvé	Citrus australasica					Plants

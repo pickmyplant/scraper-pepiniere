@@ -1,0 +1,13 @@
+{
+ "releve": "PDF-2026-12-23-AUTO-L7",
+ "pepiniere": "Promesse de Fleurs",
+ "date": "23/12/2026",
+ "par": "Automatique",
+ "plantes": [],
+ "nb_lignes": 0,
+ "fichier": "releves/PDF-2026-12-23-AUTO-L7.tsv",
+ "branche": "claude/vibrant-keller-jibr76",
+ "remarques": "Lot arrêté : le site bloque l'accès.",
+ "resultat": "Échec",
+ "erreurs": "HTTP 403 sur https://www.promessedefleurs.com/grimpantes/clematites/clematites-par-variete/clematites-patens/clematite-temptation-p-1961.html ; lot arrêté, 100 plante(s) non relevée(s) (P601 à P700)"
+}
