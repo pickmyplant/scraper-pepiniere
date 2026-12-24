@@ -4,21 +4,16 @@
 #             =ET  = espèce type (pas une variété) ; =ERR:raison = autre plante, à vérifier ; =SUPPR:raison = ligne à supprimer
 #             motif « lien:texte » = offre reconnue par un bout de son lien (toute décision : =SUPPR, >P123:Nom, Nom, =ET ; prioritaire)
 #             >P123 ou >P123:Nom = offre à déplacer vers une autre fiche
+#             >!P123:Nom = même chose, prioritaire même si le nom est décrit dans la fiche de départ (« - » : espèce type)
+#             motif « entier:texte » = vrai nom contenant un mot de forme (boule, ball, bush, tree…) : jamais raccourci
 # ID « * » = toutes les plantes.
 *|extra;kalmoes;vari[e ]+e?s?;assorti.*;surprise.*;mysteres?.*;plants?;graines?;greffe;fruits?;forme;en;on;pour;son;h;i;a2;cm;ans;pieds?;deux pieds;2pp;p\d+ 2pp;coupe;select|=ET
 *|fleurs? simples?;simple|Simple
 *|fleurs? doubles?;double;flore pleno;plena;pleniflora|Flore Pleno
 *|panachee?;variegata;variegatum;variegated|Variegata
 *|nain;naine;nana;nanum;nano;nanus;dwarf|Nana
-*|blanc;blanche;white;alba;albus;album;albiflorus|Blanc
-*|rose;pink;rosea;roseum;roseus|Rose
-*|rouge;red;rubra|Rouge
-*|jaune;yellow;lutea|Jaune
-*|violet;violette;violace;violacea|Violet
-*|orange|Orange
-*|mauve;lila|Mauve
-*|fuchsia|Fuchsia
-*|saumon|Saumon
+# Couleurs (22/12/2026, règle du propriétaire) : plus de traduction ici (« Alba » devenait « Blanc »). Chaque couple plante et
+# couleur est vérifié auprès de la RHS puis de Kew : data/couleurs_varietes.csv (outils/verifier_couleurs.py).
 P015|benghalensis( joy)?;joy|>P397:Joy
 P015|buissonnant;struik;vertakt|=ET
 P027|nicolai|>P043
@@ -84,7 +79,6 @@ P064|baby butterfly dark pink.*|Baby Butterfly Dark Pink
 P064|white sparkle|Sparkle White
 P064|steffie? dark rose|Steffi Dark Rose
 P064|siskiyou.*|Siskiyou Pink
-P064|rouge a feuillage pourpre|Rouge
 P067|profiler little prince.*|Little Prince
 P069|weiss wonder|Weisses Wunder
 P069|odeur de curry|=ET
@@ -98,14 +92,8 @@ P073|geant precoce.*|Géant Précoce
 P075|.*|=ET
 P076|byzantine|=ET
 P081|tetrandra|>P589:-
-P084|on with pink flower|Rose
-P084|on with red flower|Rouge
-P084|(on|shrub) with white flower|Blanc
 P084|shrub;bicolore|=ET
 P084|docteur ragioneri;dr ragioneri|Docteur Ragioneri
-P084|rouge simple|Rouge
-P084|rouge double|Rouge double
-P084|saumon double|Saumon double
 P084|double roseum plenum|Roseum Plenum
 P084|belle helene|Belle Hélène
 P085|reversion de papers doll|Paper Dolls
@@ -131,7 +119,7 @@ P098|schwarzkopf;zwartkop|Zwartkop
 P098|velour.*|Velour
 P098|rozzen|Du Rozzen
 P098|purpureum|Atropurpureum
-P109|pyramidalis;pompon;tronc.*;vieux tronc;cultivo;grand sujet persistant;arbuste d ornement.*|=ET
+P109|lh;demi;vieilli;pyramidalis;pompon;tronc.*;vieux tronc;cultivo;grand sujet persistant;arbuste d ornement.*|=ET
 P111|baggeson gold|Baggesen's Gold
 P111|parmin;panmin|Panmin
 P111|scoop.*|Scoop
@@ -151,7 +139,6 @@ P118|george rendall.*|George Rendall
 P118|ghost hills.*|Ghost Hills
 P118|marie helen|Mary Helen
 P118|winter belles (\w+)|\1
-P118|fleurs roses|Rose
 P126|friesdorfer.*|Friesdorfer Orange
 P126|masculi;botanica|=ET
 P127|houx|=ET
@@ -303,7 +290,6 @@ P303|valencia red;valencia rhode red|Rhode Red Valencia
 P303|sanguinea;sanguine.*;sanguinello|Sanguinelli
 P303|arancio|=ET
 P303|orangequat nippon|>P601:Nippon
-P303|poncirus trifoliata c35|=ERR:porte-greffe Citrange C35, autre plante
 P306|(tuber )?melanosporum|=ET+plant mycorhizé truffe noire (Tuber melanosporum)
 P442|(tuber )?melanosporum|=ET+plant mycorhizé truffe noire (Tuber melanosporum)
 P306|rotundifolia ballota|>P079
@@ -389,7 +375,6 @@ P388|prunella.*|Prunella
 P388|st julien.*|=ERR:porte-greffe Saint-Julien
 P389|(geant|monstrueux) de vranja|Vranja
 P389|portugal|Gros du Portugal
-P389|provence ba29|=ERR:porte-greffe BA29
 P390|bartlett;bon chretien williams?;william s bon chretien|Williams
 P390|william rouge;william s red;red|Williams Rouge
 P390|abate fetel|Abbé Fetel
@@ -705,7 +690,6 @@ P302|lien:citrus-aurantifolia|>P367:-
 P302|lien:citrus-hystrix|>P620:-
 P302|lien:citrus-lumia|>P601:Lumia
 P303|lien:eremorange|>P601:Eremorange
-P303|lien:citrange|=ERR:porte-greffe citrange (Citrus × Poncirus), autre plante
 P303|lien:oranger-corrugata|>P222:Corrugata
 P433|lien:pinus-mugo-nana-balcanica|>P464:Nana Balcanica Aurea
 P112|lien:pieris-pink-passion|Pink Passion
@@ -918,3 +902,230 @@ P387|lien:sanguine-vineuse|Sanguine Vineuse
 P387|lien:sanguine-d-aout|Sanguine d'Août
 P387|lien:sanguine-ferlay|Sanguine Ferlay
 P387|lien:sanguine-tardive|Sanguine Tardive
+# Restes de nom commun (22/12/2026) : « ou <autre nom de la plante> » dans le titre du vendeur, jamais une variété
+P1163|bleu|=ET
+P137|sieboldii|=ET
+P656|viridis|=ET
+P987|jersey|=ET
+P261|russie|=ET
+P429|menthe noire peruvienne|=ET
+P552|jambon du jardinier|=ET
+P1104|moissons|=ET
+P791|oreille d elephant|=ET
+P1212|cheveux de venus|=ET
+P1224|rampant|=ET
+P442|lombard|=ET
+P442|lombard curly head|Curly Head
+P926|persistant a grandes fleurs|=ET
+P334|palmer bleu du mexique|=ET
+P086|mediterraneen|=ET
+P741|variete bravo vert|Bravo
+P329|violace|=ET
+# Rangements entre fiches validés par le propriétaire (22/12/2026)
+P408|hibernica|>!P1038:-
+P1081|coccineus|>!P1080:Coccineus
+P1081|purple beauty|>!P1080:Purple Beauty
+P840|(mai ?nacht|may ?night)( (mai ?nacht|may ?night|violette?))*|>!P1370:Mainacht
+P840|(rose queen|rosak(o|oe)nigin)( (rose queen|rosak(o|oe)nigin))*|>!P1370:Rose Queen
+P840|schneehue?gel( snow ?hill)?;snow ?hill( schneehue?gel)?|>!P1370:Schneehügel
+P327|(nem(orosa)? )?schneehue?gel( snow ?hill)?;(nem(orosa)? )?snow ?hill|>!P1370:Schneehügel
+P327|lien:schneehugel|>P1370:Schneehügel
+P063|northern star|>!P583:Northern Star
+P063|queen mum|>!P583:Queen Mum
+P441|alba tristis|>!P505:Tristis
+P302|lien:bergam|=SUPPR:bergamotier, relevé dans sa fiche P723
+P570|lady in blue|>!P858:Lady in Blue
+P1081|red carpet|>!P271:Red Carpet
+P1081|minor|>!P271:Minor
+# Remarque 559 (23/12/2026) : 'Rubrum' et ses mutations 'Fireworks' (brevet US PP18504) et 'Skyrocket' (US PP21497) sont des Pennisetum
+# × advena (PMC8366894), pas l'espèce interdite P427. Page Clorofila : texte sur P. villosum, photo de cordyline, donc variété non sûre.
+P427|rubrum|>!P1397:Rubrum
+P427|fireworks?|>!P1397:Fireworks
+P427|lien:clorofila.ma/produit/pennisetum-setaceum|=ET
+P1397|lien:promessedefleurs.com/annuelles/fleurs-annuelles-en-minimottes/annuelles-de-a-a-z/pennisetum-setaceum-rubrum-|Rubrum
+P1397|lien:pennisetum-x-advena-rubrum|Rubrum
+# 'Skyrocket' : confirmé par le propriétaire le 23/12/2026, malgré le classement de la RHS. Pour revenir en arrière, retirer seulement la ligne suivante.
+P427|sky ?rocket|>!P1397:Skyrocket
+# Jardin Tropic vend aussi « Pennisetum × advena Chelsea » en P1397 (espèce type) : variété pas créée, à vérifier.
+# Noms qui en contiennent un autre, lus dans l'adresse (24/12/2026) : « Strong Annabelle » (Incrediball, 'Abetwo') n'est pas 'Annabelle' (RHS)
+P759|lien:pink-annabelle;lien:pink-anabelle|Pink Annabelle
+P759|lien:strong-annabelle|Strong Annabelle
+P759|lien:ruby-annabelle;lien:ruby%A0annabelle|Ruby Annabelle
+P759|lien:sweet-annabelle|Sweet Annabelle
+P759|lien:golden-annabelle|Golden Annabelle
+# Marantas vendus « Fascinator … » : autres variétés ('Tricolor' = var. erythroneura pour la RHS, pas 'Fascinator')
+P687|lien:fascinator-lemon-lime|Lemon Lime
+P687|lien:fascinator-silverband|Silver Band
+P687|lien:fascinator-kerchoveana|Kerchoveana
+P687|lien:fascinator-tricolo|Tricolor
+# Nom coupé à l'apostrophe par le vendeur ou l'adaptateur (« Hall »)
+P778|lien:hall-s-prolific;lien:halls-prolific|Hall's Prolific
+P689|crown jewel jasmin du cap|Crown Jewel
+# Lot 37 (24/12/2026) : variétés rangées dans une mauvaise fiche (pickmyplant, docs/tri-varietes/lot-37-offres-mal-rangees.csv).
+# Arbori Compact (P408) laissé exprès. « Longue d'Espagne » = 'Kentish Cob' (RHS) ; « Monstera obliqua Peru » = Epipremnum pinnatum 'Marble Planet'.
+P840|viola klose|>!P1370:Viola Klose
+P840|blauk(o|oe)nigin|>!P1370:Blaukönigin
+P840|lien:blaukonigin|>P1370:Blaukönigin
+P271|purple beauty|>!P1080:Purple Beauty
+P570|anneke|>!P858:Anneke
+P570|schneekissen|>!P858:Schneekissen
+P757|gold ?fingers?( limo)?|>!P1043:Goldfingers
+P757|lien:goldfinger|>P1043:Goldfingers
+P757|scented gem|>!P1043:Scented Gem
+P757|apple blossom|>!P1043:Apple Blossom
+P1159|globosa viridis|>!P433:Globosa Viridis
+P1159|lien:globosa-viridis|>P433:Globosa Viridis
+P1146|ar?mstrong|>!P1433:Armstrong
+P660|longue d ?espagne;kentish cob|>!P1204:Kentish Cob
+P660|lien:noisetier-longue-d-espagne;lien:noisetier-longue-despagne|>P1204:Kentish Cob
+P611|(nashi )?benita|>!P390:Benita
+P1469|peru|>!P604:Marble Planet
+# Vrais noms raccourcis par la règle des formes (23/12/2026). Connus de la RHS :
+P461|entier:twisted ball|Twisted Ball
+P651|entier:mr bowling ball|Mr. Bowling Ball
+P922|entier:boom chocolatta|Boom Chocolatta
+P1161|entier:gold cone|Gold Cone
+P1185|entier:fire ball|Fire Ball
+P1143|entier:long trunk|Long Trunk
+P484|entier:schoon s bonsai|Schoon's Bonsai
+P1129|entier:fuseau|Fuseau
+P1276|entier:lemon bush|Lemon Bush
+# Connus du catalogue européen des variétés (ou des deux) :
+P698|entier:eight ball|Eight Ball
+P698|entier:one ball|One Ball
+P698|entier:sun ball|Sun Ball
+P698|entier:ice ball|Ice Ball
+P702|entier:boule d or|Boule d'Or
+P1131|entier:jaune boule d or|Jaune Boule d'Or
+P631|entier:lemon tree|Lemon Tree
+# Trouvés dans aucune des deux sources : nom du vendeur gardé entier, car le nom raccourci (« Neige », « d'Or ») n'existe pas
+P557|entier:branchu du poitou|Branchu du Poitou
+P698|entier:eight one ball|Eight & One Ball
+P698|entier:lebanese white bush|Lebanese White Bush
+P1131|entier:boule d or|Boule d'Or
+P1131|entier:boule de neige|Boule de Neige
+P388|entier:boule d or|Boule d'Or
+P470|entier:sugar ball|Sugar Ball
+P631|entier:giant tree|Giant Tree
+P651|entier:anna s magic ball|Anna's Magic Ball
+P1105|entier:butter bush|Butter Bush
+P1108|entier:ball s golden yellow|Ball's Golden Yellow
+P1108|entier:ball s orange|Ball's Orange
+P076|entier:cotton ball|Cotton Ball
+P451|entier:petit nuage|Petit Nuage
+# Vrais noms coupés parce que leur premier mot est aussi dans un autre nom commun de la plante (« Blue Maid » devenait « Maid »,
+# houx bleu ; « Song of Jamaica » devenait « Jamaica »), 23/12/2026. Connus de la RHS :
+P1254|entier:song of jamaica|Song of Jamaica
+P1262|entier:filifera nana|Filifera Nana
+P475|entier:persian spire|Persian Spire
+P648|entier:blue maid|Blue Maid
+P1343|entier:blue hobbit|Blue Hobbit
+P1146|entier:red sunset|Red Sunset
+P747|entier:siberian pearls|Siberian Pearls
+P1119|entier:musquee de provence|Musquée de Provence
+P1443|entier:black jewel|Black Jewel
+P340|entier:blue swan|Blue Swan
+P463|entier:blue diamond|Blue Diamond
+P743|entier:red dream|Red Dream
+P1359|entier:blue enigma|Blue Enigma
+P557|entier:nero di toscana|Nero di Toscana
+P1257|entier:aurea nana|Aurea Nana
+P1262|entier:aurea nana|Aurea Nana
+P640|entier:rose moon|Rose Moon
+P1445|entier:silver shadow|Silver Shadow
+P650|entier:butterfly towers|Butterfly Towers
+P650|entier:butterfly tower|Butterfly Tower
+P743|entier:red chief|Red Chief
+P882|entier:js blue darkness|JS Blue Darkness
+P652|entier:a beeckman|A. Beeckman
+P463|entier:blue mountain|Blue Mountain
+P1324|entier:red bross|Red Bross
+P1110|entier:sweet caroline purple|Sweet Caroline Purple
+P1110|entier:sweet caroline green|Sweet Caroline Green
+P634|entier:red angel|Red Angel
+P462|entier:purpurea tricolor|Purpurea Tricolor
+P463|entier:blue pearl|Blue Pearl
+P779|entier:veitch boskoop|Veitch Boskoop
+P743|entier:red rocket|Red Rocket
+P743|entier:red king|Red King
+P743|entier:red tower|Red Tower
+P195|entier:silver cloud|Silver Cloud
+P116|entier:cherry brandy|Cherry Brandy
+P575|entier:french cancan|French Cancan
+P575|entier:rendez vous french cancan|Rendez-Vous French Cancan
+P575|entier:cancan rose|French Cancan
+P226|entier:gustissimo morena|Gustissimo Morena
+P1262|entier:squarrosa intermedia|Squarrosa Intermedia
+P747|entier:red gnome|Red Gnome
+P455|entier:american sentry|American Sentry
+P649|entier:p p konchalovskii|P.P. Konchalovskii
+P1262|entier:plumosa compressa|Plumosa Compressa
+P1116|entier:rose d hiver de chine|Rose d'Hiver de Chine
+P509|entier:silver globe|Silver Globe
+P1343|entier:blue glitter|Blue Glitter
+P1493|entier:pink jewel|Pink Jewel
+P1262|entier:filifera gracilis|Filifera Gracilis
+P1118|entier:hubbard baby blue|Hubbard Baby Blue
+P064|entier:white dove|White Dove
+P778|entier:hall s prolific|Hall's Prolific
+P883|entier:black beard|Black Beard
+P778|entier:halls prolific|Hall's Prolific
+P1119|entier:muscade de provence|Musquée de Provence
+P1116|entier:rose de chine|Rose d'Hiver de Chine
+P650|entier:candy little ruby|Little Ruby
+P650|entier:candy little pink|Little Pink
+P650|entier:candy little white|Little White
+P650|entier:candy little lila|Little Lila
+P650|entier:candy little purple|Little Purple
+P650|entier:candylittle purple|Little Purple
+P650|entier:candy little cerise|Little Cerise
+P650|entier:candy lila sweetheart|Lila Sweetheart
+# Non cherchés ou non trouvés sous ce nom à la RHS : nom du vendeur gardé entier
+P1118|entier:hubbard large blue|Hubbard Large Blue
+P1113|entier:petit provencal|Petit Provençal
+P1113|entier:mangetout de 40 jours|Mangetout de 40 Jours
+P1127|entier:a grosse graine|À Grosse Graine
+P1116|entier:de 18 jours|De 18 Jours
+P1116|entier:demi long de 18 jours|Demi-long de 18 Jours
+P606|entier:griottier du nord|Griottier du Nord
+P471|entier:cherry boop|Cherry Boop
+P471|entier:cherry baby|Cherry Baby
+P470|entier:apple me|Apple Me
+P470|entier:apple me golden|Apple Me Golden
+P1266|entier:aji panca|Aji Panca
+P1146|entier:red point|Redpointe
+P1255|entier:gold bullet|Gold Bullet
+P1255|entier:gold cuschion|Gold Cushion
+P657|entier:kiwi wonder|Kiwi Wonder
+P657|entier:kiwi gold|Kiwi Gold
+P982|entier:dragon scale mint|Dragon Scale Mint
+P982|entier:dragon scale albo|Dragon Scale Albo
+P633|entier:red planet|Red Planet
+P743|entier:red torch|Red Torch
+P243|entier:star of venice|Star of Venice
+P243|entier:star of sicily|Star of Sicily
+P795|entier:silver splash|Silver Splash
+P795|entier:silver knight|Silver Knight
+P1445|entier:silver pearl|Silver Pearl
+P058|entier:kiwi dazzler|Kiwi Dazzler
+P895|entier:ivy ice white|Ivy Ice White
+P895|entier:ivy ice rose|Ivy Ice Rose
+P462|entier:faux de verzy|Faux de Verzy
+P1131|entier:rave d auvergne hatif|Rave d'Auvergne Hâtif
+P1131|entier:rave d auvergne tardif|Rave d'Auvergne Tardif
+P1131|entier:d auvergne tardif|Rave d'Auvergne Tardif
+P1131|entier:rave du limousin|Rave du Limousin
+P1177|entier:red tower|Red Tower
+P118|entier:a foster|A. Foster
+P386|entier:commun de clairac|Commun de Clairac
+P089|entier:doux des landes|Doux des Landes
+P089|entier:doux d espagne|Doux d'Espagne
+P1123|entier:doux de provence|Doux de Provence
+P1123|entier:doux de florence|Doux de Florence
+P400|entier:blanc de hollande|Blanc de Hollande
+P698|entier:courgette de nice|De Nice
+P698|entier:de nice a fruits ronds|De Nice à Fruit Rond
+P1116|entier:rose de paques|Rose de Pâques
+P650|entier:butterfly wall|Butterfly Wall
+P650|entier:candy little bubblegum|Little Bubblegum
+P650|entier:candy little magenta|Little Magenta

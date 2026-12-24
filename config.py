@@ -10,7 +10,7 @@ TIMEOUT_S = 30
 # Délais propres à un site (min, max), quand le site le permet (pas de Crawl-delay) et sur accord de l'utilisatrice
 DELAIS_PAR_SITE = {
     "lesjardinssereins": (4.0, 6.0),   # petite pépinière, site sur mesure (Laravel) : délai prudent
-    "planfor": (1.0, 2.0),
+    "planfor": (3.0, 5.0),   # 403 le 23/12/2026 après 4 h 30 à 1-2 s : délai ordinaire, et recherches limitées (core/recherches.py)
     "pentyfruits": (4.0, 6.0),   # micro-pépinière Shopify : relevé léger, délai prudent
     "jardindupicvert": (5.0, 7.0),   # 503 après 3 h à 3-5 s (17/11/2026) : relevé ralenti, en 2 parties successives
     "gammvert": (4.0, 6.0),   # Cloudflare : relevé lent, par le Mac (liste MAC)

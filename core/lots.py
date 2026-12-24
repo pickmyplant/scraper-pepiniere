@@ -2,7 +2,7 @@
 
 Les adaptateurs notent « lot de N » (ou « set de N ») dans Notes avec le prix du lot dans Prix ; ce module
 regroupe ces lignes à l'export de chaque relevé (et à nouveau dans outils/corriger_offres.py) :
-- lot qui double une ligne à l'unité (même plante, lien, contenant, hauteur, variété, devise) : ligne retirée,
+- lot qui double une ligne à l'unité (même plante, lien, contenant, hauteur, variété, devise, tronc, âge, couleur) : ligne retirée,
   « lot de N : … € (… € le plant) » ajouté aux Notes de la ligne à l'unité ;
 - produit vendu seulement par lot : une ligne gardée, Prix = prix d'un plant du plus petit lot,
   colonne Lot (Q, ajoutée par Ugo le 19/11/2026) = « N ; prix du lot » (ex. « 8 ; 44,90 »),
@@ -11,8 +11,8 @@ regroupe ces lignes à l'export de chaque relevé (et à nouveau dans outils/cor
 import collections
 import re
 
-NB_COLONNES = 20          # ID … Hauteur ou forme, Lot, Expédié de, Quantité, Type de produit
-COL_NOTES, COL_LOT = 13, 16
+NB_COLONNES = 23          # ID … Hauteur ou forme, Lot, Expédié de, Quantité, Type de produit, Circonférence du tronc, Âge, Couleur
+COL_NOTES, COL_LOT, COL_TRONC, COL_AGE, COL_COULEUR = 13, 16, 20, 21, 22
 # « lot de N » noté par l'adaptateur ; pas « lot de N : … € (… € le plant) », déjà écrit par ce module sur une
 # ligne à l'unité (sinon le second passage, outils/corriger_offres.py --releve, la prenait pour un lot)
 _LOT = re.compile(r"\b(?:lot|set) de (\d+)\b(?!\s*:)", re.I)
@@ -69,11 +69,11 @@ def reparer(r):
 
 
 def regrouper_lots(lignes):
-    """lignes : rangées d'Offres sans l'en-tête (16 à 20 colonnes). Rend (lignes à 20 colonnes, nb retirées)."""
+    """lignes : rangées d'Offres sans l'en-tête (16 à 23 colonnes). Rend (lignes à 23 colonnes, nb retirées)."""
     lignes = [reparer(completer(r)) for r in lignes]
     groupes = collections.OrderedDict()
     for i, r in enumerate(lignes):
-        k = (r[0], re.sub(r"[?#].*$", "", r[4]).rstrip("/"), r[7], r[15], r[2], r[6]) if r[4] else ("", i)
+        k = (r[0], re.sub(r"[?#].*$", "", r[4]).rstrip("/"), r[7], r[15], r[2], r[6], r[COL_TRONC], r[COL_AGE], r[COL_COULEUR]) if r[4] else ("", i)
         groupes.setdefault(k, []).append(i)
     retirer = set()
     for idx in groupes.values():
