@@ -35,3 +35,6 @@ P908;iris (?:pallida|kaempferi|ensata|pseudacorus);;;iris non barbu ou espèce b
 P431;roseum elegans;P761;;Rhododendron 'Roseum Elegans', hybride de R. catawbiense, pas R. ponticum (remarque 190)
 P654;winter parasol;;;Clematis urophylla 'Winter Parasol', pas une clématite à grandes fleurs (remarque 190)
 P886;narcissus canaliculatus|canaliculatus;P910;;Narcissus canaliculatus, narcisse botanique (remarque 190)
+# Porte-greffes vendus seuls (décision du propriétaire, 23/12/2026). Un fruitier greffé dessus (« Oranger Navel… citrange », « greffé sur… ») est gardé.
+P303;^(?!.*\b(?:oranger|sur|(?<!porte )greffe)\b.*citrange).*\bcitrange;;;porte-greffe citrange (Citrus × Poncirus) vendu seul
+P389;^(?!.*\b(?:sur|(?<!porte )greffe)\b.*\bba ?29).*\bcognassier ba ?29;;;porte-greffe cognassier BA29 vendu seul

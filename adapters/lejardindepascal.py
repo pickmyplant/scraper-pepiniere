@@ -20,7 +20,7 @@ import re
 
 import config
 from core import matching as M
-from core.formatting import Offre, contenant, forme, hauteur, lot, prix_fr, repartis, taille_contenant
+from core.formatting import Offre, contenant, forme, hauteur, lot, noter_references, prix_fr, repartis, taille_contenant
 from core.http import ClientPoli, InterditParRobots
 
 log = logging.getLogger("scraper")
@@ -53,6 +53,32 @@ def _sans_zeros(txt):
     """« 060-080 cm » -> « 60-80 cm »."""
     return re.sub(r"\b0+(\d)", r"\1", txt or "")
 
+
+
+def forme_jdp(brut):
+    """Forme écrite entre le pot et la mesure (« En pot de 70-90 litres cépée hauteur (hors pot) 175-200 cm » -> « Cépée » ;
+    « forme pompons » -> « Pompons » ; « tige branchue de la base »). Le site vend la même hauteur dans le même pot en
+    cépée et en buisson, en spirale, en pompons et en bonsaï, à des prix différents (23/12/2026)."""
+    t = re.sub(r"(?i)^[\s:-]*(?:en pot(?:\s+de\s+[\d.,-]+\s*litres?)?|motte(?: biodégradable)?|(?:en )?racines? nues?)\s*", "", brut or "")
+    t = re.split(r"(?i)\b(?:hauteur|largeur|circonf[ée]rence|diam[èe]tre)\b|\b\d+(?:-\d+)?\s*(?:ans?|cm)\b", t)[0]
+    t = re.sub(r"(?i)^\s*forme\s+", "", t).strip(" ,-")
+    return t[:1].upper() + t[1:]
+
+
+def hauteur_forme(brut, autres=()):
+    """Colonne « Hauteur ou forme » : « 175-200 cm, Cépée », « Boule, diamètre 35-40 cm », « Tige, tronc 90-110 cm, tête 30-40 cm ».
+    « buisson largeur 040-060 cm » -> « Buisson, diamètre 40-60 cm » : le site PickmyPlant lirait « largeur 40-60 cm » comme une hauteur.
+    « Buisson » (port ordinaire) n'est écrit que sans hauteur, comme avant, ou quand la fiche (libellés « autres ») vend aussi
+    le même pot et la même hauteur sans dire la forme."""
+    h, f = _sans_zeros(hauteur(brut) or ""), forme_jdp(brut)
+    diam = re.search(r"(?:diam[èe]tre|largeur)\s+(de la (?:t[êe]te|boule)\s+)?([\d/ -]+?)\s*cm", brut, re.I)
+    d = f"{_sans_zeros(diam.group(2).strip())} cm" if diam else ""
+    if re.search(r"hauteur du tronc", brut, re.I):   # arbre en tige : la hauteur donnée est celle du tronc, pas de la plante
+        return ", ".join(x for x in [f or "Tige", f"tronc {h}" if h else "", f"tête {d}" if d else ""] if x)
+    if h and f == "Buisson" and re.sub(r"(?i)\bbuisson\s+", "", brut) not in autres:
+        f = ""
+    t = ", ".join(x for x in [h, f or ("" if h else forme(brut) or ""), f"{'largeur' if h else 'diamètre'} {d}" if d else ""] if x)
+    return t[:1].upper() + t[1:]
 
 
 def option_grisee(page, d):
@@ -145,7 +171,8 @@ class Adaptateur:
                 prix = prix.group(1) if prix else tr
                 p = re.search(r'our_price_display product-price">(.*?)</span>', prix, re.S)
                 b = re.search(r'class="prixBarre[^"]*">(.*?)</span>', prix, re.S)
-                lignes.append({"titre": fmt, "prix": _prix(_texte(p.group(1))) if p else None,
+                ref = re.search(r'name="id_product_attribute"\s+value="(\d+)"', tr)
+                lignes.append({"titre": fmt, "ref": ref.group(1) if ref else "", "prix": _prix(_texte(p.group(1))) if p else None,
                                "barre": _prix(_texte(b.group(1))) if b else None,
                                "dispo": "add-to-cart" in tr and "disabled" not in tr})
             if not lignes:
@@ -240,19 +267,19 @@ class Adaptateur:
                 notes.append(f"Format non reconnu : « {brut} »" if brut else "Format non indiqué")
             if v["barre"] and v["prix"] and v["barre"] > v["prix"]:
                 notes.append(f"Promotion (prix barré {prix_fr(v['barre'])} €)")
-            h = _sans_zeros(hauteur(brut) or "") or forme(brut) or ""
-            if re.search(r"hauteur du tronc", brut, re.I):
-                # Arbre en tige : la hauteur donnée est celle du tronc, pas de la plante
-                h = f"Tige, tronc {h}"
-            for mot, lib in [("circonf[ée]rence du tronc", "Circonférence du tronc"),
-                             ("diam[èe]tre de la t[êe]te", "Diamètre de la tête")]:
-                m = re.search(mot + r"\s*([\d/ -]+?)\s*cm", brut, re.I)
-                if m:
-                    notes.append(f"{lib} {_sans_zeros(m.group(1).strip())} cm")
+            h = hauteur_forme(brut, {x["titre"] for x in page["lignes"]})
+            m = re.search(r"circonf[ée]rence du tronc\s*([\d/ -]+?)\s*cm", brut, re.I)
+            if m:
+                notes.append(f"Circonférence du tronc {_sans_zeros(m.group(1).strip())} cm")
+            m = re.search(r"\b(\d+(?:-\d+)?) ans?\b", brut)
+            if m:
+                notes.append(f"Âge {m.group(1)} ans")
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(v["prix"]),
                       "EUR", cont, "En stock" if v["dispo"] else "Rupture", "", aujourdhui, "", "À vérifier",
                       " ; ".join(notes), nom_latin, h)
             o.tri = taille_contenant(cont) * 1000 + float(v["prix"] or 0)
+            # Libellé répété à l'identique avec un autre prix : la référence de la déclinaison va dans Notes
+            o.sku = v.get("ref", "") if len({x["prix"] for x in page["lignes"] if x["titre"] == brut}) > 1 else ""
             lignes.append(o)
         if not lignes:
             return [], [(url, "Aucun format sur la fiche")]
@@ -261,6 +288,7 @@ class Adaptateur:
             return [Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, "", "EUR", "",
                           "Rupture", "", aujourdhui, "", "À vérifier",
                           " ; ".join(notes_page + ["Aucun format en stock"]), nom_latin, "")], []
+        noter_references(en_stock)
         garde, coupe = repartis(en_stock, config.MAX_LIGNES_PAR_PRODUIT)
         garde.sort(key=lambda o: o.tri)
         if coupe:

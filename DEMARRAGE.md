@@ -25,6 +25,8 @@ Ne lire PASSATION.md ou le README qu'en cas de doute précis (format des colonne
   autres pépinières. Le bouton d'import accepte toujours les relevés à 16 ou 17 colonnes. Après changement de
   `outils/import_releve.gs`, le recoller dans la Sheet (Extensions > Apps Script).
 - Quantité et type de produit (20/12/2026, décision du propriétaire) : colonnes S « Quantité » (« 100 graines », « 10 g », vide si la page ne la donne pas ; jamais devinée) et T « Type de produit » (« Plants », « Graines », « Bulbes, racines et lots ») d'Offres, relevés à 20 colonnes. Calcul central dans `core/formatting.py` (`type_produit_de`, `quantite_de`, appelés par `Offre.ligne()`) ; Bakker, Willemse et Promesse de Fleurs lisent aussi la déclinaison. Vérifié en direct sur Alsagarden (38 sachets sur 38 avec quantité) ; Bakker, Willemse, Ferme de Sainte Marthe inaccessibles depuis la session du 20/12 (à contrôler avec `outils/lot.sh`). Avant le prochain import : ajouter « Quantité » en S1 et « Type de produit » en T1 de l'onglet Offres, puis recoller `outils/import_releve.gs`. Les anciens relevés (16 à 19 colonnes) restent importables.
+- Circonférence du tronc et âge (22/12/2026, décision du propriétaire) : colonnes U « Circonférence du tronc » (« 12-14 cm », « 1 m ») et V « Âge » (« 2 ans », « 3 ou 4 ans ») d'Offres, relevés à 23 colonnes avec « Couleur » (W). Calcul central dans `core/formatting.py` (`circonference_de`, `age_de`, appelés par `Offre.ligne()`) d'après Notes, puis « Hauteur ou forme » ; vides si la page ne le dit pas ; la hauteur du tronc reste dans « Hauteur ou forme ». Un adaptateur n'a qu'à noter « Circonférence du tronc 12/14 cm » ou « Âge : 2 ans » dans Notes. Lots, doublons et baisses distinguent les offres par ces colonnes. Titres en U1, V1 et W1 (« Couleur »), puis recoller `outils/import_releve.gs` : une seule fois pour les trois. Les anciens relevés (16 à 22 colonnes) restent importables ; titres faux : rien n'est importé ni effacé, l'import automatique repart seul une fois corrigés.
+- Couleurs notées comme variétés (22/12/2026, règle du propriétaire, pas encore en service) : `data/couleurs_varietes.csv`, une décision vérifiée (RHS, puis Kew) par plante et nom vendu ; règle, outils, colonne « Couleur » (W) et clés : `COULEURS.md`.
 - Promesse de Fleurs : Claude B seulement. Mes Arbustes : abandonné (Cloudflare). Biotop (biotop-aromatiques.com) : écarté le 13/12/2026 (catalogue de gros sans boutique, tarifs 2024 pas à jour).
 - Arborescence, décisions : prix en MAD sans conversion ; tout format vendu = « En stock » (stock non affiché, mention dans Notes) ;
   une fiche « Genre a / b » (deux espèces) est gardée pour les deux plantes.
@@ -68,6 +70,10 @@ adaptateur, onglets Pépinières et Livraison de la BDD, essai sur GitHub, rodag
    Autre espèce rapprochée par la variété (10/12/2026, remarque 190 : Cornus mas 'Aurea' sous Cornus alba 'Aurea') :
    `M.autre_espece` refuse le produit quand le texte nomme l'espèce d'une autre fiche de la BDD (`data/especes_bdd.csv`,
    réécrit par `extraire_lot.py`) et qu'une variété la relie ; tests : `python -m unittest tests.test_autre_espece`.
+   Nom latin à 1 ou 2 lettres près (22/12/2026) : `M.latin_approche` garde les fautes de frappe (« Olea europea ») mais refuse
+   l'espèce exacte d'une autre fiche (« Prunus serrulata » pour Prunus serrula) ; tests : `tests.test_latin_approche`.
+   Autre genre (22/12/2026) : `M.autre_genre` refuse un titre qui commence par le nom français d'un autre genre (« Pommier Winter
+   Banana » pour le bananier), sauf nom composé (« Vigne vierge », « Laitue d'eau ») ; tests : `tests.test_autre_genre`.
    Nouvelle fiche : `NOUVELLES` (et `COMPLEMENTS` : autres noms, synonymes) en tête de `corriger_offres.py` ; colonnes 6-7 de `<ID>_plantes.tsv`.
 2. `python outils/decrire_varietes.py <ID> <cache.json>` : une page vendeur par variété absente de Fiches, pour le petit texte et la source
    (`corrections/<ID>_onglet_varietes.tsv`, aux colonnes de l'onglet Variétés). Depuis le 07/12/2026 (chantier « Variétés cherchables »
@@ -83,7 +89,7 @@ adaptateur, onglets Pépinières et Livraison de la BDD, essai sur GitHub, rodag
   et la liste `releves/a_importer.txt`. Lot raté (listé dans le résumé de la tâche GitHub) : le relancer avec `outils/lot.sh` et le même identifiant (ajouté seul à `releves/a_importer.txt`, donc importé automatiquement).
   Garde-fous : 100 formats par produit, 1000 fiches par plante (`config.py`).
 - Étapes (02/12/2026) : chaque site est relevé en étapes successives de 5 h 30 au plus (`.github/workflows/etape.yml`,
-  5 étapes) : quand le temps manque, `actualiser.sh` ne lance plus de lot (`TEMPS_MAX_S`) et l'étape suivante reprend les lots
+  9 étapes) : quand le temps manque, `actualiser.sh` ne lance plus de lot (`TEMPS_MAX_S`) et l'étape suivante reprend les lots
   restants (mêmes identifiants, date du début du run). Parties parallèles (liste PARTIES) : botanic, promessedefleurs, heijnen.
 - Sites qui refusent les serveurs de GitHub (liste MAC : verdiagarden, truffaut, croux, gammvert) : hors du run automatique, relevés par le Mac
   de l'utilisatrice avec le workflow « Actualiser les offres (Mac) » (`actualiser_mac.yml`), lancé à la main dans la journée,
@@ -97,12 +103,22 @@ adaptateur, onglets Pépinières et Livraison de la BDD, essai sur GitHub, rodag
 - Garde-fou (02/12/2026, `core/baisses.py`, appelé par `run.py`) : prix à l'unité en baisse de plus de moitié depuis le dernier
   relevé de la pépinière (releves/<PREFIXE>-*.tsv) -> page relue par un second adaptateur, résultat noté dans Notes (« Baisse de plus de moitié… »).
   Jardin Tropic : « Par 14/15cm », « Péri 50/60 » = circonférence, « N pieds » = même pot ; lot (22/12/2026) = « lot de N », « 24X … », « … - 12 plantes », « … - 2 pièces » (titre, sinon adresse) ; JDP : option grisée = Rupture.
+- Panne silencieuse (23/12/2026, `core/chutes.py`, appelé par `run.py`) : si au moins 3 plantes, et plus de la moitié de celles qui avaient des
+  offres, n'en ont plus aucune depuis leur dernier relevé, ces plantes sont retirées du relevé (l'import garde leurs anciennes offres), qui devient « Partiel »
+  avec « Panne probable… » dans Erreurs. Vraie disparition, vue sur le site : une ligne dans `data/chutes_acceptees.txt`.
+  Plante dont toutes les anciennes pages sont écartées exprès (mélange, groupe, arbre greffé, autre plante) : pas une panne, ses offres sont retirées
+  (« Offres retirées exprès » dans Remarques). Nouvelle formule de refus dans un adaptateur : l'ajouter à `_VOULUE`, sinon elle compte comme une panne.
 - Claude n'intervient que si un adaptateur casse (tâche en échec dans l'onglet Actions de GitHub).
 - Résultat de chaque relevé (01/12/2026, demande d'Ugo) : la fiche `releves/<ID>.json` porte `resultat` (Complet, Partiel :
   des plantes en erreur, Échec : site bloqué) et `erreurs` (« HTTP 500 : P109, P110 ; ReadTimeout : P118 ») ; le bouton
   d'import les écrit dans les colonnes J et K de l'onglet Relevés de la BDD, lues par la page /admin/comparateur/ du site.
   Site bloqué : le lot arrêté et les lots non lancés deviennent des relevés « Échec » sans offre (rien de remplacé dans Offres).
   Après changement de `outils/import_releve.gs`, le recoller dans la Sheet (Extensions > Apps Script).
+- Import, correctif du 22/12/2026 (à recoller) : un relevé n'efface que les lignes des plantes qu'il a vraiment relevées ; une ligne
+  « Déplacé depuis Pxxx » part avec le relevé de Pxxx, pas avec celui de sa fiche d'arrivée. Avant, un lot effaçait les offres rangées
+  par un autre lot (liste : `corrections/import-2026-12-22_offres_perdues.tsv`). Import automatique : pour une plante,
+  seul le relevé le plus récent compte, quel que soit l'ordre de la liste. Essais : `node tests/import_releve.js`.
+  `outils/import_releve_22_colonnes.gs` : même correctif avec les colonnes tronc et âge, à mettre en service avec elles.
 
 ## Règles ajoutées le 19/11/2026 (contrôle des offres des 10 plantes les plus vendues)
 - Variété : `core/matching.variete_fiches` retient le nom de Fiches cité le plus tôt dans le texte, puis le plus long

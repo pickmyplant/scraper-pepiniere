@@ -47,7 +47,7 @@ jobs:
           echo "date=$(date +%F)" >> "$GITHUB_OUTPUT"
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import glob, json, os, re
-          PARTIES = {"botanic": 2, "promessedefleurs": 3, "heijnen": 2}
+          PARTIES = {"botanic": 2, "promessedefleurs": 2, "heijnen": 2}
           MAC = {"verdiagarden", "truffaut", "croux", "gammvert"}   # relevés par actualiser_mac.yml
           def palier(n):
               # Mise en service progressive (15/12/2026) : MISE_EN_SERVICE = "essai" | "rodage" | "auto" en tête de l'adaptateur
@@ -103,9 +103,33 @@ jobs:
     uses: ./.github/workflows/etape.yml
     with: {etape: 5, date: '${{ needs.lister.outputs.date }}'}
     secrets: inherit
+  etape6:
+    needs: [lister, etape5]
+    if: always() && needs.lister.result == 'success'
+    uses: ./.github/workflows/etape.yml
+    with: {etape: 6, date: '${{ needs.lister.outputs.date }}'}
+    secrets: inherit
+  etape7:
+    needs: [lister, etape6]
+    if: always() && needs.lister.result == 'success'
+    uses: ./.github/workflows/etape.yml
+    with: {etape: 7, date: '${{ needs.lister.outputs.date }}'}
+    secrets: inherit
+  etape8:
+    needs: [lister, etape7]
+    if: always() && needs.lister.result == 'success'
+    uses: ./.github/workflows/etape.yml
+    with: {etape: 8, date: '${{ needs.lister.outputs.date }}'}
+    secrets: inherit
+  etape9:
+    needs: [lister, etape8]
+    if: always() && needs.lister.result == 'success'
+    uses: ./.github/workflows/etape.yml
+    with: {etape: 9, date: '${{ needs.lister.outputs.date }}'}
+    secrets: inherit
   bilan:
     # Résumé de fin de run : lots réussis, lots à relancer et la ligne à coller pour les relancer (outils/bilan_run.py)
-    needs: [lister, etape5]
+    needs: [lister, etape9]
     if: always() && needs.lister.result == 'success'
     runs-on: ubuntu-latest
     steps:

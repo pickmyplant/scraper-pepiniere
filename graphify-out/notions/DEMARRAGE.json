@@ -1,6 +1,6 @@
 {
  "fichier": "DEMARRAGE.md",
- "empreinte": "2df33dbb39dd04423194cb4de274d02e0ecde5666be7d6492f782f92085b3a77",
+ "empreinte": "fe4a4e4a504d6637e450b699e6944ed4c84c4620d8b9a94cb94bcadc5a97d717",
  "notions": [
   {
    "nom": "Scraper des pépinières : dépôt scraper-pepiniere, branche commune claude/vibrant-keller-jibr76",
@@ -329,8 +329,41 @@
     "quantité de graines d'un sachet",
     "type de produit d'une offre"
    ]
+  },
+  {
+   "nom": "Panne silencieuse : un relevé dont les offres disparaissent d'un coup devient « Partiel » et garde les anciennes offres (23/12/2026)",
+   "sorte": "rationale",
+   "pourquoi": "Arborescence était sortie « Complet » avec 0 offre ; vraie disparition vue sur le site : une ligne dans data/chutes_acceptees.txt",
+   "sections": [
+    "Actualisation automatique (prix, stocks), sans Claude"
+   ],
+   "code": [
+    "core/chutes.py",
+    "run.py"
+   ],
+   "questions": [
+    "offres disparues d'un coup",
+    "Panne probable dans Erreurs"
+   ]
+  },
+  {
+   "nom": "Offres à 23 colonnes : Circonférence du tronc (U), Âge (V), Couleur (W)",
+   "sorte": "rationale",
+   "pourquoi": "décision du propriétaire du 22/12/2026 ; titres de la ligne 1 différents : le script d'import n'importe et n'efface rien",
+   "sections": [
+    "État"
+   ],
+   "code": [
+    "core/formatting.py",
+    "core/couleurs.py",
+    "outils/import_releve.gs"
+   ],
+   "questions": [
+    "colonnes tronc, âge, couleur",
+    "import en attente : titres de l'onglet Offres"
+   ]
   }
  ],
- "lu_le": "22/12/2026",
- "lignes_lues": 116
+ "lu_le": "24/12/2026",
+ "lignes_lues": 132
 }

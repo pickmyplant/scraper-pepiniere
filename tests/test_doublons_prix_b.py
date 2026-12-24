@@ -76,13 +76,13 @@ class Pages(unittest.TestCase):
 
     def test_pic_vert_surface_semee(self):
         o = self.picvert("picvert_graines.html", plante("Phacelia", "tanacetifolia"))
-        self.assertEqual([o[x][0] for x in ("8,50", "14,90", "29,90")], ["Pour 10 m²", "Pour 50 m²", "Pour 250 m²"])
+        self.assertEqual([o[x][0] for x in ("8,50", "14,90", "29,90")], [f"Sachet de graines pour {n} m²" for n in (10, 50, 250)])
 
     def test_meilland(self):
         o = fiche("meillandrichardier", "meilland_forme.html", plante("Prunus", "armeniaca", "Abricotier", "Rouge du Roussillon"),
                   "https://www.meillandrichardier.com/a.html", legende="Prunus armeniaca Rouge du Roussillon")
         self.assertEqual((o["49,00"], o["72,50"]), (("Pot 7,5 à 10 L", "125-150 cm, Gobelet"), ("Pot 7,5 à 10 L", "125-150 cm, Demi-tige")))
-        self.assertEqual(o["24,50"], ("Racines nues", "130-150 cm"))   # sans jumelle : libellé inchangé
+        self.assertEqual(o["24,50"], ("Racines nues", "130-150 cm, Scion"))
         o = fiche("meillandrichardier", "meilland_motte.html", plante("Rosa", "gallica", "Rosier", "Officinalis"), "https://www.meillandrichardier.com/b.html")
         self.assertEqual((o["14,50"][0], o["19,50"][0]), ("Racines nues", "Racines nues en motte"))
 
@@ -102,8 +102,8 @@ class Pages(unittest.TestCase):
         _, a = adaptateur("jardinerie", fichier("jardinerie_tronc.html"))
         a.candidats = lambda _p: [{"url": u, "titre": "olivier de boheme", "latin": "Elaeagnus submacrophylla", "dispo": True}]
         offres, _ = a.releve(plante("Elaeagnus", "submacrophylla"), "24/12/2026")
-        self.assertEqual([(o.prix, o.hauteur_forme) for o in offres], [("179,99", "tronc 150 cm"), ("199,99", "tronc 180 cm")])
-        self.assertTrue(all("Circonférence du tronc 4-6 cm" in o.notes for o in offres))   # pas une hauteur de 4 à 6 cm
+        self.assertEqual([(o.prix, o.hauteur_forme) for o in offres], [("179,99", "Tronc 150 cm, circonférence 4-6 cm"),
+                                                                           ("199,99", "Tronc 180 cm, circonférence 4-6 cm")])
         o = fiche("jardinerie", "jardinerie_xxl.html", plante("Miscanthus", "sinensis"), u, latin="Miscanthus sinensis")
         self.assertEqual((o["11,79"][1], o["23,99"][1]), ("10-40 cm", "10-40 cm, XXL"))
 
@@ -172,6 +172,16 @@ class JardinTropic(unittest.TestCase):
     def test_exemplaires_uniques(self):
         o = self.lire("millenaire", plante("Olea", "europaea"))
         self.assertEqual((o["7359,08"], o["23000,00"]), ("400-450 cm, exemplaire unique", "400-450 cm, exemplaire unique numéroté"))
+
+
+class Colonnes(unittest.TestCase):
+    """Âge et circonférence notés par les adaptateurs du lot : lus par core/formatting.py dans leurs colonnes."""
+
+    def test_notes_du_lot(self):
+        from core.formatting import age_de, circonference_de
+        self.assertEqual([age_de(n) for n in ("Âge : 3 ans", "expédition d'octobre à mars ; âge 1 an")], ["3 ans", "1 an"])
+        self.assertEqual([circonference_de(n) for n in ("Circonférence du tronc 12/14 cm ; Couleur : rose", "Circonférence du tronc : 6/8 cm")],
+                         ["12-14 cm", "6-8 cm"])
 
 
 class Libelles(unittest.TestCase):

@@ -15,7 +15,7 @@ import re
 
 import config
 from core import matching as M
-from core.formatting import Offre, contenant, forme, hauteur, lot, prix_fr, repartis, taille_contenant
+from core.formatting import Offre, contenant, forme, hauteur, lot, noter_references, prix_fr, repartis, taille_contenant
 from core.http import ClientPoli, InterditParRobots
 
 log = logging.getLogger("scraper")
@@ -44,11 +44,12 @@ def _groupe(page):
     return None
 
 
-def _contenant(fmt):
-    """« Racines nues en motte » (racines nues mises en motte, plus cher) n'est pas « Racines nues » : deux formats, deux prix."""
-    if re.match(r"\s*racines nues en motte\b", fmt or "", re.I):
+def contenant_mr(desc):
+    """« Racines nues en motte » (racines nues mises en motte, 5 € de plus) n'est pas « Racines nues » : les deux sont
+    vendus sur la même fiche de rosier (même règle que Promesse de Fleurs)."""
+    if re.search(r"racines?\s+nues?\s+en\s+motte", desc or "", re.I):
         return "Racines nues en motte"
-    return contenant(fmt)
+    return contenant(desc)
 
 
 class Adaptateur:
@@ -167,7 +168,7 @@ class Adaptateur:
             prix = float(of["price"])
             fmt = _texte(v.get("disambiguatingDescription")) or _texte(v.get("name")).split(" - ", 1)[-1]
             notes = list(notes_page)
-            cont = _contenant(fmt)
+            cont = contenant_mr(fmt)
             nb = lot(fmt)
             if nb:
                 notes.append(f"lot de {nb}")
@@ -181,29 +182,22 @@ class Adaptateur:
             if not h:
                 m = re.search(r"(?:^|,)\s*(\d+)\s*/\s*(\d+)\s*(cm)?\s*$", fmt)
                 h = f"{m.group(1)}-{m.group(2)} cm" if m else None
-            f = forme(fmt)
-            if h and f:
-                notes.append(f"Forme : {f}")
+            f = forme(fmt)   # avec la hauteur : gobelet et demi-tige de même hauteur, 49 et 72,50 € (23/12/2026)
             dispo = "En stock" if str(of.get("availability", "")).endswith("InStock") else "Rupture"
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(prix),
                       "EUR", cont, dispo, "", aujourdhui, "", "À vérifier", " ; ".join(notes), nom_latin,
-                      h or f or "")
-            o.forme = f if h else ""
+                      ", ".join(x for x in [h, f] if x))
             o.tri = taille_contenant(cont) * 1000 + prix
+            o.sku = str(v.get("sku") or "")
             lignes.append(o)
         if not lignes:
             return [], [(url, "Aucun format sur la fiche")]
-        # « Gobelet » et « Demi-tige » de 125-150 cm, dans le même pot, n'ont pas le même prix (24/12/2026) ; la forme n'est
-        # ajoutée qu'aux formats qui se ressemblent : ailleurs le libellé, donc l'historique des prix, ne change pas
-        jumelles = [o for o in lignes if o.forme and any(
-            (x.contenant, x.hauteur_forme) == (o.contenant, o.hauteur_forme) and x.prix != o.prix for x in lignes)]
-        for o in jumelles:
-            o.hauteur_forme = ", ".join(x for x in (o.hauteur_forme, o.forme) if x)
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:
             return [Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, "", "EUR", "",
                           "Rupture", "", aujourdhui, "", "À vérifier",
                           " ; ".join(notes_page + ["Aucun format en stock"]), nom_latin, "")], []
+        noter_references(en_stock)
         garde, coupe = repartis(en_stock, config.MAX_LIGNES_PAR_PRODUIT)
         garde.sort(key=lambda o: o.tri)
         if coupe:

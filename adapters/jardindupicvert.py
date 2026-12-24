@@ -16,7 +16,7 @@ import re
 
 import config
 from core import matching as M
-from core.formatting import Offre, contenant, hauteur, forme, lot, prix_fr, repartis, taille_contenant
+from core.formatting import Offre, contenant, hauteur, forme, lot, noter_references, prix_fr, repartis, taille_contenant
 from core.http import ClientPoli, InterditParRobots
 
 log = logging.getLogger("scraper")
@@ -37,26 +37,20 @@ def _slug(texte):
     return M.norm(texte).replace(" ", "-")
 
 
-def _contenant(fmt):
-    """« Racines nues en motte » (racines nues mises en motte, plus cher) n'est pas « Racines nues » : deux formats, deux prix."""
-    if re.match(r"\s*racines nues en motte\b", fmt or "", re.I):
-        return "Racines nues en motte"
-    # Engrais vert : « pour 10 m? » (le « ² » est mal écrit par le site) : la surface
-    # semée fait le prix. La page ne dit ni « sachet » ni le poids : rien d'autre n'est noté
-    m = re.match(r"\s*pour (\d+) m\s*[?²2]\s*$", fmt or "", re.I)
+def contenant_pv(fmt):
+    """« pour 10 m² » (graines d'engrais vert, le site écrit « m? ») : sachet vendu pour une surface."""
+    m = re.fullmatch(r"\s*pour\s+(\d+)\s*m\s*[²2?]\s*", fmt or "")
     if m:
-        return f"Pour {m.group(1)} m²"
-    return contenant(fmt)
+        return f"Sachet de graines pour {m.group(1)} m²"
+    # Rosiers : « Racines nues » et « Racines nues en motte » sur la même fiche, 2 à 5 € de plus (règle de Promesse de Fleurs)
+    return "Racines nues en motte" if re.search(r"racines?\s+nues?\s+en\s+motte", fmt or "", re.I) else contenant(fmt)
 
 
-def _forme(fmt):
-    """Formes conduites (« Palmette Verrier », « Palmette double U », « Cordon simple ») : absentes de core.formatting.forme,
-    deux palmettes de prix différents ressortaient identiques."""
-    m = re.search(r"\b(palmette(?: verrier| oblique| simple u| double u)?|cordon(?: simple| double)?)(?![\w-])", fmt or "", re.I)
-    if not m:
-        return forme(fmt)
-    f = m.group(1).lower().capitalize()
-    return re.sub(r"\bu$", "U", f).replace("verrier", "Verrier")
+def forme_pv(fmt):
+    """Formes de core.formatting, plus les fruitiers conduits : « Cordon simple », « Palmette double U », « Palmette Verrier »
+    (même pot, même variété, 45 et 199 € : vu le 23/12/2026)."""
+    conduite = re.search(r"(?i)\b(?:cordon|palmette)\b[^,(]*", fmt or "")
+    return ", ".join(x for x in [conduite.group(0).strip() if conduite else "", forme(fmt)] if x)
 
 
 class Adaptateur:
@@ -176,7 +170,7 @@ class Adaptateur:
                         paliers.append((int(float(tp.get("price_qty"))), float(tp.get("price_incl_tax") or tp.get("price"))))
                     except (TypeError, ValueError, AttributeError):
                         pass
-                decls.append({"format": v.get("disambiguatingDescription") or "", "prix": o.get("price"),
+                decls.append({"format": v.get("disambiguatingDescription") or "", "sku": str(v.get("sku") or ""), "prix": o.get("price"),
                               "barre": barre, "paliers": sorted(paliers),
                               "dispo": str(o.get("availability", "")).endswith("InStock")})
         self.fiches[url] = {"nom": _texte(groupe.get("name", "")) or (_texte(h1.group(1)) if h1 else ""),
@@ -254,7 +248,7 @@ class Adaptateur:
                 continue
             notes = list(notes_page)
             fmt = d["format"]
-            cont = _contenant(fmt)
+            cont = contenant_pv(fmt)
             nb = lot(fmt)
             if nb:
                 notes.append(f"lot de {nb}")
@@ -268,11 +262,12 @@ class Adaptateur:
             if not h:
                 m = re.search(r"\b(\d+/\d+)\b(?!\s*(?:l|cm))", fmt.lower())
                 h = f"{m.group(1)} cm" if m and not cont.startswith("Pot") else ""
-            hf = ", ".join(x for x in [h, _forme(fmt)] if x)
+            hf = ", ".join(x for x in [h, forme_pv(fmt)] if x)
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(d["prix"]),
                       "EUR", cont, "En stock" if d["dispo"] else "Rupture", "", aujourdhui, "", "À vérifier",
                       " ; ".join(notes), nom_latin, hf)
             o.tri = taille_contenant(cont) * 1000 + float(d["prix"] or 0)
+            o.sku = d.get("sku", "")
             lignes.append(o)
         if not lignes:
             return [], [(url, "Aucun format sur la fiche")]
@@ -281,6 +276,7 @@ class Adaptateur:
             return [Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, "", "EUR", "",
                           "Rupture", "", aujourdhui, "", "À vérifier",
                           " ; ".join(notes_page + ["Aucun format en stock"]), nom_latin, "")], []
+        noter_references(en_stock)   # deux articles du site au même libellé (« Réf. 782991 » affichée sur la page)
         garde, coupe = repartis(en_stock, config.MAX_LIGNES_PAR_PRODUIT)
         garde.sort(key=lambda o: o.tri)
         if coupe:

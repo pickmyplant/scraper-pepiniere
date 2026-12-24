@@ -7,7 +7,8 @@ la page est relue (nouvel adaptateur, sans cache de pages) avant d'écrire :
 - offre absente à la relecture : l'offre est gardée avec la note « non confirmée, à vérifier ».
 Le relevé précédent est lu dans releves/<PREFIXE>-*.tsv (le plus récent qui contient l'offre).
 Offres comparées : lignes à l'unité seulement (pas de « lot de N », pas de colonne Lot), même plante, même
-lien (sans paramètres), même contenant, même hauteur ou forme, même variété.
+lien (sans paramètres), même contenant, même hauteur ou forme, même variété, même circonférence du tronc et même âge, même couleur
+(22/12/2026 : calculés d'après Notes pour les relevés d'avant ces colonnes ; sans eux, comparaison comme avant).
 """
 import csv
 import glob
@@ -15,8 +16,11 @@ import logging
 import os
 import re
 
+from core.formatting import age_de, circonference_de
+
 log = logging.getLogger("scraper")
 
+_VENDU = re.compile(r"(?:^|; )Vendu sous : ([^;]+)")
 SEUIL = 0.5          # nouveau prix < 50 % de l'ancien
 _LOT = re.compile(r"\b(?:lot|set) de \d+\b(?!\s*:)", re.I)
 
@@ -28,12 +32,15 @@ def _nombre(x):
         return None
 
 
-def cle(pid, lien, contenant, hauteur, variete):
-    return (pid, re.sub(r"[?#].*$", "", lien or "").rstrip("/"), contenant or "", hauteur or "", variete or "")
+def cle(pid, lien, contenant, hauteur, variete, tronc="", age="", couleur=""):
+    return (pid, re.sub(r"[?#].*$", "", lien or "").rstrip("/"), contenant or "", hauteur or "", variete or "",
+            tronc or "", age or "", couleur or "")
 
 
 def cle_offre(o):
-    return cle(o.id, o.lien, o.contenant, o.hauteur_forme, o.variete)
+    return cle(o.id, o.lien, o.contenant, o.hauteur_forme, o.variete,
+               o.circonference or circonference_de(o.notes, o.hauteur_forme), o.age or age_de(o.notes, o.hauteur_forme),
+               o.couleur)
 
 
 def _ordre(chemin):
@@ -58,13 +65,17 @@ def precedents(prefixe, releve_courant=None, dossier="releves", ids=None):
         except OSError:
             continue
         for r in lignes:
-            r = r + [""] * (18 - len(r))
+            r = r + [""] * (23 - len(r))
             if ids is not None and r[0] not in ids:
                 continue
             prix = _nombre(r[5])
             if not prix or r[16].strip() or "Vendu seulement par lot" in r[13] or _LOT.search(r[13]):
                 continue
-            res.setdefault(cle(r[0], r[4], r[7], r[15], r[2]), (prix, r[10]))
+            detail = (r[20] or circonference_de(r[13], r[15]), r[21] or age_de(r[13], r[15]))
+            res.setdefault(cle(r[0], r[4], r[7], r[15], r[2], *detail, r[22]), (prix, r[10]))
+            vendu = _VENDU.search(r[13])   # l'adaptateur donne le nom du vendeur (« Alba »), corrigé seulement ensuite
+            if vendu:
+                res.setdefault(cle(r[0], r[4], r[7], r[15], vendu.group(1).strip(), *detail), (prix, r[10]))
     return res
 
 
@@ -75,7 +86,8 @@ def suspectes(offres, anciens):
         p = _nombre(o.prix)
         if not p or _LOT.search(o.notes or "") or o.lot:
             continue
-        a = anciens.get(cle_offre(o))
+        k = cle_offre(o)
+        a = anciens.get(k) or anciens.get(k[:5] + ("", "", k[7]))   # tronc ou âge pas encore noté au relevé précédent
         if a and p < a[0] * SEUIL:
             res.append((o, a[0], a[1]))
     return res

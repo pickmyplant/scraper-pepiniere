@@ -66,7 +66,44 @@ def especes_bdd():
     return _ESPECES
 
 
+# Noms français en tête de titre qui disent le genre (22/12/2026) : « Pommier Winter Banana » n'est pas un bananier.
+# Seulement des noms sûrs ; « Vigne vierge », « Olivier de Bohême »… passent par le nom commun entier de leur fiche.
+_GENRE_DU_NOM = {nom: genre for genre, noms in {
+    "malus": "pommier pommiers", "pyrus": "poirier poiriers", "cydonia": "cognassier",
+    "prunus": "pecher pechers nectarinier brugnonier abricotier prunier pruniers cerisier cerisiers bigarreautier "
+              "griottier amandier mirabellier quetschier",
+    "ribes": "groseillier groseilliers cassissier cassis", "rubus": "framboisier framboisiers",
+    "fragaria": "fraisier fraisiers", "vitis": "vigne vignes", "olea": "olivier oliviers", "ficus": "figuier figuiers",
+    "juglans": "noyer noyers", "corylus": "noisetier noisetiers", "castanea": "chataignier", "lactuca": "laitue laitues",
+    "spinacia": "epinard epinards", "zea": "mais", "rheum": "rhubarbe", "ocimum": "basilic", "apium": "celeri",
+}.items() for nom in noms.split()}
+# … mais « Vigne vierge », « Laitue d'eau », « Cognassier du Japon », « Olivier de Bohême », « Prunier du Natal »,
+# « Fraisier stérile » sont d'autres genres : nom composé = on ne conclut pas (sauf « pêcher de vigne »).
+_NOM_COMPOSE = re.compile(r"^[a-z]+ (?:(?:de|du|des|d|a|au|aux|en) (?!vigne)|(?:vierge|sterile|japon|japonais|boheme|chocolat|kiwi|"
+                          r"arbre|odorant|epineux|cannelle|melon|cerise|rose|chine|indes|barbarie|pecan)(?: |$))")
+
+
+def autre_genre(plante, titre):
+    """Genre latin d'une autre plante quand le titre commence par son nom français (« Pommier Winter Banana » pour Musa),
+    sinon None. Rien si un nom latin ou le genre de la plante est cité, ni si le titre commence par un nom commun
+    de la plante (« Rhubarbe géante ») ou par un nom composé (« Vigne vierge », « Figuier de Barbarie »)."""
+    tn = re.sub(r"^(?:(?:\d+|jeunes?|plants?|pieds?|graines?|semences?|de|d|bio) )+", "", norm(titre))
+    genre = _GENRE_DU_NOM.get(tn.split(" ", 1)[0])
+    if not genre or genre == norm(plante.genre) or _NOM_COMPOSE.match(tn):
+        return None
+    if contient(tn, plante.genre) or any(contient(tn, n) for n in noms_latins(plante)):
+        return None
+    if any(re.match(rf"{re.escape(norm(n))}( |$)", tn) for n in [plante.nom_commun] + plante.autres_noms if norm(n)):
+        return None
+    return genre
+
+
 def autre_espece(plante, texte):
+    """Autre genre annoncé par le titre français (autre_genre), sinon autre espèce du même genre (_autre_espece_latin)."""
+    return autre_genre(plante, texte) or _autre_espece_latin(plante, texte)
+
+
+def _autre_espece_latin(plante, texte):
     """Épithète d'une autre espèce du même genre nommée dans le texte (« Prunus laurocerasus » pour
     Prunus avium), sinon None. Rien si l'espèce de la plante (ou un synonyme) est aussi citée, ni pour
     une plante « Genre a / b ».
@@ -121,7 +158,7 @@ def variete_fiches(plante, texte):
     """Variété de l'onglet Fiches citée dans le texte (nom ou synonyme), sinon None.
     None aussi quand le texte nomme une autre espèce du même genre (laurier-cerise 'Van Nes' ≠ cerisier 'Van')."""
     tn = norm(texte)
-    if autre_espece(plante, texte):
+    if _autre_espece_latin(plante, texte):
         return None
     # Le nom cité le plus tôt dans le texte, puis le plus long (19/11/2026) : « Endless Summer The Bride » ->
     # The Bride (synonyme « Endless Summer The Bride ») et non Endless Summer ; « Cherry Bouquet Rouge » -> Cherry Bouquet ;
@@ -166,8 +203,9 @@ def est_candidat(plante, titre, url):
 
 
 def candidat_nom_commun(plante, titre):
+    """Nom commun de la plante écrit dans le titre, sauf si le titre annonce un autre genre (22/12/2026)."""
     tn = norm(titre)
-    return any(contient(tn, n) for n in [plante.nom_commun] + plante.autres_noms)
+    return any(contient(tn, n) for n in [plante.nom_commun] + plante.autres_noms) and not autre_genre(plante, titre)
 
 
 def est_melange(titre):
@@ -343,15 +381,26 @@ def _distance(a, b):
     return prec[-1]
 
 
+def _espece_d_une_autre_fiche(plante, genre, epithete):
+    """Vrai si « genre épithète » est l'espèce d'une autre fiche de la BDD (data/especes_bdd.csv), sauf si la plante
+    porte exactement ce nom (synonyme latin ou équivalence validée) : « Citrus limon var. limonia » ne suffit pas."""
+    pid, _ = especes_bdd().get(genre, {}).get(epithete, (None, None))
+    return (pid is not None and pid != plante.id
+            and not any(norm(n) == f"{genre} {epithete}" for n in noms_latins(plante)))
+
+
 def latin_approche(plante, textes, tolerance=2):
     """Nom latin écrit un peu autrement sur la fiche (même genre, épithète à 1 ou 2 lettres près).
-    Renvoie le nom tel qu'écrit sur la fiche, ou None."""
+    Renvoie le nom tel qu'écrit sur la fiche, ou None.
+    Règle du 22/12/2026 : l'épithète d'une autre fiche de la BDD n'est pas une faute de frappe
+    (« Prunus serrulata », P614, n'est plus accepté pour Prunus serrula, P625 ; « Olea europea » l'est toujours)."""
     genre = norm(plante.genre)
     espece = norm(plante.espece)
     if not genre or len(espece) < 5:
         return None
     mots = norm(" ".join(textes)).split()
     for i in range(len(mots) - 1):
-        if mots[i] == genre and 0 < _distance(mots[i + 1], espece) <= tolerance:
+        if (mots[i] == genre and 0 < _distance(mots[i + 1], espece) <= tolerance
+                and not _espece_d_une_autre_fiche(plante, genre, mots[i + 1])):
             return f"{plante.genre} {mots[i + 1]}"
     return None
