@@ -47,7 +47,7 @@ jobs:
           echo "date=$(date +%F)" >> "$GITHUB_OUTPUT"
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import glob, json, os, re
-          PARTIES = {"botanic": 2, "promessedefleurs": 3, "heijnen": 2}
+          PARTIES = {"botanic": 2, "promessedefleurs": 2, "heijnen": 2}
           MAC = {"verdiagarden", "truffaut", "croux", "gammvert"}   # relevés par actualiser_mac.yml
           def palier(n):
               # Mise en service progressive (15/12/2026) : MISE_EN_SERVICE = "essai" | "rodage" | "auto" en tête de l'adaptateur
