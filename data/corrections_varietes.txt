@@ -961,6 +961,25 @@ P687|lien:fascinator-tricolo|Tricolor
 # Nom coupé à l'apostrophe par le vendeur ou l'adaptateur (« Hall »)
 P778|lien:hall-s-prolific;lien:halls-prolific|Hall's Prolific
 P689|crown jewel jasmin du cap|Crown Jewel
+# Lot 37 (24/12/2026) : variétés rangées dans une mauvaise fiche (pickmyplant, docs/tri-varietes/lot-37-offres-mal-rangees.csv).
+# Arbori Compact (P408) laissé exprès. « Longue d'Espagne » = 'Kentish Cob' (RHS) ; « Monstera obliqua Peru » = Epipremnum pinnatum 'Marble Planet'.
+P840|viola klose|>!P1370:Viola Klose
+P840|blauk(o|oe)nigin|>!P1370:Blaukönigin
+P840|lien:blaukonigin|>P1370:Blaukönigin
+P271|purple beauty|>!P1080:Purple Beauty
+P570|anneke|>!P858:Anneke
+P570|schneekissen|>!P858:Schneekissen
+P757|gold ?fingers?( limo)?|>!P1043:Goldfingers
+P757|lien:goldfinger|>P1043:Goldfingers
+P757|scented gem|>!P1043:Scented Gem
+P757|apple blossom|>!P1043:Apple Blossom
+P1159|globosa viridis|>!P433:Globosa Viridis
+P1159|lien:globosa-viridis|>P433:Globosa Viridis
+P1146|ar?mstrong|>!P1433:Armstrong
+P660|longue d ?espagne;kentish cob|>!P1204:Kentish Cob
+P660|lien:noisetier-longue-d-espagne;lien:noisetier-longue-despagne|>P1204:Kentish Cob
+P611|(nashi )?benita|>!P390:Benita
+P1469|peru|>!P604:Marble Planet
 # Vrais noms raccourcis par la règle des formes (23/12/2026). Connus de la RHS :
 P461|entier:twisted ball|Twisted Ball
 P651|entier:mr bowling ball|Mr. Bowling Ball

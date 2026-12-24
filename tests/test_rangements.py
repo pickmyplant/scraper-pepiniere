@@ -51,9 +51,34 @@ class Rangements(unittest.TestCase):
                                  ("P427", "Rubrum", "P1397", "Rubrum"), ("P427", "Fireworks", "P1397", "Fireworks")]:
             self.assertEqual(self.a.decider(p, v)[:2], (cible, nom), (p, v))
 
+    LOT_37 = [("P840", "Viola Klose", "P1370", "Viola Klose"), ("P840", "Blaukönigin", "P1370", "Blaukönigin"), ("P840", "Blaukoenigin", "P1370", "Blaukönigin"),
+              ("P271", "Purple Beauty", "P1080", "Purple Beauty"), ("P570", "Anneke", "P858", "Anneke"), ("P570", "Schneekissen", "P858", "Schneekissen"),
+              ("P757", "Goldfingers", "P1043", "Goldfingers"), ("P757", "Goldfinger ®", "P1043", "Goldfingers"), ("P757", "Goldfinger® 'Limo", "P1043", "Goldfingers"),
+              ("P757", "Scented gem", "P1043", "Scented Gem"), ("P757", "Apple Blossom", "P1043", "Apple Blossom"), ("P1159", "Globosa Viridis", "P433", "Globosa Viridis"),
+              ("P1146", "Armstrong", "P1433", "Armstrong"), ("P1146", "amstrong", "P1433", "Armstrong"), ("P660", "Longue d'Espagne", "P1204", "Kentish Cob"),
+              ("P660", "longue d espagne", "P1204", "Kentish Cob"), ("P660", "Kentish Cob", "P1204", "Kentish Cob"), ("P611", "Bénita", "P390", "Benita"),
+              ("P611", "Nashi Benita", "P390", "Benita"), ("P1469", "Peru", "P604", "Marble Planet")]
+
+    def test_lot_37(self):
+        """Liste validée du 24/12/2026 (pickmyplant, lot-37-offres-mal-rangees.csv)."""
+        for p, v, cible, nom in self.LOT_37:
+            self.assertEqual(self.a.decider(p, v)[:2], (cible, nom), (p, v))
+        for p, v in [("P1146", "Armstrong Gold"), ("P660", "Longue de l'Arz"), ("P660", "Webb's Prize Cob"), ("P840", "Dwarf Blue Queen"), ("P912", "Anneke"), ("P1300", "Goldfinger"),
+                     ("P1436", "Goldfinger"), ("P857", "Purple Beauty"), ("P875", "Apple Blossom"), ("P857", "Benita"), ("P1469", "Monkey Leaf"), ("P408", "Arbori Compact"), ("P570", "Snowsprite")]:
+            self.assertEqual(self.a.decider(p, v)[0], p, (p, v))
+
+    def test_lot_37_nom_seulement_dans_l_adresse(self):
+        for p, lien, attendu in [("P840", "https://lagreentouch.fr/products/sauge-des-bois-blaukonigin-bio", ("P1370", "Blaukönigin")),
+                                 ("P757", "https://www.botanic.com/produit/1/oranger-goldfingers-choisya-ternata-le-pot-de-3-litres.html", ("P1043", "Goldfingers")),
+                                 ("P1159", "https://www.botanic.com/produit/2/pinus-sylvestre-globosa-viridis-30/40-le-pot-de-5-litres.html", ("P433", "Globosa Viridis")),
+                                 ("P660", "https://www.pepinieredelajarine.fr/noisetier-longue-d-espagne-corylus-avellana-50-70cm-p154091.htm", ("P1204", "Kentish Cob"))]:
+            r = [p, "x", "Espèce type", "Pép", lien, "9,90", "EUR", "Pot", "En stock"] + [""] * 11
+            c = K.Analyse(self.d.name, offres=[K.COLONNES, r]).run()[0][(r[0], r[3], r[4], r[2], r[15])]
+            self.assertEqual((c[1], c[3]), attendu, lien)
+
     def test_seulement_depuis_la_plante_visee(self):
         """Le même nom vendu dans toute autre fiche n'est déplacé par aucune de ces règles."""
-        departs = {"Hibernica": "P408", "Coccineus": "P1081", "Purple Beauty": "P1081", "Red Carpet": "P1081", "Minor": "P1081", "Mainacht": "P840", "May Night": "P840", "Rose Queen": "P840", "Rosakönigin": "P840", "Northern Star": "P063",
+        departs = {"Hibernica": "P408", "Coccineus": "P1081", "Purple Beauty": ("P1081", "P271"), "Red Carpet": "P1081", "Minor": "P1081", "Mainacht": "P840", "May Night": "P840", "Rose Queen": "P840", "Rosakönigin": "P840", "Northern Star": "P063",
                    "Queen Mum": "P063", "Alba Tristis": "P441", "Lady in Blue": "P570", "Schneehügel": ("P840", "P327"), "Snow Hill": ("P840", "P327"),
                    "Rubrum": "P427", "Fireworks": "P427", "Skyrocket": "P427"}
         for v, depart in departs.items():
