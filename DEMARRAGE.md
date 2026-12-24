@@ -89,7 +89,7 @@ adaptateur, onglets Pépinières et Livraison de la BDD, essai sur GitHub, rodag
   et la liste `releves/a_importer.txt`. Lot raté (listé dans le résumé de la tâche GitHub) : le relancer avec `outils/lot.sh` et le même identifiant (ajouté seul à `releves/a_importer.txt`, donc importé automatiquement).
   Garde-fous : 100 formats par produit, 1000 fiches par plante (`config.py`).
 - Étapes (02/12/2026) : chaque site est relevé en étapes successives de 5 h 30 au plus (`.github/workflows/etape.yml`,
-  5 étapes) : quand le temps manque, `actualiser.sh` ne lance plus de lot (`TEMPS_MAX_S`) et l'étape suivante reprend les lots
+  9 étapes) : quand le temps manque, `actualiser.sh` ne lance plus de lot (`TEMPS_MAX_S`) et l'étape suivante reprend les lots
   restants (mêmes identifiants, date du début du run). Parties parallèles (liste PARTIES) : botanic, promessedefleurs, heijnen.
 - Sites qui refusent les serveurs de GitHub (liste MAC : verdiagarden, truffaut, croux, gammvert) : hors du run automatique, relevés par le Mac
   de l'utilisatrice avec le workflow « Actualiser les offres (Mac) » (`actualiser_mac.yml`), lancé à la main dans la journée,

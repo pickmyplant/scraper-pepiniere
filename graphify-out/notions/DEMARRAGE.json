@@ -1,6 +1,6 @@
 {
  "fichier": "DEMARRAGE.md",
- "empreinte": "ed3801c0cd75488def0842b69fc736ed1bebd505b77bd427c8977e14f5b06a84",
+ "empreinte": "fe4a4e4a504d6637e450b699e6944ed4c84c4620d8b9a94cb94bcadc5a97d717",
  "notions": [
   {
    "nom": "Scraper des pépinières : dépôt scraper-pepiniere, branche commune claude/vibrant-keller-jibr76",
@@ -364,6 +364,6 @@
    ]
   }
  ],
- "lu_le": "23/12/2026",
+ "lu_le": "24/12/2026",
  "lignes_lues": 132
 }
