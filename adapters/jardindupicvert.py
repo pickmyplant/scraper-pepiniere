@@ -37,6 +37,28 @@ def _slug(texte):
     return M.norm(texte).replace(" ", "-")
 
 
+def _contenant(fmt):
+    """« Racines nues en motte » (racines nues mises en motte, plus cher) n'est pas « Racines nues » : deux formats, deux prix."""
+    if re.match(r"\s*racines nues en motte\b", fmt or "", re.I):
+        return "Racines nues en motte"
+    # Engrais vert : « pour 10 m? » (le « ² » est mal écrit par le site) : la surface
+    # semée fait le prix. La page ne dit ni « sachet » ni le poids : rien d'autre n'est noté
+    m = re.match(r"\s*pour (\d+) m\s*[?²2]\s*$", fmt or "", re.I)
+    if m:
+        return f"Pour {m.group(1)} m²"
+    return contenant(fmt)
+
+
+def _forme(fmt):
+    """Formes conduites (« Palmette Verrier », « Palmette double U », « Cordon simple ») : absentes de core.formatting.forme,
+    deux palmettes de prix différents ressortaient identiques."""
+    m = re.search(r"\b(palmette(?: verrier| oblique| simple u| double u)?|cordon(?: simple| double)?)(?![\w-])", fmt or "", re.I)
+    if not m:
+        return forme(fmt)
+    f = m.group(1).lower().capitalize()
+    return re.sub(r"\bu$", "U", f).replace("verrier", "Verrier")
+
+
 class Adaptateur:
     def __init__(self):
         dmin, dmax = config.DELAIS_PAR_SITE.get("jardindupicvert", (None, None))
@@ -232,7 +254,7 @@ class Adaptateur:
                 continue
             notes = list(notes_page)
             fmt = d["format"]
-            cont = contenant(fmt)
+            cont = _contenant(fmt)
             nb = lot(fmt)
             if nb:
                 notes.append(f"lot de {nb}")
@@ -246,7 +268,7 @@ class Adaptateur:
             if not h:
                 m = re.search(r"\b(\d+/\d+)\b(?!\s*(?:l|cm))", fmt.lower())
                 h = f"{m.group(1)} cm" if m and not cont.startswith("Pot") else ""
-            hf = ", ".join(x for x in [h, forme(fmt)] if x)
+            hf = ", ".join(x for x in [h, _forme(fmt)] if x)
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(d["prix"]),
                       "EUR", cont, "En stock" if d["dispo"] else "Rupture", "", aujourdhui, "", "À vérifier",
                       " ; ".join(notes), nom_latin, hf)

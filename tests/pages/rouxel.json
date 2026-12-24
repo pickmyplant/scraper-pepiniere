@@ -1,0 +1,94 @@
+{
+"nom": "Liquidambar styraciflua 'Gum Ball' - Copalme d'Amérique",
+"combis": [
+{
+"valeurs": [
+[
+"Conditionnement",
+"Conteneur 15 L (C15)"
+],
+[
+"Format",
+"tige (T)"
+],
+[
+"Circonférence du tronc",
+"6/8 cm"
+],
+[
+"Hauteur du tronc",
+"120 cm"
+]
+],
+"prix": 135.0,
+"dispo": "En stock"
+},
+{
+"valeurs": [
+[
+"Conditionnement",
+"Conteneur 25 L (C25)"
+],
+[
+"Format",
+"tige (T)"
+],
+[
+"Circonférence du tronc",
+"10/12 cm"
+],
+[
+"Hauteur du tronc",
+"180 cm"
+]
+],
+"prix": 232.5,
+"dispo": "En stock"
+},
+{
+"valeurs": [
+[
+"Conditionnement",
+"Conteneur 25 L (C25)"
+],
+[
+"Format",
+"tige (T)"
+],
+[
+"Circonférence du tronc",
+"8/10 cm"
+],
+[
+"Hauteur du tronc",
+"120 cm"
+]
+],
+"prix": 150.0,
+"dispo": "Derniers articles en stock"
+},
+{
+"valeurs": [
+[
+"Conditionnement",
+"Conteneur 25 L (C25)"
+],
+[
+"Format",
+"tige (T)"
+],
+[
+"Circonférence du tronc",
+"8/10 cm"
+],
+[
+"Hauteur du tronc",
+"180 cm"
+]
+],
+"prix": 217.5,
+"dispo": "Derniers articles en stock"
+}
+],
+"tronque": false
+}

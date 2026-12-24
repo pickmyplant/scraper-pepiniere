@@ -220,6 +220,10 @@ class Adaptateur:
             if v["barre"] and v["prix"] and v["barre"] > v["prix"]:
                 notes.append(f"Promotion (prix barré {prix_fr(v['barre'])} €)")
             h = hauteur(brut) or forme(brut) or ""
+            # Palmiers : « En conteneur (tronc 30-40cm) », seule taille donnée (hauteur du tronc)
+            m = re.search(r"\(tronc\s*(\d+)\s*[-/]\s*(\d+)\s*cm\)", brut, re.I)
+            if m:
+                h = ", ".join(x for x in (h, f"tronc {m.group(1)}-{m.group(2)} cm") if x)
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(v["prix"]),
                       "EUR", cont, "En stock" if v["dispo"] else "Rupture", "", aujourdhui, "", "À vérifier",
                       " ; ".join(notes), nom_latin, h)

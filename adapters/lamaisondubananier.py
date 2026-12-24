@@ -258,6 +258,9 @@ class Adaptateur:
                                     "Rupture", "", aujourdhui, "", "À vérifier", " ; ".join(notes), nom_latin, ""))
                 continue
             cont = contenant(cont_brut)
+            # « Pot de 3 litres » et « Pot de 3 litres - sur commande » : même pot, deux prix
+            if cont and re.search(r"\bsur commande\b", cont_brut, re.I):
+                cont += ", sur commande"
             if not cont:
                 notes.append(f"Format non reconnu : « {cont_brut} »")
             if len(set(prix)) > 1:

@@ -256,7 +256,16 @@ class Adaptateur:
                       "EUR", cont, dispo, "", aujourdhui, "", "À vérifier",
                       " ; ".join(notes_page + notes), nom_latin, haut)
             o.tri = taille_contenant(cont) * 1000 + float(c["prix"])
+            groupes = {lab.lower(): val for lab, val in c["valeurs"]}
+            o.circ = groupes.get("circonférence du tronc", "")
+            o.tronc = f"tronc {groupes['hauteur du tronc']}" if groupes.get("hauteur du tronc") else ""
             lignes.append(o)
+        # Deux tiges de même circonférence, tronc de 120 ou de 180 cm : deux prix (24/12/2026) ; la hauteur du tronc n'est
+        # ajoutée qu'aux formats qui se ressemblent : ailleurs le libellé, donc l'historique des prix, ne change pas
+        jumelles = [o for o in lignes if o.tronc and any(
+            (x.contenant, x.hauteur_forme, x.circ) == (o.contenant, o.hauteur_forme, o.circ) and x.prix != o.prix for x in lignes)]
+        for o in jumelles:
+            o.hauteur_forme = ", ".join(x for x in (o.hauteur_forme, o.tronc) if x)
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:
             return [Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, "", "EUR", "",

@@ -135,7 +135,9 @@ class Adaptateur:
                 m = re.search(r"Total:\s*(?:<[^>]+>\s*)*([\d.,]+)", corps)
                 if m:
                     formats.append({"titre": "", "prix": _prix(m.group(1)), "barre": None})
-            self.pages[url] = {"formats": formats, "indispo": INDISPONIBLE in corps}
+            self.pages[url] = {"formats": formats, "indispo": INDISPONIBLE in corps,
+                               # titre du choix : « 4 - 6 cm - 150 cm » est alors le tour du tronc, puis la hauteur du tronc
+                               "tronc": bool(re.search(r">\s*Circonférence et hauteur du tronc\s*<", html.unescape(corps)))}
         return self.pages[url]
 
     # ---------- relevé ----------
@@ -225,6 +227,12 @@ class Adaptateur:
                 cms = [float(x.replace(",", ".")) for x in re.findall(r"(\d+(?:[.,]\d+)?)\s*cm\b", fmt)]
                 if cms and not re.search(r"\bpot\b|\bl\b|litre", fmt, re.I):
                     h = f"{max(cms):g} cm"
+            t = page.get("tronc") and re.fullmatch(r"\s*(\d+)\s*-\s*(\d+)\s*cm\s*-\s*(\d+(?:\s*-\s*\d+)?)\s*cm\s*", fmt)
+            if t:
+                h = "tronc " + re.sub(r"\s", "", t.group(3)) + " cm"
+                notes.append(f"Circonférence du tronc {t.group(1)}-{t.group(2)} cm")
+            elif h and re.search(r"\bXXL\b", fmt):  # « 20 - 40 cm » et « 20 - 40 cm XXL » : deux prix
+                h += ", XXL"
             if v["barre"] and v["barre"] > v["prix"] + 0.005:
                 notes.append(f"Promotion (prix barré {prix_fr(v['barre'])} €)")
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(v["prix"]),

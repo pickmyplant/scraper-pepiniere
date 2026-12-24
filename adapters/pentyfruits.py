@@ -136,6 +136,7 @@ class Adaptateur:
             notes = list(notes_page)
             if re.search(r"sans le pot", v["titre"], re.I):
                 notes.append("Vendu sans le pot")
+                cont += ", vendu sans le pot" if cont else ""  # moins cher que « avec le pot », même volume
             if not cont:
                 notes.append(f"Format non reconnu : « {v['titre']} »")
             try:

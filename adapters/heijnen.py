@@ -55,6 +55,38 @@ def _jsonld(texte):
         return None
 
 
+def _charpentes(texte):
+    """Arbres palissés : dimensions de la partie palissée, écrites seulement dans la liste des formats de la page (icône
+    « arrows-maximize »), absentes du JSON-LD -> {(circonférence, tronc, prix): « 120 x 120 cm »}. Un même trio avec deux
+    dimensions n'est pas gardé."""
+    res, doubles = {}, set()
+    for li in re.findall(r'<li class="option__item.*?</li>', texte, re.S):
+        def icone(nom):
+            m = re.search(rf'fa-{nom}\b[^>]*></span>\s*([^<]*?)\s*</div>', li)
+            return re.sub(r"\s*cm$", "", m.group(1)) if m else ""
+        dim = icone("arrows-maximize")
+        prix = re.search(r'class="price__variation">.*?(\d[\d.\s]*,\d\d)', li, re.S)
+        if not dim or not prix:
+            continue
+        cle = (icone("rotate-right"), icone("arrows-up-down"), float(re.sub(r"[.\s]", "", prix.group(1)).replace(",", ".")))
+        if res.setdefault(cle, f"{dim} cm") != f"{dim} cm":
+            doubles.add(cle)
+    return {k: v for k, v in res.items() if k not in doubles}
+
+
+def _fiche(texte):
+    """JSON-LD de la page, complété (« palissage ») par les dimensions lues dans la liste des formats."""
+    d = _jsonld(texte)
+    dims = _charpentes(texte) if d else {}
+    for it in [d] + list(d.get("hasVariant") or []) if dims else []:
+        cle = [_prop(it, f"{x} tige/stipe/tronc (cm)").replace(" ", "") for x in ("Circonférence", "Hauteur")]
+        try:
+            it["palissage"] = dims.get((*cle, float((it.get("offers") or {}).get("price"))), "")
+        except (TypeError, ValueError):
+            pass
+    return d
+
+
 def _prop(item, nom):
     for p in item.get("additionalProperty") or []:
         if p.get("name", "").strip().lower() == nom.lower():
@@ -159,7 +191,7 @@ class Adaptateur:
 
     def _page(self, slug):
         if slug not in self.pages:
-            self.pages[slug] = _jsonld(self.http.get(f"{BASE}/{slug}").text)
+            self.pages[slug] = _fiche(self.http.get(f"{BASE}/{slug}").text)
         return self.pages[slug]
 
     # ---------- relevé ----------
@@ -288,9 +320,18 @@ class Adaptateur:
                       " ; ".join(notes), nom_latin, ", ".join(x for x in [f, h] if x))
             o.tri = taille_contenant(cont) * 1000 + float(prix)
             o.sku = str(it.get("sku") or "").strip()
+            # Le format principal de la page n'a pas de « size » : la hauteur livrée est comparée par sa propriété
+            o.format = (cont, f, circ, tronc, _prop(it, "Hauteur de la plante à la livraison (hors système racinaire)"))
+            o.palissage = f"palissage {it['palissage']}" if it.get("palissage") and "Palissé" in (f or "") else ""
             lignes.append(o)
         if not lignes:
             return [], [(url, "Aucun format sur la fiche")]
+        # Même tronc, palissage de 120 x 120 ou de 150 x 120 cm : deux prix (24/12/2026) ; la dimension n'est
+        # ajoutée qu'aux formats qui se ressemblent : ailleurs le libellé, donc l'historique des prix, ne change pas
+        jumelles = [o for o in lignes if o.palissage and any(
+            x.format == o.format and x.prix != o.prix for x in lignes)]
+        for o in jumelles:
+            o.hauteur_forme = ", ".join(x for x in (o.hauteur_forme, o.palissage) if x)
         noter_references(lignes)  # deux variantes identiques, seules leurs références (SKU) diffèrent
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:

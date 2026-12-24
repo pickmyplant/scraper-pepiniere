@@ -77,6 +77,22 @@ def _format_titre(nom):
     return d
 
 
+def _precision(fmt):
+    """Ce qui distingue deux options de même pot et de même hauteur (24/12/2026). « T450-500 cm. Tr. 225-250 cm. » -> « tronc
+    225-250 cm » ; « tronc A 100-130 cm - tronc B 10-50 cm » -> « 2e tronc 10-50 cm » ; « … multi troncs » -> « multi-troncs » ;
+    « Motte exemplaire unique », « 1Motte exemplaire unique » (sujets numérotés, plus chers) -> « exemplaire unique (numéroté) »."""
+    m = re.search(r"\bTr\.?\s*(\d+)\s*[-/]\s*(\d+)\s*cm", fmt)
+    if m:
+        return f"tronc {m.group(1)}-{m.group(2)} cm"
+    m = re.search(r"\btronc B\s*(\d+)\s*[-/]\s*(\d+)", fmt, re.I)
+    if m:
+        return f"2e tronc {m.group(1)}-{m.group(2)} cm"
+    if re.search(r"\bmulti[ -]?troncs?\b", fmt, re.I):
+        return "multi-troncs"
+    m = re.match(r"\s*(\d*)\s*Motte exemplaire unique\b", fmt, re.I)
+    return "exemplaire unique" + (" numéroté" if m.group(1) else "") if m else ""
+
+
 def _format_option(fmt):
     """Option dont le nom reprend le titre du produit et la taille (« Ficus Lyrata - Ø21cm - ↕100cm ») : même lecture
     que le titre. « Anthurium Red - Ø17cm - ↕55cm - Ø12cm - ↕40cm » : la première taille est celle du titre, la dernière
@@ -415,8 +431,18 @@ class Adaptateur:
                 notes.append(f"Format non reconnu : « {fmt} »")
             o = Offre(plante.id, plante.nom_commun, variete_col, NOM, url, prix_fr(prix), "EUR", cont,
                       dispo, "", aujourdhui, "", "À vérifier", " ; ".join(notes), nom_latin, h or f or "")
+            o.precision = _precision(fmt)
             o.tri = taille_contenant(cont) * 1000 + float(prix or 0)
             lignes.append(o)
+
+        # Précision ajoutée seulement aux options qui se ressemblent (même pot, même hauteur, prix différents), en rupture comprises :
+        # ailleurs, le mot « tronc » ferait perdre au site la hauteur de la plante
+        for o in lignes:
+            o.jumelle = any(x is not o and (x.contenant, x.hauteur_forme) == (o.contenant, o.hauteur_forme) and x.prix != o.prix
+                            for x in lignes)
+        for o in lignes:
+            if o.jumelle and o.precision:
+                o.hauteur_forme = ", ".join(x for x in (o.hauteur_forme, o.precision) if x)
 
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:

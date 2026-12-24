@@ -1,0 +1,56 @@
+# Un même produit à deux prix : lot dp-b (24/12/2026)
+
+283 offres de 19 pépinières (toutes sauf Le Jardin de Pascal et Aatreeshop), comptées avec la même clé que `scripts/comparateur-suivi.mjs`
+du dépôt pickmyplant. Vérifié en rejouant les adaptateurs sur les vraies pages du 24/12/2026. Tests : `tests/test_doublons_prix_b.py`.
+
+| | Offres |
+|---|---|
+| Réglées par les corrections de ce lot | 91 |
+| Déjà réglées par le code du 22/12, visibles au prochain relevé | 19 |
+| Réglées dès que « Circonférence du tronc » et « Âge » seront des colonnes (lot dp-a) | 137 |
+| Restent : la page ne dit pas la différence | 36 |
+
+## Par pépinière
+
+| Pépinière | Offres | Cause | Correction | Reste |
+|---|---|---|---|---|
+| Pépinières Jabouin | 71 | Figuiers de 1 à 6 ans, même pot | Âge déjà dans Notes (« Âge : 3 ans ») : colonne Âge | 0 |
+| Jardin Tropic | 70 | 54 : tour du tronc. 14 : hauteur du tronc des palmiers, 2e tronc, « multi troncs », « exemplaire unique » | 54 : déjà dans Notes, colonne Circonférence. 14 : ajouté à « Hauteur ou forme » | 2 |
+| Plantes Avenue | 20 | 12 : Label Rouge. 8 : boîtes de 5 ou 10 mètres, sachet économique | « Gobelet, Label Rouge » ; les graines étaient réglées le 22/12 | 0 |
+| Le Jardin du Pic Vert | 17 | Palmettes non lues, « Racines nues en motte » lu « Racines nues », « pour 10 m² » non lu | Forme, contenant « Racines nues en motte », contenant « Pour 10 m² » | 4 |
+| Meilland Richardier | 12 | « Racines nues en motte » ; gobelet et demi-tige de même hauteur | Contenant ; forme ajoutée à la hauteur | 2 |
+| Ripaud Pépinières | 12 | Force du scion et de la tige palissée, diamètre de la boule non lus | « Scion, circonférence 10-12 cm », « Boule, diamètre 60-70 cm » | 0 |
+| Promesse de Fleurs | 11 | 2 : tour du tronc. 2 : racines nues en motte. 5 : collections de variétés | Colonne Circonférence ; le reste réglé le 22/12 (les collections ne sont plus relevées) | 2 |
+| Pépinières Rouxel | 10 | 8 : tour du tronc. 2 : hauteur du tronc | Colonne Circonférence ; « Tige, tronc 120 cm » | 0 |
+| Bakker, Willemse | 10 + 10 | « Le pot / 9cm » et « Le pot / 9cm #1 » | Aucune | 20 |
+| Jardinerie.fr | 8 | Tour du tronc lu comme une hauteur ; XXL non lu | « tronc 150 cm » et tour du tronc en Notes ; « 20-40 cm, XXL » | 0 |
+| La Maison du Bananier | 8 | « Pot de 3 litres - sur commande » | Contenant « Pot 3 L, sur commande » | 2 |
+| Plantes Heijnen | 6 | Dimension du palissage, écrite seulement dans la liste des formats | « palissage 150 x 120 cm » | 4 |
+| Le Jardin des Gazelles | 4 | Codes « G9 20/+ » et « C3 40/+ » non lus | « Godet 9 cm », « Pot 3 L », « 40+ cm » | 0 |
+| La Pépinière des Fruitiers | 4 | « 1 à 2 branches », « 3 à 5 branches » non lus | Ajouté à « Hauteur ou forme » | 0 |
+| Planfor | 4 | Autre espèce ou autre variété sur la même page | Réglé le 22/12 | 0 |
+| Pépinière Jardin Forêt | 2 | Asiminier de 1 ou 2 ans | Âge déjà dans Notes : colonne Âge | 0 |
+| Penty Fruits | 2 | Avec ou sans le pot | Contenant « Pot 1 L, vendu sans le pot » | 0 |
+| Roué Pépinières | 2 | Hauteur du tronc non lue | « tronc 30-40 cm » | 0 |
+
+## Restent (36 offres) : rien sur la page ne dit la différence
+
+- Bakker et Willemse (20) : lippia, pivoine 'Félix Crousse', rosier 'Red Leonardo da Vinci', hémérocalle 'Stella de Oro', astilbe 'Fanal'. Seul « #1 » change.
+- Le Jardin du Pic Vert (4) : pommier 'Reine des Reinettes' et cerisier 'Cœur de Pigeon', deux gobelets de 140-160 cm au même texte.
+- Plantes Heijnen (4) : cerisier 'Autumnalis', circonférence 10-12 et 12-14 cm. Même tronc, même hauteur, même texte.
+- Meilland (2) et Promesse de Fleurs (2) : verveine citronnelle, deux « Godet de 8/9 cm ».
+- Jardin Tropic (2) : oranger, pot de 180 L, 200-250 cm, tronc de 60/70 cm, à 812,13 et 973,47 €.
+- La Maison du Bananier (2) : bananier 'Orinoco', deux « Pot de 2 litres ».
+
+## Pour le lot dp-a : circonférence et âge
+
+- Les valeurs sont prêtes dans Notes. Deux écritures : « Circonférence du tronc 12/14 cm » (avec ou sans « : », barre ou tiret) et « Âge : 3 ans » ou « âge 1 an ».
+- La branche `claude/qualite-offres-colonnes-tronc-age` (22/12/2026, jamais fusionnée) les lit déjà au centre (`circonference_de`, `age_de` dans
+  `core/formatting.py`, relevés à 22 colonnes). Les 137 offres ont été comptées avec ses deux fonctions : toutes sont distinguées.
+
+## Choix faits
+
+- Heijnen, Jardin Tropic, Meilland et Rouxel : la précision n'est ajoutée qu'aux formats qui se ressemblent. Ailleurs le libellé ne change pas, donc
+  l'historique des prix non plus. Pour les offres précisées, l'historique peut repartir de zéro.
+- Le mot « tronc », « circonférence » ou « diamètre » empêche le site de lire une hauteur de plante (`PMP.taille`) : c'est voulu pour une boule de 60-70 cm,
+  c'est une perte pour les 10 palmiers de Jardin Tropic qui ont aussi une hauteur.

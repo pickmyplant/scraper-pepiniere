@@ -274,6 +274,7 @@ class Adaptateur:
                 notes.append(f"Âge : {m.group(1)} an{'s' if int(m.group(1)) > 1 else ''}")
             if re.search(r"label rouge", brut, re.I):
                 notes.append("Label Rouge")
+                h = ", ".join(x for x in (h, "Label Rouge") if x)  # même arbre, même pot, plus cher (24/12/2026)
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(v["prix"]),
                       "EUR", cont, "En stock" if v["dispo"] else "Rupture", "", aujourdhui, "", "À vérifier",
                       " ; ".join(notes), nom_latin, h)

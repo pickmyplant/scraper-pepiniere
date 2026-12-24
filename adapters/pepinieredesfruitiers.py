@@ -186,6 +186,9 @@ class Adaptateur:
                 notes.append(f"Format : « {txt or 'non indiqué'} »")
             elif f and h:
                 notes.append(f"Forme : {f}")
+            # « Racines nues / 1 à 2 branches » et « / 3 à 5 branches » : la force du plant fait le prix
+            m = re.search(r"(?i)\b(\d+)\s*(?:à|-|/)\s*(\d+)\s*branches\b", txt)
+            branches = f"{m.group(1)} à {m.group(2)} branches" if m else ""
             m = re.search(r"(?i)tronc\s*(\d+\s*-\s*\d+\s*cm)", txt)
             if m:
                 notes.append(f"hauteur du tronc {m.group(1)}")
@@ -200,7 +203,7 @@ class Adaptateur:
                 pass
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(it["price"]),
                       "EUR", cont, "En stock" if it["dispo"] else "Rupture", "", aujourdhui, "", "À vérifier",
-                      " ; ".join(notes), nom_latin, h or f or "")
+                      " ; ".join(notes), nom_latin, ", ".join(x for x in (h or f, branches) if x))
             o.tri = taille_contenant(cont) * 1000 + float(it["price"] or 0)
             lignes.append(o)
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]

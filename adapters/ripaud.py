@@ -207,10 +207,13 @@ class Adaptateur:
             if d.get("barre") and d["barre"] > d["prix"] + 0.005:
                 notes.append(f"Promotion (prix barré {prix_fr(d['barre'])} €)")
             # Hauteur livrée ou force de la tige (« Tige 8/10 » : circonférence en cm), et forme
-            tige = re.search(r"(?i)\b(1/2 tige|tige|baliveau)\s+(\d+/\d+)\b", lib)
+            tige = re.search(r"(?i)\b(1/2 tige|tige|baliveau|scion)(?: palissé)?\s+(\d+/\d+)\b(?!\s*cm)", lib)
+            # « 1/2 tige Boule 60/70cm » : diamètre de la boule, pas une hauteur de plante
+            boule = re.search(r"(?i)\btige\s+boule\s+(\d+)/(\d+)\s*cm", lib)
             h = ", ".join(x for x in [forme(re.sub(r"(?i)\b1/2 tige", "demi-tige", lib)),
                                       "Palmette" if re.search(r"(?i)\bpalmette\b", lib) else None, hauteur(lib),
-                                      f"circonférence {tige.group(2).replace('/', '-')} cm" if tige else None] if x)
+                                      f"circonférence {tige.group(2).replace('/', '-')} cm" if tige else None,
+                                      f"diamètre {boule.group(1)}-{boule.group(2)} cm" if boule else None] if x)
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(d["prix"]),
                       "EUR", cont or "", "En stock" if d["dispo"] else "Rupture", "", aujourdhui, "", "À vérifier",
                       " ; ".join(notes), nom_latin, h)

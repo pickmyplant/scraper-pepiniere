@@ -23,7 +23,8 @@ def test_formes_conduites():
 
 def test_age_et_label_en_notes():
     a, b = lire("Pot de 12L - Gobelet 3 ans", "Pot de 12L - Gobelet 3 ans - LABEL ROUGE")
-    assert a.hauteur_forme == b.hauteur_forme == "Gobelet"   # deux prix normaux chez le vendeur : gardés visibles
+    # deux prix normaux chez le vendeur : le label est écrit à côté de la forme (24/12/2026 : le client ne voyait pas pourquoi)
+    assert (a.hauteur_forme, b.hauteur_forme) == ("Gobelet", "Gobelet, Label Rouge")
     assert "Âge : 3 ans" in a.notes and "Label Rouge" not in a.notes and "Label Rouge" in b.notes
 
 

@@ -44,6 +44,13 @@ def _groupe(page):
     return None
 
 
+def _contenant(fmt):
+    """« Racines nues en motte » (racines nues mises en motte, plus cher) n'est pas « Racines nues » : deux formats, deux prix."""
+    if re.match(r"\s*racines nues en motte\b", fmt or "", re.I):
+        return "Racines nues en motte"
+    return contenant(fmt)
+
+
 class Adaptateur:
     def __init__(self):
         dmin, dmax = config.DELAIS_PAR_SITE.get("meillandrichardier", (None, None))
@@ -160,7 +167,7 @@ class Adaptateur:
             prix = float(of["price"])
             fmt = _texte(v.get("disambiguatingDescription")) or _texte(v.get("name")).split(" - ", 1)[-1]
             notes = list(notes_page)
-            cont = contenant(fmt)
+            cont = _contenant(fmt)
             nb = lot(fmt)
             if nb:
                 notes.append(f"lot de {nb}")
@@ -181,10 +188,17 @@ class Adaptateur:
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(prix),
                       "EUR", cont, dispo, "", aujourdhui, "", "À vérifier", " ; ".join(notes), nom_latin,
                       h or f or "")
+            o.forme = f if h else ""
             o.tri = taille_contenant(cont) * 1000 + prix
             lignes.append(o)
         if not lignes:
             return [], [(url, "Aucun format sur la fiche")]
+        # « Gobelet » et « Demi-tige » de 125-150 cm, dans le même pot, n'ont pas le même prix (24/12/2026) ; la forme n'est
+        # ajoutée qu'aux formats qui se ressemblent : ailleurs le libellé, donc l'historique des prix, ne change pas
+        jumelles = [o for o in lignes if o.forme and any(
+            (x.contenant, x.hauteur_forme) == (o.contenant, o.hauteur_forme) and x.prix != o.prix for x in lignes)]
+        for o in jumelles:
+            o.hauteur_forme = ", ".join(x for x in (o.hauteur_forme, o.forme) if x)
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:
             return [Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, "", "EUR", "",

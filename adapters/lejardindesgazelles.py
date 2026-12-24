@@ -41,6 +41,9 @@ def _texte(x):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x or ""))).replace("\xa0", " ").strip()
 
 
+CODE = re.compile(r"(?<!\w)([CG])(\d+(?:[.,]\d+)?)\s+(\d+)/(\+|\d+)(?=\s|$)")
+
+
 def _slug(url):
     """Adresse décodée (le site mélange UTF-8 et ISO-8859-1) puis normalisée en mots."""
     return M.norm(unquote(url[len(BASE) + 1:], encoding="latin-1").replace("/", " ").replace(".html", ""))
@@ -52,6 +55,10 @@ def _fmt_contenant(txt):
     if m:
         return f"Godet {m.group(1)}x{m.group(2)} cm"
     c = contenant(txt)
+    # Codes de pépinière en fin de libellé : « G9 20/+ » (godet de 9), « C2,5 40/+ » (conteneur de 2,5 L, plante de 40 cm et plus)
+    m = CODE.search(txt)
+    if not c and m:
+        return f"Godet {m.group(2)} cm" if m.group(1) == "G" else f"Pot {m.group(2).replace('.', ',')} L"
     if not c and re.search(r"\bc\s*\d+/", t):  # « … NOVITA C 60/+ » : conteneur de taille non précisée
         return "Conteneur"
     return c
@@ -65,6 +72,9 @@ def _hauteur(txt):
     m = re.search(r"taille\s*([\d.,]+)\s*cm", txt.lower())
     if m:
         return f"{m.group(1)} cm"
+    m = CODE.search(txt)
+    if m:
+        return f"{m.group(3)}+ cm" if m.group(4) == "+" else f"{m.group(3)}-{m.group(4)} cm"
     m = re.search(r"\bc\s*(\d+)/\+", txt.lower())
     return f"{m.group(1)}+ cm" if m else ""
 
