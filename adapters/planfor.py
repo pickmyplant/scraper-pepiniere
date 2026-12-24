@@ -14,6 +14,7 @@ import config
 from core import matching as M
 from core.formatting import Offre, contenant, forme, hauteur, noter_references, prix_fr, repartis, taille_contenant
 from core.http import ClientPoli, InterditParRobots
+from core.recherches import Varietes
 
 log = logging.getLogger("scraper")
 
@@ -83,11 +84,19 @@ def _contenant(fmt, libelle):
     return cont
 
 
+def _variete_utile(nom):
+    """Nom de variété assez précis pour le moteur de recherche (« Alba », « Rubra » trouveraient n'importe quoi)."""
+    n = M.norm(nom)
+    return n not in M.VARIETES_IGNOREES and n not in VARIETES_GENERIQUES and len(n) >= 4
+
+
 class Adaptateur:
     def __init__(self):
         dmin, dmax = config.DELAIS_PAR_SITE.get("planfor", (None, None))
         self.http = ClientPoli(BASE, dmin, dmax)
         self.pages = {}
+        self.varietes = Varietes(PREFIXE)
+        self.incompletes = {}   # plante jamais vendue ici -> nombre de variétés non cherchées
 
     # ---------- recherche ----------
     def _chercher(self, terme):
@@ -132,10 +141,11 @@ class Adaptateur:
             for n in [plante.nom_commun] + plante.autres_noms[:2]:
                 ajouter(self._chercher(n))
         if not res:
-            for v in plante.varietes:
-                nv = M.norm(v.nom)
-                if nv not in M.VARIETES_IGNOREES and nv not in VARIETES_GENERIQUES and len(nv) >= 4:
-                    ajouter(self._chercher(v.nom))
+            noms, sautees, vendue = self.varietes.a_chercher(plante, _variete_utile)
+            for n in noms:
+                ajouter(self._chercher(n))
+            if sautees and not vendue:
+                self.incompletes[plante.id] = sautees
         return res[: config.MAX_FICHES_PAR_PLANTE]
 
     # ---------- fiche ----------
@@ -171,7 +181,10 @@ class Adaptateur:
             o, a = self._analyser(plante, url, page, aujourdhui)
             offres += o
             anomalies += a
-        if not offres:
+        sautees = self.incompletes.get(plante.id)
+        if not offres and sautees:   # jamais vendue ici et variétés pas toutes cherchées : pas de ligne « Non trouvé », qui serait fausse
+            anomalies.append(("", f"Recherche limitée : {sautees} variété(s) non cherchée(s), plante non déclarée « Non trouvé »"))
+        elif not offres:
             offres.append(Offre(plante.id, plante.nom_commun, "", NOM, "", "", "EUR", "", "", "",
                                 aujourdhui, "", "À vérifier", "Non trouvé", plante.nom_latin, ""))
         return offres, anomalies
