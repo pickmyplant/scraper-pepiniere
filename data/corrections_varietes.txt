@@ -947,6 +947,20 @@ P1397|lien:pennisetum-x-advena-rubrum|Rubrum
 # 'Skyrocket' : confirmé par le propriétaire le 23/12/2026, malgré le classement de la RHS. Pour revenir en arrière, retirer seulement la ligne suivante.
 P427|sky ?rocket|>!P1397:Skyrocket
 # Jardin Tropic vend aussi « Pennisetum × advena Chelsea » en P1397 (espèce type) : variété pas créée, à vérifier.
+# Noms qui en contiennent un autre, lus dans l'adresse (24/12/2026) : « Strong Annabelle » (Incrediball, 'Abetwo') n'est pas 'Annabelle' (RHS)
+P759|lien:pink-annabelle;lien:pink-anabelle|Pink Annabelle
+P759|lien:strong-annabelle|Strong Annabelle
+P759|lien:ruby-annabelle;lien:ruby%A0annabelle|Ruby Annabelle
+P759|lien:sweet-annabelle|Sweet Annabelle
+P759|lien:golden-annabelle|Golden Annabelle
+# Marantas vendus « Fascinator … » : autres variétés ('Tricolor' = var. erythroneura pour la RHS, pas 'Fascinator')
+P687|lien:fascinator-lemon-lime|Lemon Lime
+P687|lien:fascinator-silverband|Silver Band
+P687|lien:fascinator-kerchoveana|Kerchoveana
+P687|lien:fascinator-tricolo|Tricolor
+# Nom coupé à l'apostrophe par le vendeur ou l'adaptateur (« Hall »)
+P778|lien:hall-s-prolific;lien:halls-prolific|Hall's Prolific
+P689|crown jewel jasmin du cap|Crown Jewel
 # Vrais noms raccourcis par la règle des formes (23/12/2026). Connus de la RHS :
 P461|entier:twisted ball|Twisted Ball
 P651|entier:mr bowling ball|Mr. Bowling Ball

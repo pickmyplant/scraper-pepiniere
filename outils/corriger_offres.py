@@ -104,6 +104,7 @@ FORMES_SEULES = [(re.compile(a), b) for a, b in [
  (r"arbustes?|shrub", "Buisson"), (r"pompons?", "Pompon"), (r"sur", ""), (r"(x ?)?h ?\d+( \d+)?( cm)?", ""), (r"(en )?racines nues", ""),
  (r"semis|(en )?pots?|bio", "")]]
 DECHETS = [re.compile(x, re.I) for x in [
+ r"(?:\b(?:ab|nt)\b)?\s*[-–]?\s*\banti-?gaspi\b.*$",   # Ferme de Sainte Marthe : « Carbon Ab - Antigaspi » (fin de série)
  r"\b(with|including|incl\.?|incluant|y compris|avec|et son|en|in|dans( un)?|sur|\+)\s+(sofia |torun |p&pure |support |cache[- ]?)?(basket|elho|viber|cache[- ]pot|panier|pot|godet|coupe|mand|bac|jardini[èe]re|support|lot|c[ée]ramique)\b.*$",
  r"\bcache[- ]pot\b.*$", r"\bplante de haie.*$", r"\bplante vivace.*$", r"\bpot \d+.*$", r"\bhauteur\b.*$", r"[Øø⌀↕]\s*\d+\s*(cm)?",
  r"\b\d+(\s*[/-]\s*\d+)?\s*(cm|m|l|litres?)?\b(?!\s*saisons)", r"\b(botanic|bio|coloris( vert)?|multicolore)\b\s*[–-]?\s*$", r"\.Le$", r"\bcov\b", r"\baka\b", r"[®™©?♀♂⚥–]",
