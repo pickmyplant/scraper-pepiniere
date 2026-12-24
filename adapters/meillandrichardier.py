@@ -182,16 +182,25 @@ class Adaptateur:
             if not h:
                 m = re.search(r"(?:^|,)\s*(\d+)\s*/\s*(\d+)\s*(cm)?\s*$", fmt)
                 h = f"{m.group(1)}-{m.group(2)} cm" if m else None
-            f = forme(fmt)   # avec la hauteur : gobelet et demi-tige de même hauteur, 49 et 72,50 € (23/12/2026)
+            f = forme(fmt)
+            if h and f:
+                notes.append(f"Forme : {f}")
             dispo = "En stock" if str(of.get("availability", "")).endswith("InStock") else "Rupture"
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(prix),
                       "EUR", cont, dispo, "", aujourdhui, "", "À vérifier", " ; ".join(notes), nom_latin,
-                      ", ".join(x for x in [h, f] if x))
+                      h or f or "")
+            o.precision = f if h else ""
             o.tri = taille_contenant(cont) * 1000 + prix
             o.sku = str(v.get("sku") or "")
             lignes.append(o)
         if not lignes:
             return [], [(url, "Aucun format sur la fiche")]
+        # Gobelet et demi-tige de même hauteur, 49 et 72,50 € (23/12/2026) : la forme est écrite seulement quand un autre format
+        # de la page a le même libellé et un autre prix ; ailleurs le libellé, donc l'historique des prix, ne change pas
+        jumelles = [o for o in lignes if o.precision and any(
+            (x.contenant, x.hauteur_forme) == (o.contenant, o.hauteur_forme) and x.prix != o.prix for x in lignes)]
+        for o in jumelles:
+            o.hauteur_forme = f"{o.hauteur_forme}, {o.precision}"
         en_stock = [o for o in lignes if o.disponibilite == "En stock"]
         if not en_stock:
             return [Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, "", "EUR", "",

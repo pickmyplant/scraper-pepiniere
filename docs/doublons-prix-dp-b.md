@@ -59,5 +59,5 @@ Les 137 offres ont été comptées avec ces deux fonctions : toutes sont disting
 - Jardin Tropic : « fût 225-250 cm », « 2e fût 10-50 cm », « multitroncs », et non « tronc » : avec ce mot, le site ne lit plus la hauteur de la plante.
   Contrôlé avec `PMP.taille` et `PMP.hautCm` de `site/js/pmp-common.js`.
 - Phacélie du Pic Vert : la page dit « pour 10 m² », sans écrire « graines ». `publication-1` note « Sachet de graines pour 10 m² » : gardé.
-- Meilland, version de `publication-1` : la forme rejoint la hauteur sur toutes les offres qui ont les deux (111 au 24/12), pour 2 offres à deux prix.
-  À limiter aux formats qui se ressemblent si l'on veut garder leur historique.
+- Meilland : `publication-1` ajoutait la forme aux 111 offres qui ont une forme et une hauteur, pour 2 offres à deux prix. Limité ici aux formats qui se
+  ressemblent (accord de la coordination, 24/12) ; ailleurs la forme reste dans Notes. Son test passe sans changement.

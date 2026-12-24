@@ -82,7 +82,7 @@ class Pages(unittest.TestCase):
         o = fiche("meillandrichardier", "meilland_forme.html", plante("Prunus", "armeniaca", "Abricotier", "Rouge du Roussillon"),
                   "https://www.meillandrichardier.com/a.html", legende="Prunus armeniaca Rouge du Roussillon")
         self.assertEqual((o["49,00"], o["72,50"]), (("Pot 7,5 à 10 L", "125-150 cm, Gobelet"), ("Pot 7,5 à 10 L", "125-150 cm, Demi-tige")))
-        self.assertEqual(o["24,50"], ("Racines nues", "130-150 cm, Scion"))
+        self.assertEqual(o["24,50"], ("Racines nues", "130-150 cm"))   # sans jumelle : libellé inchangé
         o = fiche("meillandrichardier", "meilland_motte.html", plante("Rosa", "gallica", "Rosier", "Officinalis"), "https://www.meillandrichardier.com/b.html")
         self.assertEqual((o["14,50"][0], o["19,50"][0]), ("Racines nues", "Racines nues en motte"))
 
