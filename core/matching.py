@@ -154,6 +154,12 @@ def _autre_espece_latin(plante, texte):
     return None
 
 
+# Synonymes de l'onglet Variétés qui ne désignent pas toujours la variété (25/12/2026) : nom d'arbre (« Mirabellier 'Mirabelle de Nancy' ») et
+# porte-greffe écrit dans le titre d'une autre variété (« Prunier Madame Bonnard St Julien »)
+_NOMS_D_ARBRE = {"mirabellier"}
+_PORTE_GREFFES = {"st julien"}
+
+
 def variete_fiches(plante, texte):
     """Variété de l'onglet Fiches citée dans le texte (nom ou synonyme), sinon None.
     None aussi quand le texte nomme une autre espèce du même genre (laurier-cerise 'Van Nes' ≠ cerisier 'Van')."""
@@ -163,15 +169,21 @@ def variete_fiches(plante, texte):
     # Le nom cité le plus tôt dans le texte, puis le plus long (19/11/2026) : « Endless Summer The Bride » ->
     # The Bride (synonyme « Endless Summer The Bride ») et non Endless Summer ; « Cherry Bouquet Rouge » -> Cherry Bouquet ;
     # « Poirier Angélys … pollinisé par Conférence » -> Angélys.
+    # Un synonyme bâti sur le nom commun (« Romarin rampant », « Mûrier platane ») décrit la plante : retenu seulement si aucune autre
+    # variété n'est citée (« Romarin rampant Corsican Blue » -> Corsican Blue).
     meilleur = None
+    commun = (norm(plante.nom_commun).split() or [""])[0]
     for v in plante.varietes:
         if norm(v.nom) in VARIETES_IGNOREES:
             continue
         for nom in [v.nom] + v.synonymes:
             m = norm(nom)
+            if nom != v.nom and m in _PORTE_GREFFES:
+                continue
             r = re.search(rf"(^| ){re.escape(m)}( |$)", tn) if m else None
             if r:
-                cle_tri = (r.start(), -len(m))
+                faible = nom != v.nom and (m in _NOMS_D_ARBRE or " " in m and m.split()[0] == commun)
+                cle_tri = (faible, r.start(), -len(m))
                 if meilleur is None or cle_tri < meilleur[0]:
                     meilleur = (cle_tri, v.nom)
     return meilleur[1] if meilleur else None
