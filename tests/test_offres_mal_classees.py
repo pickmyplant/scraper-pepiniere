@@ -118,6 +118,10 @@ class OffresMalClassees(unittest.TestCase):
 
     def test_pervenches(self):
         self.verifier((("P865", "Major", "x.fr/grande-pervenche"), ("P1232", ET)), (("P1232", "minor", "x.fr/petite-pervenche"), ("P865", ET)),
+                      (("P865", "major Alba", "x.fr/3"), ("P1232", "Alba")), (("P865", "major Variegata", "x.fr/4"), ("P1232", "Variegata")),
+                      (("P1232", "minor Marie", "x.fr/5"), ("P865", "Marie")), (("P1232", "Minor Grüner Teppich", "x.fr/6"), ("P865", "Grüner Teppich")),
+                      (("P1232", "minor Gertrude Jekyll", "x.fr/7"), ("P865", "Gertrude Jekyll")), (("P1232", "minor Illumination", "x.fr/8"), ("P865", "Illumination")),
+                      (("P1232", "minor Atropurpurea", "x.fr/9"), ("P865", "Atropurpurea")),
                       (("P865", ET, "x.fr/1"), ("P865", ET)), (("P1232", ET, "x.fr/2"), ("P1232", ET)))
 
 

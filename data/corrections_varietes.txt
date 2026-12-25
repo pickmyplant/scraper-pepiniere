@@ -1178,3 +1178,11 @@ P1120|lien:artichaut;lien:artichaud;lien:cynara-scolymus|>P1528
 # Pervenches : grande (Vinca major, P1232) et petite (Vinca minor, P865) inversées
 P865|major|>!P1232:-
 P1232|minor|>!P865:-
+# Même inversion avec un nom de variété (25/12/2026)
+P865|major alba|>!P1232:Alba
+P865|major variegata|>!P1232:Variegata
+P1232|minor marie|>!P865:Marie
+P1232|minor gertrude jekyll|>!P865:Gertrude Jekyll
+P1232|minor gruner teppich|>!P865:Grüner Teppich
+P1232|minor illumination|>!P865:Illumination
+P1232|minor atropurpurea|>!P865:Atropurpurea
