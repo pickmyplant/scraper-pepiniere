@@ -134,6 +134,8 @@ class Analyse:
             if not l or l.startswith("#"): continue
             p, reste = l.split("|", 1)
             motifs, dec = reste.rsplit("|", 1)
+            if dec.startswith(">") and dec.lstrip(">!").partition(":")[0] not in self.plantes:   # fiche pas encore créée dans la Sheet
+                print("Règle ignorée, fiche absente de l'export : " + l, file=sys.stderr); continue
             for m in motifs.split(";"):
                 if m.startswith("lien:"): self.liens.append((p, m[5:], dec))
                 elif m.startswith("entier:"): self.entiers[p].append((m[7:], dec))

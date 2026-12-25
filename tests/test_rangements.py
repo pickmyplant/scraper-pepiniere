@@ -78,7 +78,7 @@ class Rangements(unittest.TestCase):
 
     def test_seulement_depuis_la_plante_visee(self):
         """Le même nom vendu dans toute autre fiche n'est déplacé par aucune de ces règles."""
-        departs = {"Hibernica": "P408", "Coccineus": "P1081", "Purple Beauty": ("P1081", "P271"), "Red Carpet": "P1081", "Minor": "P1081", "Mainacht": "P840", "May Night": "P840", "Rose Queen": "P840", "Rosakönigin": "P840", "Northern Star": "P063",
+        departs = {"Hibernica": "P408", "Coccineus": "P1081", "Purple Beauty": ("P1081", "P271"), "Red Carpet": "P1081", "Minor": ("P1081", "P1232"), "Mainacht": "P840", "May Night": "P840", "Rose Queen": "P840", "Rosakönigin": "P840", "Northern Star": "P063",
                    "Queen Mum": "P063", "Alba Tristis": "P441", "Lady in Blue": "P570", "Schneehügel": ("P840", "P327"), "Snow Hill": ("P840", "P327"),
                    "Rubrum": "P427", "Fireworks": "P427", "Skyrocket": "P427"}
         for v, depart in departs.items():

@@ -201,7 +201,7 @@ P220|lobb (.+)|>P597:\1
 P221|dajiao|>P578:Dajiao
 P221|sp sapporo|Sapporo
 P221|hybridum|=ET
-P224|nut me avijor.*|Avijor
+P224|avijor.*;nut me avijor.*;nain (nut me )?avijor.*|Lauranne
 P224|supernova.*|Supernova
 P224|princesse|Princess
 P224|mini mandier.*|Mini Mandier
@@ -215,18 +215,20 @@ P226|grise de saint jean|Grise de Saint-Jean
 P226|bomholm s diamant;bornholm s diamant|Bornholm's Diamant
 P226|osborn s? ?prolific|Osborn's Prolific
 P226|sollies;violette de sollies;bourjassotte noire|Violette de Solliès
-P226|marseille;marseillaise|Marseillaise
+P226|marseillaise|Marseillaise
 P226|precoce de dalmatie|Dalmatie
 P226|(nain )?figality.*;little miss figgy|Little Miss Figgy
 P226|gustissimo (\w+)|\1
 P226|gustis ficcolino|Ficcolino
 P226|kadota|Dottato
-P226|san pietro|Saint Pierre
-P226|sucrette|Sucre
+P226|san pietro;lien:999940-figuier-carica-san-pietro|Dalmatie
+P226|sucrette|Sucrette
+P226|sucre vert|Sucre
 P226|napolitaine noir|Napolitana noire
 P226|fignomenal fignomenal|Fignomenal
 P226|nain lucky berry|Lucky Berry
-P226|barbarie|>P598:-
+P226|lien:ficus-carica-figuier-pot-21cm;lien:ficus-carica-set-de-2-fruitier|=ET
+P226|lien:ficus-carica-set-de-2-figuier-rustique|Brown Turkey
 P226|lien:ficus-benjamina;lien:ficus-elastica;lien:ficus-lyrata;lien:ficus-altissim;lien:ficus-sagittata;lien:ficus-pumila;lien:ficus-shivereana;lien:ficus-golden-king;lien:ficus-microcarpa;lien:ficus-binnendijkii;lien:ficus-ginseng;lien:ficus-robusta;lien:caoutchouc|=SUPPR:autre espèce de Ficus, pas un figuier commun (Ficus carica)
 P240|avec tuteur;echelle;azul|=ET
 P240|bleu fonce|Dark Blue
@@ -282,12 +284,13 @@ P302|caviar|>P600:-
 P302|limonimedica|>P601:Limonimedica
 P303|new hall.*|Newhall
 P303|thomson.*|Thomson
-P303|navel|Washington Navel
 P303|chocolat;chocolate;navel chocolat;navel chocolate;navel negra|Navel Chocolate
 P303|maroc late|Maroc Late
 P303|valencia midknigh;valencia midknight|Valencia Midknight
 P303|valencia red;valencia rhode red|Rhode Red Valencia
-P303|sanguinea;sanguine.*;sanguinello|Sanguinelli
+P303|sanguinello|Sanguinello
+P303|sanguine ou sanguinelli|Sanguinelli
+P303|sanguinea;sanguine;orange sanguine|=ET
 P303|arancio|=ET
 P303|orangequat nippon|>P601:Nippon
 P306|(tuber )?melanosporum|=ET+plant mycorhizé truffe noire (Tuber melanosporum)
@@ -352,7 +355,6 @@ P387|(me )?donut samantha.*|Samantha
 P387|me (red )?pampana.*|Pampana
 P387|me yellow grocivac.*|Grocivac
 P387|ice peach gelo.*|Gelo
-P387|may flower|Amsden June
 P387|nain crimson bonfire;crimson|Bonfire
 P387|peche de poche.*|Pêche de poche
 P387|reine des vergers blanche|Reine des Vergers
@@ -367,12 +369,11 @@ P388|reine claude de vars|Reine-Claude de Vars
 P388|victoria|Reine Victoria
 P388|quetsche (d )?alsace|Quetsche d'Alsace
 P388|(quetsche )?toronto|Toronto
-P388|prune goldenapan|Golden Japan
 P388|me angeleno.*|Angeleno
 P388|me (green )?claudia.*|Green Claudia
 P388|palatina fruit me|Palatina
 P388|prunella.*|Prunella
-P388|st julien.*|=ERR:porte-greffe Saint-Julien
+P388|st julien.*;saint julien.*|=ERR:porte-greffe Saint-Julien
 P389|(geant|monstrueux) de vranja|Vranja
 P389|portugal|Gros du Portugal
 P390|bartlett;bon chretien williams?;william s bon chretien|Williams
@@ -1129,3 +1130,51 @@ P1116|entier:rose de paques|Rose de Pâques
 P650|entier:butterfly wall|Butterfly Wall
 P650|entier:candy little bubblegum|Little Bubblegum
 P650|entier:candy little magenta|Little Magenta
+# Offres mal classées (24/12/2026, pages relues ; dépôt pickmyplant, docs/offres-mal-classees). Planfor vend le même saule pleureur sous
+# P441, P505 et P943 : ses lignes de P943 sont toutes en double.
+P441|lien:saule-pleureur-aurea-salix-babylonica-aurea;lien:64713-salix-babylonica-aurea;lien:achat,saule-pleureur,1032|>P505:Tristis
+P943|lien:64477-salix-alba-tristis;lien:ripaudpepinieres.com/arbres/2280-;lien:ripaudpepinieres.com/arbres/2281-;lien:100003996-saule-blanc-pleureur|>P505:Tristis
+P943|lien:achat,saule-pleureur,1032|=SUPPR:saule pleureur déjà relevé en P505 et P441
+P505|lien:clorofila.ma/produit/salix-babylonica-saule-pleureur|=SUPPR:vrai saule de Babylone, déjà en P441
+P226|lien:aucoindufruit.fr/pepiniere/figuier/figue-de-marseille;lien:ficus-carica-figue-de-marseille;lien:produit/figuier-figue-de-marseille;lien:23690-figuier-de-marseille|Figue de Marseille
+P226|lien:figuier-de-marseille,8274;lien:figuier-ficus-carica-de-marseille|Marseillaise
+P226|lien:figuier-marseille-black|Marseille Black
+P226|lien:figuier-zuccherina|Zuccherina
+P303|lien:758-citrus-x-sinensis-navel-chocolat;lien:oranges-douces-et-hybrides/orange-chocolat/;lien:oranger-navel-negra|Navel Chocolate
+P303|lien:citrus-sinensis-new-hall-sur-fa5;lien:clorofila.ma/produit/oranger-new-hall-navel|Newhall
+P303|lien:washington-navel-sanguine;lien:orange-sanguine-des-montagnes-corses|=ET
+P303|lien:1772-3718-orange-sanguine-moro|Moro
+P471|lien:garden-bing|Garden Bing
+P471|lien:geant-d-hedelfingen;lien:geant-dhedelfingen|Hedelfingen
+P471|geant d ?hedelfingen;geant dhedelfingen;bigarreau geant d ?hedelfingen;d hedelfinguens|Hedelfingen
+# La Ferme de Margaux titre « Surpasse Amsden » mais décrit l'Amsden : laissée en Amsden June
+P387|lien:lafermedemargaux.fr/vente-arbres-fruitiers-bio/peche-surpasse-amsden|Amsden June
+P387|lien:pecher-surpass-amsden;lien:pecher-surpasse-amsden;surpasse? amsden|Surpasse Amsden
+P387|lien:pecher-may-flower;lien:pecher-persica-may-flower|May Flower
+P388|golden japan;prune goldenapan|>!P610:Golden Japan
+P610|lien:prunus-salicina-golden-japan|Golden Japan
+P388|lien:frslbp202504140002e50005cb0001fc6375|Belle de Louvain
+P388|lien:frslbp202504140002e50005df0001fc6381|Monsieur Hâtif
+P388|lien:frslbp202504140002e50006240001fc6376|Bleue de Belgique
+P388|lien:frslbp202504140002e50006420001fc6385;lien:frslbp20250467auto2026092455|Stanley
+P388|lien:frslbp202504140002e50006b70001fc6377|Béjonnières
+P388|lien:prunier-damassine;lien:prunier-rose-damassine|Damassine
+P388|lien:prunus-saint-julien-;lien:prunier-saint-julien-inrae;lien:prunier-saint-julien-ndeg2|=SUPPR:porte-greffe Saint-Julien vendu seul, écarté du comparateur
+P224|lien:prunus-amygdalus-lauranne|Lauranne
+P470|lien:pommier-divine;lien:pommier-delbard-divine;lien:pommier-delbardivine;lien:pommier-racines-nues-divine-delcored|Delbardivine
+P470|lien:pommier-red-topaz|Red Topaz
+P470|lien:pommier-court-pendu-rouge-d-ayn|Court pendu rouge d'Ayn
+P470|lien:pommier-reinette-franche|Reinette Franche
+P390|lien:poirier-peradel|Péradel
+P658|lien:ribes-rubrum-versailles-blanche|Versaillaise Blanche
+P657|lien:acheter-kiwi-male-atlas|Atlas
+P727|lien:asiminier-de-semis-selectionne-davis|=ET
+P109|lien:olivier-cayon|Cayon
+# Artichauts du cardon (P1120) vers leur fiche P1528 ; restent au cardon : « cardon ou artichaut bleu » et « cardy » (= cardon)
+P1120|lien:cardon-ou-artichaut;lien:cynara-scolymus-cardy|=ET
+P1120|lien:artichaut-violet-de-provence;lien:artichaud-violet-de-provence|>P1528:Violet de Provence
+P1120|lien:artichaut-vert-de-provence|>P1528:Vert de Provence
+P1120|lien:artichaut;lien:artichaud;lien:cynara-scolymus|>P1528
+# Pervenches : grande (Vinca major, P1232) et petite (Vinca minor, P865) inversées
+P865|major|>!P1232:-
+P1232|minor|>!P865:-
