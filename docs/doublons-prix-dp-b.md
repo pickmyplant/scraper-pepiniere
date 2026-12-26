@@ -39,6 +39,8 @@ telle quelle. Rien de tout cela n'est réglé dans le comparateur avant la mise 
 
 ## Restent (36 offres) : rien sur la page ne dit la différence
 
+Décidé le 26/12/2026 : seule la moins chère est gardée (`core/doublons_prix.py`).
+
 - Bakker et Willemse (20) : lippia, pivoine 'Félix Crousse', rosier 'Red Leonardo da Vinci', hémérocalle 'Stella de Oro', astilbe 'Fanal'. Seul « #1 » change.
 - Le Jardin du Pic Vert (4) : pommier 'Reine des Reinettes' et cerisier 'Cœur de Pigeon', deux gobelets de 140-160 cm au même texte.
 - Plantes Heijnen (4) : cerisier 'Autumnalis', circonférence 10-12 et 12-14 cm. Même tronc, même hauteur, même texte.

@@ -11,7 +11,7 @@ import subprocess
 import sys
 
 import config
-from core import baisses, chutes
+from core import baisses, chutes, doublons_prix
 from core.bdd import lire_plantes
 from core.export import ecrire_tsv
 from core.http import Bloque
@@ -69,14 +69,15 @@ def main():
     offres, anomalies, en_erreur = [], [], []
     # Garde-fou (01/12/2026) : baisse de plus de moitié depuis le relevé précédent -> page relue avant d'écrire
     anciens = baisses.precedents(getattr(module, "PREFIXE", ""), args.releve, ids={p.id for p in plantes})
-    relecteur, nb_baisses = [], 0
+    relecteur, nb_baisses, nb_doublons = [], 0, 0
 
     def relire(plante):
         if not relecteur:  # second adaptateur, sans les pages gardées en mémoire par le premier
             relecteur.append(module.Adaptateur())
         if isinstance(getattr(relecteur[0], "pages", None), dict):
             relecteur[0].pages.clear()
-        return relecteur[0].releve(plante, aujourdhui)[0]
+        # mêmes offres qu'au premier passage : sinon le prix de la jumelle retirée passerait pour le prix relu
+        return doublons_prix.garder_moins_chere(relecteur[0].releve(plante, aujourdhui)[0])[0]
 
     try:
         ad = module.Adaptateur()
@@ -84,9 +85,14 @@ def main():
             try:
                 o, a = ad.releve(p, aujourdhui)
                 o, a2 = hors_plante(p, o, adresse=not getattr(module, "TITRE_CONTROLE", False))
-                a = a + a2
+                # Même offre à deux prix : avant le contrôle des baisses, qui reconnaît une offre à son libellé
+                o, doubles = doublons_prix.garder_moins_chere(o)
+                a = a + a2 + [(x.lien, doublons_prix.raison(x, g)) for x, g in doubles]
                 o, n = baisses.verifier(o, anciens, lambda: relire(p))
                 nb_baisses += n
+                nb_doublons += len(doubles)
+                for x, g in doubles:
+                    log.warning("%s %s : %s", p.id, x.lien, doublons_prix.raison(x, g))
             except Bloque:
                 raise
             except Exception as e:
@@ -124,6 +130,10 @@ def main():
             f.write("\t".join(a) + "\n")
     log.info("%d ligne(s) écrite(s) dans %s ; %d anomalie(s) ; %d requête(s) ; journal : %s",
              len(offres), args.sortie, len(anomalies), ad.http.nb_requetes, fichier_log)
+    if nb_doublons:
+        log.warning("%d offre(s) retirée(s) : même libellé, autre prix sur la même page (détail ci-dessus et dans _anomalies.tsv)", nb_doublons)
+        args.remarques = (args.remarques + " " if args.remarques else "") + \
+            f"{nb_doublons} offre(s) au même libellé retirée(s), la moins chère gardée."
     if nb_baisses:
         log.warning("%d offre(s) en baisse de plus de moitié : pages relues (voir Notes)", nb_baisses)
         args.remarques = (args.remarques + " " if args.remarques else "") + \

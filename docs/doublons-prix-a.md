@@ -43,7 +43,8 @@ Publier avant l'étape 2 bloquerait les nouveaux relevés : l'ancien script refu
 Griottier 'Montmorency' (4 formats), poiriers 'Beurré Hardy', 'Conférence', 'Doyenné du Comice', 'Williams Rouge' (89,21 € et 128 €), chêne-liège
 (2 formats), Albizia 'Ombrella', Lagerstroemia 'Margaux', érable 'Seiryu' (199,50 € et 402,50 €).
 Question : garder les deux prix, ou seulement le moins cher ? Avis : le moins cher, l'autre prix écrit dans Notes, car le client peut
-l'acheter et la page ne justifie pas l'écart. Non fait, en attente de la décision.
+l'acheter et la page ne justifie pas l'écart.
+Décidé le 26/12/2026 : seulement le moins cher (`core/doublons_prix.py`, pour toutes les pépinières) ; l'autre prix est dans le journal du relevé, pas dans Notes.
 
 ## Tests
 `tests/test_doublons_prix_a.py`, pages réduites au titre et aux formats dans `tests/pages/`.

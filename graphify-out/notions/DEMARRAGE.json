@@ -331,6 +331,22 @@
    ]
   },
   {
+   "nom": "Même offre à deux prix sur une page : seule la moins chère est gardée (26/12/2026)",
+   "sorte": "rationale",
+   "pourquoi": "décision du propriétaire : la page du vendeur ne dit pas la différence ; l'offre retirée reste visible dans le journal, _anomalies.tsv et Remarques",
+   "sections": [
+    "Actualisation automatique (prix, stocks), sans Claude"
+   ],
+   "code": [
+    "core/doublons_prix.py",
+    "run.py"
+   ],
+   "questions": [
+    "deux prix pour le même format",
+    "doublons à deux prix"
+   ]
+  },
+  {
    "nom": "Panne silencieuse : un relevé dont les offres disparaissent d'un coup devient « Partiel » et garde les anciennes offres (23/12/2026)",
    "sorte": "rationale",
    "pourquoi": "Arborescence était sortie « Complet » avec 0 offre ; vraie disparition vue sur le site : une ligne dans data/chutes_acceptees.txt",
@@ -364,6 +380,6 @@
    ]
   }
  ],
- "lu_le": "24/12/2026",
+ "lu_le": "26/12/2026",
  "lignes_lues": 132
 }
