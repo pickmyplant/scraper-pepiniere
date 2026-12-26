@@ -1799,3 +1799,14 @@ P845|olive bailey langdon|>!P196:Olive Bailey Langdon
 P196|big mama|>!P845:Big Mama
 P716|charlotte|>!P632:Charlotte
 P716|cirafine|>!P632:Cirafine
+# Variétés absentes (26/12/2026, 4e série) : noms commerciaux (« Trade ») à la RHS.
+P757|white dazzler|>!P1043:White Dazzler
+P328|violette de loire|>!P1046:Violette de Loire
+P932|avant garde|>!P1036:Avant Garde evipo033
+P932|john howells|>!P1036:John Howells
+P667|delicious candy|>!P1051:Delicious Candy
+P667|lakota red|>!P1051:Artisan Red Ombre
+P932|savannah|>!P1036:Savannah Evipo015
+P932|wonderful|>!P1036:Wonderful
+P1034|east river|>!P917:East River
+P328|amethyst lips|>!P327:Amethyst Lips
