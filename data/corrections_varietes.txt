@@ -1412,3 +1412,8 @@ P963|jolly jewel night|>!P1047:Jolly Jewel Night
 P963|jolly jewel purple|>!P1047:Jolly Jewel Purple
 # Nom lu en partie (26/12/2026) : « Rhododendron nain 'Impeditum Select' » est l'espèce impeditum, pas l'hybride 'Select'.
 P761|lien:impeditum-select|>P1029:Impeditum Select
+# Nom d'obtenteur « Meilland » pris pour le synonyme de 'Madame A.' (26/12/2026) : la page nomme une autre rose.
+P639|lien:2206-rosier-cherry-bonica|=SUPPR:la page nomme 'Cherry Bonica' (rangée en P696)
+P639|lien:2210-rosier-scarlett-bonica|=SUPPR:la page nomme 'Scarlet Bonica' (rangée en P696)
+P639|lien:1954-rosier-meilland-leo-ferre|=SUPPR:la page nomme 'Leo Ferré' (rangée en P697)
+P639|lien:1940-rosier-meilland-papa-meilland|Papa Meilland

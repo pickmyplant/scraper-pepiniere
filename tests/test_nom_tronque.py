@@ -28,5 +28,13 @@ class NomTronque(unittest.TestCase):
         self.assertIsNone(M.nom_tronque(q, "Agapanthe Midnight Sky"))
 
 
+
+class Obtenteur(unittest.TestCase):
+    def test_nom_d_obtenteur_en_synonyme(self):
+        p = plante("P639", "Rosier", "Rosa", "Hybrides de thé", ["Madame A. = x ; Synonymes : Meilland"])
+        self.assertIsNone(M.variete_fiches(p, "Rosier Meilland 'Leo Ferré'"))
+        self.assertEqual(M.variete_fiches(p, "Rosier Madame A. Meilland"), "Madame A.")
+
+
 if __name__ == "__main__":
     unittest.main()

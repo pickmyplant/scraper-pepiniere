@@ -229,6 +229,8 @@ def _autre_espece_latin(plante, texte):
 # porte-greffe écrit dans le titre d'une autre variété (« Prunier Madame Bonnard St Julien »)
 _NOMS_D_ARBRE = {"mirabellier"}
 _PORTE_GREFFES = {"st julien"}
+# … et nom d'obtenteur laissé en synonyme (« Madame A. Meilland » saisi « Madame A. » + « Meilland ») : toute rose Meilland la citerait (26/12/2026)
+_OBTENTEURS = {"meilland", "delbard", "poulsen"}
 
 
 def variete_fiches(plante, texte):
@@ -249,7 +251,7 @@ def variete_fiches(plante, texte):
             continue
         for nom in [v.nom] + v.synonymes:
             m = norm(nom)
-            if nom != v.nom and m in _PORTE_GREFFES:
+            if nom != v.nom and m in _PORTE_GREFFES | _OBTENTEURS:
                 continue
             r = re.search(rf"(^| ){re.escape(m)}( |$)", tn) if m else None
             if r:
