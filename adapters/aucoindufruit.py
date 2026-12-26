@@ -57,6 +57,14 @@ def _objet(texte, cle):
         return None
 
 
+def latin_corrige(espece, latin):
+    """Le 26/12/2026 le site écrit « Pyrus communis » pour ses pommiers (/pepiniere/pommier/…), qui partaient en poirier P390
+    et ne rentraient plus dans le pommier P470. Le dossier de la page dit l'espèce."""
+    if espece == "pommier" and M.contient(M.norm(latin), "pyrus"):
+        return "Malus domestica"
+    return latin
+
+
 def hauteur_taille(desc):
     """« Entre 1 et 2 m » -> « 1-2 m » ; « Supérieur à 2 m » -> « Plus de 2 m » ; sinon vide."""
     d = (desc or "").strip()
@@ -94,7 +102,7 @@ class Adaptateur:
                 if e.__class__.__name__ == "Bloque":
                     raise
                 log.warning("Au coin du fruit : espèce %s illisible (%s)", slug, e.__class__.__name__)
-            self.latins[slug] = latin
+            self.latins[slug] = latin_corrige(slug, latin)
         return self.latins[slug]
 
     def _catalogue(self):
@@ -162,10 +170,11 @@ class Adaptateur:
         if not prod:
             return [], [(url, "Données produit (treeProduct) absentes de la fiche")]
         espece = prod.get("species") or {}
-        latin = espece.get("latinName") or ""
+        ecrit = espece.get("latinName") or ""
+        latin = latin_corrige(url.rstrip("/").split("/")[-2], ecrit)
         nom_var = ((prod.get("variety") or {}).get("name") or "").strip()
         titre = ld.get("name") or fiche["h1"] or f"{espece.get('name', '')} {nom_var}"
-        notes_page = []
+        notes_page = [] if latin == ecrit else [f"Nom latin écrit « {ecrit} » sur la fiche d'un pommier"]
         if not M.latin_sur_fiche(plante, [latin, titre], url=url, titre=titre):
             approche = M.latin_approche(plante, [latin])
             if approche:
