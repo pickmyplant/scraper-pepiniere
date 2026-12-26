@@ -1675,3 +1675,17 @@ P544|doublet rose|>!P528:Doublet Rose
 P932|lien:clematite-clematis-viticella-krakowiak.html|=SUPPR:Clematis 'Krakowiak' (Vt, Groupe Viticella), déjà rangé en P1036
 P932|pink mink krakowiak|>!P1036:Pink Mink Krakowiak
 P292|lien:nymphaea-purple-fantasy-f-a-n|=SUPPR:Nymphaea 'Purple Fantasy' (H, rustique), déjà rangé en P158
+# Deux fiches (26/12/2026, 3e série) : noms commerciaux (« Trade ») à la RHS.
+P052|flip side|>!P1077:Flip Side
+P585|lien:acheter-lagerstroemia-lilas-des-indes-berry-dazzle-14862.html|=SUPPR:Lagerstroemia indica [Berry Dazzle], déjà rangé en P047
+P585|berry dazzle|>!P047:Berry Dazzle
+P696|lien:2110-rhapsody-in-blue-frantasia.html|=SUPPR:Rosa [Rhapsody in Blue] (S, arbustif), déjà rangé en P697
+P696|rhapsody in blue frantasia|>!P697:Rhapsody in Blue
+P696|lien:2554-rhapsody-in-blue-frantasia.html|=SUPPR:Rosa [Rhapsody in Blue] (S, arbustif), déjà rangé en P697
+P587|lien:coprosma-pacific-night-le-pot-de-4-litres.html|=SUPPR:Coprosma repens [Pacific Night], déjà rangé en P320
+P587|pacific night|>!P320:Pacific Night
+P587|lien:coprosma-pacific-night.html|=SUPPR:Coprosma repens [Pacific Night], déjà rangé en P320
+P932|lien:clematite-italienne-clematis-viticella-happy-birthday.html|=SUPPR:Clematis [Happy Birthday] (LL), déjà rangé en P654
+P932|happy birthday|>!P654:Happy Birthday
+P993|lien:511-geranium-rozanne.html|=SUPPR:Geranium [Rozanne] ('Gerwat'), déjà rangé en P839
+P993|rozanne|>!P839:Rozanne
