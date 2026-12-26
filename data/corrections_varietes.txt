@@ -9,8 +9,12 @@
 #             « Nom=COUL:Jaune » : variété, et la couleur dans la colonne « Couleur »
 # ID « * » = toutes les plantes.
 *|extra;kalmoes;vari[e ]+e?s?;assorti.*;surprise.*;mysteres?.*;plants?;graines?;greffe;fruits?;forme;en;on;pour;son;h;i;a2;cm;ans;pieds?;deux pieds;2pp;p\d+ 2pp;coupe;select|=ET
-*|fleurs? simples?;simple|Simple
-*|fleurs? doubles?;double;flore pleno;plena;pleniflora|Flore Pleno
+# Décision du propriétaire (26/12/2026) : « Simple », « Double », « Clair » seuls disent la forme ou la teinte, pas la variété (espèce type et note),
+# sauf variété de ce nom dans la fiche (bananier 'Double'). Aucun cultivar de ce nom à la RHS pour les genres concernés.
+*|fleurs? simples?;simple|=ET:Mention « simple »
+*|fleurs? doubles?;double|=ET:Mention « double »
+*|clair|=ET:Mention « clair »
+*|flore pleno;plena;pleniflora|Flore Pleno
 *|panachee?;variegata;variegatum;variegated|Variegata
 *|nain;naine;nana;nanum;nano;nanus;dwarf|Nana
 # Couleurs (22/12/2026, règle du propriétaire) : plus de traduction ici (« Alba » devenait « Blanc »). Chaque couple plante et
@@ -1536,7 +1540,7 @@ P544|lien:begonia-semperflorens-super-olympia-rose.html|=SUPPR:bégonia semperfl
 P544|lien:begonia-semperflorens-super-olympia-rouge.html|=SUPPR:bégonia semperflorens, déjà rangé en P528
 P544|lien:begonia-semperflorens-rose|=SUPPR:bégonia semperflorens, déjà rangé en P528
 P544|lien:begonia-semperflorens-rouge-1|=SUPPR:bégonia semperflorens, déjà rangé en P528
-P544|lien:begonia-semperflorens-double|>P528:Flore Pleno
+P544|lien:begonia-semperflorens-double|>P528:-
 P544|lien:-a-fleurs-multicolores|>P528:-
 P544|lien:begonia-semperflorens|>P528
 P529|lien:begonia-bertinii-boliviensis-san-francisco.html|=SUPPR:Begonia boliviensis, déjà rangé en P545
