@@ -1565,3 +1565,6 @@ P793|lien:www.clorofila.ma/produit/philodendron-xanadu/|=SUPPR:Thaumatophyllum x
 P793|lien:www.promessedefleurs.com/plantes-d-interieur/plantes-d-interieur-par-variete/philodendron/philodendron-xanadu-thaumatophyllum-xanadu.html|=SUPPR:Thaumatophyllum xanadu, déjà rangé en P029
 # Couleur du pot lue comme variété (Planfor, 26/12/2026).
 P718|couleur du pot.*|=ET
+# Nom latin de l'adresse (26/12/2026) : Magnolia × loebneri (P1042) et Malus sylvestris (P1182) ont leur fiche, l'offre y est déjà.
+P588|lien:magnolia-loebneri|=SUPPR:Magnolia × loebneri, déjà rangé en P1042
+P470|lien:pommier-sauvage-malus-sylvestris|=SUPPR:pommier sauvage (Malus sylvestris), déjà rangé en P1182
