@@ -1482,3 +1482,66 @@ P639|lien:christophe-colombR-clg|=SUPPR:« clg » : rosier grimpant
 P639|lien:oriental-peaceR-clg|=SUPPR:« clg » : rosier grimpant
 P695|lien:grimpant-de-banks-rose|=SUPPR:Rosa banksiae
 P388|lien:prunier-myrobolan|=SUPPR:myrobolan (Prunus cerasifera)
+# Deux fiches (26/12/2026) : le mot de l'adresse dit le groupe ou l'espèce ; retiré quand la bonne fiche a déjà l'offre, déplacé sinon.
+P847|lien:iris-germanica-amateur-iris-des-jardins-lilliput.html|=SUPPR:iris nain (« lilliput » dans l'adresse), déjà rangé en P909
+P847|lien:iris-germanica-be-my-angel-iris-des-jardins-lilliput.html|=SUPPR:iris nain (« lilliput » dans l'adresse), déjà rangé en P909
+P847|lien:iris-germanica-blissful-iris-des-jardins-lilliput.html|=SUPPR:iris nain (« lilliput » dans l'adresse), déjà rangé en P909
+P847|lien:iris-germanica-bourgeois-iris-des-jardins-lilliput.html|=SUPPR:iris nain (« lilliput » dans l'adresse), déjà rangé en P909
+P847|lien:iris-germanica-circus-dragon-iris-des-jardins-lilliput.html|=SUPPR:iris nain (« lilliput » dans l'adresse), déjà rangé en P909
+P847|lien:iris-germanica-color-me-rose-lilliput-iris-des-jardins-nain.html|=SUPPR:iris nain (« lilliput » dans l'adresse), déjà rangé en P909
+P847|lien:iris-germanica-it-s-a-small-world-iris-des-jardins-lilliput.html|=SUPPR:iris nain (« lilliput » dans l'adresse), déjà rangé en P909
+P847|lien:iris-germanica-jive-iris-des-jardins-lilliput.html|=SUPPR:iris nain (« lilliput » dans l'adresse), déjà rangé en P909
+P847|lien:iris-germanica-pastell-ballett-iris-des-jardins-lilliput.html|=SUPPR:iris nain (« lilliput » dans l'adresse), déjà rangé en P909
+P847|lien:lilliput|>P909
+P847|lien:iris-germanica-alas-iris-des-jardins-nain.html|=SUPPR:iris nain, déjà rangé en P909
+P847|lien:iris-germanica-color-me-rose-lilliput-iris-des-jardins-nain.html|=SUPPR:iris nain, déjà rangé en P909
+P847|lien:iris-germanica-dinky-circus-iris-des-jardins-nain.html|=SUPPR:iris nain, déjà rangé en P909
+P847|lien:iris-germanica-fib-iris-des-jardins-nain.html|=SUPPR:iris nain, déjà rangé en P909
+P847|lien:iris-germanica-icon-iris-des-jardins-nain.html|=SUPPR:iris nain, déjà rangé en P909
+P847|lien:iris-des-jardins-nain|>P909
+P847|lien:iris-germanica-mariposa-wizard-iris-des-jardins-intermediaire.html|=SUPPR:iris intermédiaire, déjà rangé en P908
+P847|lien:iris-germanica-revved-up-rose-iris-des-jardins-intermediaire.html|=SUPPR:iris intermédiaire, déjà rangé en P908
+P847|lien:iris-germanica-point-a-la-ligne-iris-des-jardins-intermediaire.html|=SUPPR:iris intermédiaire, déjà rangé en P908
+P847|lien:iris-germanica-bistro-iris-des-jardins-intermediaire.html|=SUPPR:iris intermédiaire, déjà rangé en P908
+P847|lien:iris-germanica-cutie-iris-des-jardins-intermediaire.html|=SUPPR:iris intermédiaire, déjà rangé en P908
+P847|lien:iris-germanica-dazzling-iris-des-jardins-intermediaire.html|=SUPPR:iris intermédiaire, déjà rangé en P908
+P847|lien:iris-germanica-spectator-iris-des-jardins-intermediaire.html|=SUPPR:iris intermédiaire, déjà rangé en P908
+P847|lien:iris-germanica-synergy-iris-des-jardins-intermediaire.html|=SUPPR:iris intermédiaire, déjà rangé en P908
+P847|lien:iris-germanica-bullwinkle-iris-de-bordure.html|=SUPPR:iris intermédiaire, déjà rangé en P908
+P847|lien:iris-germanica-jus-de-pomme.html|=SUPPR:iris intermédiaire, déjà rangé en P908
+P847|lien:iris-germanica-lucky-locket-iris-de-bordure.html|=SUPPR:iris intermédiaire, déjà rangé en P908
+P847|lien:intermediaire|>P908
+P537|lien:chou-cabus-pointu-de-douarnenez-variete-ancienne-graines|=SUPPR:chou pommé, déjà rangé en P556
+P537|lien:chou-cabus-de-brunswick|=SUPPR:chou pommé, déjà rangé en P556
+P537|lien:graines-chou-cabus-de-brunswick|=SUPPR:chou pommé, déjà rangé en P556
+P537|lien:chou-cabus|>P556
+P537|lien:chou-rouge-fuego-f1|=SUPPR:chou pommé, déjà rangé en P556
+P537|lien:chou-rouge-tete-noire-3|=SUPPR:chou pommé, déjà rangé en P556
+P537|lien:graines-chou-rouge-tete-noire-3|=SUPPR:chou pommé, déjà rangé en P556
+P537|lien:chou-rouge|>P556
+P537|lien:chou-fleur-romanesco-natalino-variete-ancienne-graines|=SUPPR:chou-fleur, déjà rangé en P559
+P537|lien:chou-fleur-merveille-de-toutes-saisons|=SUPPR:chou-fleur, déjà rangé en P559
+P537|lien:graines-chou-fleur-merveille-de-toutes-saisons|=SUPPR:chou-fleur, déjà rangé en P559
+P537|lien:chou-fleur|>P559
+P537|lien:achou-rave-superschmelz-variete-ancienne-grainespotimarron-red-kuri-variete-japonaise-graines-copie|=SUPPR:chou-rave, déjà rangé en P562
+P537|lien:chou-rave-violet-de-vienne-variete-ancienne-graines|=SUPPR:chou-rave, déjà rangé en P562
+P537|lien:chou-rave|>P562
+P544|lien:begonia-semperflorens-blanc|=SUPPR:bégonia semperflorens, déjà rangé en P528
+P544|lien:begonia-semperflorens-rose-1|=SUPPR:bégonia semperflorens, déjà rangé en P528
+P544|lien:begonia-semperflorens-rouge|=SUPPR:bégonia semperflorens, déjà rangé en P528
+P544|lien:begonia-semperflorens-mascotte-bicolour-improved.html|=SUPPR:bégonia semperflorens, déjà rangé en P528
+P544|lien:begonia-semperflorens-super-olympia-bicolore.html|=SUPPR:bégonia semperflorens, déjà rangé en P528
+P544|lien:begonia-semperflorens-super-olympia-blanc.html|=SUPPR:bégonia semperflorens, déjà rangé en P528
+P544|lien:begonia-semperflorens-super-olympia-rose.html|=SUPPR:bégonia semperflorens, déjà rangé en P528
+P544|lien:begonia-semperflorens-super-olympia-rouge.html|=SUPPR:bégonia semperflorens, déjà rangé en P528
+P544|lien:begonia-semperflorens-rose|=SUPPR:bégonia semperflorens, déjà rangé en P528
+P544|lien:begonia-semperflorens-rouge-1|=SUPPR:bégonia semperflorens, déjà rangé en P528
+P544|lien:begonia-semperflorens|>P528
+P529|lien:begonia-bertinii-boliviensis-san-francisco.html|=SUPPR:Begonia boliviensis, déjà rangé en P545
+P529|lien:begonia-bertinii-boliviensis-santa-barbara.html|=SUPPR:Begonia boliviensis, déjà rangé en P545
+P529|lien:begonia-bertinii-boliviensis-santa-cruz.html|=SUPPR:Begonia boliviensis, déjà rangé en P545
+P529|lien:boliviensis|>P545
+P632|lien:fraise-des-bois-alexandria-graines|=SUPPR:fraise des bois (Fragaria vesca), déjà rangé en P716
+P632|lien:fraise-des-bois-yellow-wonder-blanche-plant|=SUPPR:fraise des bois (Fragaria vesca), déjà rangé en P716
+P632|lien:fraise-des-bois-yellow-wonder-graines|=SUPPR:fraise des bois (Fragaria vesca), déjà rangé en P716
+P632|lien:product/fraisier-reine-des-vallees|=SUPPR:fraise des bois (Fragaria vesca), déjà rangé en P716
