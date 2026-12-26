@@ -1563,3 +1563,5 @@ P793|lien:www.botanic.com/produit/710781/philodendron-xanadu-le-pot-de-15-litres
 P793|lien:www.botanic.com/produit/974314/philodendron-xanadu-vert-le-pot-o-21-cm.html|=SUPPR:Thaumatophyllum xanadu, déjà rangé en P029
 P793|lien:www.clorofila.ma/produit/philodendron-xanadu/|=SUPPR:Thaumatophyllum xanadu, déjà rangé en P029
 P793|lien:www.promessedefleurs.com/plantes-d-interieur/plantes-d-interieur-par-variete/philodendron/philodendron-xanadu-thaumatophyllum-xanadu.html|=SUPPR:Thaumatophyllum xanadu, déjà rangé en P029
+# Couleur du pot lue comme variété (Planfor, 26/12/2026).
+P718|couleur du pot.*|=ET
