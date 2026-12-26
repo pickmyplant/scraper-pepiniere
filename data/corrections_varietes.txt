@@ -1677,7 +1677,7 @@ P201|golden jubilee|>!P353:Golden Jubilee
 P544|lien:begonia-doublet-rose-begoia-semperflorens.html|=SUPPR:Begonia 'Doublet Rose' (semperflorens double), déjà rangé en P528
 P544|doublet rose|>!P528:Doublet Rose
 P932|lien:clematite-clematis-viticella-krakowiak.html|=SUPPR:Clematis 'Krakowiak' (Vt, Groupe Viticella), déjà rangé en P1036
-P932|pink mink krakowiak|>!P1036:Pink Mink Krakowiak
+P932|pink mink krakowiak|>!P1036:Krakowiak
 P292|lien:nymphaea-purple-fantasy-f-a-n|=SUPPR:Nymphaea 'Purple Fantasy' (H, rustique), déjà rangé en P158
 # Deux fiches (26/12/2026, 3e série) : noms commerciaux (« Trade ») à la RHS.
 P052|flip side|>!P1077:Flip Side
