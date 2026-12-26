@@ -1766,3 +1766,36 @@ P1484|pictus treubii|>P795:-
 P1158|atlantica horstmanns silberspitz|>P308:Horstmanns Silberspitz
 # 1 offre(s) : nom latin de la fiche d'arrivée dans 1 page(s) ou nom(s), aucun de la fiche de départ
 P1158|atlantica sargentii|>P308:Sargentii
+# Variétés absentes (26/12/2026, 4e série) : noms lus à la RHS ; « >! » vers la fiche de l’espèce acceptée. Adresses : docs/deux-fiches/corrections-confirmees-4.csv.
+P949|autumnalis rosea|>!P937:Autumnalis Rosea
+P965|prince william|>!P967:Prince William
+P625|kanzan|>!P1041:Kanzan
+P841|snowflake|>!P950:Snowflake
+P454|splendens|>!P1488:Splendens
+P844|chantilly|>!P1076:Chantilly
+P004|ice cream|>!P578:Ice Cream
+P196|big daddy|>!P845:Big daddy
+P1014|arizona red shades|>!P872:Arizona Red Shades
+P161|argenteostriatus|>!P162:Argenteostriatus
+P119|jenny porter|>!P118:Jenny Porter
+P667|raspberry truffe|>!P1051:Raspberry Truffle
+P932|walemburg|>!P1036:Walenburg
+P1029|ramapo|>!P761:Ramapo
+P947|catherine deneuve|>!P1023:Catherine Deneuve
+P1148|bodnant|>!P228:Bodnant
+P1014|arizona sun|>!P872:Arizona Sun
+P932|dark eyes|>!P1036:Dark Eyes
+P932|krakowiak|>!P1036:Krakowiak
+P013|cleopatra|>!P495:Cleopatra
+P632|yellow wonder|>!P716:Yellow Wonder
+P841|dropmore|>!P1052:Dropmore
+P136|ascott rainbow|>!P1063:Ascot Rainbow
+P357|tom thumb|>!P220:Tom Thumb
+P611|kieffer|>!P390:Kieffer
+P932|perle d azur|>!P654:Perle d’Azur
+P663|buckeye belle|>!P911:Buckeye Belle
+P975|orange beauty|>!P767:Orange Beauty
+P845|olive bailey langdon|>!P196:Olive Bailey Langdon
+P196|big mama|>!P845:Big Mama
+P716|charlotte|>!P632:Charlotte
+P716|cirafine|>!P632:Cirafine
