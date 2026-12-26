@@ -1536,6 +1536,8 @@ P544|lien:begonia-semperflorens-super-olympia-rose.html|=SUPPR:bégonia semperfl
 P544|lien:begonia-semperflorens-super-olympia-rouge.html|=SUPPR:bégonia semperflorens, déjà rangé en P528
 P544|lien:begonia-semperflorens-rose|=SUPPR:bégonia semperflorens, déjà rangé en P528
 P544|lien:begonia-semperflorens-rouge-1|=SUPPR:bégonia semperflorens, déjà rangé en P528
+P544|lien:begonia-semperflorens-double|>P528:Flore Pleno
+P544|lien:-a-fleurs-multicolores|>P528:-
 P544|lien:begonia-semperflorens|>P528
 P529|lien:begonia-bertinii-boliviensis-san-francisco.html|=SUPPR:Begonia boliviensis, déjà rangé en P545
 P529|lien:begonia-bertinii-boliviensis-santa-barbara.html|=SUPPR:Begonia boliviensis, déjà rangé en P545
