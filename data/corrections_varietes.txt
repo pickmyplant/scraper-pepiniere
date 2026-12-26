@@ -1382,3 +1382,31 @@ P932|mme julia correvon|>!P1036:Mme Julia Correvon
 P963|laurence flatman|>!P1047:Laurence Flatman
 P963|signal|>!P1047:Signal
 P963|thumbling hearts|>!P1047:Thumbling Hearts
+
+# 26/12/2026 — deux fiches, 2e série : docs/deux-fiches/corrections-confirmees-2.csv (pickmyplant, branche
+# claude/qualite-offres-deux-fiches-rhs, commit 82e81f0) ; noms commerciaux (« Trade » à la RHS).
+P667|butterfly orange skipper|>!P1051:Butterfly Orange Skipper
+P667|evening glow|>!P1051:Evening Glow
+P667|orange passion|>!P1051:Orange Passion
+P667|piccolino|>!P1051:Piccolino
+P667|secret pride|>!P1051:Secret Pride
+P774|giant star gistar|>!P1037:Giant Star
+P774|giant star|>!P1037:Giant Star
+P774|morning yellow|>!P1037:Morning Yellow
+P774|spring joy|>!P1037:Spring Joy
+P932|bonanza|>!P1036:Bonanza
+P932|burning love|>!P1036:Burning Love
+P932|glorious cloud|>!P1036:Glorious Cloud
+P932|glorious day|>!P1036:Glorious Day
+P932|glorious red|>!P1036:Glorious Red
+P932|glorious surprise|>!P1036:Glorious Surprise
+P932|i am lady j|>!P1036:I am Lady J
+P932|queen mother|>!P1036:Queen Mother
+P932|rosalyn|>!P1036:Rosalyn
+P932|sea breeze|>!P1036:Sea Breeze
+P932|sunny sky|>!P1036:Sunny Sky
+P932|welcome home|>!P1036:Welcome Home
+P963|jolly jewel hot pink|>!P1047:Jolly Jewel Hot Pink
+P963|jolly jewel lilac|>!P1047:Jolly Jewel Lilac
+P963|jolly jewel night|>!P1047:Jolly Jewel Night
+P963|jolly jewel purple|>!P1047:Jolly Jewel Purple
