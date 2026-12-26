@@ -169,6 +169,16 @@ class DoublonsArrivee(unittest.TestCase):
                       rang("P583", "Queen Mum", "9,90")[:22] + ["Blanc"], rang("P999", "Queen Mum", "9,90")):
             self.assertEqual(self.retirer([d], [autre])[1:], (0, []), autre)
 
+    def test_arrivee_d_avant_les_colonnes_tronc_et_age(self):
+        """Fiche d'arrivée relevée avant les colonnes Circonférence et Âge (20 colonnes), copie déplacée avec : même offre."""
+        notes = "Circonférence du tronc 12-14 cm ; Âge : 2 ans"
+        deplacee = rang("P1041", "Amanogawa", "339,95", notes + " ; " + self.DEP)
+        deplacee[20:22] = "12-14 cm", "2 ans"
+        ancienne = rang("P1041", "Amanogawa", "339,95", notes)[:20]
+        self.assertEqual(self.retirer([deplacee], [ancienne])[1], 1)
+        autre = rang("P1041", "Amanogawa", "339,95", "Circonférence du tronc 14-16 cm ; Âge : 2 ans")[:20]
+        self.assertEqual(self.retirer([deplacee], [autre])[1], 0)
+
     def test_ligne_non_deplacee_jamais_retiree(self):
         r = rang("P583", "Queen Mum", "9,90")
         self.assertEqual(self.retirer([r], [r]), ([r], 0, []))

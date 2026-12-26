@@ -404,7 +404,7 @@ class Analyse:
 
 # Lots : voir core/lots.py (prix d'un plant, colonne Lot « N ; prix du lot » si vendu seulement par lot).
 from core.lots import COL_COULEUR, completer, regrouper_lots   # noqa: E402
-from core.formatting import COLONNES   # noqa: E402
+from core.formatting import COLONNES, age_de, circonference_de   # noqa: E402
 
 def plantes_relevees(plantes, lignes):
     """Plantes vraiment relevées d'une fiche .json : sans les fiches d'arrivée ajoutées à la fin (toutes leurs lignes sont
@@ -439,16 +439,21 @@ def lignes_arrivee(chemin, ids):
 def retirer_doublons_arrivee(lignes, arrivee):
     """Ligne déplacée déjà présente dans la fiche d'arrivée (même pépinière, page, variété, format, prix) : retirée (22/12/2026).
     Seul le prix diffère : gardée, et signalée dans Notes. Rend (lignes, nombre retirées, [(ID, lien, prix, autre prix)])."""
-    def k(r):
-        return (r[0], r[3], r[4], cle(r[2]), norm(r[7]), norm(r[15]), *map(norm, r[20:23]), r[16] and "lot", r[17])
+    def cles(r):
+        # Colonnes telles qu'écrites, et relues dans Notes quand elles sont vides : la fiche d'arrivée peut venir d'un
+        # relevé d'avant ces colonnes (26/12/2026 : sinon la copie déplacée n'était pas reconnue). L'une ou l'autre suffit.
+        lues = (r[20] or circonference_de(r[13], r[15]), r[21] or age_de(r[13], r[15]), r[22])
+        return [(r[0], r[3], r[4], cle(r[2]), norm(r[7]), norm(r[15]), *map(norm, d), r[16] and "lot", r[17])
+                for d in (r[20:23], lues)]
     prix = lambda x: x.strip().replace(".", ",")
     prix_arrivee = C.defaultdict(set)
     lignes = [completer(r) for r in lignes]
     for r in [completer(x) for x in arrivee] + lignes:
-        if r[4] and "Déplacé depuis" not in r[13]: prix_arrivee[k(r)].add(prix(r[5]))
+        if r[4] and "Déplacé depuis" not in r[13]:
+            for k in cles(r): prix_arrivee[k].add(prix(r[5]))
     garde, retirees, autres = [], 0, []
     for r in lignes:
-        la = prix_arrivee.get(k(r)) if "Déplacé depuis" in r[13] else None
+        la = set().union(*(prix_arrivee.get(k, ()) for k in cles(r))) if "Déplacé depuis" in r[13] else None
         if la and prix(r[5]) in la: retirees += 1; continue
         if la:
             autre = " / ".join(sorted(x or "sans prix" for x in la))
