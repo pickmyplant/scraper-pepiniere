@@ -1693,3 +1693,76 @@ P932|lien:clematite-italienne-clematis-viticella-happy-birthday.html|=SUPPR:Clem
 P932|happy birthday|>!P654:Happy Birthday
 P993|lien:511-geranium-rozanne.html|=SUPPR:Geranium [Rozanne] ('Gerwat'), déjà rangé en P839
 P993|rozanne|>!P839:Rozanne
+# Variétés absentes : déplacements sûrs sans la RHS (dépôt pickmyplant, docs/tri-varietes/d-certaines.txt, commit 03f49a0).
+# 27 offre(s) : le relevé range déjà ce nom dans P1041 (et non P614)
+P625|serrulata kanzan|>P1041:Kanzan
+# 14 offre(s) : le relevé range déjà ce nom dans P1041 (et non P614)
+P625|serrulata kiku shidare zakura|>P1041:Kiku-shidare-zakura
+# 9 offre(s) : le relevé range déjà ce nom dans P1041 (et non P614)
+P625|serrulata royal burgundy|>P1041:Royal Burgundy
+# 8 offre(s) : nom latin de la fiche d'arrivée dans 8 page(s) ou nom(s), aucun de la fiche de départ
+P1195|saccharinum|>P1181:-
+# 7 offre(s) : le relevé range déjà ce nom dans P1041 (et non P614)
+P625|serrulata sunset boulevard|>P1041:Sunset Boulevard
+# 6 offre(s) : nom latin de la fiche d'arrivée dans 1 page(s) ou nom(s), aucun de la fiche de départ
+P1120|gros vert de laon|>P1528:Gros Vert de Laon
+# 6 offre(s) : nom latin de la fiche d'arrivée dans 2 page(s) ou nom(s), aucun de la fiche de départ
+P1120|imperial star|>P1528:Imperial Star
+# 5 offre(s) : nom latin de la fiche d'arrivée dans 5 page(s) ou nom(s), aucun de la fiche de départ
+P614|serrula|>P625:-
+# 4 offre(s) : nom latin de la fiche d'arrivée dans 1 page(s) ou nom(s), aucun de la fiche de départ ; le relevé range déjà ce nom dans P1528
+P1120|violet de provence|>P1528:Violet de Provence
+# 4 offre(s) : le relevé range déjà ce nom dans P1041 (et non P614)
+P625|serrulata amanogawa|>P1041:Amanogawa
+# 4 offre(s) : nom latin de la fiche d'arrivée dans 3 page(s) ou nom(s), aucun de la fiche de départ
+P952|limon|>P302:-
+# 4 offre(s) : nom latin de la fiche d'arrivée dans 5 page(s) ou nom(s), aucun de la fiche de départ
+P1195|saccharinum laciniatum wieri|>P1181:Laciniatum Wieri
+# 3 offre(s) : le relevé range déjà ce nom dans P1041 (et non P614)
+P625|serrulata shirofugen|>P1041:Shirofugen
+# 3 offre(s) : le relevé range déjà ce nom dans P1041 (et non P614)
+P625|serrulata tai haku|>P1041:Tai Haku
+# 3 offre(s) : nom latin de la fiche d'arrivée dans 4 page(s) ou nom(s), aucun de la fiche de départ
+P1195|saccharinum pyramidale|>P1181:Pyramidale
+# 3 offre(s) : le relevé range déjà ce nom dans P1041
+P625|amanogawa|>P1041:Amanogawa
+# 2 offre(s) : le relevé range déjà ce nom dans P1397
+P879|fireworks|>P1397:Fireworks
+# 2 offre(s) : le relevé range déjà ce nom dans P601
+P391|maxima|>P601:Limonimedica
+# 2 offre(s) : le relevé range déjà ce nom dans P1041 (et non P614)
+P625|serrulata pink perfection|>P1041:Pink Perfection
+# 2 offre(s) : nom latin de la fiche d'arrivée dans 1 page(s) ou nom(s), aucun de la fiche de départ
+P046|majus king theodore|>P220:King Theodore
+# 2 offre(s) : nom latin de la fiche d'arrivée dans 1 page(s) ou nom(s), aucun de la fiche de départ
+P046|majus empress of india|>P220:Empress of India
+# 2 offre(s) : le relevé range déjà ce nom dans P556
+P537|tete noire|>P556:Tête Noire
+# 1 offre(s) : nom latin de la fiche d'arrivée dans 1 page(s) ou nom(s), aucun de la fiche de départ
+P575|oamacha|>P1268:O-amacha
+# 1 offre(s) : le relevé range déjà ce nom dans P1041 (et non P614)
+P625|serrulata kiku shidare sakura|>P1041:Kiku Shidare Sakura
+# 1 offre(s) : le relevé range déjà ce nom dans P1041 (et non P614)
+P625|serrulata taihaku|>P1041:Taihaku
+# 1 offre(s) : nom latin de la fiche d'arrivée dans 1 page(s) ou nom(s), aucun de la fiche de départ
+P859|prinz heinrich|>P960:Prinz Heinrich
+# 1 offre(s) : nom latin de la fiche d'arrivée dans 1 page(s) ou nom(s), aucun de la fiche de départ
+P967|lamarckii|>P729:-
+# 1 offre(s) : le relevé range déjà ce nom dans P1080
+P271|creeping red|>P1080:Coccineus
+# 1 offre(s) : nom latin de la fiche d'arrivée dans 1 page(s) ou nom(s), aucun de la fiche de départ
+P1158|atlantica pendula|>P308:Pendula
+# 1 offre(s) : nom latin de la fiche d'arrivée dans 2 page(s) ou nom(s), aucun de la fiche de départ
+P614|serrula amber scots|>P625:Amber Scots
+# 1 offre(s) : nom latin de la fiche d'arrivée dans 2 page(s) ou nom(s), aucun de la fiche de départ
+P614|serrula branklyn|>P625:Branklyn
+# 1 offre(s) : le relevé range déjà ce nom dans P1041 (et non P614)
+P625|serrulata shirotae|>P1041:Shirotae
+# 1 offre(s) : nom latin de la fiche d'arrivée dans 1 page(s) ou nom(s), aucun de la fiche de départ
+P1181|saccharum|>P1195:-
+# 1 offre(s) : nom latin de la fiche d'arrivée dans 1 page(s) ou nom(s), aucun de la fiche de départ
+P1484|pictus treubii|>P795:-
+# 1 offre(s) : nom latin de la fiche d'arrivée dans 1 page(s) ou nom(s), aucun de la fiche de départ
+P1158|atlantica horstmanns silberspitz|>P308:Horstmanns Silberspitz
+# 1 offre(s) : nom latin de la fiche d'arrivée dans 1 page(s) ou nom(s), aucun de la fiche de départ
+P1158|atlantica sargentii|>P308:Sargentii
