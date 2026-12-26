@@ -1410,3 +1410,13 @@ P963|jolly jewel hot pink|>!P1047:Jolly Jewel Hot Pink
 P963|jolly jewel lilac|>!P1047:Jolly Jewel Lilac
 P963|jolly jewel night|>!P1047:Jolly Jewel Night
 P963|jolly jewel purple|>!P1047:Jolly Jewel Purple
+# Contrôle des 200 offres (26/12/2026) : caseilles vendues comme cassissiers (Ribes nigrum écrit par le vendeur) -> P1247, et noms de pays
+# ou d'usage tirés du nom commun (« Cornouiller à fleurs d'Amérique », « Olivier d'Europe ») : espèce type.
+P659|lien:caseille-josta;lien:casseille-josta;lien:jostabes|>P1247:-
+P659|lien:caseille-;lien:casseille-|>P1247
+P1249|(d )?amerique|=ET
+P058|(d )?australie|=ET
+P086|(de )?mediterranee|=ET
+P109|(d )?(europe|ornement)|=ET
+P367|(du )?mexique|=ET
+P1114|(vulgaris )?cicla|=ET

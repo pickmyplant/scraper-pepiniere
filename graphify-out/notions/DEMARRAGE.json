@@ -1,6 +1,6 @@
 {
  "fichier": "DEMARRAGE.md",
- "empreinte": "6e1b95cdde61658c5ab25b5d15e8e3a94076e20cd52d27898c3a5cf84204f68b",
+ "empreinte": "df359520f9562a85017e4ad3fe03f426109ec2543a9b56170d604d40c1202c16",
  "notions": [
   {
    "nom": "Scraper des pépinières : dépôt scraper-pepiniere, branche commune claude/vibrant-keller-jibr76",
@@ -378,8 +378,26 @@
     "colonnes tronc, âge, couleur",
     "import en attente : titres de l'onglet Offres"
    ]
+  },
+  {
+   "nom": "Vente en ligne fermée, retrait sur place, tronc et hauteur totale",
+   "sorte": "rationale",
+   "pourquoi": "contrôle des 200 offres du 26/12/2026 : boutique en mode catalogue = rupture ; « uniquement disponible à la pépinière » = « Retrait sur place » dans Notes, sans port ; Jardin Tropic : taille totale, tronc à part ; Roses André Ève : tige et nom entier",
+   "sections": [
+    "Actualisation automatique (prix, stocks), sans Claude"
+   ],
+   "code": [
+    "core/prestashop.py",
+    "adapters/chateldesvivaces.py",
+    "adapters/jardintropic.py",
+    "adapters/rosesandreeve.py"
+   ],
+   "questions": [
+    "boutique en mode catalogue",
+    "retrait sur place, prix hors taxes lus par le site"
+   ]
   }
  ],
  "lu_le": "26/12/2026",
- "lignes_lues": 135
+ "lignes_lues": 139
 }

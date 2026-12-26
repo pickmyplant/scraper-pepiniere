@@ -111,6 +111,10 @@ adaptateur, onglets Pépinières et Livraison de la BDD, essai sur GitHub, rodag
   avec « Panne probable… » dans Erreurs. Vraie disparition, vue sur le site : une ligne dans `data/chutes_acceptees.txt`.
   Plante dont toutes les anciennes pages sont écartées exprès (mélange, groupe, arbre greffé, autre plante) : pas une panne, ses offres sont retirées
   (« Offres retirées exprès » dans Remarques). Nouvelle formule de refus dans un adaptateur : l'ajouter à `_VOULUE`, sinon elle compte comme une panne.
+- Contrôle des 200 offres (26/12/2026, tests : `tests/test_controle_200.py`) : boutique PrestaShop en mode catalogue = offres en rupture (`core/prestashop.py`,
+  Aromaticulture) ; Le Châtel des Vivaces : « uniquement disponible à la pépinière » lu format par format, Notes « Retrait sur place », sans port (le site lit cette mention et « Prix HT » :
+  ne pas les reformuler) ; Jardin Tropic : « Hauteur ou forme » = taille totale, tronc dans Notes, « tronc … » si la page ne donne que lui ; Roses André Ève : « Tige »,
+  et variété retenue seulement si le nom du rosier est entier.
 - Claude n'intervient que si un adaptateur casse (tâche en échec dans l'onglet Actions de GitHub).
 - Résultat de chaque relevé (01/12/2026, demande d'Ugo) : la fiche `releves/<ID>.json` porte `resultat` (Complet, Partiel :
   des plantes en erreur, Échec : site bloqué) et `erreurs` (« HTTP 500 : P109, P110 ; ReadTimeout : P118 ») ; le bouton

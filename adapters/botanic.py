@@ -97,6 +97,12 @@ def fournisseur(page):
     return (nom or "fournisseur inconnu"), (frais if isinstance(frais, (int, float)) else None)
 
 
+# Mots à majuscule de certains titres qui ne sont pas une variété
+GENERIQUES = set("""vert verte rouge rose blanc blanche bleu bleue jaune orange argent dore violet pourpre multicolore panache varie variee bio
+tige stam touffe boule cone pyramide nuage spirale palisse espalier forme specimen xl xxl geant nain greffe ou en le la les sur avec plante arbre bonsai
+topiaire toscane tuteur echelle odorant annuel double simple""".split())
+
+
 class Adaptateur:
     def __init__(self):
         dmin, dmax = config.DELAIS_PAR_SITE.get("botanic", (None, None))
@@ -217,7 +223,28 @@ class Adaptateur:
                 if not reste or M.norm(reste) == M.norm(plante.espece):
                     return "", True
                 return reste, False
-        return "", True
+        return self._variete_apres_nom(plante, tete), False
+
+    @staticmethod
+    def _variete_apres_nom(plante, tete):
+        """Variété écrite après le nom français ou après un nom latin mal orthographié (26/12/2026) : « Oranger du Mexique White
+        Dazzler », « Érable du Japon (Acer palamatum) Ozakazuki ». Seulement des mots à majuscule, qui ne sont ni une couleur, ni une
+        forme, ni un nom de la plante ; vide sinon (« Olivier argent », « Laurier du Portugal vert »)."""
+        connus = set(M.norm(" ".join([plante.nom_commun] + plante.autres_noms + M.noms_latins(plante))).split()) | GENERIQUES
+        approche = M.latin_approche(plante, [tete])
+        for n in ([approche] if approche else []) + sorted([plante.nom_commun] + plante.autres_noms, key=len, reverse=True):
+            reste = M._apres(tete, n)
+            if not reste:
+                continue
+            mots = []
+            for x in re.sub(r"\([^)]*\)", " ", reste).split():
+                x = x.strip(" ()'\"‘’®,")
+                if not x or not x[0].isupper() or M.norm(x) in connus or re.search(r"\d", x):
+                    break
+                mots.append(x)
+            if mots and len(mots[0]) > 2:
+                return " ".join(mots)
+        return ""
 
     def _analyser(self, plante, url, page, aujourdhui):
         p, ariane = self._jsonld(page)
