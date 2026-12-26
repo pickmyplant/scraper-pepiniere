@@ -1568,3 +1568,110 @@ P718|couleur du pot.*|=ET
 # Nom latin de l'adresse (26/12/2026) : Magnolia × loebneri (P1042) et Malus sylvestris (P1182) ont leur fiche, l'offre y est déjà.
 P588|lien:magnolia-loebneri|=SUPPR:Magnolia × loebneri, déjà rangé en P1042
 P470|lien:pommier-sauvage-malus-sylvestris|=SUPPR:pommier sauvage (Malus sylvestris), déjà rangé en P1182
+# Deux fiches (26/12/2026, 3e série) : noms lus à la RHS (« Accepted » ou « Synonym ») sous l'espèce d'une des deux fiches, ou sous un nom d'hybride ; adresses : docs/deux-fiches/corrections-confirmees-3.csv.
+P875|lien:penst%C3%A9mon-penstemon-digitalis-husker-red-5-10-pot-p9|=SUPPR:Penstemon digitalis 'Husker Red', déjà rangé en P1000
+P875|husker red|>!P1000:Husker Red
+P875|lien:2165-penstemon-digitalis-husker-red|=SUPPR:Penstemon digitalis 'Husker Red', déjà rangé en P1000
+P875|lien:penstemon-digitalis-husker-red.html|=SUPPR:Penstemon digitalis 'Husker Red', déjà rangé en P1000
+P875|lien:penstemon-digitale-husker-red-bio-lot-godets-9cm|=SUPPR:Penstemon digitalis 'Husker Red', déjà rangé en P1000
+P875|lien:galane-dark-towers-penstemon|=SUPPR:Penstemon digitalis 'Husker Red', déjà rangé en P1000
+P875|lien:galane-husker-red-penstemon|=SUPPR:Penstemon digitalis 'Husker Red', déjà rangé en P1000
+P932|lien:clematite-polish-spirit-clematis-viticella-violet-pourpre|=SUPPR:Clematis 'Polish Spirit' (LL), déjà rangé en P654
+P932|lien:clematite-polish-spirit-clematis-pot9cm|=SUPPR:Clematis 'Polish Spirit' (LL), déjà rangé en P654
+P932|polish spirit|>!P654:Polish Spirit
+P932|lien:clematite-polish-spirit-clematis-pot11cm|=SUPPR:Clematis 'Polish Spirit' (LL), déjà rangé en P654
+P932|lien:6x-clematis-viticella-polish-spirit-polish-spirit-clematis-violet-plante-grimpante-9-cm-h-35-cm|=SUPPR:Clematis 'Polish Spirit' (LL), déjà rangé en P654
+P932|lien:4x-clematis-viticella-polish-spirit-polish-spirit-clematis-violet-plante-grimpante-9-cm-h-35-cm|=SUPPR:Clematis 'Polish Spirit' (LL), déjà rangé en P654
+P932|lien:clematis-viticella-polish-spirit-polish-spirit-clematis-purple-climber-o9cm-35cm|=SUPPR:Clematis 'Polish Spirit' (LL), déjà rangé en P654
+P932|lien:2x-clematis-viticella-polish-spirit-polish-spirit-clematis-violet-plante-grimpante-9-cm-h-35-cm|=SUPPR:Clematis 'Polish Spirit' (LL), déjà rangé en P654
+P283|albescens|>!P1062:Albescens
+P283|lien:35478-schoenoplectus-lacustris-subsp-tabernaemontani-albescens-scirpe-aigu-panache.html|=SUPPR:S. lacustris subsp. tabernaemontani 'Albescens', déjà rangé en P1062
+P283|lien:83-schoenoplectus-lacustris-tabernaemontani-albescens.html|=SUPPR:S. lacustris subsp. tabernaemontani 'Albescens', déjà rangé en P1062
+P283|lien:schoenolplectus-lacustris-albescens.html|=SUPPR:S. lacustris subsp. tabernaemontani 'Albescens', déjà rangé en P1062
+P283|zebrinus|>!P1062:Zebrinus
+P283|lien:35481-schoenoplectus-lacustris-subsp-tabernaemontani-zebrinus-jonc-panache.html|=SUPPR:S. lacustris subsp. tabernaemontani 'Zebrinus', déjà rangé en P1062
+P283|lien:82-schoenoplectus-lacustris-tabernaemontani-zebrinus.html|=SUPPR:S. lacustris subsp. tabernaemontani 'Zebrinus', déjà rangé en P1062
+P845|lien:hosta-frances-williams|=SUPPR:Hosta 'Frances Williams' (sieboldiana), déjà rangé en P196
+P845|frances williams|>!P196:Frances Williams
+P845|lien:hosta-frances-williams-verte-en-pot-de-2-l.html|=SUPPR:Hosta 'Frances Williams' (sieboldiana), déjà rangé en P196
+P845|lien:625-hosta-frances-williams.html|=SUPPR:Hosta 'Frances Williams' (sieboldiana), déjà rangé en P196
+P845|lien:17922-hosta-frances-williams.html|=SUPPR:Hosta 'Frances Williams' (sieboldiana), déjà rangé en P196
+P973|lien:achat,magnolia-genie,8238,FR|=SUPPR:Magnolia 'Genie', déjà rangé en P588
+P928|lien:alocasia-amazonica-polly|=SUPPR:Alocasia × amazonica 'Polly', déjà rangé en P669
+P798|lien:dracaena-white-stripe-150-cm-o24|=SUPPR:Dracaena fragrans 'White Stripe', déjà rangé en P414
+P798|white stripe|>!P414:White Stripe
+P798|lien:dracaena-white-stripe-dragonnier|=SUPPR:Dracaena fragrans 'White Stripe', déjà rangé en P414
+P798|lien:dracaena-white-stripe-dragonnier-150-cm|=SUPPR:Dracaena fragrans 'White Stripe', déjà rangé en P414
+P841|six hills giant|>!P1052:Six Hills Giant
+P963|giuseppii|>!P1078:Giuseppii
+P963|lien:3967-geranium-cinereum-giuseppii|=SUPPR:Geranium subcaulescens 'Giuseppii', déjà rangé en P1078
+P963|subcaulescens|>!P1078:Subcaulescens
+P357|lien:capucine-naine-peach-melba-ab|=SUPPR:Tropaeolum majus 'Peach Melba', déjà rangé en P220
+P357|peach melba|>!P220:Peach Melba
+P357|lien:capucine-naine-peach-melba-tropaeolum-majus-nanum.html|=SUPPR:Tropaeolum majus 'Peach Melba', déjà rangé en P220
+P357|lien:graines-de-capucine-naine-peach-melba-superior-bio-tropaeolum.html|=SUPPR:Tropaeolum majus 'Peach Melba', déjà rangé en P220
+P357|lien:capucine-princess-of-india.html|=SUPPR:Tropaeolum majus 'Princess of India', déjà rangé en P220
+P357|princess of india|>!P220:Princess of India
+P1000|lien:acheter-penstemon-digitalis-dark-towers-10966.html|=SUPPR:Penstemon 'Dark Towers', déjà rangé en P875
+P1000|dark towers|>!P875:Dark Towers
+P1000|lien:penstemon-hybride-dark-towers-galane.html|=SUPPR:Penstemon 'Dark Towers', déjà rangé en P875
+P357|lien:capucine-baby-rose-tropaeolum-minus-en-mini-mottes.html|=SUPPR:Tropaeolum minus 'Baby Rose', déjà rangé en P046
+P357|baby rose|>!P046:Baby Rose
+P357|lien:graines-de-capucine-naine-baby-rose-tropaeolum-majus-nanum.html|=SUPPR:Tropaeolum minus 'Baby Rose', déjà rangé en P046
+P391|lien:citron-meyer|=SUPPR:Citrus × limon 'Improved Meyer', déjà rangé en P302
+P391|meyer|>!P302:Meyer
+P1512|lien:kaki-hiratanenashi|=SUPPR:Diospyros kaki 'Hiratanenashi', déjà rangé en P349
+P1512|hiratanenashi|>!P349:Hiratanenashi
+P602|lien:kaki-hiratanenashi|=SUPPR:Diospyros kaki 'Hiratanenashi', déjà rangé en P349
+P602|hiratanenashi|>!P349:Hiratanenashi
+P983|lien:alocasia-regal-shields-oreille-d-elephant-pot-21cm|=SUPPR:Alocasia 'Regal Shields', déjà rangé en P928
+P983|regal shields|>!P928:Regal Shields
+P1025|lien:alocasia-regal-shields-oreille-d-elephant-pot-21cm|=SUPPR:Alocasia 'Regal Shields', déjà rangé en P928
+P1025|regal shields|>!P928:Regal Shields
+P473|lien:achat,cytise,2196,FR|>P607:Vossii
+P591|lien:piment-de-cayenne-tres-piquant-graines|=SUPPR:Capsicum annuum (Longum Group) cayenne, déjà rangé en P089
+P936|lien:frslbp20250466auto2026092454|=SUPPR:Prunus domestica 'Quetsche d'Alsace', déjà rangé en P388
+P993|lien:bec-de-grue-geranium-wallichianum-pink-penny-5-10-pot-p9|=SUPPR:Geranium 'Pink Penny', déjà rangé en P839
+P993|pink penny|>!P839:Pink Penny
+P1158|lien:c%C3%A8dre-bleu-pleureur-cedrus-libani-glauca-pendula-arbuste|=SUPPR:Cedrus atlantica 'Glauca Pendula', déjà rangé en P308
+P1158|glauca pendula|>!P308:Glauca Pendula
+P927|lien:bec-de-grue-geranium-sanguineum-dilys-5-10-pot-p9|=SUPPR:Geranium 'Dilys', déjà rangé en P839
+P927|dilys|>!P839:Dilys
+P004|lien:1130-musa-dwarf-orinoco-bananier-fruitier-nain.html|=SUPPR:Musa × paradisiaca 'Dwarf Orinoco', déjà rangé en P578
+P004|dwarf orinoco|>!P578:Dwarf Orinoco
+P004|lien:708-musa-rajapuri-india-banane-pomme-bananier-fruitier.html|=SUPPR:Musa × paradisiaca 'Rajapuri', déjà rangé en P578
+P004|rajapuri|>!P578:Rajapuri
+P932|lien:clematis-viticella-aotearoa.html|=SUPPR:Clematis 'Aotearoa' (LL), déjà rangé en P654
+P932|aotearoa|>!P654:Aotearoa
+P907|lien:dahlia-melody-mambo-p-4409.html|=SUPPR:Dahlia 'Melody Mambo' (D, décoratif), déjà rangé en P666
+P907|lien:dahlia-decoratif-sweet-surprise.html|=SUPPR:Dahlia 'Sweet Surprise' (D), déjà rangé en P666
+P905|lien:13612-dahlia-gpe-decoratif-tropical-sunset.html|=SUPPR:Dahlia 'Tropical Sunset' (D), déjà rangé en P666
+P905|lien:dahlia-decoratif-sunset-tropical.html|=SUPPR:Dahlia 'Tropical Sunset' (D), déjà rangé en P666
+P905|lien:13612-dahlia-gpe-decoratif-tropical-sunset.html|=SUPPR:Dahlia 'Tropical Sunset' (D), déjà rangé en P666
+P905|lien:dahlia-decoratif-sunset-tropical.html|=SUPPR:Dahlia 'Tropical Sunset' (D), déjà rangé en P666
+P907|lien:dahlia-cactus-star-surprise.html|=SUPPR:Dahlia 'Star Surprise' (C, cactus), déjà rangé en P905
+P697|pink grootendorst|>!P934:Pink Grootendorst
+P697|lien:2283-r-rugosa-scabrosa.html|=SUPPR:Rosa 'Scabrosa' (Ru), déjà rangé en P934
+P697|scabrosa|>!P934:Scabrosa
+P1419|lien:60-en-pot-de-5-litres-bleu.html|=SUPPR:Juniperus scopulorum 'Blue Arrow', déjà rangé en P1418
+P1419|blue arrow|>!P1418:Blue Arrow
+P1302|lien:liriope-muscari-monroe-white-plante-exterieur-jardin|=SUPPR:Liriope muscari 'Monroe White', déjà rangé en P409
+P1302|monroe white|>!P409:Monroe White
+P1302|lien:liriope-muscari-big-blue-plante-exterieur-jardin|=SUPPR:Liriope muscari 'Big Blue', déjà rangé en P409
+P1302|big blue|>!P409:Big Blue
+P883|lien:liriope-muscari-ingwersen-plante-exterieur-jardin|=SUPPR:Liriope muscari 'Ingwersen', déjà rangé en P409
+P883|ingwersen|>!P409:Ingwersen
+P358|lien:agastache-little-adder-bio|=SUPPR:Agastache rugosa 'Little Adder', déjà rangé en P353
+P358|little adder|>!P353:Little Adder
+P1376|lien:chataignier-bournette|=SUPPR:Castanea sativa 'Bournette', déjà rangé en P662
+P1376|bournette|>!P662:Bournette
+P792|lien:philodendron-philodendron-imperial-green|=SUPPR:Philodendron 'Imperial Green', déjà rangé en P793
+P013|lien:canna-yellow-humbert.html|=SUPPR:Canna 'Yellow Humbert', déjà rangé en P495
+P013|yellow humbert|>!P495:Yellow Humbert
+P201|lien:agastache-fenouil-golden-jubilee.html|=SUPPR:Agastache rugosa 'Golden Jubilee', déjà rangé en P353
+P201|golden jubilee|>!P353:Golden Jubilee
+P544|lien:begonia-doublet-rose-begoia-semperflorens.html|=SUPPR:Begonia 'Doublet Rose' (semperflorens double), déjà rangé en P528
+P544|doublet rose|>!P528:Doublet Rose
+P932|lien:clematite-clematis-viticella-krakowiak.html|=SUPPR:Clematis 'Krakowiak' (Vt, Groupe Viticella), déjà rangé en P1036
+P932|pink mink krakowiak|>!P1036:Pink Mink Krakowiak
+P292|lien:nymphaea-purple-fantasy-f-a-n|=SUPPR:Nymphaea 'Purple Fantasy' (H, rustique), déjà rangé en P158
