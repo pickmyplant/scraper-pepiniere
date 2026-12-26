@@ -277,8 +277,9 @@ class Analyse:
             g = self.fiche[cible]
             if not nom.strip() or all(set(norm(x).split()) <= self.mots[cible] for x in nom.split()): nom = ""
             return cible, g.get(cle(nom), nom), formes, code, "", ""
+        dec, _, couleur = dec.partition("=COUL:")   # « Variété=COUL:Jaune » : la couleur va dans sa colonne (26/12/2026)
         nom = self._nom(m.expand(dec)) if m and "\\" in dec else dec
-        return p, f.get(cle(nom), nom), formes, code, "", ""
+        return p, f.get(cle(nom), nom), formes, code, "", "Couleur : " + couleur if couleur else ""
 
     def decision_lien(self, r):
         """Règle « lien:… » autre qu'une suppression (déplacement, variété, espèce type), sinon None."""

@@ -6,6 +6,7 @@
 #             >P123 ou >P123:Nom = offre à déplacer vers une autre fiche
 #             >!P123:Nom = même chose, prioritaire même si le nom est décrit dans la fiche de départ (« - » : espèce type)
 #             motif « entier:texte » = vrai nom contenant un mot de forme (boule, ball, bush, tree…) : jamais raccourci
+#             « Nom=COUL:Jaune » : variété, et la couleur dans la colonne « Couleur »
 # ID « * » = toutes les plantes.
 *|extra;kalmoes;vari[e ]+e?s?;assorti.*;surprise.*;mysteres?.*;plants?;graines?;greffe;fruits?;forme;en;on;pour;son;h;i;a2;cm;ans;pieds?;deux pieds;2pp;p\d+ 2pp;coupe;select|=ET
 *|fleurs? simples?;simple|Simple
@@ -1186,3 +1187,97 @@ P1232|minor gertrude jekyll|>!P865:Gertrude Jekyll
 P1232|minor gruner teppich|>!P865:Grüner Teppich
 P1232|minor illumination|>!P865:Illumination
 P1232|minor atropurpurea|>!P865:Atropurpurea
+
+# 26/12/2026 — « même produit dans deux fiches », corrections confirmées : docs/deux-fiches/corrections-confirmees.csv
+# (dépôt pickmyplant, branche claude/qualite-offres-deux-fiches-tri, commit 5fa94c2 ; fiches d'arrivée lues à la RHS).
+# Retraits : la même page reste dans la fiche de la plante (vérifié sur l'onglet Offres du 26/12/2026).
+P483|genie|>!P588:Genie
+P774|mayleen|>!P1037:Mayleen
+P774|marjorie|>!P1037:Marjorie
+P774|fragrant spring|>!P1037:Fragrant Spring
+P931|riccartonii|>!P771:Riccartonii
+P963|ballerina|>!P1047:Ballerina
+P667|harvest moon|>!P1051:Harvest Moon
+P667|hot papaya|>!P1051:Hot Papaya
+P663|red charm|>!P911:Red Charm
+P667|summer cocktail|>!P1051:Summer Cocktail
+P695|lien:www.planfor.fr/achat,rosier-de-banks-rosea,9383,FR|=SUPPR:autre plante que P695 (deux fiches)
+P847|red orchid|>!P908:Red Orchid
+P908|pagan dance|>!P847:Pagan Dance
+P931|genii|>!P771:Genii
+P932|black prince|>!P1036:Black Prince
+P932|etoile violette|>!P1036:Etoile Violette
+P963|ballerina cinereum|>!P1047:Ballerina
+P097|lady plymouth|>!P915:Lady Plymouth
+P1039|lien:products/perovskia-blue-spire-bio-lot-godets-9cm|=SUPPR:autre plante que P1039 (deux fiches)
+P1323|lien:produit/vigne-noah-bio-raisin-fraise-des-bois-litchi/|=SUPPR:autre plante que P1323 (deux fiches)
+P295|lien:products/perovskia-blue-spire-bio-lot-godets-9cm|=SUPPR:autre plante que P295 (deux fiches)
+P302|lien:boutique/citron-caviar-rose-agrume-rare-jeune-plant/|=SUPPR:autre plante que P302 (deux fiches)
+P302|lien:boutique/citron-caviar-veritable-microcitrus-australasica-jeune-plant/|=SUPPR:autre plante que P302 (deux fiches)
+P302|lien:product-page/citron-caviar-alstonville|=SUPPR:autre plante que P302 (deux fiches)
+P302|lien:product-page/citron-caviar-pink-ice|=SUPPR:autre plante que P302 (deux fiches)
+P302|lien:product-page/citron-caviar-sunshine-yellow|=SUPPR:autre plante que P302 (deux fiches)
+P302|lien:produit/cognassier-du-japon-cido-citron-du-nord/|=SUPPR:autre plante que P302 (deux fiches)
+P308|lien:article/931-cedrus-libani-glauca|=SUPPR:autre plante que P308 (deux fiches)
+P308|lien:www.plantesdehaies-heijnen.fr/c%C3%A8dre-du-liban-cedrus-libani-glauca-arbuste|=SUPPR:autre plante que P308 (deux fiches)
+P308|lien:www.plantesdehaies-heijnen.fr/c%C3%A8dre-du-liban-cedrus-libani-glauca-sur-tige|=SUPPR:autre plante que P308 (deux fiches)
+P390|lien:arbres-fruitiers/1773-pommier-nain-apple-me-golden-malus-communis-apple-me-golden.html|=SUPPR:autre plante que P390 (deux fiches)
+# Pages « pommier » d'Au coin du fruit rangées en poirier (une règle pour toutes ces pages)
+P390|lien:aucoindufruit.fr/pepiniere/pommier/|=SUPPR:autre plante que P390 (deux fiches)
+P390|lien:produit/pommier-d-ornement-malus-communis?variant=97047|=SUPPR:autre plante que P390 (deux fiches)
+P390|lien:produit/pommier-d-ornement-malus-communis?variant=97056|=SUPPR:autre plante que P390 (deux fiches)
+P390|lien:produit/pommier-d-ornement-malus-communis?variant=97289|=SUPPR:autre plante que P390 (deux fiches)
+P390|lien:produit/pommier-d-ornement-malus-communis?variant=97290|=SUPPR:autre plante que P390 (deux fiches)
+P391|lien:boutique/citron-caviar-rose-agrume-rare-jeune-plant/|=SUPPR:autre plante que P391 (deux fiches)
+P391|lien:boutique/citron-caviar-veritable-microcitrus-australasica-jeune-plant/|=SUPPR:autre plante que P391 (deux fiches)
+P391|lien:product-page/citron-caviar-alstonville|=SUPPR:autre plante que P391 (deux fiches)
+P391|lien:product-page/citron-caviar-pink-ice|=SUPPR:autre plante que P391 (deux fiches)
+P391|lien:product-page/citron-caviar-sunshine-yellow|=SUPPR:autre plante que P391 (deux fiches)
+P391|lien:produit/cognassier-du-japon-cido-citron-du-nord/|=SUPPR:autre plante que P391 (deux fiches)
+P474|lien:produit/chene-sessile-quercus-petraea/|=SUPPR:autre plante que P474 (deux fiches)
+P483|cameo|>!P588:Cameo
+P539|escargot|>!P527:Escargot
+P556|lien:products/chou-frise-kale-tronchuda-du-portugal-nt|=SUPPR:autre plante que P556 (deux fiches)
+P556|lien:products/laitue-batavia-blonde-de-paris-ab|=SUPPR:autre plante que P556 (deux fiches)
+P556|lien:products/laitue-batavia-de-pierre-benite-ab|=SUPPR:autre plante que P556 (deux fiches)
+P556|lien:products/laitue-batavia-doree-de-printemps-ab|=SUPPR:autre plante que P556 (deux fiches)
+P556|lien:products/laitue-batavia-goutte-de-sang-ab|=SUPPR:autre plante que P556 (deux fiches)
+P556|lien:products/laitue-batavia-iceberg-diavoletta-ab|=SUPPR:autre plante que P556 (deux fiches)
+P556|lien:products/laitue-batavia-iceberg-reine-des-glaces-ab|=SUPPR:autre plante que P556 (deux fiches)
+P556|lien:products/laitue-batavia-la-brillante-ab|=SUPPR:autre plante que P556 (deux fiches)
+P556|lien:products/laitue-batavia-rouge-grenobloise-ab|=SUPPR:autre plante que P556 (deux fiches)
+P601|lien:produit/oranger-caracara/|=SUPPR:autre plante que P601 (deux fiches)
+P601|lien:produit/oranger-navelina/|=SUPPR:autre plante que P601 (deux fiches)
+P626|lien:417277/monstera-monkey-mask-vert-le-pot-o-14-cm.html|=SUPPR:autre plante que P626 (deux fiches)
+P626|lien:products/monstera-adansonii-monkey-leaf-sur-tuteur-livraison|>P681
+P626|lien:products/monstera-adansonii-monkey-mask-pot-25-h-90|=SUPPR:autre plante que P626 (deux fiches)
+P639|lien:rosiers-buissons-a-grandes-fleurs-collection/2075-le-grand-huit-adharman.html|=SUPPR:autre plante que P639 (deux fiches)
+P639|lien:rosiers-tiges-a-grandes-fleurs-collection/2549-le-grand-huit-adharman.html|=SUPPR:autre plante que P639 (deux fiches)
+P663|coral charm|>!P911:Coral Charm
+P663|coral sunset|>!P911:Coral Sunset
+P667|tangerine dream|>!P1051:Tangerine Dream
+P667|tiki torch|>!P1051:Tiki Torch
+P667|tomato soup|>!P1051:Tomato Soup
+P695|lien:rosiers-liane/rosier-de-banks-rosea-p-2416.html|=SUPPR:autre plante que P695 (deux fiches)
+P774|van gogh|>!P1037:Van Gogh
+P847|katty petts|>!P909:Katty Petts
+P848|bartzella|>!P942:Bartzella
+P931|hawkshead|>!P771:Hawkshead
+P932|royal velours|>!P1036:Royal Velours
+P932|rubra kermesina|>!P1036:Kermesina
+P938|susan|>!P588:Susan
+P973|susan|>!P588:Susan
+P974|george henry kern|>!P588:George Henry Kern
+
+# 26/12/2026 — rangements déjà lus à la RHS (chantier « Qualité des offres »)
+P841|walker s low;walkers low|>!P950:Walker's Low
+P1014|arizona apricot|>!P872:Arizona Apricot
+P1014|bremen|>!P872:Bremen
+P840|bumblesky|>!P1370:Bumblesky
+P1161|pyramidalis|>!P1416:Pyramidalis
+# Roses trémières : la variété est Chater's Double, la couleur va dans la colonne « Couleur » (=COUL:)
+P853|chater s double jaune;chaters double jaune|Chater's Double=COUL:Jaune
+P853|chater s double pourpre;chaters double pourpre|Chater's Double=COUL:Pourpre
+P853|chater s double rose;chaters double rose|Chater's Double=COUL:Rose
+P654|lien:clematis-jackmanii-huldine|Huldine
+P226|lien:produit/figuier-dauphine|Dauphine
