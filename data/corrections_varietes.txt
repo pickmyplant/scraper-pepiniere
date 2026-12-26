@@ -1765,7 +1765,7 @@ P1484|pictus treubii|>P795:-
 # 1 offre(s) : nom latin de la fiche d'arrivée dans 1 page(s) ou nom(s), aucun de la fiche de départ
 P1158|atlantica horstmanns silberspitz|>P308:Horstmanns Silberspitz
 # 1 offre(s) : nom latin de la fiche d'arrivée dans 1 page(s) ou nom(s), aucun de la fiche de départ
-P1158|atlantica sargentii|>P308:Sargentii
+P1158|atlantica sargentii|Sargentii
 # Variétés absentes (26/12/2026, 4e série) : noms lus à la RHS ; « >! » vers la fiche de l’espèce acceptée. Adresses : docs/deux-fiches/corrections-confirmees-4.csv.
 P949|autumnalis rosea|>!P937:Autumnalis Rosea
 P965|prince william|>!P967:Prince William
