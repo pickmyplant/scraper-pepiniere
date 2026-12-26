@@ -130,9 +130,48 @@ def autre_genre(plante, titre):
     return genre
 
 
+_VARIETES_PAR_GENRE = None
+
+
+def varietes_par_genre():
+    """genre -> [(ID, nom de variété ou synonyme normalisé)] de toute la BDD, hybrides compris (data/especes_bdd.csv)."""
+    global _VARIETES_PAR_GENRE
+    if _VARIETES_PAR_GENRE is None:
+        import csv
+        import os
+        chemin = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "especes_bdd.csv")
+        _VARIETES_PAR_GENRE = {}
+        if os.path.exists(chemin):
+            with open(chemin, encoding="utf-8", newline="") as f:
+                for r in csv.DictReader(f):
+                    _VARIETES_PAR_GENRE.setdefault(norm(r.get("Genre")), []).extend(
+                        (r["ID"].strip(), norm(v)) for v in (r.get("Variétés") or "").split("|")
+                        # nom mal saisi « Rhapsody In Blue'Frantasia » : pas un nom plus long, la BDD est à corriger
+                        if norm(v) and not re.search(r"[a-z]{2}['’][A-Z]", v))
+    return _VARIETES_PAR_GENRE
+
+
+def nom_tronque(plante, texte):
+    """ID d'une autre fiche du même genre dont un nom de variété plus long, écrit dans le texte, contient chacune des variétés de la
+    plante qui y sont : « Midnight Sky » n'est pas l'agapanthe 'Sky', « Peace and Love » pas le rosier 'Peace' (26/12/2026). Sinon None.
+    Rien si l'espèce de la plante est écrite, ni si le nom long est aussi à elle."""
+    tn = f" {norm(texte)} "
+    if any(f" {norm(n)} " in tn for n in noms_latins(plante) if len(norm(n).split()) > 1):
+        return None
+    tous = {norm(n) for v in plante.varietes for n in [v.nom] + v.synonymes}
+    miens = [n for n in tous if n and n != "espece type" and f" {n} " in tn]
+    if not miens:
+        return None
+    longs = [(pid, n) for pid, n in varietes_par_genre().get(norm(plante.genre), [])
+             if pid != plante.id and n not in tous and f" {n} " in tn]
+    trouves = [next((pid for pid, n in longs if n != m and f" {m} " in f" {n} "), None) for m in miens]
+    return trouves[0] if all(trouves) else None
+
+
 def autre_espece(plante, texte):
-    """Autre genre annoncé par le titre français (autre_genre), sinon autre espèce du même genre (_autre_espece_latin)."""
-    return autre_genre(plante, texte) or _autre_espece_latin(plante, texte)
+    """Autre genre annoncé par le titre français (autre_genre), autre espèce du même genre (_autre_espece_latin), ou nom de
+    variété d'une autre fiche pris en partie (nom_tronque)."""
+    return autre_genre(plante, texte) or _autre_espece_latin(plante, texte) or nom_tronque(plante, texte)
 
 
 def _autre_espece_latin(plante, texte):

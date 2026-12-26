@@ -1410,3 +1410,5 @@ P963|jolly jewel hot pink|>!P1047:Jolly Jewel Hot Pink
 P963|jolly jewel lilac|>!P1047:Jolly Jewel Lilac
 P963|jolly jewel night|>!P1047:Jolly Jewel Night
 P963|jolly jewel purple|>!P1047:Jolly Jewel Purple
+# Nom lu en partie (26/12/2026) : « Rhododendron nain 'Impeditum Select' » est l'espèce impeditum, pas l'hybride 'Select'.
+P761|lien:impeditum-select|>P1029:Impeditum Select

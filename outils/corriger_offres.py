@@ -320,7 +320,7 @@ class Analyse:
                 if p == r[0] and bout in r[4] and d.startswith("=SUPPR"):
                     suppr[(r[0], r[3], r[4], r[2], r[15])] = ["SUPPR", r[0], r[1], r[2], "", "", r[14], r[15], "", d[7:]]
             esp = self.autre_espece(r)
-            if esp:   # « rapproché par la variété » alors que la fiche nomme une autre espèce du même genre
+            if esp and not self.decision_lien(r):   # « rapproché par la variété » alors que la fiche nomme une autre espèce du même genre ; une règle « lien: » la range d'abord
                 suppr[(r[0], r[3], r[4], r[2], r[15])] = ["SUPPR", r[0], r[1], r[2], "", "", r[14], r[15], "",
                                                           "autre espèce sur la fiche (%s %s)" % (self.plantes[r[0]][4], esp)]
             if re.fullmatch(r"0+(?:[.,]0*)?", r[5].strip()):   # prix nul : format non lu sur le site (afficherait « dès 0 € »)
