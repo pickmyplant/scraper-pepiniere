@@ -105,6 +105,10 @@ class Adaptateur:
             if M.autre_espece(plante, f"{titre} {p['texte']}"):
                 anomalies.append((url, f"Autre espèce sur la fiche « {titre} » : non relevé"))
                 continue
+            autre = None if par_latin else M.nom_d_une_autre_fiche(plante, titre)
+            if autre:
+                anomalies.append((url, f"Autre plante (« {titre} » : nom de la fiche {autre}) : non relevé"))
+                continue
             offres += self._analyser(plante, url, p, noms, aujourdhui)
         if not offres:
             offres.append(Offre(plante.id, plante.nom_commun, "", NOM, "", "", "EUR", "", "", "",

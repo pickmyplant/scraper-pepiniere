@@ -66,6 +66,38 @@ def especes_bdd():
     return _ESPECES
 
 
+_NOMS = None
+
+
+def noms_bdd():
+    """[(ID, nom latin normalisé, nom commun ou autre nom normalisé)] de toute la BDD (colonne « Noms » de data/especes_bdd.csv)."""
+    global _NOMS
+    if _NOMS is None:
+        import csv
+        import os
+        chemin = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "especes_bdd.csv")
+        _NOMS = []
+        if os.path.exists(chemin):
+            with open(chemin, encoding="utf-8", newline="") as f:
+                _NOMS = [(r["ID"].strip(), norm(f"{r['Genre']} {r['Espèce']}"), norm(n)) for r in csv.DictReader(f)
+                         for n in (r.get("Noms") or "").split("|") if norm(n)]
+    return _NOMS
+
+
+def nom_d_une_autre_fiche(plante, titre):
+    """ID d'une autre fiche dont un nom plus long, écrit dans le titre, contient chacun des noms de la plante qui y sont :
+    « Citron caviar » n'est pas un citron, « Cognassier du Japon … Citron du Nord » non plus (26/12/2026). Sinon None.
+    Une fiche de la même espèce ne compte pas."""
+    tn = f" {norm(titre)} "
+    miens = [m for m in (norm(n) for n in [plante.nom_commun] + plante.autres_noms) if m and f" {m} " in tn]
+    if not miens:
+        return None
+    longs = [(pid, n) for pid, latin, n in noms_bdd()
+             if pid != plante.id and latin != norm(plante.nom_latin) and f" {n} " in tn]
+    trouves = [next((pid for pid, n in longs if n != m and f" {m} " in f" {n} "), None) for m in miens]
+    return trouves[0] if all(trouves) else None
+
+
 # Noms français en tête de titre qui disent le genre (22/12/2026) : « Pommier Winter Banana » n'est pas un bananier.
 # Seulement des noms sûrs ; « Vigne vierge », « Olivier de Bohême »… passent par le nom commun entier de leur fiche.
 _GENRE_DU_NOM = {nom: genre for genre, noms in {
@@ -215,9 +247,11 @@ def est_candidat(plante, titre, url):
 
 
 def candidat_nom_commun(plante, titre):
-    """Nom commun de la plante écrit dans le titre, sauf si le titre annonce un autre genre (22/12/2026)."""
+    """Nom commun de la plante écrit dans le titre, sauf si le titre annonce un autre genre (22/12/2026)
+    ou si ce nom n'est qu'un morceau du nom d'une autre fiche (26/12/2026)."""
     tn = norm(titre)
-    return any(contient(tn, n) for n in [plante.nom_commun] + plante.autres_noms) and not autre_genre(plante, titre)
+    return any(contient(tn, n) for n in [plante.nom_commun] + plante.autres_noms) and not autre_genre(plante, titre) \
+        and not nom_d_une_autre_fiche(plante, titre)
 
 
 def est_melange(titre):

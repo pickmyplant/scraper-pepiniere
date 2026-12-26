@@ -250,7 +250,7 @@ class Adaptateur:
             communs = [n for n in noms if M.norm(n) not in NOMS_AMBIGUS]
             if not any(_apres_nom(m, communs) is not None for m in morceaux):
                 return [], [(url, f"Nom « {titre} » sans le nom commun de {plante.nom_latin} : non relevé")]
-            autre = self._autre_plante(plante, morceaux)
+            autre = self._autre_plante(plante, morceaux) or M.nom_d_une_autre_fiche(plante, titre)
             if autre:
                 return [], [(url, f"Autre plante (« {titre} » : {autre}) : non relevé")]
         if LOT.search(titre) or M.est_melange(titre):

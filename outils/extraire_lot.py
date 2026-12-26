@@ -24,17 +24,18 @@ def num(i):
 
 
 def ecrire_especes(lignes, sortie="data/especes_bdd.csv"):
-    """Toutes les espèces de la BDD avec leurs variétés (noms et synonymes, séparés par « | »), pour que
+    """Toutes les espèces de la BDD avec leurs variétés (noms et synonymes, séparés par « | ») et leurs noms français, pour que
     core/matching.py reconnaisse une autre fiche de la base même hors du lot (10/12/2026, remarque 190)."""
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     from core.bdd import lire_varietes
     with open(sortie, "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["ID", "Genre", "Espèce", "Variétés"])
+        w.writerow(["ID", "Genre", "Espèce", "Variétés", "Noms"])
         for l in lignes:
             if (l.get("ID") or "").strip() and (l.get("Genre") or "").strip():
                 noms = [n for v in lire_varietes(l.get("Variétés")) for n in [v.nom] + v.synonymes]
-                w.writerow([l["ID"].strip(), l["Genre"].strip(), l["Espèce"].strip(), "|".join(n.replace("|", " ") for n in noms)])
+                w.writerow([l["ID"].strip(), l["Genre"].strip(), l["Espèce"].strip(), "|".join(n.replace("|", " ") for n in noms),
+                            "|".join(n.strip() for n in [l.get("Nom commun") or ""] + re.split(r"[,;]", l.get("Autres noms") or "") if n.strip())])
 
 
 def main():

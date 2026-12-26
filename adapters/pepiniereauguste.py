@@ -260,6 +260,9 @@ class Adaptateur:
         par_latin = M.latin_sur_fiche(plante, [titre, p["court"], p["texte"]])
         if not par_latin and not any(self._en_tete(tn, n) for n in noms) and not self._rubrique(p, noms):
             return [], [(url, f"Nom « {titre} » sans le nom commun de {plante.nom_latin} : non relevé")]
+        autre = None if par_latin else M.nom_d_une_autre_fiche(plante, titre)
+        if autre:
+            return [], [(url, f"Autre plante (« {titre} » : nom de la fiche {autre}) : non relevé")]
         if LOT.search(titre) or M.est_melange(titre):
             return [], [(url, f"Lot ou collection (« {titre} ») : aucun prix relevé")]
         if facturation(p):
