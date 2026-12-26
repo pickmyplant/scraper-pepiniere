@@ -31,6 +31,36 @@ def _liste(texte, sep=r"[,;]"):
     return [x.strip() for x in re.split(sep, texte or "") if x.strip()]
 
 
+def _couper(texte, separateurs):
+    """Coupe aux séparateurs, sauf à l'intérieur de (…), […], «…», “…” ou "…" (« Lisarose Loren (RHS ; Monrovia) » reste entier)."""
+    parts, courant, attendus = [], "", []
+    fermants = {"(": ")", "[": "]", "«": "»", "“": "”", '"': '"'}
+    for i, c in enumerate(texte):
+        if attendus and c == attendus[-1]:
+            attendus.pop()
+        elif c in fermants and fermants[c] in texte[i + 1:]:   # jamais refermé : simple caractère
+            attendus.append(fermants[c])
+        elif c in separateurs and not attendus:
+            parts.append(courant)
+            courant = ""
+            continue
+        courant += c
+    return [x.strip() for x in parts + [courant] if x.strip()]
+
+
+def lire_synonymes(ligne):
+    """Synonymes d'une ligne de variété, séparés par des virgules ou des points-virgules (25/12/2026 : seul le premier était lu avec
+    « ; »). Dans une ligne écrite dans Fiches, « ; » sépare aussi les autres renseignements : la liste s'y arrête comme avant. Dans une
+    ligne venue de l'onglet Variétés (« Nom = (onglet Variétés) ; Synonymes : … »), tout ce qui suit est la liste."""
+    m = re.search(r"Synonymes?\s*:\s*(.+)", ligne or "")
+    if not m:
+        return []
+    parts = _couper(m.group(1), ";")
+    if "(onglet Variétés)" not in ligne[:m.start()]:
+        parts = parts[:1]
+    return [x for p in parts for x in _couper(p, ",")]
+
+
 def lire_varietes(texte):
     """Une variété par ligne : « Nom = particularités ». Les synonymes sont lus dans « Synonymes : … »."""
     res = []
@@ -39,11 +69,7 @@ def lire_varietes(texte):
             continue
         nom, reste = ligne.split("=", 1)
         nom = nom.strip()
-        syn = []
-        m = re.search(r"Synonymes\s*:\s*([^;]+)", reste)
-        if m:
-            syn = _liste(m.group(1), r",")
-        res.append(Variete(nom, syn))
+        res.append(Variete(nom, lire_synonymes(reste)))
     return res
 
 

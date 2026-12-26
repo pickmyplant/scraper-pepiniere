@@ -134,6 +134,8 @@ class Analyse:
             if not l or l.startswith("#"): continue
             p, reste = l.split("|", 1)
             motifs, dec = reste.rsplit("|", 1)
+            if dec.startswith(">") and dec.lstrip(">!").partition(":")[0] not in self.plantes:   # fiche pas encore créée dans la Sheet
+                print("Règle ignorée, fiche absente de l'export : " + l, file=sys.stderr); continue
             for m in motifs.split(";"):
                 if m.startswith("lien:"): self.liens.append((p, m[5:], dec))
                 elif m.startswith("entier:"): self.entiers[p].append((m[7:], dec))
@@ -141,18 +143,18 @@ class Analyse:
 
     @staticmethod
     def _fiche(cellule):
-        out = {}
+        out, autres = {}, []
         for l in cellule.split("\n"):
             l = l.strip()
             if not l: continue
             n = l.split(" = ")[0].strip() if " = " in l else l.split(":")[0].strip()
             n = n.strip("'‘’\" ")   # jamais d'apostrophe en tête : Sheets la supprime à l'écriture
             out.setdefault(cle(n), n)
-            for m in re.finditer(r"Synonymes? : ([^;]+)", l):
-                for x in re.split(r",| ou ", m.group(1)):
-                    if cle(x): out.setdefault(cle(x), n)
+            autres += [(x, n) for s in B.lire_synonymes(l) for x in s.split(" ou ")]
             m = re.match(r"^[^=]+= '([^']+)'", l)
-            if m: out.setdefault(cle(m.group(1)), n)
+            if m: autres.append((m.group(1), n))
+        for x, n in autres:   # après tous les noms : le synonyme d'une variété ne prend jamais la place du vrai nom d'une autre
+            if cle(x): out.setdefault(cle(x), n)
         out.pop("", None)
         return out
 
