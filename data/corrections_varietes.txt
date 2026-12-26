@@ -1545,3 +1545,19 @@ P632|lien:fraise-des-bois-alexandria-graines|=SUPPR:fraise des bois (Fragaria ve
 P632|lien:fraise-des-bois-yellow-wonder-blanche-plant|=SUPPR:fraise des bois (Fragaria vesca), déjà rangé en P716
 P632|lien:fraise-des-bois-yellow-wonder-graines|=SUPPR:fraise des bois (Fragaria vesca), déjà rangé en P716
 P632|lien:product/fraisier-reine-des-vallees|=SUPPR:fraise des bois (Fragaria vesca), déjà rangé en P716
+# Philodendron 'Xanadu' est l'espèce Thaumatophyllum xanadu (synonyme Philodendron xanadu), pas un hybride (26/12/2026).
+P793|xanadu|>!P029:-
+P793|lien:jardintropic.com/plant/philodendron-xanadu-60cm|=SUPPR:Thaumatophyllum xanadu, déjà rangé en P029
+P793|lien:jardintropic.com/plant/philodendron-xanadu-80-cm-o27|=SUPPR:Thaumatophyllum xanadu, déjà rangé en P029
+P793|lien:jardintropic.com/plantes-a-feuillages-decoratifs/philodendron-xanadu|=SUPPR:Thaumatophyllum xanadu, déjà rangé en P029
+P793|lien:lagreentouch.fr/products/philodendron-xanadu|=SUPPR:Thaumatophyllum xanadu, déjà rangé en P029
+P793|lien:lagreentouch.fr/products/philodendron-xanadu-100-cm-o30|=SUPPR:Thaumatophyllum xanadu, déjà rangé en P029
+P793|lien:lagreentouch.fr/products/philodendron-xanadu-livraison-plantes|=SUPPR:Thaumatophyllum xanadu, déjà rangé en P029
+P793|lien:lagreentouch.fr/products/philodendron-xanadu-thaumatophyllum-xanadu|=SUPPR:Thaumatophyllum xanadu, déjà rangé en P029
+P793|lien:plantandstories.com/products/philodendron-philodendron-xanadu|=SUPPR:Thaumatophyllum xanadu, déjà rangé en P029
+P793|lien:www.botanic.com/produit/245877/philodendron-xanadu-pot-o21xh45-cm.html|=SUPPR:Thaumatophyllum xanadu, déjà rangé en P029
+P793|lien:www.botanic.com/produit/319890/philodendron-xanadu-vert-le-pot-o-19-cm.html|=SUPPR:Thaumatophyllum xanadu, déjà rangé en P029
+P793|lien:www.botanic.com/produit/710781/philodendron-xanadu-le-pot-de-15-litres.html|=SUPPR:Thaumatophyllum xanadu, déjà rangé en P029
+P793|lien:www.botanic.com/produit/974314/philodendron-xanadu-vert-le-pot-o-21-cm.html|=SUPPR:Thaumatophyllum xanadu, déjà rangé en P029
+P793|lien:www.clorofila.ma/produit/philodendron-xanadu/|=SUPPR:Thaumatophyllum xanadu, déjà rangé en P029
+P793|lien:www.promessedefleurs.com/plantes-d-interieur/plantes-d-interieur-par-variete/philodendron/philodendron-xanadu-thaumatophyllum-xanadu.html|=SUPPR:Thaumatophyllum xanadu, déjà rangé en P029
