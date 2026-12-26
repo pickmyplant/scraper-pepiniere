@@ -1281,3 +1281,104 @@ P853|chater s double pourpre;chaters double pourpre|Chater's Double=COUL:Pourpre
 P853|chater s double rose;chaters double rose|Chater's Double=COUL:Rose
 P654|lien:clematis-jackmanii-huldine|Huldine
 P226|lien:produit/figuier-dauphine|Dauphine
+
+# 26/12/2026 — deux fiches, 2e série : docs/deux-fiches/corrections-confirmees-2.csv (pickmyplant, branche
+# claude/qualite-offres-deux-fiches-rhs, commit 82e81f0) ; noms acceptés par la RHS.
+P537|romanesco botrytis|>!P559:Romanesco
+P847|making eyes|>!P909:Making Eyes
+P963|laurence flatman cinereum|>!P1047:Laurence Flatman
+P097|citronella|>!P915:Citronella
+P1031|broughton bride|>!P916:Broughton Bride
+P1031|purple dream|>!P916:Purple Dream
+P1031|willy|>!P916:Willy
+P539|dew drop|>!P527:Dew Drop
+P544|doublet white|>!P528:Doublet White
+P544|doublet|>!P528:Doublet
+P667|aloha|>!P1051:Aloha
+P667|art s pride|>!P1051:Art's Pride
+P667|big kahuna|>!P1051:Big Kahuna
+P667|butterfly kisses|>!P1051:Butterfly Kisses
+P667|chiquita|>!P1051:Chiquita
+P667|cinnamon cupcake|>!P1051:Cinnamon Cupcake
+P667|cleopatra|>!P1051:Cleopatra
+P667|colorburst orange|>!P1051:Colorburst Orange
+P667|cranberry cupcake|>!P1051:Cranberry Cupcake
+P667|daydream|>!P1051:Daydream
+P667|eccentric|>!P1051:Eccentric
+P667|ferris wheel|>!P1051:Ferris Wheel
+P667|flame thrower|>!P1051:Flame Thrower
+P667|funky white|>!P1051:Funky White
+P667|green envy|>!P1051:Green Envy
+P667|greenline|>!P1051:Greenline
+P667|hot lava|>!P1051:Hot Lava
+P667|hot summer|>!P1051:Hot Summer
+P667|irresistible|>!P1051:Irresistible
+P667|julia|>!P1051:Julia
+P667|mac n cheese|>!P1051:Mac n Cheese
+P667|marmalade|>!P1051:Marmalade
+P667|maui sunshine|>!P1051:Maui Sunshine
+P667|meditation|>!P1051:Meditation
+P667|mozzarella|>!P1051:Mozzarella
+P667|now cheesier|>!P1051:Now Cheesier
+P667|pacific summer|>!P1051:Pacific Summer
+P667|secret desire|>!P1051:Secret Desire
+P667|secret glow|>!P1051:Secret Glow
+P667|secret joy|>!P1051:Secret Joy
+P667|secret lust|>!P1051:Secret Lust
+P667|secret passion|>!P1051:Secret Passion
+P667|secret romance|>!P1051:Secret Romance
+P667|solar flare|>!P1051:Solar Flare
+P667|summer cloud|>!P1051:Summer Cloud
+P667|summer sun|>!P1051:Summer Sun
+P667|sundown|>!P1051:Sundown
+P667|sunrise|>!P1051:Sunrise
+P667|sunset|>!P1051:Sunset
+P667|supreme flamingo|>!P1051:Supreme Flamingo
+P667|white meditation|>!P1051:White Meditation
+P667|yellow spider|>!P1051:Yellow Spider
+P774|broughton star|>!P1037:Broughton Star
+P774|freda|>!P1037:Freda
+P774|jacqui|>!P1037:Jacqui
+P847|allumez le feu|>!P909:Allumez le Feu
+P847|antarctique|>!P908:Antarctique
+P847|baie rose|>!P908:Baie Rose
+P847|ballet lesson|>!P909:Ballet Lesson
+P847|banded tiger|>!P909:Banded Tiger
+P847|bel azur|>!P908:Bel Azur
+P847|black watch|>!P908:Black Watch
+P847|blessed again|>!P908:Blessed Again
+P908|blushing pink|>!P847:Blushing Pink
+P847|candy apple|>!P909:Candy Apple
+P847|cat s eye|>!P909:Cat's Eye
+P847|dazzle me|>!P909:Dazzle Me
+P847|devil baby|>!P909:Devil Baby
+P847|donegal|>!P908:Donegal
+P908|flaming dragon|>!P847:Flaming Dragon
+P908|full impact|>!P847:Full Impact
+P908|gracchus|>!P847:Gracchus
+P847|hissy fit|>!P908:Hissy Fit
+P847|island sun|>!P909:Island Sun
+P908|late lilac|>!P847:Late Lilac
+P847|maui moonlight|>!P908:Maui Moonlight
+P847|mistigri|>!P908:Mistigri
+P847|petit tigre|>!P908:Petit Tigre
+P847|pink blink|>!P909:Pink Blink
+P847|protocol|>!P908:Protocol
+P847|sinister desire|>!P908:Sinister Desire
+P847|tingle|>!P909:Tingle
+P847|verdissant|>!P908:Verdissant
+P847|vitrail|>!P908:Vitrail
+P847|wrangler|>!P908:Wrangler
+P847|young blood|>!P908:Young Blood
+P931|madame cornelissen|>!P771:Madame Cornelissen
+P931|mrs popple|>!P771:Mrs. Popple
+P932|abundance|>!P1036:Abundance
+P932|alba luxurians|>!P1036:Alba Luxurians
+P932|hagelby pink|>!P1036:Hagelby Pink
+P932|little bas|>!P1036:Little Bas
+P932|little nell|>!P1036:Little Nell
+P932|maria cornelia|>!P1036:Maria Cornelia
+P932|mme julia correvon|>!P1036:Mme Julia Correvon
+P963|laurence flatman|>!P1047:Laurence Flatman
+P963|signal|>!P1047:Signal
+P963|thumbling hearts|>!P1047:Thumbling Hearts
