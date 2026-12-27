@@ -1,0 +1,13 @@
+{
+ "releve": "MRI-2026-12-26-AUTO-L2",
+ "pepiniere": "Meilland Richardier",
+ "date": "27/12/2026",
+ "par": "Automatique",
+ "plantes": [],
+ "nb_lignes": 0,
+ "fichier": "releves/MRI-2026-12-26-AUTO-L2.tsv",
+ "branche": "",
+ "remarques": "Lot arrêté : le site refuse l'accès (429/503 persistant).",
+ "resultat": "Échec",
+ "erreurs": "Refus temporaire (429/503) persistant : P101 à P200 non relevées"
+}
