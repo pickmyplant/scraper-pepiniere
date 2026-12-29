@@ -12,7 +12,7 @@
 # Décision du propriétaire (26/12/2026) : « Simple », « Double », « Clair » seuls disent la forme ou la teinte, pas la variété (espèce type et note),
 # sauf variété de ce nom dans la fiche (bananier 'Double'). Aucun cultivar de ce nom à la RHS pour les genres concernés.
 *|fleurs? simples?;simple|=ET:Mention « simple »
-*|fleurs? doubles?;double|=ET:Mention « double »
+*|fleurs? doubles?;doubles? fleurs?;double|=ET:Mention « double »
 *|clair|=ET:Mention « clair »
 *|flore pleno;plena;pleniflora|Flore Pleno
 *|panachee?;variegata;variegatum;variegated|Variegata
@@ -1820,3 +1820,7 @@ P086|(de )?mediterranee|=ET
 P109|(d )?(europe|ornement)|=ET
 P367|(du )?mexique|=ET
 P1114|(vulgaris )?cicla|=ET
+# Mentions qui ne sont pas des variétés (29/12/2026, alertes « variété notée par une couleur ou une forme »)
+P1251|(a grosses fleurs )?doubles|=ET:Mention « double »
+P742|(a )?petites feuilles|=ET
+P670|m|=ET

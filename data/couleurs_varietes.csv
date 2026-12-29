@@ -10,6 +10,8 @@ P020,Vert,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12
 P027,Orange,espèce type,,Orange,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P030,Vert,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P030,Violet,espèce type,,Violet,RHS ; WCVP (Kew),https://www.rhs.org.uk/plants/334191/tradescantia-zebrina-violet/details,Tradescantia zebrina 'Violet' : Unresolved ; accepté par aucune source,22/12/2026
+P030,Violet Hanging Plant,espèce type,,Violet,RHS,,couleur et mention descriptive ; nom absent de l'index RHS,29/12/2026
+P030,Violet retombant,espèce type,,Violet,RHS,,couleur et mention descriptive ; nom absent de l'index RHS,29/12/2026
 P030,Violette,espèce type,,Violet,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P035,Fleurs multicolores,espèce type,,Multicolore,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P039,Blanc,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
@@ -187,11 +189,16 @@ P1265,Jaunes,espèce type,,Jaune,RHS ; WCVP (Kew),,nom absent des deux sources,2
 P127,Vert,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P1275,Blanche,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P1275,Verte,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
+P1280,Blanc,espèce type,,Blanc,RHS,,aucun cultivar de ce nom au plan du site de la RHS (Kew non consulté),26/12/2026
+P1280,Rose,espèce type,,Rose,RHS,,aucun cultivar de ce nom au plan du site de la RHS (Kew non consulté),26/12/2026
+P1280,Rouge,espèce type,,Rouge,RHS,,aucun cultivar de ce nom au plan du site de la RHS (Kew non consulté),26/12/2026
 P1281,Rose Pâle,espèce type,,Rose,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P1283,Vert,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P1283,Vert à,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P1284,Aureum,variété,Aureum,Doré,RHS,https://www.rhs.org.uk/plants/83286/sedum-acre-aureum/details,Sedum acre 'Aureum' : Accepted,22/12/2026
 P1284,Jaune,espèce type,,Jaune,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
+P1284,Vert Clair,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,29/12/2026
+P1284,Vert Foncé,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,29/12/2026
 P1286,Jaune,espèce type,,Jaune,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P1289,Alba,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P1289,Orange,espèce type,,Orange,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
@@ -254,6 +261,7 @@ P1470,Rose,espèce type,,Rose,RHS ; WCVP (Kew),,nom absent des deux sources,22/1
 P1470,Rosea,variété,Rosea,Rose,RHS,https://www.rhs.org.uk/plants/1436/arabis-caucasica-rosea/details,Arabis caucasica 'Rosea' : Accepted,22/12/2026
 P1470,White,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P1477,Albiflorus,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
+P1477,Blanc,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,29/12/2026
 P1477,Rosea,espèce type,,Rose,RHS ; WCVP (Kew),https://www.rhs.org.uk/plants/359005/dianthus-deltoides-roseus-p/details,Dianthus deltoides 'Roseus' (p) : Unresolved ; accepté par aucune source,22/12/2026
 P1477,Rouge,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P1483,Rosea,variété,Rosea,Rose,RHS,https://www.rhs.org.uk/plants/170539/kolkwitzia-amabilis-rosea/details,Kolkwitzia amabilis 'Rosea' : Accepted,22/12/2026
@@ -291,6 +299,9 @@ P205,Rosea,variété,f. rosea,Rose,RHS,https://www.rhs.org.uk/plants/77621/albiz
 P205,Rouge,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P209,Vert,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P212,Lutea,variété,Lutea,Jaune,RHS,https://www.rhs.org.uk/plants/139951/alstroemeria-aurea-lutea/details,Alstroemeria aurea 'Lutea' : Accepted,22/12/2026
+P216,andreanum blanc,espèce type,,Blanc,RHS,,couleur et mention descriptive ; nom absent de l'index RHS,29/12/2026
+P216,andreanum rouge,espèce type,,Rouge,RHS,,couleur et mention descriptive ; nom absent de l'index RHS,29/12/2026
+P216,andreanum violet,espèce type,,Violet,RHS,,couleur et mention descriptive ; nom absent de l'index RHS,29/12/2026
 P216,Blanc,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P216,Orange,espèce type,,Orange,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P216,Rouge,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
@@ -318,6 +329,7 @@ P244,Jaune,espèce type,,Jaune,RHS ; WCVP (Kew),,nom absent des deux sources,22/
 P245,Alba,synonyme,Lady Banks,Blanc,RHS,https://www.rhs.org.uk/plants/539387/rosa-banksiae-lady-banks-ra/details,Rosa banksiae alba : synonyme de Rosa banksiae 'Lady Banks' (Ra) (Accepted),22/12/2026
 P245,Rosea,espèce type,,Rose,RHS ; WCVP (Kew),https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:50973643-1,Rosa banksiae 'Rosea' : synonyme de Rosa 'Rosea' (Ra) (Not established) ; Rosa pimpinellifolia var. rosea : synonyme de Rosa spinosissima var. spinosissima,22/12/2026
 P246,Blanche,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
+P246,De table specimen rouge,espèce type,,Rouge,RHS,,couleur et mention descriptive ; nom absent de l'index RHS,29/12/2026
 P246,Purpurea,variété,Purpurea,Pourpre,RHS,https://www.rhs.org.uk/plants/85026/vitis-vinifera-purpurea-o-b/details,Vitis vinifera 'Purpurea' (O/B) : Accepted,22/12/2026
 P250,Violet,espèce type,,Violet,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P256,Alba,synonyme,Rue Ledan,Blanc,RHS,https://www.rhs.org.uk/plants/154628/acanthus-mollis-latifolius-group-rue-ledan/details,Acanthus mollis 'Alba' : synonyme de Acanthus mollis (Latifolius Group) 'Rue Ledan' (Accepted),22/12/2026
@@ -507,6 +519,7 @@ P667,Yellow,espèce type,,Jaune,RHS ; WCVP (Kew),,nom absent des deux sources,22
 P670,Vert,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P672,Green,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P672,Vert,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
+P672,vert avec 2 tiges,espèce type,,Vert,RHS,,couleur et mention descriptive ; nom absent de l'index RHS,29/12/2026
 P672,Verte,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P674,Vert,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P680,Vert,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
@@ -520,6 +533,7 @@ P695,Rosea,espèce type,,Rose,RHS ; WCVP (Kew),,nom absent des deux sources,22/1
 P698,Blanc,espèce type,,Blanc,RHS ; WCVP (Kew) ; catalogue européen,,nom absent des deux sources ; absent du catalogue européen des variétés,22/12/2026
 P698,Jaune,espèce type,,Jaune,RHS ; WCVP (Kew) ; catalogue européen,,nom absent des deux sources ; absent du catalogue européen des variétés,22/12/2026
 P698,Orange,espèce type,,Orange,RHS ; WCVP (Kew) ; catalogue européen,,nom absent des deux sources ; absent du catalogue européen des variétés,22/12/2026
+P698,Vert panaché de blanc,espèce type,,Vert panaché de blanc,RHS,,couleur et mention descriptive ; nom absent de l'index RHS,29/12/2026
 P701,Rouge,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P705,Album,synonyme,f. albiflorum,Blanc,RHS,https://www.rhs.org.uk/plants/238554/allium-schoenoprasum-f-albiflorum/details,Allium schoenoprasum 'Album' : synonyme de Allium schoenoprasum f. albiflorum (Correct),22/12/2026
 P709,Aurea,variété,Aurea,Doré,RHS,https://www.rhs.org.uk/plants/90083/melissa-officinalis-aurea-v/details,Melissa officinalis 'Aurea' (v) : Accepted,22/12/2026
@@ -584,6 +598,7 @@ P809,Aurea,variété,Aurea,Doré,RHS,https://www.rhs.org.uk/plants/78565/soleiro
 P809,Verte,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P810,Vert,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P811,Candidum,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
+P814,Rose,espèce type,,Rose,RHS ; WCVP (Kew),,nom absent des deux sources,29/12/2026
 P820,Blanc,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P820,Orange,espèce type,,Orange,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P820,Rouge,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
@@ -605,6 +620,7 @@ P843,Rubra,espèce type,,Rouge,RHS ; WCVP (Kew),https://www.rhs.org.uk/plants/13
 P843,Yellow,espèce type,,Jaune,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P847,Bleu,espèce type,,Bleu,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P847,Jaune,espèce type,,Jaune,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
+P847,Jaune et Rouge Cuivre,espèce type,,Jaune et Rouge cuivré,RHS,,couleur et mention descriptive ; nom absent de l'index RHS,29/12/2026
 P848,Blanche,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P848,Blanche double,espèce type,,"Blanc, fleurs doubles",RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P848,Fuchsia,espèce type,,Fuchsia,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
@@ -618,6 +634,7 @@ P848,Purple,espèce type,,Violet,RHS ; WCVP (Kew),,nom absent des deux sources,2
 P848,Red,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P848,Rose,espèce type,,Rose,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P848,Rose double,espèce type,,"Rose, fleurs doubles",RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
+P848,Rose Franc,espèce type,,Rose,RHS,,couleur et mention descriptive ; nom absent de l'index RHS,29/12/2026
 P848,Rose Pâle,espèce type,,Rose,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P848,Rouge,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P848,Rouge bicolore double,espèce type,,"Rouge et Bicolore, fleurs doubles",RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
@@ -636,6 +653,9 @@ P852,Alba,synonyme,f. albiflora,Blanc,RHS,https://www.rhs.org.uk/plants/63478/di
 P852,F.albiflora,variété,f. albiflora,Blanc,RHS,https://www.rhs.org.uk/plants/63478/digitalis-purpurea-f-albiflora/details,Digitalis purpurea f. albiflora : Correct,22/12/2026
 P853,Alba,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P853,Aurea,espèce type,,Doré,RHS ; WCVP (Kew),https://www.rhs.org.uk/plants/53871/alcea-rosea-yellow/details,Alcea rosea aurea : synonyme de Alcea rosea yellow (Unresolved) ; accepté par aucune source,22/12/2026
+P853,Double Blanc,espèce type,,"Blanc, fleurs doubles",RHS ; WCVP (Kew),,nom absent des deux sources,29/12/2026
+P853,Double Rose,espèce type,,"Rose, fleurs doubles",RHS ; WCVP (Kew),,nom absent des deux sources,29/12/2026
+P853,Double Rouge,espèce type,,"Rouge, fleurs doubles",RHS ; WCVP (Kew),,nom absent des deux sources,29/12/2026
 P853,Nigra,variété,Nigra,Noir,RHS,https://www.rhs.org.uk/plants/66646/alcea-rosea-nigra/details,Alcea rosea 'Nigra' : Accepted,22/12/2026
 P853,Rubra,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P855,Fleurs multicolores,espèce type,,Multicolore,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
@@ -742,6 +762,3 @@ P994,Purpurea,variété,Purpurea,Pourpre,RHS,https://www.rhs.org.uk/plants/89857
 P994,Rubra,variété,Rubra,Rouge,RHS,https://www.rhs.org.uk/plants/87947/daboecia-cantabrica-rubra/details,Daboecia cantabrica 'Rubra' : Accepted,22/12/2026
 P995,Album,variété,Album,Blanc,RHS,https://www.rhs.org.uk/plants/91748/geranium-sylvaticum-album/details,Geranium sylvaticum 'Album' : Accepted,22/12/2026
 P995,Roseum,espèce type,,Rose,RHS ; WCVP (Kew),https://www.rhs.org.uk/plants/71092/geranium-sylvaticum-f-roseum/details,Geranium sylvaticum 'Roseum' : synonyme de Geranium sylvaticum f. roseum (Unresolved) ; accepté par aucune source,22/12/2026
-P1280,Rose,espèce type,,Rose,RHS,,aucun cultivar de ce nom au plan du site de la RHS (Kew non consulté),26/12/2026
-P1280,Blanc,espèce type,,Blanc,RHS,,aucun cultivar de ce nom au plan du site de la RHS (Kew non consulté),26/12/2026
-P1280,Rouge,espèce type,,Rouge,RHS,,aucun cultivar de ce nom au plan du site de la RHS (Kew non consulté),26/12/2026

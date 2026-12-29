@@ -100,7 +100,7 @@ FORMES = [(re.compile(r"(?<![\w'])(?:" + a + r")(?![\w'])", re.I), b) for a, b i
 # abîmer un vrai nom (« Mini Star ») ; ajouté à « Hauteur ou forme » (« 50-60 cm, Tuteur »)
 FORMES_SEULES = [(re.compile(a), b) for a, b in [
  (r"(avec )?tuteurs?|sur tuteur", "Tuteur"), (r"(forme |vieux )?troncs?( vieillis?)?", "Tronc"), (r"(en |avec )?paniers?", "Panier"),
- (r"(en )?cylindres?", "Cylindre"), (r"retombante?s?", "Retombant"), (r"(en )?hydroculture", "Hydroculture"), (r"mini", "Mini"),
+ (r"(en )?cylindres?", "Cylindre"), (r"retombante?s?", "Retombant"), (r"(forme )?pleureu(r|rs|se|ses)", "Pleureur"), (r"(en )?hydroculture", "Hydroculture"), (r"mini", "Mini"),
  (r"arbustes?|shrub", "Buisson"), (r"pompons?", "Pompon"), (r"sur", ""), (r"(x ?)?h ?\d+( \d+)?( cm)?", ""), (r"(en )?racines nues", ""),
  (r"semis|(en )?pots?|bio", "")]]
 DECHETS = [re.compile(x, re.I) for x in [
