@@ -11,6 +11,8 @@ Une fiche = un format, sauf quelques fiches à déclinaisons (liste « Condition
 est lue par ?group[N]=<valeur> (adresse permise par robots.txt), une offre par format.
 Le stock affiché (souvent 10) est un plafond : seul « en stock » / « rupture » est retenu.
 « Bientôt disponible » = Rupture.
+Vente en ligne fermée (26/12/2026) : boutique passée en mode catalogue, prix affichés sans bouton d'achat (core/prestashop.py) :
+toutes les offres en rupture, avec la raison dans Notes. Elles reviennent seules en stock si la boutique rouvre.
 """
 import datetime as dt
 import glob
@@ -24,6 +26,7 @@ import config
 from core import matching as M
 from core.formatting import Offre, contenant, hauteur, prix_fr
 from core.http import InterditParRobots, ClientPoli
+from core.prestashop import vente_fermee
 
 log = logging.getLogger("scraper")
 
@@ -110,6 +113,8 @@ class Adaptateur:
             d = re.search(r'id="product-details"[^>]*data-product="([^"]*)"', t) or \
                 re.search(r'data-product="([^"]*)"', t)
             d = json.loads(html.unescape(d.group(1))) if d else {}
+            if d:
+                d["vente_fermee"] = vente_fermee(t)
             carac = {}
             fiche = re.search(r'<dl class="data-sheet">(.*?)</dl>', t, re.S)
             if fiche:
@@ -130,6 +135,8 @@ class Adaptateur:
             d = re.search(r'id="product-details"[^>]*data-product="([^"]*)"', t) or \
                 re.search(r'data-product="([^"]*)"', t)
             self.pages[cle] = json.loads(html.unescape(d.group(1))) if d else {}
+            if self.pages[cle]:
+                self.pages[cle]["vente_fermee"] = vente_fermee(t)
         return self.pages[cle]
 
     # ---------- relevé ----------
@@ -223,9 +230,9 @@ class Adaptateur:
             notes.append(f"Conditionnement : {cond}")
         prix = d.get("price_amount")
         dispo = d.get("availability") in ("available", "in_stock", "last_remaining_items") and prix \
-            and str(d.get("available_for_order", "1")) == "1"
+            and str(d.get("available_for_order", "1")) == "1" and not d.get("vente_fermee")
         if not dispo:
-            msg = d.get("availability_message") or "Rupture de stock"
+            msg = "vente en ligne fermée, boutique en mode catalogue" if d.get("vente_fermee") else d.get("availability_message") or "Rupture de stock"
             return Offre(plante.id, plante.nom_commun, var_col, NOM, url, "", "EUR", cont, "Rupture", "", aujourdhui,
                          "", "À vérifier", " ; ".join(notes + [f"Non disponible à la vente (« {msg} »)"]), nom_latin, h)
         barre = d.get("price_without_reduction")

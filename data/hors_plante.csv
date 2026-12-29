@@ -38,3 +38,6 @@ P886;narcissus canaliculatus|canaliculatus;P910;;Narcissus canaliculatus, narcis
 # Porte-greffes vendus seuls (décision du propriétaire, 23/12/2026). Un fruitier greffé dessus (« Oranger Navel… citrange », « greffé sur… ») est gardé.
 P303;^(?!.*\b(?:oranger|sur|(?<!porte )greffe)\b.*citrange).*\bcitrange;;;porte-greffe citrange (Citrus × Poncirus) vendu seul
 P389;^(?!.*\b(?:sur|(?<!porte )greffe)\b.*\bba ?29).*\bcognassier ba ?29;;;porte-greffe cognassier BA29 vendu seul
+# Contrôle des 200 offres (26/12/2026) : plantes rapprochées par un morceau du nom commun, sans nom latin sur la page
+P1242;pechers?|peches?;;;pêcher à chair sanguine, pas un cornouiller sanguin ; relevé sous Pêcher (P387) par son nom
+P632;fraises? de saule|saule fraise|suhosine|debregeasia;;;fraise de saule (Debregeasia edulis), arbuste asiatique, pas un fraisier

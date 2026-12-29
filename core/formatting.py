@@ -182,7 +182,8 @@ class Offre:
             d["quantite"] = quantite_de(d["type_produit"], self.contenant, self.notes, self.variete)
         d["circonference"] = d["circonference"] or circonference_de(self.notes, self.hauteur_forme)
         d["age"] = d["age"] or age_de(self.notes, self.hauteur_forme)
-        if not d["frais_port"] and d["prix"]:  # port minimum de la pépinière ; pas sur les lignes « Non trouvé »
+        # port minimum de la pépinière ; ni sur les lignes « Non trouvé », ni pour une plante que le vendeur ne livre pas (26/12/2026)
+        if not d["frais_port"] and d["prix"] and "Retrait sur place" not in self.notes:
             d["frais_port"] = frais_port(self.pepiniere)
         return list(d.values())
 

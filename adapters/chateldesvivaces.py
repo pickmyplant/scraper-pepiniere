@@ -14,7 +14,11 @@ Frais de port (confirmés au panier les 29/11 et 05/12/2026, France continentale
 moins cher (GLS ou Geodis) d'un panier ne contenant que ce format. La page Livraison (11,76 € de 1 à 3 godets, Geodis
 seul au-delà de 24) n'est plus à jour. Offert dès 400 € (211 € de godets : 8,90). Voir data/frais_port.csv.
 Formats sans achat en ligne (retrait à la pépinière seulement, constaté au panier ou écrit dans le nom du format) :
-non relevés, signalés dans les anomalies. Le site ne l'indique pas sur la fiche ; seul le panier le montre.
+non relevés, signalés dans les anomalies.
+Retrait sur place (26/12/2026) : la ligne de disponibilité du format choisi dit maintenant « En stock, uniquement disponible à la
+pépinière ». L'offre est relevée sans port, avec « Retrait sur place » dans Notes (lu par le site). La ligne ne vaut que pour le format
+choisi : les autres grands sujets en stock sont ouverts un à un (?group[N]=valeur). Le pied de toutes les pages parle aussi de
+« retrait à la pépinière » : ne lire que cette ligne.
 """
 import html
 import json
@@ -77,10 +81,12 @@ GROS_SUJET = re.compile(r"\s*C(?:[2-9]\d|\d{3})\s*L\b", re.I)  # C20L et plus (�
 # Formats courts des bambous (« 2L- 30-40cm », « 7.5L- 100-120cm », « C3L 80-100 cm ») que contenant() ne lit pas
 POT_COURT = re.compile(r"^\s*C?(\d+(?:[.,]\d+)?)\s*L\b", re.I)
 # Format dont le nom dit qu'il n'est pas vendu en ligne (« Pot 18L … vendu uniquement à la pépinière ou transport spécial »)
-PEPINIERE_SEULEMENT = re.compile(r"uniquement (?:à|a) la p[ée]pini[èe]re|transport sp[ée]cial|appelez[- ]nous", re.I)
+PEPINIERE_SEULEMENT = re.compile(r"uniquement (?:à|a) la p[ée]pini[èe]re|vendue?s? uniquement|transport sp[ée]cial|appelez[- ]nous", re.I)
 BAMBOUS = {"arundinaria", "bambusa", "phyllosasa", "borinda", "chimonobambusa", "chusquea", "fargesia", "hibanobambusa", "himalayacalamus",
            "indocalamus", "phyllostachys", "pleioblastus", "pseudosasa", "sasa", "sasaella", "semiarundinaria",
            "shibataea", "thamnocalamus", "yushania"}
+SUR_PLACE = re.compile(r"(?:uniquement|seulement|exclusivement)\s+(?:dispo(?:nible)?s?|en vente)\s+(?:à|a|en)\s+(?:la\s+)?p[ée]pini[èe]re", re.I)
+MESSAGE = re.compile(r'<span class="product-stock__message">(.*?)</span>', re.S)
 CARTE = re.compile(r'<div class="product-variants__card([^"]*)">(.*?)</label>', re.S)
 
 
@@ -129,6 +135,18 @@ def _port(url, cont, nb, brut, bambou):
     return "", f"Port du format « {cont} » non vérifié au panier"
 
 
+def message_stock(page):
+    """Ligne de disponibilité du format choisi (« En stock, uniquement disponible à la pépinière »)."""
+    m = MESSAGE.search(page)
+    return _texte(m.group(1)) if m else ""
+
+
+def grand_sujet(brut):
+    """Format que le site ne livre pas toujours : pot de 18 L et plus, ou sans contenant lisible."""
+    m = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:-\s*(\d+(?:[.,]\d+)?)\s*)?L\b", brut, re.I)
+    return not m or float((m.group(2) or m.group(1)).replace(",", ".")) >= 18
+
+
 class Adaptateur:
     def __init__(self):
         dmin, dmax = config.DELAIS_PAR_SITE.get("chateldesvivaces", (None, None))
@@ -170,15 +188,22 @@ class Adaptateur:
             fv = re.search(r'class="fiche-vari[^"]*">\s*<p>\s*<strong>(.*?)</strong>', t, re.S)
             latin = _texte(fv.group(1)) if fv else ""
             latin = re.split(r"\s+[—–-]\s+", latin)[0].strip()
-            lignes = []
+            lignes, message = [], message_stock(t)
             for classes, c in CARTE.findall(t):
+                choix = re.search(r'name="(group\[\d+\])"\s*value="(\d+)"', c)
                 nom = re.search(r'<span class="product-variants__name">(.*?)</span>', c, re.S)
                 prix = re.search(r'<span class="product-variants__price">(.*?)</span>', c, re.S)
                 barre = re.search(r'<s class="product-variants__old">(.*?)</s>', c, re.S)
                 lignes.append({"titre": _texte(nom.group(1)).lstrip("⭐ ").strip() if nom else "",
                                "prix": _prix(_texte(prix.group(1))) if prix else None,
                                "barre": _prix(_texte(barre.group(1))) if barre else None,
-                               "dispo": "--out" not in classes and "Épuisé" not in c})
+                               "dispo": "--out" not in classes and "Épuisé" not in c,
+                               "message": message if "--selected" in classes else None,
+                               "choix": choix.groups() if choix else None})
+            for v in lignes:   # autres grands sujets en stock : leur propre ligne de disponibilité
+                if v["dispo"] and v["message"] is None and v["choix"] and not SUR_PLACE.search(v["titre"]) \
+                        and (grand_sujet(v["titre"]) or SUR_PLACE.search(message)):
+                    v["message"] = message_stock(self.http.get(f"{url}?{quote_plus(v['choix'][0])}={v['choix'][1]}").text)
             if not lignes:
                 d = re.search(r'js-product-details" data-product="([^"]*)"', t)
                 d = json.loads(html.unescape(d.group(1))) if d else {}
@@ -186,7 +211,7 @@ class Adaptateur:
                     attr = " ".join(a.get("name", "") for a in (d.get("attributes") or {}).values())
                     lignes.append({"titre": attr, "prix": d.get("price_amount"),
                                    "barre": d.get("price_without_reduction") if d.get("has_discount") else None,
-                                   "dispo": d.get("availability") == "available"})
+                                   "dispo": d.get("availability") == "available", "message": message})
             self.pages[url] = {"nom": _texte(h1.group(1)) if h1 else "", "latin": latin, "lignes": lignes}
         return self.pages[url]
 
@@ -265,14 +290,20 @@ class Adaptateur:
                 notes.append(f"Format non reconnu : « {brut} »" if brut else "Format non indiqué")
             if v["barre"] and v["prix"] and v["barre"] > v["prix"]:
                 notes.append(f"Promotion (prix barré {prix_fr(v['barre'])} €)")
-            if PEPINIERE_SEULEMENT.search(brut):
+            sur_place = next((x for x in (v.get("message") or "", brut) if SUR_PLACE.search(x)), "")
+            if sur_place:
+                notes = [x for x in notes if not (x.startswith("Format non reconnu") and SUR_PLACE.search(x))]
+                notes.append(f"Retrait sur place : « {sur_place} »")
+            elif PEPINIERE_SEULEMENT.search(brut):
                 retraits.append(brut)
                 continue
-            port, note_port = _port(url, cont, nb, brut, bambou)
+            port, note_port = ("", "") if sur_place else _port(url, cont, nb, brut, bambou)
+            if note_port.startswith("Grand sujet") and re.search(r"\ben stock\b", v.get("message") or "", re.I):
+                note_port = "Port du format non vérifié au panier"   # le site le dit en stock, sans retrait imposé
             if port is None:
                 retraits.append(brut)
                 continue
-            if float(v["prix"] or 0) >= SEUIL_GRATUIT and not note_port.startswith("Grand sujet"):
+            if not sur_place and float(v["prix"] or 0) >= SEUIL_GRATUIT and not note_port.startswith("Grand sujet"):
                 port, note_port = "0,00", ""  # offert dès 400 €, GLS comme Geodis (haie de 18 bambous : 0)
             if note_port:
                 notes.append(note_port)

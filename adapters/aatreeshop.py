@@ -211,6 +211,26 @@ def declinaisons(page):
     return res
 
 
+# Titres sans nom de variété, ou nom qui n'en est pas un (« Prunier 'Selection' », « Noyer de semi », « Kiwi baie mâle »)
+PAS_VARIETE = re.compile(r"(?i)\b(?:s[ée]lection|semis?|seedling|m[âa]le|femelle|tubercules?|plantes?|baie|phoenicolasius)\b")
+
+
+def variete_sans_guillemets(titre, noms_formats, noms_communs):
+    """Variété que cultivar_cite ne voit pas (26/12/2026) : guillemets oubliés ou d'un autre signe dans le titre (« Poirier Black
+    Worcester' », « Groseillier à Maquereau Hinnonmäki Gul'' », « Poirier ´Calebasse de Tirlemont´ », « Vigne Nero »). Le nom
+    commun est ôté du titre ; le reste n'est retenu que si le nom d'un format le cite aussi, sinon vide."""
+    reste = None
+    for n in sorted(noms_communs, key=len, reverse=True):
+        reste = M._apres(re.sub(r"['‘’´`\"“”]+", " ", titre), n)
+        if reste:
+            break
+    reste = (reste or "").strip(" -–")
+    if not reste or not reste[0].isupper() or len(reste) > 40 or re.search(r"[\\()/]", reste) or PAS_VARIETE.search(reste):
+        return ""
+    premier = M.norm(reste).split()[0]
+    return reste if any(M.contient(M.norm(f), premier) for f in noms_formats) else ""
+
+
 class Adaptateur:
     def __init__(self):
         dmin, dmax = config.DELAIS_PAR_SITE.get("aatreeshop", (None, None))
@@ -311,6 +331,10 @@ class Adaptateur:
             cite = M.cultivar_cite(titre)
             if cite:
                 variete = cite
+                notes_page.append(f"Variété trouvée : {variete} (absente de l'onglet Fiches)")
+        if not variete:
+            variete = variete_sans_guillemets(titre, [d["nom"] for d in declinaisons(page)], [plante.nom_commun] + plante.autres_noms)
+            if variete:
                 notes_page.append(f"Variété trouvée : {variete} (absente de l'onglet Fiches)")
         if variete and M.norm(variete) != M.norm(titre):
             notes_page.append(f"Nom sur le site : « {titre} »")

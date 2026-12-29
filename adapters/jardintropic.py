@@ -93,6 +93,21 @@ def _precision(fmt):
     return "exemplaire unique" + (" numéroté" if m.group(1) else "") if m else ""
 
 
+def _tronc_total(fmt):
+    """(hauteur du tronc, hauteur totale) d'un palmier ou d'un olivier (26/12/2026) : « 80L tronc 140/160 cm - total 200/250cm » ->
+    (« 140-160 cm », « 200-250 cm ») ; « tronc 90/100 cm - 175/200cm » : la seconde taille est le total ; « Tige de 80 L 200/225 cm -
+    total 250/300 cm » aussi. Total vide : la page ne donne que le tronc. (« », « ») : rien à lire. « Tour du tronc », « périmètre de
+    tronc » et « Tr. 225-250 » (déjà lus ailleurs) ne sont pas concernés."""
+    taille = r"(\d+)\s*[/-]\s*(\d+)\s*cm"
+    total = re.search(r"\btotal\s*:?\s*" + taille, fmt, re.I)
+    tronc = re.search(r"(?<!de )(?<!du )\b(?:tronc|stipe)(?:\s+(?:de|A))?\s*:?\s*" + taille, fmt, re.I)
+    if total and not tronc:
+        tronc = re.search(taille, fmt[:total.start()], re.I)
+    if tronc and not total and not re.search(r"\btronc B\b", fmt, re.I):
+        total = re.search(taille, fmt[tronc.end():], re.I)
+    return tuple(f"{m.group(1)}-{m.group(2)} cm" if m else "" for m in (tronc, total))
+
+
 def _format_option(fmt):
     """Option dont le nom reprend le titre du produit et la taille (« Ficus Lyrata - Ø21cm - ↕100cm ») : même lecture
     que le titre. « Anthurium Red - Ø17cm - ↕55cm - Ø12cm - ↕40cm » : la première taille est celle du titre, la dernière
@@ -412,6 +427,12 @@ class Adaptateur:
             cont, h, f = contenant(df), hauteur(df), forme(df)
             if not option:
                 cont, h = self._complete(cont, h, nom, url, _txt(d.get("description")))
+            tronc_h, total_h = _tronc_total(fmt) if option else ("", "")
+            if tronc_h:   # le tronc n'est pas la hauteur de la plante
+                h = total_h or f"tronc {tronc_h}"
+                f = None if f == "Tige" else f   # « Tige de 80 L » : le stipe
+                if total_h:
+                    notes.append(f"Hauteur du tronc : {tronc_h}")
             if h and f:
                 notes.append(f"Forme : {f}")
             if couleurs:
@@ -431,7 +452,7 @@ class Adaptateur:
                 notes.append(f"Format non reconnu : « {fmt} »")
             o = Offre(plante.id, plante.nom_commun, variete_col, NOM, url, prix_fr(prix), "EUR", cont,
                       dispo, "", aujourdhui, "", "À vérifier", " ; ".join(notes), nom_latin, h or f or "")
-            o.precision = _precision(fmt)
+            o.precision = _precision(fmt) or (f"fût {tronc_h}" if tronc_h and total_h else "")
             o.tri = taille_contenant(cont) * 1000 + float(prix or 0)
             lignes.append(o)
 

@@ -6,11 +6,15 @@ appelée lavandin… »). Les fiches de rosiers ne citent pas « Rosa » : le mo
 Une fiche est candidate si ce texte ou son adresse contient un nom latin de la BDD (ou le genre et une variété de Fiches).
 Chaque fiche est ouverte une fois : un bloc HTML par format (div.item-combination : « Racines nues », « Conteneur 2 L »),
 avec prix TTC et disponibilité (« En rupture de stock », « Pré-commander » + date de livraison, ou « Ajouter au panier »).
+Rosiers tiges (26/12/2026) : rubriques « rosiers-tiges… » ou nom finissant par « Tige » ; « Tige » va dans « Hauteur ou forme ».
+Variété : seulement si le nom entier du rosier est celui de la BDD (« Queen Elisabeth » n'est pas 'Elisabeth') ; sinon son nom complet.
 La pré-commande est relevée « En stock » (commande possible), la date de disponibilité est mise dans Notes.
 """
+import csv
 import html
 import json
 import logging
+import os
 import re
 
 import config
@@ -81,6 +85,46 @@ def _formats(page):
     return res
 
 
+def est_tige(url, nom):
+    """Rosier greffé sur tige : rubrique « rosiers-tiges-… », ou nom qui finit par « Tige »."""
+    m = FICHE.match(url)
+    return bool(m and m.group(1).startswith("rosiers-tiges")) or bool(re.search(r"(?i)\btiges?\s*$", nom or ""))
+
+
+# Formes de vente écrites après le nom : « New Dawn Haute Tige - Pleureur », « Etoile de Hollande gpt », « Ketchup & Mustard® 'Wekzazette' cov »
+FORME_ROSIER = re.compile(r"(?i)\b(?:haute|demi|1/2)?[\s-]*tiges?\b|\b(?:pleureur|gpt|clg|grimpant|buisson|cov)\b|^(?:rosa\s+)?rosier\b")
+
+
+def _nom_vendu(texte):
+    """Nom du rosier sans « Rosa », forme de vente ni code entre guillemets : « Rosa Château de Canon® 'Eveweelo' Tige » -> « Château de Canon »."""
+    t = re.sub(r"(?<=[®™\s])['‘’][^'‘’]+['‘’]", " ", FORME_ROSIER.sub(" ", texte or ""))
+    return re.sub(r"\s+", " ", re.sub(r"[®™]|\([^)]*\)", " ", re.sub(r"(?i)^\s*rosa\s+", "", t))).strip(" -")
+
+
+def noms_entiers(texte):
+    """Noms complets d'un rosier : « Rosa Elisabeth Guigou® 'Eveshinci' Tige » -> {elisabeth guigou, eveshinci, elisabeth guigou eveshinci}.
+    « Celsiana (rosier de Cels) » : la parenthèse compte à part."""
+    t = re.sub(r"(?i)^\s*rosa\s+", "", FORME_ROSIER.sub(" ", texte or "")).strip()
+    morceaux = [M.norm(x) for x in re.split(r"[®™()'‘’\"“”|,]|\s[-–]\s", re.sub(r"(?<=\w)['’](?=\w)", " ", t))]
+    noms = [x for x in morceaux + [M.norm(t), M.norm(_nom_vendu(texte)), M.norm(re.sub(r"\([^)]*\)", " ", t))] if x]
+    # Rose botanique, « Rosa gallica officinalis », « 'R. chinensis Mutabilis' » : le nom suit l'épithète, écrite sans majuscule
+    for m in re.finditer(r"\b(?:R\.|Rosa)\s*(?:[x×]\s*)?[a-zé]{4,}\s+([^®™()'‘’|]+)", texte or ""):
+        noms.append(M.norm(FORME_ROSIER.sub(" ", m.group(1))))
+    return {x for x in noms if x}
+
+
+def rosiers_bdd(_cache={}):
+    """{nom de rosier normalisé: {IDs}} de toute la BDD (data/especes_bdd.csv)."""
+    if not _cache:
+        chemin = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "especes_bdd.csv")
+        with open(chemin, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                if r["Genre"].strip() == "Rosa":
+                    for n in (r.get("Variétés") or "").split("|"):
+                        _cache.setdefault(M.norm(n), set()).add(r["ID"].strip())
+    return _cache
+
+
 class Adaptateur:
     def __init__(self):
         dmin, dmax = config.DELAIS_PAR_SITE.get("rosesandreeve", (None, None))
@@ -147,12 +191,43 @@ class Adaptateur:
                                 aujourdhui, "", "À vérifier", "Non trouvé", plante.nom_latin, ""))
         return offres, anomalies
 
-    def _variete(self, plante, textes):
-        """(variété, connue_dans_Fiches) ; variété vide = espèce type."""
+    @staticmethod
+    def _variete_entiere(plante, textes, rosier):
+        """Variété de Fiches citée. Rosier : le nom vendu est un nom de rosier, il doit être cité en entier (26/12/2026 :
+        « Queen Elisabeth » et « Elisabeth Guigou » étaient rangés sous 'Elisabeth')."""
         for t in textes:
             v = M.variete_fiches(plante, t)
-            if v:
-                return v, True
+            if not v or not rosier:
+                if v:
+                    return v
+                continue
+            entiers = noms_entiers(t)
+            noms = {x.nom: {M.norm(n) for n in [x.nom] + x.synonymes} for x in plante.varietes}
+            for nom in [v] + [n for n in noms if n != v]:
+                if M.norm(nom) not in M.VARIETES_IGNOREES and noms.get(nom, set()) & entiers:
+                    return nom
+        return None
+
+    @staticmethod
+    def _nom_complet(plante, textes):
+        """Nom vendu qui commence par une variété de la fiche (« Château de Canon » pour 'Château', « Elisabeth Guigou » pour 'Elisabeth') : le
+        rosier reste dans la fiche, sous son nom entier. None si ce nom est celui d'un rosier d'une autre fiche (« Peace and Love »)
+        ou si la variété n'en est que la fin (« Queen Elisabeth », « Sir Cedric Morris »)."""
+        for t in textes:
+            v, nom = M.variete_fiches(plante, t), _nom_vendu(t)
+            if v and nom and M.norm(nom).startswith(M.norm(v) + " ") and not any(
+                    rosiers_bdd().get(e, set()) - {plante.id} for e in noms_entiers(t)):
+                return nom
+        return None
+
+    def _variete(self, plante, textes, rosier=False):
+        """(variété, connue_dans_Fiches) ; variété vide = espèce type."""
+        v = self._variete_entiere(plante, textes, rosier)
+        if v:
+            return v, True
+        v = rosier and self._nom_complet(plante, textes)
+        if v:
+            return v, False
         for t in textes:
             t = re.sub(r"(?i)(^|\s)\(?[x×]\)?(?=\s)", " ", t)
             for n in M.noms_latins(plante):
@@ -178,13 +253,14 @@ class Adaptateur:
             approche = M.latin_approche(plante, tout)
             if approche:
                 notes_page.append(f"Nom latin écrit « {approche} » sur la fiche")
-            elif M.contient(M.norm(" ".join(textes)), plante.genre) and M.variete_fiches(plante, " ".join(textes)):
+            elif M.contient(M.norm(" ".join(textes)), plante.genre) and (
+                    self._variete_entiere(plante, textes, p["rosier"]) or p["rosier"] and self._nom_complet(plante, textes)):
                 notes_page.append(f"Espèce absente de la fiche (« {nom} ») ; rapproché par la variété de l'onglet Fiches")
             else:
                 return [], [(url, f"Nom latin « {nom} » différent de {plante.nom_latin}")]
         if M.est_melange(nom):
             return [], [(url, f"Collection ou mélange (« {nom} ») : aucun prix relevé")]
-        variete, connue = self._variete(plante, textes)
+        variete, connue = self._variete(plante, textes, p["rosier"])
         if variete and not connue:
             notes_page.append(f"Variété trouvée : {variete} (absente de l'onglet Fiches)")
         nom_latin = f"{plante.nom_latin} '{variete}'" if variete else plante.nom_latin
@@ -202,7 +278,7 @@ class Adaptateur:
             if not cont:
                 notes.append(f"Format non reconnu : « {fmt} »" if fmt else "Format non indiqué")
             h = hauteur(fmt)
-            f = forme(fmt)
+            f = forme(fmt) or ("Tige" if est_tige(url, nom) else None)
             if h and f:
                 notes.append(f"Forme : {f}")
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, url, prix_fr(prix),

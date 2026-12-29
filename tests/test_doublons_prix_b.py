@@ -162,8 +162,8 @@ class JardinTropic(unittest.TestCase):
 
     def test_deux_troncs(self):
         o = self.lire("trachycarpus", plante("Trachycarpus", "fortunei"))
-        self.assertEqual((o["489,13"], o["662,38"]), ("100-130 cm, 2e fût 10-50 cm", "100-130 cm, 2e fût 70-130 cm"))
-        self.assertEqual((o["640,73"], o["694,87"]), ("130-170 cm, 2e fût 40-90 cm", "130-170 cm, 2e fût 100-150 cm"))
+        self.assertEqual((o["489,13"], o["662,38"]), ("tronc 100-130 cm, 2e fût 10-50 cm", "tronc 100-130 cm, 2e fût 70-130 cm"))
+        self.assertEqual((o["640,73"], o["694,87"]), ("tronc 130-170 cm, 2e fût 40-90 cm", "tronc 130-170 cm, 2e fût 100-150 cm"))
 
     def test_multi_troncs(self):
         o = self.lire("callistemon", plante("Callistemon", "laevis"))

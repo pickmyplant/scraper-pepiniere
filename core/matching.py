@@ -420,7 +420,8 @@ def regles_hors_plante():
 
 
 def _texte_regle(textes):
-    return norm(" ".join(t.replace("-", " ").replace("/", " ") for t in textes if t))
+    from urllib.parse import unquote   # adresse écrite « p%C3%AAcher » (26/12/2026)
+    return norm(" ".join(unquote(t).replace("-", " ").replace("/", " ") for t in textes if t))
 
 
 def hors_plante(pid, textes):

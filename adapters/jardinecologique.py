@@ -106,6 +106,30 @@ class Adaptateur:
         log.info("Jardin écologique : %d produits (API Store)", len(self.catalogue))
         return self.catalogue
 
+    # Mots de description entre le nom de la plante et celui de la variété (26/12/2026) : « Caroubier femelle Duraio »,
+    # « Grenadier à fruits Shami », « Cornus mas à gros fruit sucré Szafer », « Orange ultra douce Gosset »
+    DESCRIPTION = re.compile(
+        r"^(?:(?:femelle|m[âa]le|autofertile|pollinisateur|productif|pr[ée]coce|r[ée]sistant|rustique|sucr[ée]e?|douce?|ultra|fonc[ée]|"
+        r"rond|jaune|noir|blanche?|japonaise?|marocain|(?:à|a) (?:gros )?fruits?)\b[\s,]*)+", re.I)
+    FRUITS = re.compile(r"^(?:p[êe]che|nectarine|prune|guigne|c[ée]risier|cerise|orange|oranger|pomelo)\b\s*", re.I)
+    # Majuscule sans nom de variété, dans les titres de ce site
+    PAS_VARIETE = {"droit", "graine", "pt", "fa5", "pca", "iran", "kumquat", "citron", "buddleia", "blanc", "blanche", "rouge", "rose"}
+
+    @classmethod
+    def _nom_lie(cls, reste):
+        """Nom en majuscules, mots de liaison compris (« Belle de Mai »), coupé avant « / FA5 »."""
+        reste = re.split(r"\s*/", reste)[0]
+        m = re.match(r"(?:[A-ZÀ-Ý][^\s,]*\s+(?:de|du|des|la|et)\s+)+[A-ZÀ-Ý][^\s,]*", reste)
+        return m.group(0) if m else cls._capitalisees(reste)
+
+    @classmethod
+    def _apres_description(cls, reste):
+        """Variété écrite après des mots de description ; vide si rien ne précède (cas déjà traité) ou si le nom n'en est pas un."""
+        reste = (reste or "").strip(" '\"‘’«»-–")
+        m = cls.DESCRIPTION.match(reste)
+        r = cls._nom_lie(reste[m.end():]) if m else ""
+        return r if len(r) > 2 and M.norm(r) not in cls.PAS_VARIETE else ""
+
     @staticmethod
     def _capitalisees(reste):
         """Début en majuscules d'un reste de titre (« Anna », « Super Blue », « Merrist Wood Cream ») ;
@@ -126,6 +150,16 @@ class Adaptateur:
         c = M.cultivar_cite(titre)
         if c:
             return c, False
+        # Guillemets français (26/12/2026) : « Mollar rouge », « Slunicko » ; un nom lu sans eux l'emporte s'il en diffère
+        m = re.search(r"«\s*([^«»]{3,40}?)\s*»", titre)
+        cite = m.group(1) if m and m.group(1)[0].isupper() and M.norm(m.group(1)) not in self.PAS_VARIETE else ""
+        nom = self._sans_guillemets(plante, titre)
+        if cite and (not nom or self.FRUITS.fullmatch(nom.lower()) or M.contient(M.norm(cite), nom)):
+            nom = cite
+        return nom, not nom
+
+    def _sans_guillemets(self, plante, titre):
+        """Variété écrite sans guillemets, d'après la place du mot dans le titre ; vide si rien n'est sûr."""
         segments = [x.strip() for x in titre.split(",") if x.strip()]
         for seg in segments:  # partie latine : le reste après « Genre espèce » (épithète parfois mal écrite)
             if M.contient(M.norm(seg), plante.genre):
@@ -137,13 +171,23 @@ class Adaptateur:
                     reste = re.sub(r"(?i)^" + re.escape(n) + r"\b\s*", "", reste)
                 r = self._capitalisees(reste)
                 if r:
-                    return r, False
+                    return r
         for seg in segments:  # sinon : le reste après le nom commun (« Figuier Israel », « Grenadier Wonderful »)
             for n in sorted([plante.nom_commun] + plante.autres_noms, key=len, reverse=True):
                 r = self._capitalisees(M._apres(seg, n) or "")
                 if r:
-                    return r, False
-        return "", True
+                    return r
+        for i, seg in enumerate(segments):   # la variété après des mots de description
+            for n in M.noms_latins(plante) + sorted([plante.nom_commun] + plante.autres_noms, key=len, reverse=True):
+                r = self._apres_description(M._apres(seg, n))
+                if r:
+                    return r
+            fruit = self.FRUITS.match(seg) if i else None   # « Prunus persica, Pêche blanche Icepeach »
+            if fruit:
+                r = self._apres_description(seg[fruit.end():]) or self._nom_lie(seg[fruit.end():])
+                if len(r) > 2 and M.norm(r) not in self.PAS_VARIETE:
+                    return r
+        return ""
 
     def candidats(self, plante):
         res = []
