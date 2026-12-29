@@ -17,6 +17,9 @@ PLANTES = [  # ID, nom commun, genre, espèce, variétés
     ("P606", "Griottier", "Prunus", "cerasus", ""),
     ("P670", "Pachira", "Pachira", "aquatica", ""),
     ("P742", "Fusain de Fortune", "Euonymus", "fortunei", ""),
+    ("P084", "Laurier-rose", "Nerium", "oleander", ""),
+    ("P629", "Poinsettia", "Euphorbia", "pulcherrima", ""),
+    ("P761", "Rhododendron hybride", "Rhododendron", "Hybrides horticoles", ""),
     ("P755", "Caryoptéris de Clandon", "Caryopteris", "× clandonensis", "Grand Bleu = fleurs bleues"),
     ("P814", "Échévéria elegans", "Echeveria", "elegans", "Rose = rosette rose"),
     ("P853", "Rose trémière", "Alcea", "rosea", ""),
@@ -53,6 +56,15 @@ class AlertesCouleur(unittest.TestCase):
             with self.subTest(nom=nom):
                 self.assertEqual(self.decision(pid, nom)[0], "")
         self.assertEqual(self.decision("P606", "Pleureur")[:2], ("", ["Pleureur"]))
+
+    def test_latin_garde_sa_couleur(self):
+        for pid in ("P084", "P629"):
+            self.assertEqual(self.decision(pid, "lutea")[::2], ("", "Couleur : Jaune"))
+
+    def test_rhododendron_rouge_de_jardinerie(self):
+        r = ["P761", "", "Rouge", "Jardinerie.fr", "https://jardinerie.fr/p/rhododendron-rouge"]
+        self.assertEqual(self.a.decision_lien(r + [""] * 18)[1::4], ("", "Couleur : Rouge"))
+        self.assertEqual(self.decision("P761", "Rouge")[0], "Rouge")   # ailleurs : 'Rouge', accepté par la RHS
 
     def test_vrais_noms_gardes(self):
         self.assertEqual(self.decision("P755", "Grand Bleu")[0], "Grand Bleu")

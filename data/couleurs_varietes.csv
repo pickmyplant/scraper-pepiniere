@@ -61,7 +61,7 @@ P084,Fleurs simples jaunes,espèce type,,"Jaune, fleurs simples",RHS ; WCVP (Kew
 P084,Fleurs simples roses,espèce type,,"Rose, fleurs simples",RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P084,Fleurs simples rouges,espèce type,,"Rouge, fleurs simples",RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P084,Jaune,espèce type,,Jaune,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
-P084,Lutea,espèce type,,,WCVP (Kew),,"épithète du nom de l'espèce, pas une variété",22/12/2026
+P084,Lutea,espèce type,,Jaune,WCVP (Kew),,épithète d'un synonyme seulement : couleur gardée,29/12/2026
 P084,Rosea,variété,Roseum,Rose,RHS,https://www.rhs.org.uk/plants/69909/nerium-oleander-roseum/details,Nerium oleander 'Roseum' : Accepted,22/12/2026
 P084,Rouge,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P084,Rouge double,espèce type,,"Rouge, fleurs doubles",RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
@@ -209,6 +209,7 @@ P1289,Rubra,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22
 P1300,Rose,espèce type,,Rose,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P1300,Rosea,espèce type,,Rose,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P1304,Rose,espèce type,,Rose,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
+P1305,Lutea,espèce type,,Jaune,RHS,https://www.rhs.org.uk/plants/93672/gloriosa-superba-lutea/details,Gloriosa superba 'Lutea' : Unresolved ; synonyme de l'espèce chez Kew,29/12/2026
 P1305,Rouge,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P1307,Pink,espèce type,,Rose,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P1307,Red,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
@@ -239,6 +240,7 @@ P1357,Bleu-violet,espèce type,,Bleu et Violet,RHS ; WCVP (Kew),,nom absent des 
 P1357,Rosea,synonyme,Erika,Rose,RHS,https://www.rhs.org.uk/plants/49283/veronica-spicata-erika/details,Veronica spicata rosea : synonyme de Veronica spicata 'Erika' (Accepted),22/12/2026
 P1359,Bleu,espèce type,,Bleu,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P1362,Argenté,espèce type,,Argenté,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
+P1362,Aureus,espèce type,,Doré,RHS,https://www.rhs.org.uk/plants/90739/thymus-citriodorus-pers-schreb-aureus-1/details,Thymus citriodorus 'Aureus' [1] : synonyme de Thymus pulegioides 'Aureus' (autre espèce) : à trancher,29/12/2026
 P1362,Doré,espèce type,,Doré,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P137,Vert,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P1377,Alba,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
@@ -352,6 +354,7 @@ P297,Alba,variété,Alba,Blanc,RHS,https://www.rhs.org.uk/plants/59016/lavandula
 P299,Aureum,variété,Aureum,Doré,RHS,https://www.rhs.org.uk/plants/89773/origanum-vulgare-aureum/details,Origanum vulgare 'Aureum' : Accepted,22/12/2026
 P299,Roseum,espèce type,,Rose,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P301,Vert,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
+P303,Sanguinea,espèce type,,Rouge,RHS,,nom absent de l'index RHS,29/12/2026
 P308,Aurea,variété,Aurea,Doré,RHS,https://www.rhs.org.uk/plants/133001/cedrus-atlantica-aurea/details,Cedrus atlantica 'Aurea' : Accepted,22/12/2026
 P321,Aurea,variété,Aurea,Doré,RHS,https://www.rhs.org.uk/plants/64795/metrosideros-excelsa-aurea/details,Metrosideros excelsa 'Aurea' : Accepted,22/12/2026
 P324,Jaune,espèce type,,Jaune,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
@@ -378,6 +381,7 @@ P339,Rubra,espèce type,,Rouge,RHS ; WCVP (Kew),https://www.rhs.org.uk/plants/54
 P340,Vert,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P342,Purpurea,variété,Purpurea,Pourpre,RHS,https://www.rhs.org.uk/plants/93964/dodonaea-viscosa-purpurea/details,Dodonaea viscosa 'Purpurea' : Accepted,22/12/2026
 P353,Bleue,espèce type,,Bleu,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
+P368,Purpurea,variété,Purpurea,Pourpre,RHS,https://www.rhs.org.uk/plants/18297/tradescantia-pallida-purpurea/details,Tradescantia pallida 'Purpurea' : Accepted,29/12/2026
 P385,Lutea,variété,Lutea,Jaune,RHS,https://www.rhs.org.uk/plants/544594/hesperocyparis-macrocarpa-lutea/details,Hesperocyparis macrocarpa 'Lutea' : Accepted,22/12/2026
 P386,Orange rouge,espèce type,,Orange et Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P392,Pourpre,espèce type,,Pourpre,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
@@ -467,7 +471,7 @@ P626,Aurea,espèce type,,Doré,RHS ; WCVP (Kew),,nom absent des deux sources,22/
 P626,Vert,espèce type,,Vert,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P628,Aurea,espèce type,,Doré,RHS ; WCVP (Kew),https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77169734-1,Abies nordmanniana f. aurea : synonyme de Abies nordmanniana subsp. nordmanniana,22/12/2026
 P629,Alba,espèce type,,Blanc,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
-P629,Lutea,espèce type,,,WCVP (Kew),,"épithète du nom de l'espèce, pas une variété",22/12/2026
+P629,Lutea,espèce type,,Jaune,WCVP (Kew),,épithète d'un synonyme seulement : couleur gardée,29/12/2026
 P629,Rosea,espèce type,,Rose,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P630,Pourpre,espèce type,,Pourpre,RHS ; WCVP (Kew) ; catalogue européen,,nom absent des deux sources ; absent du catalogue européen des variétés,22/12/2026
 P630,Purpureum,espèce type,,Pourpre,RHS ; WCVP (Kew) ; catalogue européen,,nom absent des deux sources ; absent du catalogue européen des variétés,22/12/2026
@@ -659,7 +663,7 @@ P853,Double Rouge,espèce type,,"Rouge, fleurs doubles",RHS ; WCVP (Kew),,nom ab
 P853,Nigra,variété,Nigra,Noir,RHS,https://www.rhs.org.uk/plants/66646/alcea-rosea-nigra/details,Alcea rosea 'Nigra' : Accepted,22/12/2026
 P853,Rubra,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P855,Fleurs multicolores,espèce type,,Multicolore,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
-P855,Rosea,espèce type,,,WCVP (Kew),,"épithète du nom de l'espèce, pas une variété",22/12/2026
+P855,Rosea,espèce type,,Rose,WCVP (Kew),,épithète d'un synonyme seulement : couleur gardée,29/12/2026
 P855,Rouge,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P855,Rubra,espèce type,,Rouge,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026
 P856,Crème de la Crème,espèce type,,Crème,RHS ; WCVP (Kew),,nom absent des deux sources,22/12/2026

@@ -1824,3 +1824,5 @@ P1114|(vulgaris )?cicla|=ET
 P1251|(a grosses fleurs )?doubles|=ET:Mention « double »
 P742|(a )?petites feuilles|=ET
 P670|m|=ET
+# Jardinerie.fr « Rhododendron rouge » : couleur de vente, pas le cultivar 'Rouge' (29/12/2026)
+P761|lien:jardinerie.fr/p/rhododendron-rouge|=COUL:Rouge

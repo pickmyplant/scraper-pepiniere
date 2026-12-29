@@ -272,6 +272,9 @@ def verifier(ind, wc, especes, p, vendu, couleur=""):
         ligne.update({"Décision": K.ESPECE_TYPE, "Couleur": "", "Source": "WCVP (Kew)", "Détail": "épithète du nom de l'espèce, pas une variété"})
     else:
         ligne.update({"Décision": K.ESPECE_TYPE, "Source": "RHS ; WCVP (Kew)", "Détail": "nom absent des deux sources"})
+    # Épithète venue d'un synonyme seulement (« Nerium luteum ») : le vendeur parle bien de la couleur (29/12/2026)
+    if ligne["Détail"].startswith("épithète") and K.latin(vendu) != K.latin(norme(p.nom_latin).split()[-1]):
+        ligne.update({"Couleur": couleur or K.couleur_de(vendu), "Détail": "épithète d'un synonyme seulement : couleur gardée"})
     if ligne["Décision"] == K.ESPECE_TYPE and couleur and not K.couleur_de(vendu) and not re.match(r"(ou|nain) ", K.norm(vendu)):
         ligne.update({"Décision": K.NOM_GARDE, "Nom retenu": vendu})   # plus qu'une couleur (« Butterfly Red ») : nom de série
     return ligne
