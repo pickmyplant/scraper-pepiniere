@@ -1,6 +1,6 @@
 {
  "fichier": "DEMARRAGE.md",
- "empreinte": "6e1b95cdde61658c5ab25b5d15e8e3a94076e20cd52d27898c3a5cf84204f68b",
+ "empreinte": "92c29243ceef539ef41acc26508dd0157c3715e5a7105bdd4fb09fe5ca10d9ea",
  "notions": [
   {
    "nom": "Scraper des pépinières : dépôt scraper-pepiniere, branche commune claude/vibrant-keller-jibr76",
@@ -378,8 +378,47 @@
     "colonnes tronc, âge, couleur",
     "import en attente : titres de l'onglet Offres"
    ]
+  },
+  {
+   "nom": "Synonyme latin revendiqué par deux fiches : l'adresse du vendeur l'emporte sur la fiche demandée",
+   "sorte": "rationale",
+   "sections": [
+    "Règles ajoutées le 29/12/2026"
+   ],
+   "code": [
+    "core/matching.py:latin_sur_fiche"
+   ],
+   "questions": [
+    "pommiers rangés en poirier"
+   ]
+  },
+  {
+   "nom": "Offre déplacée en double : fiche d'arrivée relevée avant, deux relevés de suite",
+   "sorte": "rationale",
+   "sections": [
+    "Règles ajoutées le 29/12/2026"
+   ],
+   "code": [
+    "outils/corriger_offres.py:retirer_doublons_arrivee"
+   ],
+   "questions": [
+    "doublons même produit même taille"
+   ]
+  },
+  {
+   "nom": "Connexion refusée : le lot s'arrête proprement, repris plus tard",
+   "sorte": "rationale",
+   "sections": [
+    "Règles ajoutées le 29/12/2026"
+   ],
+   "code": [
+    "core/http.py"
+   ],
+   "questions": [
+    "site injoignable pendant le relevé"
+   ]
   }
  ],
- "lu_le": "26/12/2026",
- "lignes_lues": 135
+ "lu_le": "29/12/2026",
+ "lignes_lues": 143
 }

@@ -133,3 +133,11 @@ adaptateur, onglets Pépinières et Livraison de la BDD, essai sur GitHub, rodag
   à l'unité est retirée et notée sur celle-ci ; un produit vendu seulement par lot garde le prix d'un plant et la note
   « Vendu seulement par lot : … » (consignes de la BDD, section 7).
 - Autres espèces exclues par leur lien et orthographes unifiées : bloc du 19/11/2026 de `data/corrections_varietes.txt`.
+
+## Règles ajoutées le 29/12/2026 (qualité des offres du grand relevé)
+- Synonyme latin revendiqué par deux fiches (« Malus communis » : Poirier et Pommier ; « Citrus bergamia » : Citronnier et
+  Bergamotier) : deux lignes dans `data/hors_plante.csv`, l'adresse du vendeur l'emporte sur la fiche demandée.
+- Offre déplacée en double (`corriger_offres.retirer_doublons_arrivee`) : si la fiche d'arrivée a été relevée avant, la même page et
+  la même variété dans ses deux derniers relevés suffisent (prix ou forme changés depuis).
+- Arborescence : présentation de chaque référence (port libre, bonsaï, touffe…) lue dans le titre du sitemap ou l'adresse.
+- Connexion refusée : `core/http.py` arrête le lot (code 3) dès robots.txt, ou après `config.COUPURES_MAX` pages de suite.

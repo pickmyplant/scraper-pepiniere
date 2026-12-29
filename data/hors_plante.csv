@@ -38,3 +38,5 @@ P886;narcissus canaliculatus|canaliculatus;P910;;Narcissus canaliculatus, narcis
 # Porte-greffes vendus seuls (décision du propriétaire, 23/12/2026). Un fruitier greffé dessus (« Oranger Navel… citrange », « greffé sur… ») est gardé.
 P303;^(?!.*\b(?:oranger|sur|(?<!porte )greffe)\b.*citrange).*\bcitrange;;;porte-greffe citrange (Citrus × Poncirus) vendu seul
 P389;^(?!.*\b(?:sur|(?<!porte )greffe)\b.*\bba ?29).*\bcognassier ba ?29;;;porte-greffe cognassier BA29 vendu seul
+P390;malus;P470;;pommier : « Malus communis » est synonyme à la fois du Poirier et du Pommier dans la BDD (29/12/2026)
+P302;bergamia|bergamote|bergamotier;P723;;bergamotier : « Citrus bergamia » est aussi un synonyme du Citronnier dans la BDD (29/12/2026)

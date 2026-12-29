@@ -105,8 +105,13 @@ class ClientPoli:
         self.session.headers.update({"User-Agent": config.USER_AGENT, "Accept-Language": "fr-FR,fr;q=0.9"})
         self._derniere = 0.0
         self.nb_requetes = 0
+        self._coupures = 0
         try:
             texte = self._get(self.base + "/robots.txt", verifier_robots=False).text
+        except requests.ConnectionError as e:
+            # Connexion refusée dès robots.txt (Pic Vert, 26/12/2026) : le lot plantait sans fiche ni arrêt et chaque lot suivant
+            # réessayait le site. Traité comme un refus temporaire : repris une fois plus tard, puis « Échec » et arrêt.
+            raise Bloque(f"Connexion impossible à {self.base}/robots.txt ({e.__class__.__name__})", temporaire=True)
         except requests.HTTPError as e:
             # Pas de robots.txt (404) : tout est permis. Autre refus (405 de Truffaut sur les serveurs, 401, 410…) :
             # robots.txt illisible, donc site traité comme bloqué (arrêt propre, relevé « Échec ») et non plantage.
@@ -145,7 +150,13 @@ class ClientPoli:
                     essai += 1
                     time.sleep(config.PAUSE_AVANT_NOUVEL_ESSAI_S)
                     continue
+                if isinstance(e, requests.ConnectionError) and verifier_robots:
+                    # Plusieurs pages de suite injoignables : le site ne répond plus, inutile de continuer plante par plante
+                    self._coupures = getattr(self, "_coupures", 0) + 1
+                    if self._coupures >= config.COUPURES_MAX:
+                        raise Bloque(f"{self._coupures} pages de suite injoignables, la dernière : {url}", temporaire=True)
                 raise
+            self._coupures = 0
             self._derniere = time.time()
             self.nb_requetes += 1
             log.info("GET %s -> %s (%.1f s, %d o)", url, r.status_code, time.time() - t0, len(r.content))

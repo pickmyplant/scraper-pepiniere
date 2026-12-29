@@ -82,6 +82,19 @@ def taille_arbo(t):
     return t
 
 
+# Présentation dite par le nom d'une référence, pas par la page commune à toutes (29/12/2026) : titre du sitemap « … (PORT LIBRE) »
+# ou adresse « …-bonsai ». La page réunit ces références sous un seul titre : sans elle, deux prix sans rien pour les distinguer.
+PRESENTATIONS = [("port libre", "Port libre"), ("topiaire", "Topiaire"), ("bonsai", "Bonsaï"), ("touffe", "Touffe"),
+                 ("multiboules", "Multiboules"), ("boule", "Boule"), ("cepee", "Cépée"), ("tresse", "Tressé")]
+
+
+def presentation(titre, lien):
+    """Présentation(s) lue(s) dans le titre du sitemap et l'adresse de la référence ; « » si aucune."""
+    slug = lien.rsplit("/", 1)[-1].replace("-", " ")
+    texte = M.norm(f"{' '.join(re.findall(r'\(([^()]*)\)', titre))} {slug}")
+    return ", ".join(lib for mot, lib in PRESENTATIONS if re.search(rf"(^| ){mot}s?( |$)", texte))
+
+
 def _deplier(titre):
     """« PASSIFLORA EDULIS / QUADRANGULARIS » -> « PASSIFLORA EDULIS / PASSIFLORA QUADRANGULARIS »."""
     latin = re.sub(r"\([^)]*\)", " ", titre)
@@ -102,6 +115,7 @@ class Adaptateur:
         self.http = ClientPoli(BASE)
         self.entrees = None  # [[url, titre]]
         self.url_par_id = {}
+        self.titre_par_id = {}
 
     # ---------- sitemap ----------
     def _sitemap(self):
@@ -128,10 +142,12 @@ class Adaptateur:
                 json.dump(entrees, f, ensure_ascii=False)
             log.info("Sitemap : %d fiches produit", len(entrees))
         self.entrees = entrees
-        for url, _ in entrees:
+        self.titre_par_id = {}
+        for url, titre in entrees:
             m = ID_PRODUIT.search(url)
             if m:
                 self.url_par_id.setdefault(m.group(1), url)
+                self.titre_par_id.setdefault(m.group(1), titre)
         return entrees
 
     def candidats(self, plante):
@@ -267,8 +283,10 @@ class Adaptateur:
                 pass
             notes.append(NOTE_STOCK)
             lien = self.url_par_id.get(str(v.get("product_id")), url)
+            pres = presentation(getattr(self, "titre_par_id", {}).get(str(v.get("product_id")), ""), lien)
             o = Offre(plante.id, plante.nom_commun, variete or "Espèce type", NOM, lien, prix_fr(prix), DEVISE,
-                      cont, "En stock", "", aujourdhui, "", "À vérifier", " ; ".join(notes), nom_latin, taille)
+                      cont, "En stock", "", aujourdhui, "", "À vérifier", " ; ".join(notes), nom_latin,
+                      ", ".join(x for x in [taille, pres] if x))
             o.tri = _litres(cont) * 1000 + float(prix or 0)
             lignes.append(o)
 

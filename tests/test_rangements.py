@@ -179,6 +179,20 @@ class DoublonsArrivee(unittest.TestCase):
         autre = rang("P1041", "Amanogawa", "339,95", "Circonférence du tronc 14-16 cm ; Âge : 2 ans")[:20]
         self.assertEqual(self.retirer([deplacee], [autre])[1], 0)
 
+    def test_fiche_d_arrivee_relevee_avant(self):
+        """Relevé d'arrivée plus ancien que la ligne : forme ou prix changés depuis, la page et la variété suffisent,
+        si deux relevés de suite de la fiche d'arrivée l'ont eue (29/12/2026)."""
+        def le(jour, r):
+            r[10] = jour
+            return r
+        d = lambda: le("27/12/2026", rang("P1041", "Kanzan", "9,90", self.DEP, hauteur="200 cm, Baliveau"))
+        ancienne = le("22/12/2026", rang("P1041", "Kanzan", "12,50", hauteur="200 cm"))
+        avant = le("20/12/2026", rang("P1041", "Kanzan", "12,50"))
+        self.assertEqual(K.retirer_doublons_arrivee([d()], [ancienne], [avant])[1], 1)
+        self.assertEqual(K.retirer_doublons_arrivee([d()], [ancienne])[1], 0)        # vue une seule fois : gardée
+        meme_jour = le("27/12/2026", rang("P1041", "Kanzan", "12,50", hauteur="200 cm"))
+        self.assertEqual(K.retirer_doublons_arrivee([d()], [meme_jour], [avant])[1], 0)
+
     def test_ligne_non_deplacee_jamais_retiree(self):
         r = rang("P583", "Queen Mum", "9,90")
         self.assertEqual(self.retirer([r], [r]), ([r], 0, []))
