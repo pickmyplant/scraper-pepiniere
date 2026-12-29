@@ -124,7 +124,9 @@ def _taille_adresse(url):
     """(contenant, hauteur) écrits en toutes lettres dans l'adresse (« …-pot-19-cm-hauteur-80-85-cm ») : le site coupe
     les titres longs, pas toujours l'adresse. Rien d'autre n'est lu : « -o105cm » est un pot de 10,5 cm dont la virgule
     a disparu, donc jamais « -oNcm », ni un pot de plus de 50 cm ; hauteur coupée (« -hauteur-15-2 ») ignorée."""
-    m = re.search(r"-pot-(\d{1,2})-cm(?:-hauteur-(\d{1,3})(?:-(\d{1,3}))?-cm)?(?=-|$)", url)
+    # « …-pot-12-c » : adresse coupée au milieu de « cm », seulement en toute fin et pour deux chiffres (29/12/2026)
+    m = (re.search(r"-pot-(\d{1,2})-cm(?:-hauteur-(\d{1,3})(?:-(\d{1,3}))?-cm)?(?=-|$)", url)
+         or re.search(r"-pot-(\d\d)-c()()$", url))
     if not m or not 5 <= int(m.group(1)) <= 50:
         return "", ""
     h = f"{m.group(2)}-{m.group(3)} cm" if m.group(3) else f"{m.group(2)} cm" if m.group(2) else ""

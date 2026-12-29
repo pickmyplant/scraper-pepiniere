@@ -205,3 +205,11 @@ class Fiche(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AdresseCoupee(unittest.TestCase):
+    """« …-pot-12-c » : le site coupe l'adresse au milieu de « cm » (29/12/2026)."""
+
+    def test_pot_coupe(self):
+        self.assertEqual(J._taille_adresse("https://jardintropic.com/other/x-vert-2-plantes-pot-12-c"), ("Pot 12 cm", ""))
+        self.assertEqual(J._taille_adresse("https://jardintropic.com/other/x-vert-2-plantes-pot-1"), ("", ""))

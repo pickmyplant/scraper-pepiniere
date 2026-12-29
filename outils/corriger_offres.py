@@ -417,13 +417,14 @@ def plantes_relevees(plantes, lignes):
     while fin and venues.get(plantes[fin - 1]): fin -= 1
     return plantes[:fin]
 
-def lignes_arrivee(chemin, ids):
+def lignes_arrivee(chemin, ids, rang=0):
     """Offres que la même pépinière a déjà dans les fiches d'arrivée ids, sans celles venues d'une autre fiche : dernier
-    relevé enregistré de chaque plante (celui de cette campagne s'il est déjà fait), hors relevé en cours, essais et échecs."""
+    relevé enregistré de chaque plante (celui de cette campagne s'il est déjà fait), hors relevé en cours, essais et échecs.
+    rang=1 : le relevé d'avant le dernier."""
     import json
     nom = os.path.basename(chemin)[:-4]
     ordre = lambda f: ((re.search(r"\d{4}-\d{2}-\d{2}", f) or [""])[0], f)
-    res, reste = [], set(ids)
+    res, reste, passes = [], set(ids), C.Counter()
     fiches = [f for f in os.listdir(os.path.dirname(os.path.abspath(chemin)))
               if f.startswith(nom.split("-")[0] + "-") and f.endswith(".json") and f != nom + ".json" and "ESSAI" not in f]
     for f in sorted(fiches, key=ordre, reverse=True):
@@ -432,12 +433,14 @@ def lignes_arrivee(chemin, ids):
         with open(base + ".json", encoding="utf-8") as h: d = json.load(h)
         if d.get("resultat") == "Échec" or not reste & set(d["plantes"]) or not os.path.exists(base + ".tsv"): continue
         with open(base + ".tsv", encoding="utf-8") as h: lignes = [r + [""] * (len(COLONNES) - len(r)) for r in csv.reader(h, delimiter="\t")][1:]
-        ici = reste & set(plantes_relevees(d["plantes"], lignes))
+        vues = reste & set(plantes_relevees(d["plantes"], lignes))
+        ici = {i for i in vues if passes[i] == rang}
+        passes.update(vues)
         res += [r for r in lignes if r[0] in ici and r[4] and "Déplacé depuis" not in r[13]]
         reste -= ici
     return res
 
-def retirer_doublons_arrivee(lignes, arrivee):
+def retirer_doublons_arrivee(lignes, arrivee, precedente=()):
     """Ligne déplacée déjà présente dans la fiche d'arrivée (même pépinière, page, variété, format, prix) : retirée (22/12/2026).
     Seul le prix diffère : gardée, et signalée dans Notes. Rend (lignes, nombre retirées, [(ID, lien, prix, autre prix)])."""
     def cles(r):
@@ -447,6 +450,16 @@ def retirer_doublons_arrivee(lignes, arrivee):
         return [(r[0], r[3], r[4], cle(r[2]), norm(r[7]), norm(r[15]), *map(norm, d), r[16] and "lot", r[17])
                 for d in (r[20:23], lues)]
     prix = lambda x: x.strip().replace(".", ",")
+    jour = lambda x: x.strip().split("/")[::-1]
+    # Fiche d'arrivée relevée avant la ligne (29/12/2026 : la plante d'origine passe souvent avant elle dans la campagne) : son
+    # prix ou sa forme ont pu changer depuis (« Baliveau » ajouté, promotion). Elle lit la même page et la redonnera à son tour :
+    # la même page et la même variété suffisent, sinon la copie déplacée doublait la ligne native.
+    # Deux relevés de suite de la fiche d'arrivée doivent l'avoir eue : vue une seule fois, elle peut ne pas revenir
+    # (sauges du 13/12/2026, rangées en P1046 par correction et que le relevé de P1046 ne redonnait pas).
+    page = lambda r: (r[0], r[3], r[4], cle(r[2]))
+    ancienne, stables = C.defaultdict(list), {page(r) for r in precedente}
+    for r in arrivee:
+        if r[4] and r[10] and page(r) in stables: ancienne[page(r)].append(jour(r[10]))
     prix_arrivee = C.defaultdict(set)
     lignes = [completer(r) for r in lignes]
     for r in [completer(x) for x in arrivee] + lignes:
@@ -454,6 +467,8 @@ def retirer_doublons_arrivee(lignes, arrivee):
             for k in cles(r): prix_arrivee[k].add(prix(r[5]))
     garde, retirees, autres = [], 0, []
     for r in lignes:
+        if "Déplacé depuis" in r[13] and any(d < jour(r[10]) for d in ancienne.get(page(r), ())):
+            retirees += 1; continue
         la = set().union(*(prix_arrivee.get(k, ()) for k in cles(r))) if "Déplacé depuis" in r[13] else None
         if la and prix(r[5]) in la: retirees += 1; continue
         if la:
@@ -489,7 +504,8 @@ def corriger_releve(chemin, actif=False):
         vus.add(k)
         sortie.append(r)
     corps, nlots = regrouper_lots(sortie[1:])
-    corps, narr, autres_prix = retirer_doublons_arrivee(corps, lignes_arrivee(chemin, {r[0] for r in corps if "Déplacé depuis" in r[13]}))
+    venues = {r[0] for r in corps if "Déplacé depuis" in r[13]}
+    corps, narr, autres_prix = retirer_doublons_arrivee(corps, lignes_arrivee(chemin, venues), lignes_arrivee(chemin, venues, 1))
     sortie = [sortie[0]] + corps
     n += narr
     n += nlots

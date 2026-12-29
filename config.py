@@ -20,6 +20,7 @@ DELAIS_PAR_SITE = {
 }
 # Une seule nouvelle tentative en cas de coupure réseau (pas pour 403/405/captcha)
 PAUSE_AVANT_NOUVEL_ESSAI_S = 5.0
+COUPURES_MAX = 5  # pages de suite injoignables (connexion refusée ou coupée) avant d'arrêter le lot
 # Refus 429/503 (souvent temporaires) : pauses successives (secondes) puis nouvel essai de la même page ; si le refus
 # persiste après la dernière, le lot est reporté (outils/actualiser.sh). L'en-tête Retry-After, s'il est plus long,
 # remplace la pause (plafonné par RETRY_AFTER_MAX_S).

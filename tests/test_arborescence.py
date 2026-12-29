@@ -131,3 +131,14 @@ class Formats(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Presentation(unittest.TestCase):
+    """La page réunit plusieurs références sous un titre : leur présentation vient du sitemap ou de l'adresse (29/12/2026)."""
+
+    def test_port_libre_et_bonsai(self):
+        lien = "https://www.arborescence.ma/produit/2/citrus-aurantium-bigaradier-port-libre"
+        self.assertEqual(A.presentation("CITRUS AURANTIUM (BIGARADIER) (PORT LIBRE)", lien), "Port libre")
+        self.assertEqual(A.presentation("PACHIRA AQUATICA", "https://x/produit/3/pachira-aquatica-bonsai"), "Bonsaï")
+        self.assertEqual(A.presentation("CITRUS AURANTIUM (BIGARADIER)", "https://x/produit/1/citrus-aurantium-bigaradier"), "")
+        self.assertEqual(A.presentation("PHORMIUM TENAX (CHANVRE DE NOUVELLE ZELANDE)", "https://x/produit/4/phormium"), "")
