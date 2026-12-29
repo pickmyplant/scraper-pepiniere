@@ -1,4 +1,4 @@
-# Graph Report - dfr  (2026-12-26)
+# Graph Report - dfr  (2026-12-29)
 
 ## Corpus Check
 - 175 files · ~173,843 words
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e4626ea`
+- Built from commit: `823750b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
