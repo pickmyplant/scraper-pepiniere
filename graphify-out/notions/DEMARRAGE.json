@@ -1,6 +1,6 @@
 {
  "fichier": "DEMARRAGE.md",
- "empreinte": "09806992dce6e312874863222840de26405b07c906f12a540ae2472dd54c59b2",
+ "empreinte": "26ca7bd4b40d52bee3699e2cb99dcec456619e645148067f3a12d954782dae4c",
  "notions": [
   {
    "nom": "Scraper des pépinières : dépôt scraper-pepiniere, branche commune claude/vibrant-keller-jibr76",
@@ -435,8 +435,21 @@
    "questions": [
     "site injoignable pendant le relevé"
    ]
+  },
+  {
+   "nom": "Un nom long d'une autre fiche peut être une variété (pommier 'Cannelle', rhubarbe géante 'Victoria')",
+   "sorte": "rationale",
+   "pourquoi": "La règle « nom d'une autre fiche » écartait de vrais produits de leur seule fiche.",
+   "sections": [
+    "Règles ajoutées le 29/12/2026"
+   ],
+   "code": [
+    "core/matching.py:nom_d_une_autre_fiche",
+    "tests/test_deux_fiches.py"
+   ],
+   "liees": []
   }
  ],
- "lu_le": "29/12/2026",
- "lignes_lues": 147
+ "lu_le": "31/12/2026",
+ "lignes_lues": 150
 }

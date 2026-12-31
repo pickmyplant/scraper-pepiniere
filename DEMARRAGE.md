@@ -145,3 +145,6 @@ adaptateur, onglets Pépinières et Livraison de la BDD, essai sur GitHub, rodag
   la même variété dans ses deux derniers relevés suffisent (prix ou forme changés depuis).
 - Arborescence : présentation de chaque référence (port libre, bonsaï, touffe…) lue dans le titre du sitemap ou l'adresse.
 - Connexion refusée : `core/http.py` arrête le lot (code 3) dès robots.txt, ou après `config.COUPURES_MAX` pages de suite.
+- Deux fiches (31/12/2026) : bilan après rejeu des règles publiées dans `docs/deux-fiches/restantes-31-12.csv` (alertes restantes, par cause)
+  et `noms-partages.csv` (noms portés par deux fiches). Un nom long d'une autre fiche peut être une variété (pommier 'Cannelle',
+  rhubarbe géante 'Victoria') : exceptions dans `core/matching._VARIETE_HOMONYME`, tests `tests.test_deux_fiches`.

@@ -8,6 +8,8 @@ import unittest
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [RACINE, os.path.join(RACINE, "outils")]
 import corriger_offres as K   # noqa: E402
+from core import matching as M   # noqa: E402
+from core.bdd import Plante   # noqa: E402
 
 FICHES = {"P390": "Williams = x", "P470": "Akane = x", "P853": "Chater's Double = x", "P654": "Huldine = x\nJackmanii = x",
           "P226": "Dauphine = x", "P950": "Walker's Low = x"}
@@ -53,6 +55,29 @@ class DeuxFiches(unittest.TestCase):
         for p, v, cible in [("P841", "Walker’s Low", "P950"), ("P1014", "Bremen", "P872"), ("P1014", "Arizona Apricot", "P872"),
                             ("P840", "Bumblesky", "P1370"), ("P1161", "Pyramidalis", "P1416")]:
             self.assertEqual(self.corriger(p, v, "https://exemple.fr/b")[0], cible, v)
+
+    def test_noms_d_une_autre_fiche_qui_sont_des_varietes(self):
+        gunnera = ("P173", "gunnera manicata", "rhubarbe geante")
+        ancien, M._NOMS = M._NOMS, [("P1304", "annona squamosa", "pommier cannelle"), gunnera]
+        try:
+            pommier = Plante("P470", "Pommier", [], [], "Malus", "domestica", [])
+            rhubarbe = Plante("P1122", "Rhubarbe", [], [], "Rheum", "× hybridum", [])
+            self.assertTrue(M.candidat_nom_commun(pommier, "Pommier Cannelle Blanche scion sur porte-greffe franc"))
+            self.assertTrue(M.candidat_nom_commun(rhubarbe, "Rhubarbe Géante ‘Victoria’ Graines"))
+            self.assertIsNotNone(M.nom_d_une_autre_fiche(pommier, "Pommier cannelle (Annona squamosa)"))
+        finally:
+            M._NOMS = ancien
+
+    def test_hors_plante_du_31_12(self):
+        for pid, titre, vers in [("P793", "Philodendron selloum", "P680"), ("P793", "Philodendron scandens", "P679"),
+                                 ("P793", "Philodendron monstera pertusum", "P626"), ("P793", "Philodendron Xanadu vert", "P029"),
+                                 ("P041", "Goyavier fraise (psidum littorale)", "P040"), ("P246", "Pêcher de vigne blanche", "P387"),
+                                 ("P634", "Vigne Clinton (raisin framboise)", "P246"), ("P108", "Absinthe (CHIBA)", "P1140"),
+                                 ("P1304", "Pommier Cannelle Verte scion sur porte-greffe franc", "P470")]:
+            self.assertEqual((M.hors_plante(pid, [titre]) or [None])[0], vers, titre)
+        for pid, titre in [("P793", "Philodendron Birkin"), ("P041", "Goyave Psidium guajava limon Psidium littorale"),
+                           ("P1304", "Pommier cannelle (Annona squamosa)"), ("P246", "Vigne Chasselas")]:
+            self.assertIsNone(M.hors_plante(pid, [titre]), titre)
 
 
 if __name__ == "__main__":
