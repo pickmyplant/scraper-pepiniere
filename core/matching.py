@@ -84,13 +84,18 @@ def noms_bdd():
     return _NOMS
 
 
+# Titres où le nom long d'une autre fiche est en fait une variété de la plante (31/12/2026) : « Pommier Cannelle Blanche » est une
+# pomme, pas un pommier cannelle (Annona) ; « Rhubarbe Géante 'Victoria' » est une rhubarbe, pas un Gunnera.
+_VARIETE_HOMONYME = {"P470": re.compile(r"\bpommier cannelle (?:verte|blanche)\b"), "P1122": re.compile(r"\brhubarbe geante victoria\b")}
+
+
 def nom_d_une_autre_fiche(plante, titre):
     """ID d'une autre fiche dont un nom plus long, écrit dans le titre, contient chacun des noms de la plante qui y sont :
     « Citron caviar » n'est pas un citron, « Cognassier du Japon … Citron du Nord » non plus (26/12/2026). Sinon None.
     Une fiche de la même espèce ne compte pas."""
     tn = f" {norm(titre)} "
     miens = [m for m in (norm(n) for n in [plante.nom_commun] + plante.autres_noms) if m and f" {m} " in tn]
-    if not miens:
+    if not miens or plante.id in _VARIETE_HOMONYME and _VARIETE_HOMONYME[plante.id].search(tn):
         return None
     longs = [(pid, n) for pid, latin, n in noms_bdd()
              if pid != plante.id and latin != norm(plante.nom_latin) and f" {n} " in tn]
@@ -160,7 +165,7 @@ def nom_tronque(plante, texte):
         return None
     tous = {norm(n) for v in plante.varietes for n in [v.nom] + v.synonymes}
     miens = [n for n in tous if n and n != "espece type" and f" {n} " in tn]
-    if not miens:
+    if not miens or plante.id in _VARIETE_HOMONYME and _VARIETE_HOMONYME[plante.id].search(tn):
         return None
     longs = [(pid, n) for pid, n in varietes_par_genre().get(norm(plante.genre), [])
              if pid != plante.id and n not in tous and f" {n} " in tn]

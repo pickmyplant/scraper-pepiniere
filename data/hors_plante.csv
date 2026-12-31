@@ -43,3 +43,12 @@ P1242;pechers?|peches?;;;pêcher à chair sanguine, pas un cornouiller sanguin ;
 P632;fraises? de saule|saule fraise|suhosine|debregeasia;;;fraise de saule (Debregeasia edulis), arbuste asiatique, pas un fraisier
 P390;malus;P470;;pommier : « Malus communis » est synonyme à la fois du Poirier et du Pommier dans la BDD (29/12/2026)
 P302;bergamia|bergamote|bergamotier;P723;;bergamotier : « Citrus bergamia » est aussi un synonyme du Citronnier dans la BDD (29/12/2026)
+P793;philodendron selloum;P680;;Philodendron selloum = Thaumatophyllum bipinnatifidum (POWO), pas un hybride (31/12/2026)
+P793;philodendron scandens;P679;;Philodendron scandens = Philodendron hederaceum (POWO), pas un hybride (31/12/2026)
+P793;monstera pertusum;P626;;Philodendron pertusum = Monstera deliciosa (POWO), pas un hybride (31/12/2026)
+P793;philodendron xanadu;P029;;Philodendron xanadu = Thaumatophyllum xanadu (POWO), pas un hybride (31/12/2026)
+P041;goyavier fraise psidum littorale;P040;;goyavier fraise (Psidium littorale = P. cattleyanum), pas Psidium guajava (31/12/2026)
+P246;pecher de vigne;P387;;pêcher de vigne (Prunus persica), pas la vigne (31/12/2026)
+P634;vigne clinton;P246;;vigne 'Clinton' à goût de framboise, pas un framboisier (31/12/2026)
+P108;absinthe chiba;P1140;;absinthe (Artemisia absinthium), pas l'armoise arborescente (31/12/2026)
+P1304;pommier cannelle (verte|blanche) .*porte greffe;P470;;pommier 'Cannelle' greffé (Malus), pas la pomme cannelle (31/12/2026)
