@@ -1,0 +1,13 @@
+{
+ "releve": "AAT-2026-12-31-AUTO-L1",
+ "pepiniere": "Aatreeshop",
+ "date": "31/12/2026",
+ "par": "Automatique",
+ "plantes": [],
+ "nb_lignes": 0,
+ "fichier": "releves/AAT-2026-12-31-AUTO-L1.tsv",
+ "branche": "",
+ "remarques": "Lot arrêté : le site refuse l'accès (429/503 persistant).",
+ "resultat": "Échec",
+ "erreurs": "Refus temporaire (429/503) persistant : P001 à P100 non relevées"
+}

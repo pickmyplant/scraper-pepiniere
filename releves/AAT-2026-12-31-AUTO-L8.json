@@ -1,0 +1,13 @@
+{
+ "releve": "AAT-2026-12-31-AUTO-L8",
+ "pepiniere": "Aatreeshop",
+ "date": "31/12/2026",
+ "par": "Automatique",
+ "plantes": [],
+ "nb_lignes": 0,
+ "fichier": "releves/AAT-2026-12-31-AUTO-L8.tsv",
+ "branche": "",
+ "remarques": "Lot non lancé : site bloqué.",
+ "resultat": "Échec",
+ "erreurs": "Non lancé, site bloqué sur un lot précédent : P701 à P800 non relevées"
+}
