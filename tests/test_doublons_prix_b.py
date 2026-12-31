@@ -120,6 +120,14 @@ class Pages(unittest.TestCase):
         d = a._page("x")   # format principal, à 255,95 € (deux autres formats ont ce prix)
         self.assertEqual((d["offers"]["price"], d["palissage"]), ("255.95", "120 x 120 cm"))
 
+    def test_heijnen_conduite_du_titre(self):
+        """« bonsaï » n'est que dans le titre de la page ; un nom de variété entre guillemets n'est pas une forme."""
+        o = releve("heijnen", "heijnen_bonsai.html", plante("Pinus", "mugo", "Pin mugo"), "", (["x"], []))
+        self.assertEqual((o["2720,55"], o["2099,55"]), (("Pot 110 L", "Bonsaï, 80-100 cm"), ("Pot 110 L", "Bonsaï, 60-80 cm")))
+        from adapters.heijnen import _conduite
+        self.assertEqual([_conduite(t) for t in ("Echinacea 'Pompon' vivace", "Ilex crenata en spirale 80 cm", "Pieris 'Debutante' arbuste")],
+                         ["", "Spirale", ""])
+
     def test_pepiniere_des_fruitiers_branches(self):
         o = fiche("pepinieredesfruitiers", "fruitiers.html", plante("Ribes", "rubrum", "Groseillier"), "https://www.pepinieredesfruitiers.com/product-page/x")
         self.assertEqual((o["5,50"], o["10,50"]), (("Racines nues", "1 à 2 branches"), ("Racines nues", "3 à 5 branches")))

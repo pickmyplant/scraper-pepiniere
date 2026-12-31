@@ -13,6 +13,7 @@ Prix dégressifs par quantité ignorés (prix unitaire).
 """
 import datetime as dt
 import glob
+import html
 import json
 import logging
 import os
@@ -74,9 +75,24 @@ def _charpentes(texte):
     return {k: v for k, v in res.items() if k not in doubles}
 
 
+# Conduite écrite dans le seul titre de la page (« Pinus mugo 'Mughus' bonsaï 80-100 cm C110 » : les formats du JSON-LD ne
+# la disent pas, et un bonsaï à 2 720 € passait pour un pin en touffe au prix très éloigné, 31/12/2026)
+CONDUITES = [(r"bonsa[iï]", "Bonsaï"), (r"spirale", "Spirale"), (r"pompons?", "Pompons"), (r"parasol", "Parasol"),
+             (r"palmette", "Palmette")]
+
+
+def _conduite(titre):
+    """Formes du titre de la page, hors nom de variété entre guillemets."""
+    hors = re.sub(r"(?<!\w)['‘\"][^'’\"]+['’\"](?!\w)", " ", titre or "")
+    return ", ".join(lib for motif, lib in CONDUITES if re.search(rf"(?i)\b{motif}\b", hors))
+
+
 def _fiche(texte):
-    """JSON-LD de la page, complété (« palissage ») par les dimensions lues dans la liste des formats."""
+    """JSON-LD de la page, complété (« conduite ») par le titre et (« palissage ») par la liste des formats."""
     d = _jsonld(texte)
+    if d:
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", texte, re.S)
+        d["conduite"] = _conduite(html.unescape(re.sub(r"<[^>]+>", " ", h1.group(1)))) if h1 else ""
     dims = _charpentes(texte) if d else {}
     for it in [d] + list(d.get("hasVariant") or []) if dims else []:
         cle = [_prop(it, f"{x} tige/stipe/tronc (cm)").replace(" ", "") for x in ("Circonférence", "Hauteur")]
@@ -297,6 +313,9 @@ class Adaptateur:
             f = forme(re.sub(r"(?i)hauteur (?:de|du) (?:tige|tronc)", "", nom))
             if re.search(r"(?i)baliveau", nom):
                 f = ", ".join(x for x in [f, "Baliveau"] if x)
+            for c in (items[0].get("conduite") or "").split(", "):
+                if c and c.lower() not in (f or "").lower():
+                    f = ", ".join(x for x in [f, c] if x)
             # Le site coupe le nom des variantes à 100 caractères (« …circonférence du tronc 10- ») : la circonférence et
             # la hauteur du tronc se lisent d'abord dans les propriétés de la variante, puis dans le nom (deux variantes
             # de même circonférence, tronc de 180 ou de 220 cm, ressortaient identiques : doublons à deux prix du
