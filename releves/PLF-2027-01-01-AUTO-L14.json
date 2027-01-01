@@ -1,0 +1,13 @@
+{
+ "releve": "PLF-2027-01-01-AUTO-L14",
+ "pepiniere": "Planfor",
+ "date": "01/01/2027",
+ "par": "Automatique",
+ "plantes": [],
+ "nb_lignes": 0,
+ "fichier": "releves/PLF-2027-01-01-AUTO-L14.tsv",
+ "branche": "",
+ "remarques": "Lot non lancé : site bloqué.",
+ "resultat": "Échec",
+ "erreurs": "Non lancé, site bloqué sur un lot précédent : P933 à P1478 non relevées"
+}
